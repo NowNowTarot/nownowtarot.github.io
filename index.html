@@ -3146,6 +3146,108 @@ body.portal-open .cat-cloud-tip {
         padding: 3px 9px;
       }
     }
+
+    /* =========================================================================
+       BOOKING TIMELINE 01 -> 02 -> 03 (PHƯƠNG ÁN 1 — TỐI GIẢN & TINH TẾ)
+       ========================================================================= */
+    .booking-timeline {
+      position: relative;
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .booking-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 16px;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(255, 223, 133, 0.65) 0%, rgba(232, 93, 117, 0.45) 55%, rgba(255, 223, 133, 0.16) 100%);
+    }
+    .booking-step-node {
+      position: relative;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 223, 133, 0.12);
+    }
+    .booking-step-node:last-child {
+      padding-bottom: 2px;
+      border-bottom: none;
+    }
+    .booking-step-num {
+      position: absolute;
+      left: -34px;
+      top: 0;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4d1526, #18070f);
+      border: 1px solid rgba(255, 223, 133, 0.75);
+      color: var(--gold-warm);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255, 223, 133, 0.18);
+    }
+    .booking-step-head {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--gold-warm);
+      line-height: 1.35;
+    }
+    .booking-step-sub {
+      font-size: 11.8px;
+      color: rgba(242, 222, 196, 0.78);
+      margin-top: 2px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .booking-perk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .booking-perk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(250, 246, 240, 0.92);
+      background: rgba(255, 223, 133, 0.08);
+      border: 1px solid rgba(255, 223, 133, 0.26);
+    }
+    .booking-perk-chip--gold {
+      color: var(--gold-warm);
+      background: rgba(255, 223, 133, 0.14);
+      border-color: rgba(255, 223, 133, 0.52);
+    }
+    @media (max-width: 480px) {
+      .booking-timeline {
+        padding-left: 30px;
+        gap: 16px;
+      }
+      .booking-timeline::before {
+        left: 10px;
+      }
+      .booking-step-num {
+        left: -30px;
+        width: 21px;
+        height: 21px;
+        font-size: 9.5px;
+      }
+      .booking-perk-chip {
+        font-size: 11px;
+        padding: 5.5px 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3429,15 +3531,12 @@ body.portal-open .cat-cloud-tip {
         </div>
       </div>
 
-      <div class="space-y-3.5">
-        <!-- THẺ 1 -->
-        <div class="interactive-step-card">
-          <div class="text-[13.8px] font-extrabold text-[#ffdf85] mb-1.5">
-            Trước phiên xem • Chọn kênh trò chuyện bà thích
-          </div>
-          <p class="text-[12.2px] text-[#faf6f0]/85 mb-3">
-            Nhắn sơ bối cảnh hiện tại của bà (không cần chuẩn bị sẵn câu hỏi và video call không cần lộ mặt nha bà). Chạm chọn kênh tương tác bà thấy thoải mái nhất:
-          </p>
+      <div class="booking-timeline">
+        <!-- BƯỚC 01 -->
+        <div class="booking-step-node">
+          <span class="booking-step-num" aria-hidden="true">01</span>
+          <div id="step1Title" class="booking-step-head">Trước phiên • Chọn kênh trò chuyện</div>
+          <p id="step1Sub" class="booking-step-sub">Không cần soạn sẵn câu hỏi • Gọi không cần lộ mặt</p>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="selectChannel('Voice Note 2 chiều')" id="chanVoiceBtn" class="soft-tag active">
               🎙️ Voice Note 2 chiều
@@ -3448,31 +3547,29 @@ body.portal-open .cat-cloud-tip {
           </div>
         </div>
 
-        <!-- THẺ 2 -->
-        <div class="interactive-step-card">
-          <div class="text-[13.8px] font-extrabold text-[#ffdf85] mb-1.5">
-            Trong phiên xem • Chạm chọn chuyện đang vướng bận
-          </div>
-          <p class="text-[12.2px] text-[#faf6f0]/85 mb-2.5">
-            Đối thoại 2 chiều gỡ tận gốc rễ, không đếm ngược hối thúc. Bà có thể chạm chọn một hoặc nhiều khía cạnh bên dưới:
-          </p>
+        <!-- BƯỚC 02 -->
+        <div class="booking-step-node">
+          <span class="booking-step-num" aria-hidden="true">02</span>
+          <div id="step2Title" class="booking-step-head">Trong phiên • Chuyện đang vướng bận</div>
+          <p id="step2Sub" class="booking-step-sub">Đối thoại 2 chiều gỡ tận gốc, không đếm ngược hối thúc</p>
           <div id="topicTagGroup" class="flex flex-wrap gap-1.5 mb-2.5">
             <button type="button" onclick="addTopicTag(this)" class="soft-tag">💘 Tình cảm / Crush / NYC</button>
             <button type="button" onclick="addTopicTag(this)" class="soft-tag">💼 Công việc & Định hướng</button>
             <button type="button" onclick="addTopicTag(this)" class="soft-tag active">🔄 Thoát vòng lặp cũ</button>
             <button type="button" onclick="addTopicTag(this)" class="soft-tag">🌱 Hiểu rõ bản thân</button>
           </div>
-          <input id="bookingTopicInput" type="text" value="" placeholder="✍️ Nếu bà có vấn đề khác muốn gỡ rối hoặc nhắn khung giờ rảnh thì nhập vào đây nha..." class="w-full bg-black/40 border border-[#ffdf85]/35 rounded-xl py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-[#ffdf85]">
+          <input id="bookingTopicInput" type="text" value="" placeholder="✍️ Nhắn thêm bối cảnh hoặc khung giờ bà rảnh (tùy chọn)..." class="w-full bg-black/40 border border-[#ffdf85]/35 rounded-xl py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-[#ffdf85]">
         </div>
 
-        <!-- THẺ 3 -->
-        <div class="interactive-step-card">
-          <div class="text-[13.8px] font-extrabold text-[#ffdf85] mb-1">
-            Sau phiên xem • Nhận tư liệu & An tâm thanh toán
+        <!-- BƯỚC 03 -->
+        <div class="booking-step-node">
+          <span class="booking-step-num" aria-hidden="true">03</span>
+          <div id="step3Title" class="booking-step-head">Sau phiên • Lưu tư liệu &amp; An tâm thanh toán</div>
+          <div class="booking-perk-row">
+            <span id="step3Perk1" class="booking-perk-chip">📸 Ảnh bài + Ghi âm riêng</span>
+            <span id="step3Perk2" class="booking-perk-chip booking-perk-chip--gold">⏳ Nhẹ lòng mới thanh toán</span>
+            <span id="step3Perk3" class="booking-perk-chip">💝 Tâm sự 0đ trọn đời</span>
           </div>
-          <p class="text-[12.2px] text-[#faf6f0]/85">
-            Nhận đủ ảnh trải bài + File ghi âm/Record YouTube riêng tư để nghe lại bất cứ lúc nào. <b>Khi lòng đã nhẹ tênh mới thanh toán</b> & mở đặc quyền tâm sự 0đ trọn đời! 
-          </p>
         </div>
       </div>
 
@@ -7860,7 +7957,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">✨</span>
         <div class="min-w-0">
           <div class="toc-item-title">Giới Thiệu</div>
-          <span class="toc-item-sub">Tarot x Tâm lý học CBT & Carl Jung</span>
         </div>
       </div>
       <span class="toc-active-indicator">★</span>
@@ -7871,7 +7967,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">🔑</span>
         <div class="min-w-0">
           <div class="toc-item-title">3 Lời Hứa Độc Bản</div>
-          <span class="toc-item-sub">Tâm sự 0đ trọn đời • 0đ đặt cọc</span>
         </div>
       </div>
       <span class="toc-active-indicator">★</span>
@@ -7882,7 +7977,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">🚪</span>
         <div class="min-w-0">
           <div class="toc-item-title">Feedback & Tạp Chí</div>
-          <span class="toc-item-sub">Nơi lưu trữ tin nhắn thật & bài viết</span>
         </div>
       </div>
       <span class="toc-active-indicator">★</span>
@@ -7893,7 +7987,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">⏳</span>
         <div class="min-w-0">
           <div class="toc-item-title">Bảng Giá và Quy Trình Đặt Lịch</div>
-          <span class="toc-item-sub">Thanh trượt số phút (15p - 3h)</span>
         </div>
       </div>
       <span class="toc-active-indicator">★</span>
@@ -7904,7 +7997,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">🌷</span>
         <div class="min-w-0">
           <div class="toc-item-title">Ghé Chơi Nhà Nhỏ NowNow</div>
-          <span class="toc-item-sub">Threads, IG, Facebook & TikTok</span>
         </div>
       </div>
       <span class="toc-active-indicator">★</span>
@@ -7917,7 +8009,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">⭐</span>
         <div class="min-w-0">
           <div class="toc-item-title">Mở Hộp Thư Feedback</div>
-          <span class="toc-item-sub">Xem 45 ảnh iPhone & Nhật ký hồi âm</span>
         </div>
       </div>
       <svg class="nn-ico text-[10px] text-[#ffdf85]" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
@@ -7928,7 +8019,6 @@ Mình muốn đặt lịch xem bài:
         <span class="toc-item-icon">🧵</span>
         <div class="min-w-0">
           <div class="toc-item-title">Mở Tạp Chí Tâm Thức</div>
-          <span class="toc-item-sub">Đọc các bài viết Threads 200K+ View</span>
         </div>
       </div>
       <svg class="nn-ico text-[10px] text-[#ffdf85]" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
@@ -8116,21 +8206,23 @@ Mình muốn đặt lịch xem bài:
     '#sec-booking > .text-center > h2': '3-Step Journey & Duration Estimator',
     '#sec-booking .highlight-motto-banner': '✦ No rigid packages cutting off your feelings • Pay only for the time we actually talk ✦',
 
-    // 3 Steps
-    '#sec-booking .interactive-step-card:nth-of-type(1) > div:first-child': 'Before the Session • Pick Your Vibe',
-    '#sec-booking .interactive-step-card:nth-of-type(1) > p': 'Share a quick note about your current situation (no need to prepare formal questions). Pick the channel you feel most comfortable with:',
+    // 3 Steps (Editorial Timeline 01 -> 02 -> 03)
+    '#step1Title': 'Before • Pick Your Channel',
+    '#step1Sub': 'No formal questions needed • Camera off is totally fine',
     '#chanVoiceBtn': '🎙️ Two-Way Voice Notes',
     '#chanMeetBtn': '💻 Live Call (Google Meet + Recording)',
 
-    '#sec-booking .interactive-step-card:nth-of-type(2) > div:first-child': 'During the Session • What’s on Your Mind?',
-    '#sec-booking .interactive-step-card:nth-of-type(2) > p': 'Two-way deep dialogue getting straight to the root without a ticking countdown. Tap one or more areas below:',
+    '#step2Title': 'During • What’s on Your Mind?',
+    '#step2Sub': 'Two-way deep dialogue straight to the root, no countdown rush',
     '#topicTagGroup button:nth-child(1)': '💘 Love / Crush / Exes',
     '#topicTagGroup button:nth-child(2)': '💼 Career & Life Direction',
     '#topicTagGroup button:nth-child(3)': '🔄 Breaking Old Loops',
     '#topicTagGroup button:nth-child(4)': '🌱 Deep Self-Discovery',
 
-    '#sec-booking .interactive-step-card:nth-of-type(3) > div:first-child': 'After the Session • Keep Your Recordings & Pay with Peace',
-    '#sec-booking .interactive-step-card:nth-of-type(3) > p': 'Receive full spread photos + private audio/YouTube recordings to revisit anytime. <b>Only settle payment once your heart feels lighter</b> & unlock lifetime free check-ins!',
+    '#step3Title': 'After • Keep Recordings & Pay with Peace',
+    '#step3Perk1': '📸 Spread Photos + Private Recording',
+    '#step3Perk2': '⏳ Pay Only When Relieved',
+    '#step3Perk3': '💝 Free Venting Forever ($0)',
 
     // Slider & Buttons
     '#sec-booking .pt-2 > div:nth-child(3) > div:first-child > span:first-child': 'Estimated duration:',
@@ -8163,20 +8255,13 @@ Mình muốn đặt lịch xem bài:
     '#tocDrawer .toc-brand-mini > div:last-child > div:last-child': 'Navigation Compass • Tap to jump',
     '#tocDrawer .toc-section-caption:nth-of-type(1)': '📍 Main Sanctuary Sections',
     '#tocDrawer button[data-target="sec-hero"] .toc-item-title': 'Introduction',
-    '#tocDrawer button[data-target="sec-hero"] .toc-item-sub': 'Tarot x CBT & Carl Jung Psychology',
     '#tocDrawer button[data-target="sec-promises"] .toc-item-title': '3 Signature Promises',
-    '#tocDrawer button[data-target="sec-promises"] .toc-item-sub': 'Lifetime free venting • $0 deposit',
     '#tocDrawer button[data-target="sec-portals"] .toc-item-title': 'Client Stories & Journal',
-    '#tocDrawer button[data-target="sec-portals"] .toc-item-sub': 'Real chat captures & viral essays',
     '#tocDrawer button[data-target="sec-booking"] .toc-item-title': 'Pricing & Booking Flow',
-    '#tocDrawer button[data-target="sec-booking"] .toc-item-sub': 'Interactive duration slider (15m - 3h)',
     '#tocDrawer button[data-target="sec-social"] .toc-item-title': 'Cozy Social Channels',
-    '#tocDrawer button[data-target="sec-social"] .toc-item-sub': 'Threads, IG, Facebook & TikTok',
     '#tocDrawer .toc-section-caption:nth-of-type(2)': '⚡ Quick Archive Portals',
     '#tocDrawer button[onclick*="feedbackUnified"] .toc-item-title': 'Open Client Feedback Hub',
-    '#tocDrawer button[onclick*="feedbackUnified"] .toc-item-sub': '45 iPhone captures & shift journals',
     '#tocDrawer button[onclick*="viral"] .toc-item-title': 'Open Mindful Journal',
-    '#tocDrawer button[onclick*="viral"] .toc-item-sub': 'Read 200K+ view Threads reflections',
     '#tocDrawer .toc-drawer-footer button span': '💌 Pick Duration & Book Now',
 
     // Copy Modal & Subwebs

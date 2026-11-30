@@ -872,6 +872,130 @@
       transform: scale(0.985);
     }
 
+
+    /* PORTAL FEEDBACK MARQUEE NỔI BẬT (KHÔNG KHUNG VIỀN) + BÀI VIRAL SÁNG RÕ */
+    .portal-marquee-stage {
+      margin: 10px 0 0 0 !important;
+      padding: 6px 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    }
+    .portal-marquee-stage::before,
+    .portal-marquee-stage::after {
+      display: none !important;
+    }
+    .portal-marquee-stage .love-wall-item {
+      padding: 7px 15px;
+      font-size: 13.2px;
+      background: linear-gradient(135deg, rgba(255, 223, 133, 0.16) 0%, rgba(232, 93, 117, 0.16) 100%);
+      border: 1px solid rgba(255, 223, 133, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px rgba(255, 223, 133, 0.14);
+    }
+    .portal-marquee-stage .love-wall-name {
+      color: #ffe699;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .portal-marquee-stage .love-wall-quote {
+      color: #ffffff;
+      font-style: normal;
+      font-weight: 600;
+      text-shadow: 0 1px 8px rgba(255, 223, 133, 0.18);
+    }
+    .portal-feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .portal-feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4.5px 11px;
+      border-radius: 999px;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: rgba(255, 223, 133, 0.94);
+      background: rgba(255, 223, 133, 0.12);
+      border: 1px solid rgba(255, 223, 133, 0.34);
+    }
+    .viral-featured-list {
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .viral-featured-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 223, 133, 0.11) 0%, rgba(232, 93, 117, 0.09) 100%);
+      border-left: 3px solid #ffdf85;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .viral-featured-row + .viral-featured-row {
+      border-top: none;
+    }
+    .portal-launch-card:hover .viral-featured-row {
+      background: linear-gradient(90deg, rgba(255, 223, 133, 0.16) 0%, rgba(232, 93, 117, 0.13) 100%);
+    }
+    .viral-featured-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .viral-featured-idx {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffdf85;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      text-shadow: 0 0 10px rgba(255, 223, 133, 0.45);
+    }
+    .viral-featured-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+    .viral-featured-stat {
+      flex-shrink: 0;
+      font-size: 10.8px;
+      font-weight: 800;
+      color: #2b0810;
+      background: linear-gradient(135deg, #ffe8a3, #ffcf66);
+      border: none;
+      padding: 3px 9.5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(255, 223, 133, 0.32);
+    }
+    @media (max-width: 480px) {
+      .portal-marquee-stage { padding: 5px 0 !important; }
+      .portal-marquee-stage .love-wall-item { font-size: 12.2px; padding: 6px 12px; }
+      .viral-featured-row { padding: 8px 10px; gap: 8px; }
+      .viral-featured-title { font-size: 12.2px; }
+      .viral-featured-stat { font-size: 10px; padding: 2.5px 8px; }
+    }
+
     .portal-tag-header {
       display: inline-flex;
       align-items: center;
@@ -1486,6 +1610,11 @@
     .milestone-tick-btn:first-child.active {
       transform: translateX(0%) scale(1.06);
     }
+    @media (max-width: 520px) {
+      .milestone-min-note { display: none; }
+      .milestone-tick-btn { font-size: 10.5px; padding: 2px 2px; }
+    }
+
     .milestone-tick-btn:last-child.active {
       transform: translateX(-100%) scale(1.06);
     }
@@ -3520,7 +3649,7 @@ body.portal-open .cat-cloud-tip {
     <div class="carrd-divider reveal-item">⊹₊˚‧︵‿₊୨ 🚪 ୧₊‿︵‧˚₊⊹</div>
 
     <!-- 3. KHÁM PHÁ CÁC CÁNH CỔNG LƯU TRỮ -->
-    <section class="reveal-item space-y-4">
+    <section id="sec-portals" class="reveal-item space-y-4">
       <div class="text-center space-y-1 mb-2">
         <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#ffdf85] font-bold">Không gian lưu trữ riêng</span>
         <h2 class="font-serif-title text-xl sm:text-2xl text-white italic">
@@ -3531,7 +3660,7 @@ body.portal-open .cat-cloud-tip {
         </p>
       </div>
 
-      <!-- CỔNG DUY NHẤT: FEEDBACK TỪ KHÁCH HÀNG NHÀ NOWNOW (ĐÃ LỒNG DẢI CHẠY CHỮ) -->
+      <!-- CỔNG 1: FEEDBACK TỪ KHÁCH HÀNG NHÀ NOWNOW (DÒNG CHỮ CHẠY THẬT LÀM TÂM ĐIỂM) -->
       <button type="button" data-sound="open" onclick="openSubWeb('feedbackUnified')" class="portal-launch-card group" style="border-color: rgba(255, 223, 133, 0.65); background: linear-gradient(135deg, rgba(46, 16, 29, 0.95) 0%, rgba(115, 22, 42, 0.55) 100%);">
         <div class="flex items-center justify-between">
           <span class="portal-tag-header" style="background: rgba(255, 193, 7, 0.16); border-color: rgba(255, 193, 7, 0.45); color: #ffdf85;">
@@ -3542,7 +3671,7 @@ body.portal-open .cat-cloud-tip {
             Mở xem 2 mảng feedback <svg class="nn-ico ml-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
           </span>
         </div>
-        <div class="flex items-center justify-between gap-2 mt-0.5">
+        <div class="flex items-center justify-between gap-2 mt-1">
           <h3 class="text-base sm:text-[17px] font-extrabold text-white flex items-center gap-2">
             <span>⭐ Feedback từ Khách Hàng nhà NowNow</span>
           </h3>
@@ -3550,36 +3679,26 @@ body.portal-open .cat-cloud-tip {
             2 trong 1 ✨
           </span>
         </div>
-        <p class="text-[12.5px] text-[#f2dec4]/90 italic mt-2 bg-black/25 p-2.5 rounded-xl border border-white/10 leading-relaxed">
-          "Trọn vẹn 2 mảng hồi âm chân thực: Ảnh chụp tin nhắn tâm sự & Nhật ký chuyển biến cảm xúc review kèm phản hồi từ Now..."
-        </p>
 
-        <!-- DẢI CHẠY CHỮ NHẬT KÝ HỒI ÂM CHẠY TRỰC TIẾP TRONG THẺ NÀY -->
-        <div class="mt-2.5 w-full text-left" onclick="event.stopPropagation()">
-          <div class="flex items-center justify-between px-1 mb-1">
-            <span class="text-[10px] uppercase tracking-[0.18em] text-[#ffdf85] font-bold">
-              <svg class="nn-ico text-rose-400 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> Nhật ký hồi âm mới nhất
+        <!-- DẢI CHẠY CHỮ NHẬT KÝ HỒI ÂM THẬT NỔI BẬT -->
+        <div class="mt-3 w-full text-left" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between px-1 mb-1.5">
+            <span id="fbMarqueeLabel" class="text-[10.5px] uppercase tracking-[0.16em] text-[#ffdf85] font-extrabold">
+              <svg class="nn-ico text-rose-400 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> Nhật ký hồi âm thật mới nhất
             </span>
-            <span class="text-[10px] text-[#c4b5be]/70 italic">Tự động cập nhật từ khách hàng</span>
+            <span id="fbMarqueeSub" class="text-[10px] text-[#f2dec4]/75 italic">Cập nhật trực tiếp từ khách hàng</span>
           </div>
-          <div class="love-wall-marquee-container" style="margin: 0; padding: 7px 0; background: rgba(18, 8, 15, 0.65); border-color: rgba(255, 223, 133, 0.28);" title="Dừng lại khi rê chuột vào">
+          <div class="love-wall-marquee-container portal-marquee-stage" title="Dừng lại khi rê chuột vào">
             <div class="love-wall-marquee-track" id="loveWallTrack">
               <div class="love-wall-item" style="opacity:0.75;">
                 <span class="love-wall-quote">Đang tải hồi âm thật mới nhất từ khách nhà NowNow...</span>
               </div>
             </div>
           </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] text-[#ffdf85]">
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">📸 Ảnh Tin Nhắn Thật</span>
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">⭐ Đánh Giá thật</span>
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">🌤️ Chuyển Hóa Cảm Xúc</span>
         </div>
       </button>
 
-      <!-- CỔNG TẠP CHÍ THREADS -->
+      <!-- CỔNG 2: TẠP CHÍ TÂM THỨC (3 BÀI NỔI BẬT DẠNG EDITORIAL LIST) -->
       <button type="button" data-sound="open" onclick="openSubWeb('viral')" class="portal-launch-card group">
         <div class="flex items-center justify-between">
           <span class="portal-tag-header">
@@ -3590,7 +3709,7 @@ body.portal-open .cat-cloud-tip {
             Mở đọc trọn vẹn <svg class="nn-ico ml-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
           </span>
         </div>
-        <div class="flex items-center justify-between gap-2 mt-0.5">
+        <div class="flex items-center justify-between gap-2 mt-1">
           <h3 class="text-base sm:text-[17px] font-extrabold text-white">
             🧵 Tạp Chí Tâm Thức: Các Bài Viết Nghìn Tim
           </h3>
@@ -3598,13 +3717,29 @@ body.portal-open .cat-cloud-tip {
             🔥 200.000+ View
           </span>
         </div>
-        <p class="text-[12.5px] text-[#f2dec4]/90 italic mt-2 bg-black/25 p-2.5 rounded-xl border border-white/10 leading-relaxed">
-          "Lúc bình yên rủ nhau đi ăn, gần gũi thể xác rất dễ hợp. Nhma khi đụng chuyện một người chiến tranh lạnh, một người gào thét mất kiểm soát thì bao nhiêu sự hợp cũng tan thành mây khói..."
-        </p>
-        <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] text-[#ffdf85]">
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 121.3K Tam quan</span>
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 203.6K Mâu thuẫn</span>
-          <span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 73.9K Bướm tự tìm hoa</span>
+
+        <div class="viral-featured-list">
+          <div class="viral-featured-row">
+            <div class="viral-featured-left">
+              <span class="viral-featured-idx">01</span>
+              <span id="viralFeat1Title" class="viral-featured-title">Hợp nhau về cách giải quyết mâu thuẫn</span>
+            </div>
+            <span class="viral-featured-stat">🔥 203,6K</span>
+          </div>
+          <div class="viral-featured-row">
+            <div class="viral-featured-left">
+              <span class="viral-featured-idx">02</span>
+              <span id="viralFeat2Title" class="viral-featured-title">Tam quan vững vàng &amp; chấp nhận khác biệt</span>
+            </div>
+            <span class="viral-featured-stat">❤️ 121,3K</span>
+          </div>
+          <div class="viral-featured-row">
+            <div class="viral-featured-left">
+              <span class="viral-featured-idx">03</span>
+              <span id="viralFeat3Title" class="viral-featured-title">Cây nở hoa thì bướm tự khắc bay tới</span>
+            </div>
+            <span class="viral-featured-stat">❤️ 73,9K</span>
+          </div>
         </div>
       </button>
     </section>
@@ -3647,7 +3782,7 @@ body.portal-open .cat-cloud-tip {
         <div class="booking-step-node">
           <span class="booking-step-num" aria-hidden="true">02</span>
           <div id="step2Title" class="booking-step-head">Trong phiên • Chuyện đang vướng bận</div>
-          <p id="step2Sub" class="booking-step-sub">Đối thoại 2 chiều gỡ tận gốc, không đếm ngược hối thúc</p>
+          <p id="step2Sub" class="booking-step-sub">Đối thoại 2 chiều gỡ tận gốc, không đếm ngược hối thúc • Chọn chủ đề mà bà muốn xem tại đây (có thể chọn nhiều chủ đề)</p>
           <div id="topicTagGroup" class="flex flex-wrap gap-1.5 mb-2.5">
             <button type="button" onclick="addTopicTag(this)" class="soft-tag">💘 Tình cảm / Crush / NYC</button>
             <button type="button" onclick="addTopicTag(this)" class="soft-tag">💼 Công việc & Định hướng</button>
@@ -3709,10 +3844,10 @@ body.portal-open .cat-cloud-tip {
           <div>
             <span class="text-[11px] text-[#c4b5be] block">Thời lượng bà nhắm tới:</span>
             <span id="sliderMinutesDisplay" class="text-2xl sm:text-3xl font-extrabold text-white">60 phút</span>
-            <span id="sliderHoursSubtext" class="text-xs text-[#ffdf85] ml-1">(Phổ biến nhất ✨)</span>
+            <span id="sliderHoursSubtext" class="text-xs text-[#ffdf85] ml-1 inline-block" style="white-space:nowrap;">(Phổ biến nhất ✨)</span>
           </div>
           <div class="text-right">
-            <span class="text-[11px] text-[#c4b5be] block">Chi phí ước tính:</span>
+            <span class="text-[11px] text-[#c4b5be] block" style="white-space:nowrap;">Phí xem:</span>
             <span id="sliderPriceDisplay" class="text-2xl sm:text-3xl font-extrabold text-[#ffdf85]">99K</span>
           </div>
         </div>
@@ -3721,7 +3856,7 @@ body.portal-open .cat-cloud-tip {
         <div>
           <input id="storyTimeSlider" type="range" min="0" max="1000" step="10" value="400" oninput="onSliderTrackInput(this.value)" class="time-range-slider">
           <div class="slider-milestones-bar">
-            <span class="milestone-tick-btn" data-min="15" style="left: 0%;" data-sound="tap" onclick="setSliderMilestone(15)">15p (Tối thiểu)</span>
+            <span class="milestone-tick-btn" data-min="15" style="left: 0%;" data-sound="tap" onclick="setSliderMilestone(15)">15p<span class="milestone-min-note"> (Tối thiểu)</span></span>
             <span class="milestone-tick-btn" data-min="30" style="left: 20%;" data-sound="tap" onclick="setSliderMilestone(30)">30p</span>
             <span class="milestone-tick-btn active" data-min="60" style="left: 40%;" data-sound="tap" onclick="setSliderMilestone(60)">60p</span>
             <span class="milestone-tick-btn" data-min="90" style="left: 60%;" data-sound="tap" onclick="setSliderMilestone(90)">90p</span>
@@ -3739,9 +3874,6 @@ body.portal-open .cat-cloud-tip {
           </p>
         </div>
 
-        <p id="pricingRuleSummary" class="text-xs text-[#c4b5be] text-center">
-          Giá chuẩn không đổi: <b>30p (59K)</b> • <b>60p (99K)</b> • Trò chuyện thêm chỉ <b>+1,5K/phút</b> (Xem xong mới thanh toán).
-        </p>
       </div>
 
       <!-- 2 NÚT ĐẶT LỊCH (<button> MỞ POPUP XÁC NHẬN COPY 1.2 GIÂY) -->
@@ -4605,7 +4737,14 @@ body.portal-open .cat-cloud-tip {
        3. IPHONE 14 PRO CAROUSEL (DANH SÁCH THỨ TỰ TÙY CHỈNH THEO Ý SẾP)
        ========================================================================= */
     const FEEDBACK_LIST = [
-      'fb46', // Mới nhất hiện đầu tiên (lần sau thêm fb47, fb48... lên trên dòng này)
+      'fb53', // Mới nhất hiện đầu tiên (7 ảnh mới: fb53 -> fb47)
+      'fb52',
+      'fb51',
+      'fb50',
+      'fb49',
+      'fb48',
+      'fb47',
+      'fb46',
       'fb45',
       'fb44',
       'fb43',
@@ -5639,12 +5778,6 @@ body.portal-open .cat-cloud-tip {
       document.getElementById('tfBtnDay').classList.toggle('active', tf === 'day');
       document.getElementById('tfBtnNight').classList.toggle('active', tf === 'night');
 
-      const ruleSummary = document.getElementById('pricingRuleSummary');
-      if (tf === 'day') {
-        ruleSummary.innerHTML = 'Giá chuẩn không đổi: <b>30p (59K)</b> • <b>60p (99K)</b> • Trò chuyện thêm chỉ <b>+1,5K/phút</b> (Xem xong mới thanh toán).';
-      } else {
-        ruleSummary.innerHTML = 'Giá Cú Đêm (0h–4h): <b>30p (119K)</b> • <b>60p (169K)</b> • Trò chuyện thêm <b>+2,5K/phút</b> (Xem xong mới thanh toán).';
-      }
       renderMinutesState(currentMinutes, true);
     }
 
@@ -7075,7 +7208,7 @@ Mình muốn đặt lịch xem bài:
               </div>
 
               <div class="iphone-viewport-body">
-               <img id="iphoneFeedbackImg" src="https://nownowtarot.github.io/fb46.webp" alt="Feedback thực tế NowNow Tarot" loading="lazy" decoding="async" class="iphone-fb-img">
+               <img id="iphoneFeedbackImg" src="https://nownowtarot.github.io/fb53.webp" alt="Feedback thực tế NowNow Tarot" loading="lazy" decoding="async" class="iphone-fb-img">
               </div>
 
               <div class="iphone-home-indicator">
@@ -8295,18 +8428,17 @@ Mình muốn đặt lịch xem bài:
     '#sec-portals button[onclick*="feedbackUnified"] > div:first-child > span:last-child': 'Explore 2 feedback hubs <svg class="nn-ico ml-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>',
     '#sec-portals button[onclick*="feedbackUnified"] h3 span': '⭐ Soulful Reviews from NowNow Clients',
     '#sec-portals button[onclick*="feedbackUnified"] > div:nth-child(2) > span': '2-in-1 ✨',
-    '#sec-portals button[onclick*="feedbackUnified"] > p.italic': '"Explore two real archives: Unfiltered client chat screenshots & honest post-session reviews with replies from Now..."',
-    '#sec-portals button[onclick*="feedbackUnified"] .mt-2\\.5 > div:first-child > span:first-child': '<svg class="nn-ico text-rose-400 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> Latest Soulful Echoes',
-    '#sec-portals button[onclick*="feedbackUnified"] .mt-2\\.5 > div:first-child > span:last-child': 'Auto-synced from real clients',
-    '#sec-portals button[onclick*="feedbackUnified"] > div:last-child': '<span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">📸 Real Chat Captures</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">⭐ Verified Reviews</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">🌤️ Emotional Shifts</span>',
+    '#fbMarqueeLabel': '<svg class="nn-ico text-rose-400 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> Latest Verified Client Echoes',
+    '#fbMarqueeSub': 'Live-synced from real clients',
 
     // Portal 2: Viral Threads
     '#sec-portals button[onclick*="viral"] .portal-tag-header': '<svg class="nn-ico text-[11px] text-[#ffdf85]" viewBox="0 0 448 512" aria-hidden="true"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg> Psychology & Grounded Perspectives',
     '#sec-portals button[onclick*="viral"] > div:first-child > span:last-child': 'Read full journal <svg class="nn-ico ml-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>',
     '#sec-portals button[onclick*="viral"] h3': '🧵 Mindful Journal: Viral Threads Insights',
     '#sec-portals button[onclick*="viral"] > div:nth-child(2) > span': '🔥 200K+ Views',
-    '#sec-portals button[onclick*="viral"] > p.italic': '"When everything is peaceful, grabbing food, small talk, or physical intimacy feels effortlessly compatible. But when conflict hits and one person stonewalls while the other spirals—all that initial chemistry turns to dust..."',
-
+    '#viralFeat1Title': 'Compatibility in how you resolve conflict',
+    '#viralFeat2Title': 'Grounded mindset & embracing differences',
+    '#viralFeat3Title': 'When your garden blooms, butterflies arrive',
 
     // Booking Section
     '#sec-booking > .text-center > span': '✨ Personalized 1:1 Sanctuary ✨',
@@ -8320,7 +8452,7 @@ Mình muốn đặt lịch xem bài:
     '#chanMeetBtn': '💻 Live Call (Google Meet + Recording)',
 
     '#step2Title': 'During • What’s on Your Mind?',
-    '#step2Sub': 'Two-way deep dialogue straight to the root, no countdown rush',
+    '#step2Sub': 'Two-way deep dialogue straight to the root, no countdown rush • Pick your topics below (multi-select allowed)',
     '#topicTagGroup button:nth-child(1)': '💘 Love / Crush / Exes',
     '#topicTagGroup button:nth-child(2)': '💼 Career & Life Direction',
     '#topicTagGroup button:nth-child(3)': '🔄 Breaking Old Loops',
@@ -8333,8 +8465,8 @@ Mình muốn đặt lịch xem bài:
 
     // Slider & Buttons
     '#sec-booking .pt-2 > div:nth-child(3) > div:first-child > span:first-child': 'Estimated duration:',
-    '#sec-booking .pt-2 > div:nth-child(3) > div:last-child > span:first-child': 'Estimated fee (VND):',
-    '.milestone-tick-btn[data-min="15"]': '15m (Min)',
+    '#sec-booking .pt-2 > div:nth-child(3) > div:last-child > span:first-child': 'Session fee:',
+    '.milestone-tick-btn[data-min="15"]': '15m<span class="milestone-min-note"> (Min)</span>',
     '.milestone-tick-btn[data-min="30"]': '30m',
     '.milestone-tick-btn[data-min="60"]': '60m',
     '.milestone-tick-btn[data-min="90"]': '90m',
@@ -8396,8 +8528,6 @@ Mình muốn đặt lịch xem bài:
     '#subwebViral .subweb-body-scroll > .text-center button': '👉 Switch to Real Client Chat Screenshots',
     '#subwebViral .subweb-subtle-cta span': '✨ Pick Duration & Book Session',
 
-    // Cập nhật huy hiệu bài viết mới ngoài trang chủ
-    '#sec-portals button[onclick*="viral"] > div:last-child': '<span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 121.3K Grounded Mindset</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 203.6K Conflict Styles</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">❤️ 73.9K Blooming Garden</span>',
 
     // 12 BÀI VIẾT TẠP CHÍ THREADS (ĐÃ ĐỒNG BỘ THỨ TỰ BÀI MỚI VÀO TOP 1)
     '#subwebViral .threads-post-card:nth-of-type(2) p': '"In my view, a truly grounded worldview and emotional maturity are best revealed in the capacity to embrace differences. They understand that distinct lived experiences and upbringings naturally shape unique perspectives. They may disagree with someone\'s outlook, but they never resort to judgment, contempt, or belittling to assert moral superiority. Being around someone like that feels deeply safe—because they never attempt to force you into their own mold."',
@@ -8509,18 +8639,7 @@ Mình muốn đặt lịch xem bài:
     }
   };
 
-  const origSelectTimeframe = window.selectTimeframe;
-  window.selectTimeframe = function(tf) {
-    origSelectTimeframe(tf);
-    if (window.currentNowNowLang === 'en') {
-      const ruleSummary = document.getElementById('pricingRuleSummary');
-      if (ruleSummary) {
-        ruleSummary.innerHTML = tf === 'day'
-          ? 'Transparent Rate: <b>30m (59K VND)</b> • <b>60m (99K VND)</b> • Extra time only <b>+1.5K/min</b> (Pay only after your session).'
-          : 'Night Owl Rate (12 AM–4 AM): <b>30m (119K VND)</b> • <b>60m (169K VND)</b> • Extra time <b>+2.5K/min</b> (Pay after session).';
-      }
-    }
-  };
+
 
   const origBuildBookingMessage = window.buildBookingMessage;
   window.buildBookingMessage = function() {
@@ -9496,7 +9615,7 @@ I'd love to book a 1:1 Tarot & CBT session:
     tocOpens: Number(persistedState.tocOpens) || 0,
     langSwitches: Number(persistedState.langSwitches) || 0,
     tabSwitches: Number(persistedState.tabSwitches) || 0,
-    fbPhotosSet: new Set((Array.isArray(persistedState.fbPhotosArr) ? persistedState.fbPhotosArr : []).filter(n => n >= 1 && n <= (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 45))),
+    fbPhotosSet: new Set((Array.isArray(persistedState.fbPhotosArr) ? persistedState.fbPhotosArr : []).filter(n => n >= 1 && n <= (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 52))),
     fbPhotoDwell: persistedState.fbPhotoDwell || {},
     fbWebTabOpened: Boolean(persistedState.fbWebTabOpened),
     viralJournalOpened: Boolean(persistedState.viralJournalOpened),
@@ -9663,7 +9782,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       const origGoSlide = window.goToFeedbackSlide;
       window.goToFeedbackSlide = function(index, direction) {
         const res = origGoSlide.apply(this, arguments);
-        const maxSlides = (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 45);
+        const maxSlides = (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 52);
         const slideNum = Math.max(1, Math.min(maxSlides, (typeof currentFbIndex === 'number' ? currentFbIndex : 0) + 1));
         behaviorStats.fbPhotosSet.add(slideNum);
         saveStateToLocal();
@@ -10010,7 +10129,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       parts.push(`Threads (Đã mở Tạp chí${origTxt})`);
     }
 
-    const totalSlides = (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 45);
+    const totalSlides = (typeof TOTAL_FEEDBACK_SLIDES === 'number' ? TOTAL_FEEDBACK_SLIDES : 52);
     const viewedCount = behaviorStats.fbPhotosSet.size;
     if (viewedCount > 0 || behaviorStats.fbWebTabOpened) {
       // Tìm bức ảnh Feedback mà khách dừng lại đọc lâu nhất (>= 3 giây)
@@ -10399,7 +10518,7 @@ I'd love to book a 1:1 Tarot & CBT session:
    - Đồng bộ 100% bộ đếm chạm mèo & nhà mèo với NowNow Digital Footprint Tracker V9.2.
    ========================================================================= */
 (function initUnifiedNowNowCatEngine() {
-  const getTotalFb = () => (typeof FEEDBACK_LIST !== 'undefined' && Array.isArray(FEEDBACK_LIST)) ? FEEDBACK_LIST.length : 45;
+  const getTotalFb = () => (typeof FEEDBACK_LIST !== 'undefined' && Array.isArray(FEEDBACK_LIST)) ? FEEDBACK_LIST.length : 52;
 
   // ---------------------------------------------------------------------------
   // 1. BỘ NHỚ CHỐNG LẶP VĨNH VIỄN (FNV-1A FULL HASH • NHỚ 260 CÂU XUYÊN F5)
@@ -10892,9 +11011,11 @@ I'd love to book a 1:1 Tarot & CBT session:
         floatingBox.style.opacity = '0';
         void floatingBox.offsetWidth;
 
+        gardenScale = 1;
+        gardenOpacity = 1;
         floatingBox.style.transition = 'transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease';
-        floatingBox.style.transform = `translate3d(${Math.round(destX)}px, ${Math.round(destY)}px, 0) scale(${gardenScale})`;
-        floatingBox.style.opacity = String(gardenOpacity);
+        floatingBox.style.transform = `translate3d(${Math.round(destX)}px, ${Math.round(destY)}px, 0) scale(1)`;
+        floatingBox.style.opacity = '1';
         floatingBox.style.pointerEvents = 'auto';
       }
 
@@ -11057,24 +11178,14 @@ I'd love to book a 1:1 Tarot & CBT session:
       if (catPosY < minY) { catPosY = minY; glideVy = 0; }
       if (catPosY > maxY) { catPosY = maxY; glideVy = 0; }
 
-      const bookingCta = document.querySelector('.booking-cta-messenger');
-      let targetScale = 1;
-      let targetOpacity = 1;
-      if (bookingCta) {
-        const rect = bookingCta.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 40 && rect.bottom > 80) {
-          targetScale = 0.76;
-          targetOpacity = 0.42;
-        }
-      }
-      gardenScale += (targetScale - gardenScale) * 0.18;
-      gardenOpacity += (targetOpacity - gardenOpacity) * 0.18;
+      gardenScale = 1;
+      gardenOpacity = 1;
 
       floatingBox.style.transition = 'none';
-      floatingBox.style.opacity = gardenOpacity.toFixed(2);
-      floatingBox.style.transform = `translate3d(${Math.round(catPosX)}px, ${Math.round(catPosY)}px, 0) scale(${gardenScale.toFixed(3)})`;
+      floatingBox.style.opacity = '1';
+      floatingBox.style.transform = `translate3d(${Math.round(catPosX)}px, ${Math.round(catPosY)}px, 0) scale(1)`;
 
-      if (Math.abs(glideVy) > 0.12 || Math.abs(targetScale - gardenScale) > 0.01) {
+      if (Math.abs(glideVy) > 0.12) {
         requestAnimationFrame(renderGardenCatFrame);
       } else {
         glideRafActive = false;

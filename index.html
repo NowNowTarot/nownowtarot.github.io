@@ -5314,6 +5314,11 @@ body.portal-open .cat-cloud-tip {
       else if (hr >= 22) pool = CAT_HOURLY_DIAGNOSTICS.latenight;
       else pool = CAT_HOURLY_DIAGNOSTICS.witching;
 
+      if (typeof window.__nownowCatPickUnique === 'function') {
+        const chosen = window.__nownowCatPickUnique(pool);
+        pushGlobalSeenHistory(chosen);
+        return chosen;
+      }
       const globalSeen = getGlobalSeenHistory();
       const unseen = pool.filter(q => !globalSeen.includes(q.slice(0, 42)));
       const pickPool = unseen.length > 0 ? unseen : pool;
@@ -5487,7 +5492,7 @@ body.portal-open .cat-cloud-tip {
         if (Date.now() - lastInteractionTimestamp > 10000) {
           setTimeout(() => {
             triggerCatGentleWiggle();
-            const retMsg = CAT_RETURN_TAB_REACTIONS[Math.floor(Math.random() * CAT_RETURN_TAB_REACTIONS.length)];
+            const retMsg = (typeof window.__nownowCatPickUnique === 'function') ? window.__nownowCatPickUnique(CAT_RETURN_TAB_REACTIONS) : CAT_RETURN_TAB_REACTIONS[Math.floor(Math.random() * CAT_RETURN_TAB_REACTIONS.length)];
             showCatTip(retMsg, 5200);
           }, 550);
         }
@@ -5525,7 +5530,7 @@ body.portal-open .cat-cloud-tip {
                 const list = secTips[id];
                 if (list && list.length) {
                   triggerCatGentleWiggle();
-                  const msg = list[Math.floor(Math.random() * list.length)];
+                  const msg = (typeof window.__nownowCatPickUnique === 'function') ? window.__nownowCatPickUnique(list) : list[Math.floor(Math.random() * list.length)];
                   showCatTip(msg, 5200);
                 }
               }, 4800);
@@ -5683,7 +5688,7 @@ body.portal-open .cat-cloud-tip {
           pokeRealCatMeow();
         } else {
           playCuteMeowSound();
-          const msg = CAT_DRAG_LAND_REACTIONS[Math.floor(Math.random() * CAT_DRAG_LAND_REACTIONS.length)];
+          const msg = (typeof window.__nownowCatPickUnique === 'function') ? window.__nownowCatPickUnique(CAT_DRAG_LAND_REACTIONS) : CAT_DRAG_LAND_REACTIONS[Math.floor(Math.random() * CAT_DRAG_LAND_REACTIONS.length)];
           showCatTip(msg, 4400);
         }
       };
@@ -10611,10 +10616,11 @@ I'd love to book a 1:1 Tarot & CBT session:
   const getTotalFb = () => (typeof FEEDBACK_LIST !== 'undefined' && Array.isArray(FEEDBACK_LIST)) ? FEEDBACK_LIST.length : 52;
 
   // ---------------------------------------------------------------------------
-  // 1. BỘ NHỚ CHỐNG LẶP VĨNH VIỄN (FNV-1A FULL HASH • NHỚ 260 CÂU XUYÊN F5)
+  // 1. BỘ NHỚ CHỐNG LẶP TUYỆT ĐỐI V4 (FNV-1A FULL HASH • NHỚ 2.000 CÂU XUYÊN F5)
   // ---------------------------------------------------------------------------
-  const V3_HISTORY_KEY = 'nownow_cat_v3_seen_hashes';
-  const V3_MAX_HISTORY = 260;
+  const V3_HISTORY_KEY = 'nownow_cat_v4_seen_hashes';
+  const V4_STATE_KEY = 'nownow_cat_v4_state';
+  const V3_MAX_HISTORY = 2000;
 
   function hashQuoteFull(str) {
     const clean = String(str).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -10634,14 +10640,57 @@ I'd love to book a 1:1 Tarot & CBT session:
     } catch (e) { return []; }
   }
 
+  function saveV3SeenSet(arr) {
+    try {
+      const trimmed = arr.length > V3_MAX_HISTORY ? arr.slice(arr.length - V3_MAX_HISTORY) : arr;
+      localStorage.setItem(V3_HISTORY_KEY, JSON.stringify(trimmed));
+    } catch (e) {}
+  }
+
   function markV3QuoteSeen(text) {
+    if (!text) return;
     try {
       const sig = hashQuoteFull(text);
       let arr = getV3SeenSet().filter(x => x !== sig);
       arr.push(sig);
-      if (arr.length > V3_MAX_HISTORY) arr = arr.slice(arr.length - V3_MAX_HISTORY);
-      localStorage.setItem(V3_HISTORY_KEY, JSON.stringify(arr));
+      saveV3SeenSet(arr);
     } catch (e) {}
+  }
+
+  function clearV3SeenForItems(items) {
+    try {
+      const toRemove = new Set(items.map(hashQuoteFull));
+      const filtered = getV3SeenSet().filter(sig => !toRemove.has(sig));
+      saveV3SeenSet(filtered);
+    } catch (e) {}
+  }
+
+  function loadV4State() {
+    try {
+      const raw = localStorage.getItem(V4_STATE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        rotator: Number.isInteger(parsed.rotator) ? parsed.rotator : Math.floor(Math.random() * 5),
+        clickCount: Number.isInteger(parsed.clickCount) ? parsed.clickCount : 0
+      };
+    } catch (e) {
+      return { rotator: Math.floor(Math.random() * 5), clickCount: 0 };
+    }
+  }
+
+  function saveV4State(rotator, clickCount) {
+    try {
+      localStorage.setItem(V4_STATE_KEY, JSON.stringify({ rotator, clickCount }));
+    } catch (e) {}
+  }
+
+  function shuffleArray(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
   }
 
   class UltraUniqueBag {
@@ -10651,35 +10700,58 @@ I'd love to book a 1:1 Tarot & CBT session:
       this.lastPicked = null;
     }
     getItems() {
-      return typeof this.source === 'function' ? this.source() : this.source;
+      const items = typeof this.source === 'function' ? this.source() : this.source;
+      return Array.isArray(items) ? items.filter(Boolean) : [];
     }
     refill() {
-      const raw = [...this.getItems()];
-      for (let i = raw.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [raw[i], raw[j]] = [raw[j], raw[i]];
+      const raw = this.getItems();
+      if (!raw.length) {
+        this.deck = [];
+        return;
       }
-      const seenList = getV3SeenSet();
-      const unseen = [];
-      const seen = [];
-      raw.forEach(item => {
-        if (seenList.includes(hashQuoteFull(item))) seen.push(item);
-        else unseen.push(item);
-      });
-      this.deck = [...unseen, ...seen];
+      const seenSet = new Set(getV3SeenSet());
+      const unseen = raw.filter(item => !seenSet.has(hashQuoteFull(item)));
+
+      if (unseen.length > 0) {
+        this.deck = shuffleArray(unseen);
+      } else {
+        // Chỉ khi khách đã đọc sạch 100% câu trong kho này mới xả vòng mới (và vẫn tránh trùng câu vừa đọc)
+        clearV3SeenForItems(raw);
+        this.deck = shuffleArray(raw);
+      }
+
       if (this.deck.length > 1 && this.deck[0] === this.lastPicked) {
         const swap = 1 + Math.floor(Math.random() * (this.deck.length - 1));
         [this.deck[0], this.deck[swap]] = [this.deck[swap], this.deck[0]];
       }
     }
     next() {
+      const seenSet = new Set(getV3SeenSet());
+      while (this.deck.length && seenSet.has(hashQuoteFull(this.deck[0]))) {
+        this.deck.shift();
+      }
       if (!this.deck.length) this.refill();
+      if (!this.deck.length) return '';
       const pick = this.deck.shift();
       this.lastPicked = pick;
       markV3QuoteSeen(pick);
       return pick;
     }
   }
+
+  // API dùng chung cho mọi pool ngoài (theo giờ, quay lại tab, kéo thả, scroll) để 0% lặp xuyên F5
+  window.__nownowCatPickUnique = function(pool) {
+    if (!Array.isArray(pool) || !pool.length) return '';
+    const seenSet = new Set(getV3SeenSet());
+    let candidates = pool.filter(item => !seenSet.has(hashQuoteFull(item)));
+    if (!candidates.length) {
+      clearV3SeenForItems(pool);
+      candidates = [...pool];
+    }
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    markV3QuoteSeen(chosen);
+    return chosen;
+  };
 
   // ---------------------------------------------------------------------------
   // 2. KHO THOẠI HOÀNG THƯỢNG NGOÀI VƯỜN & TRONG NHÀ (VI & EN ĐẦY ĐỦ)
@@ -10688,28 +10760,34 @@ I'd love to book a 1:1 Tarot & CBT session:
 
   const getPoolGuideBooking = () => {
     const total = getTotalFb();
-    return [
-      "Bà ngại nói chuyện trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Mục 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự cực kỳ riêng tư luôn 🎙️🛌",
-      "Còn nếu muốn đối thoại mặt đối mặt gỡ rối trực tiếp và có video Record nghe lại thì chọn 'Gọi Google Meet' nha bà! 💻✨",
-      "Ở nhà NowNow làm gì có chuyện bắt đặt cọc trước! Bà cứ trò chuyện tới khi nào lòng nhẹ tênh mới dừng đồng hồ tính phí nha ⏳💝",
-      `Bấm vào cổng 'Feedback từ Khách Hàng' coi đi bà, trọn bộ ${total} ảnh chụp tin nhắn thật 100% của khách luôn á 📱🔥`,
-      "Mấy bài viết trên Threads của Now toàn 50K đến 200K view thôi, bà mở cổng 'Tạp Chí Tâm Thức' đọc thử mà xem, thấm từng chữ! 🧵📖",
-      "Xem 1 lần là mở khóa đặc quyền 'Tâm sự 0đ trọn đời' với Now luôn đó! Về sau buồn tủi cứ nhắn tin tâm sự miễn phí mãi mãi 💝🤝"
-    ];
+    const base = (typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' && Array.isArray(CAT_POOL_GUIDE_BOOKING) && CAT_POOL_GUIDE_BOOKING.length)
+      ? CAT_POOL_GUIDE_BOOKING
+      : [
+          "Bà ngại nói chuyện trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Mục 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự cực kỳ riêng tư luôn 🎙️🛌",
+          "Còn nếu muốn đối thoại mặt đối mặt gỡ rối trực tiếp và có video Record nghe lại thì chọn 'Gọi Google Meet' nha bà! 💻✨",
+          "Ở nhà NowNow làm gì có chuyện bắt đặt cọc trước! Bà cứ trò chuyện tới khi nào lòng nhẹ tênh mới dừng đồng hồ tính phí nha ⏳💝",
+          `Bấm vào cổng 'Feedback từ Khách Hàng' coi đi bà, trọn bộ ${total} ảnh chụp tin nhắn thật 100% của khách luôn á 📱🔥`,
+          "Mấy bài viết trên Threads của Now toàn 50K đến 200K view thôi, bà mở cổng 'Tạp Chí Tâm Thức' đọc thử mà xem, thấm từng chữ! 🧵📖",
+          "Xem 1 lần là mở khóa đặc quyền 'Tâm sự 0đ trọn đời' với Now luôn đó! Về sau buồn tủi cứ nhắn tin tâm sự miễn phí mãi mãi 💝🤝"
+        ];
+    return base.map(line => String(line).replace(/\b52\b/g, String(total)));
   };
 
   const getPoolEN = () => {
     const total = getTotalFb();
-    return [
-      "Meow~ Right under the chin! That’s the royal spot! Don’t forget to tip Now with some tuna treats later! 🐾🐟",
-      "Hey bestie! Drop the 'I am totally fine' armor. You can fool the whole world, but never this black cat! 🧠✨",
-      "Caught you red-handed trying to stalk their social profile again! Step away from the screen, protect your peace! 🛑😿",
-      "Silence IS a loud answer. Stop running a full-time PR agency making excuses for someone hurting you... 🕯️",
-      "Zero upfront deposit here! We talk until your heart feels genuinely weightless before stopping the clock ⏳💖",
-      "One session unlocks free lifelong venting ($0 forever). A loyal friend in your corner through every storm 🤝🌙",
-      `Open the Client Feedback Hub! Swipe through ${total} real client chat screenshots and honest notes 📱⭐`,
-      "My black fur acts like a cosmic black hole absorbing bad vibes—tap me anytime you need an instant energy cleanse! 🌌🐈‍⬛"
-    ];
+    const base = (typeof CAT_POOL_EN_CLICK !== 'undefined' && Array.isArray(CAT_POOL_EN_CLICK) && CAT_POOL_EN_CLICK.length)
+      ? CAT_POOL_EN_CLICK
+      : [
+          "Meow~ Right under the chin! That’s the royal spot! Don’t forget to tip Now with some tuna treats later! 🐾🐟",
+          "Hey bestie! Drop the 'I am totally fine' armor. You can fool the whole world, but never this black cat! 🧠✨",
+          "Caught you red-handed trying to stalk their social profile again! Step away from the screen, protect your peace! 🛑😿",
+          "Silence IS a loud answer. Stop running a full-time PR agency making excuses for someone hurting you... 🕯️",
+          "Zero upfront deposit here! We talk until your heart feels genuinely weightless before stopping the clock ⏳💖",
+          "One session unlocks free lifelong venting ($0 forever). A loyal friend in your corner through every storm 🤝🌙",
+          `Open the Client Feedback Hub! Swipe through ${total} real client chat screenshots and honest notes 📱⭐`,
+          "My black fur acts like a cosmic black hole absorbing bad vibes—tap me anytime you need an instant energy cleanse! 🌌🐈‍⬛"
+        ];
+    return base.map(line => String(line).replace(/\b52\b/g, String(total)));
   };
 
   const { EN_TAROT_MINI, EN_GOSSIP, CAT_POOL_INDOOR_HOME, EN_CAT_INDOOR_HOME } = window.NOWNOW_CAT_V3_DATA;
@@ -10734,13 +10812,9 @@ I'd love to book a 1:1 Tarot & CBT session:
   const deckIndoorVi = new UltraUniqueBag(CAT_POOL_INDOOR_HOME);
   const deckIndoorEn = new UltraUniqueBag(EN_CAT_INDOOR_HOME);
 
-  const bagSpam = new UltraUniqueBag([
+  const bagSpam = new UltraUniqueBag(() => (typeof CAT_SPAM_CLICK_REACTIONS !== 'undefined' && Array.isArray(CAT_SPAM_CLICK_REACTIONS) && CAT_SPAM_CLICK_REACTIONS.length) ? CAT_SPAM_CLICK_REACTIONS : [
     "U là trời! Bấm gì mà liên thanh như gõ nhịp trống hội dạ bà! Trẫm chóng mặt muốn rớt hai con mắt vàng ra ngoài luôn rồi 😵‍💫🐾",
-    "Ê nha ê nha! Chọt hoài trẫm xòe móng vuốt mèo đen quào rách màn hình bây giờ đó nha sen! 😾⚡",
-    "Biết bà cưng trẫm rồi nhma bấm vừa vừa thôi, để dành ngón tay kéo xuống dưới chọn số phút đặt lịch với Now ikkk! 😹💖",
-    "Á á nhột quá! Chọt trúng cọng râu thần giao cách cảm của trẫm rồi, nhiễu sóng tâm linh bây giờ! 📡🐱",
-    "Trẫm báo công an phường bây giờ nha! Tội danh: Hành hạ linh vật tâm lý học bằng cách nựng quá liều quy định! 🚨😹",
-    "Chọt thêm cái nữa là trẫm đòi thu phí 1 bịch hạt Royal Canin kèm 3 thanh súp thưởng Ciao đó nha, không nói nhiều! 🐟💰"
+    "Ê nha ê nha! Chọt hoài trẫm xòe móng vuốt mèo đen quào rách màn hình bây giờ đó nha sen! 😾⚡"
   ]);
 
   // ---------------------------------------------------------------------------
@@ -10801,10 +10875,11 @@ I'd love to book a 1:1 Tarot & CBT session:
   // ---------------------------------------------------------------------------
   // 4. NÂNG CẤP HÀM CLICK MÈO DUY NHẤT (ĐỒNG BỘ LOTTIE + TRACKER + 5 TẦNG THOẠI)
   // ---------------------------------------------------------------------------
-  let v3ClickCount = 0;
+  const _v4Init = loadV4State();
+  let v3ClickCount = _v4Init.clickCount;
   let v3SpamStreak = 0;
   let v3LastPoke = 0;
-  let v3Rotator = 0;
+  let v3Rotator = _v4Init.rotator;
   const v3Decks = [bagRoyal, bagLove, bagCBT, bagGossipLife, bagGuide];
 
   window.pokeRealCatMeow = pokeRealCatMeow = function() {
@@ -10812,6 +10887,7 @@ I'd love to book a 1:1 Tarot & CBT session:
     if (typeof lastInteractionTimestamp !== 'undefined') lastInteractionTimestamp = now;
     if (typeof totalSessionClicks !== 'undefined') totalSessionClicks++;
     v3ClickCount++;
+    saveV4State(v3Rotator, v3ClickCount);
 
     if (typeof window.__recordTrackerCatPoke === 'function') {
       window.__recordTrackerCatPoke();
@@ -10872,6 +10948,7 @@ I'd love to book a 1:1 Tarot & CBT session:
 
     const chosenDeck = v3Decks[v3Rotator % v3Decks.length];
     v3Rotator++;
+    saveV4State(v3Rotator, v3ClickCount);
     window.showCatTip(chosenDeck.next(), 5800);
   };
 
@@ -10900,6 +10977,17 @@ I'd love to book a 1:1 Tarot & CBT session:
         e.stopPropagation();
         if (typeof hideCatTipImmediately === 'function') hideCatTipImmediately();
       });
+      // Đổi ngay câu chào mở màn thành 1 câu chưa từng thấy (chống lặp tuyệt đối khi F5 / vào lại)
+      const initBubbleText = document.getElementById('catBubbleText');
+      if (initBubbleText) {
+        const openDeck = (window.currentNowNowLang === 'en') ? bagEN : v3Decks[v3Rotator % v3Decks.length];
+        if (window.currentNowNowLang !== 'en') {
+          v3Rotator++;
+          saveV4State(v3Rotator, v3ClickCount);
+        }
+        const freshGreet = openDeck.next();
+        if (freshGreet) initBubbleText.innerHTML = freshGreet;
+      }
     }
 
     if (houseBubble) {
@@ -11332,6 +11420,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       if (roll < 0.72) {
         const deck = v3Decks[v3Rotator % v3Decks.length];
         v3Rotator++;
+        saveV4State(v3Rotator, v3ClickCount);
         msg = deck.next();
       } else if (roll < 0.90 && typeof getHourBasedCatDialogue === 'function') {
         msg = getHourBasedCatDialogue();

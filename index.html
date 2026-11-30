@@ -717,6 +717,111 @@
       background: linear-gradient(180deg, var(--gold-warm), var(--rose-warm));
     }
 
+
+    /* 3 LỜI HỨA GOM 1 KHỐI EDITORIAL TINH TẾ */
+    .promises-unified-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(28, 12, 22, 0.96) 0%, rgba(74, 20, 34, 0.48) 100%);
+      border: 1px solid rgba(255, 223, 133, 0.34);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(10, 3, 8, 0.45), inset 0 1px 0 rgba(255, 223, 133, 0.16);
+    }
+    .promise-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      transition: background 0.25s ease;
+    }
+    .promise-row + .promise-row {
+      border-top: 1px solid rgba(255, 223, 133, 0.14);
+    }
+    .promise-row:hover {
+      background: rgba(255, 223, 133, 0.03);
+    }
+    .promise-row--core {
+      background: linear-gradient(90deg, rgba(168, 36, 58, 0.24) 0%, rgba(255, 223, 133, 0.06) 100%);
+    }
+    .promise-row--core::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3.5px;
+      background: linear-gradient(180deg, #fff1c2, var(--gold-warm), var(--rose-warm));
+    }
+    .promise-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-warm);
+      background: rgba(255, 223, 133, 0.10);
+      border: 1px solid rgba(255, 223, 133, 0.35);
+      margin-top: 2px;
+    }
+    .promise-row--core .promise-num {
+      background: linear-gradient(135deg, #ffe7a3, #ffcf66);
+      color: #2b0810;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(255, 223, 133, 0.32);
+    }
+    .promise-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .promise-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .promise-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 223, 133, 0.82);
+    }
+    .promise-core-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2b0810;
+      background: linear-gradient(135deg, #ffe7a3, #ffcf66);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .promise-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffdf85;
+      line-height: 1.35;
+    }
+    .promise-desc {
+      font-size: 12.8px;
+      color: rgba(250, 246, 240, 0.84);
+      line-height: 1.58;
+      margin-top: 4px;
+    }
+    @media (max-width: 520px) {
+      .promise-row { padding: 15px 15px; gap: 11px; }
+      .promise-num { width: 26px; height: 26px; font-size: 10px; }
+      .promise-title { font-size: 14px; }
+      .promise-desc { font-size: 12.4px; }
+    }
+
     .key-anchor-card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 223, 133, 0.78);
@@ -973,7 +1078,7 @@
       touch-action: pan-y;
     }
 
-    /* Trên điện thoại: Phóng to khung iPhone rộng 88vw và cao 64dvh, nút mũi tên nổi nhẹ ở mép */
+    /* Trên điện thoại: Phóng to hộp thư tin nhắn rộng 88vw và cao 64dvh, nút mũi tên nổi nhẹ ở mép */
     @media (max-width: 640px) {
       .iphone-stage-wrapper {
         gap: 0;
@@ -3360,44 +3465,55 @@ body.portal-open .cat-cloud-tip {
 
     <div class="carrd-divider reveal-item">⊹₊˚‧︵‿₊୨ 🔑 ୧₊‿︵‧˚₊⊹</div>
 
-    <!-- 2. "3 LỜI HỨA ĐỘC BẢN" -->
-    <section class="reveal-item space-y-4">
-      <div class="text-center space-y-1 mb-4">
+    <!-- 2. "3 LỜI HỨA ĐỘC BẢN" (GOM 1 KHỐI EDITORIAL TINH TẾ) -->
+    <section id="sec-promises" class="reveal-item space-y-4">
+      <div class="text-center space-y-1 mb-3">
         <span class="text-[10.5px] uppercase tracking-[0.2em] text-[#ffdf85] font-bold">Giá trị độc bản</span>
         <h2 class="font-serif-title text-xl sm:text-2xl text-white italic">
           3 Lời Hứa Chỉ Có Ở NowNow Tarot
         </h2>
       </div>
 
-      <div class="key-anchor-card">
-        <span class="key-badge-pill"><svg class="nn-ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> 💝 ĐỒNG HÀNH DÀI LÂU</span>
-        <h3 class="text-[15px] sm:text-base font-extrabold text-[#ffdf85]">
-          Tâm Sự 0đ Trọn Đời • "Xem 1 lần, làm bạn mãi mãi"
-        </h3>
-        <p class="text-[12.8px] text-[#faf6f0]/85 mt-1">
-          Xem bài xong không phải là đường ai nấy đi! Về sau bất cứ lúc nào cuộc sống có chuyện vướng bận hay đêm hôm tủi thân, bà cứ nhắn tin tâm sự với sốp <b>hoàn toàn miễn phí (0đ)</b> mà không cần book lịch lại (｡•̀ᴗ-)✧.
-        </p>
-      </div>
+      <div class="promises-unified-card">
+        <div class="promise-row">
+          <span class="promise-num">01</span>
+          <div class="promise-body">
+            <div class="promise-meta-row">
+              <span class="promise-eyebrow" id="promise1Tag">ĐỒNG HÀNH DÀI LÂU</span>
+            </div>
+            <h3 class="promise-title" id="promise1Title">Tâm Sự 0đ Trọn Đời • "Xem 1 lần, làm bạn mãi mãi"</h3>
+            <p class="promise-desc" id="promise1Desc">
+              Xem bài xong không phải là đường ai nấy đi. Sau này lúc nào có chuyện vướng bận hay đêm hôm tủi thân, bà cứ nhắn tin tâm sự với sốp <b>hoàn toàn miễn phí (0đ)</b> mà không cần đặt lịch lại.
+            </p>
+          </div>
+        </div>
 
-      <div class="key-anchor-card key-anchor-card--featured">
-        <span class="key-featured-tag" id="promiseFeaturedTag">★ Cam kết lõi</span>
-        <span class="key-badge-pill"><svg class="nn-ico" viewBox="0 0 384 512" aria-hidden="true"><path d="M32 0C14.3 0 0 14.3 0 32S14.3 64 32 64V75c0 42.4 16.9 83.1 46.9 113.1L146.7 256 78.9 323.9C48.9 353.9 32 394.6 32 437v11c-17.7 0-32 14.3-32 32s14.3 32 32 32H64 320h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V437c0-42.4-16.9-83.1-46.9-113.1L237.3 256l67.9-67.9c30-30 46.9-70.7 46.9-113.1V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H320 64 32zM96 75V64H288V75c0 19-5.6 37.4-16 53H112c-10.3-15.6-16-34-16-53zm16 309c3.5-5.3 7.6-10.3 12.1-14.9L192 301.3l67.9 67.9c4.6 4.6 8.6 9.6 12.1 14.9H112z"/></svg> ⏳ AN TÂM TUYỆT ĐỐI</span>
-        <h3 class="text-[15px] sm:text-base font-extrabold text-[#ffdf85]">
-          0đ Đặt Cọc, Ổn Mới Tính Phí • "Nhẹ lòng mới dừng đồng hồ"
-        </h3>
-        <p class="text-[12.8px] text-[#faf6f0]/85 mt-1">
-          Không cần cọc trước, không chia gói cắt ngang cảm xúc. Tụi mình trò chuyện tới khi bà thực sự thông suốt mới tính phí theo số phút thực tế.
-        </p>
-      </div>
+        <div class="promise-row promise-row--core">
+          <span class="promise-num">02</span>
+          <div class="promise-body">
+            <div class="promise-meta-row">
+              <span class="promise-eyebrow" id="promise2Tag">AN TÂM TUYỆT ĐỐI</span>
+              <span class="promise-core-pill" id="promiseFeaturedTag">★ Cam kết lõi</span>
+            </div>
+            <h3 class="promise-title" id="promise2Title">0đ Đặt Cọc, Ổn Mới Tính Phí • "Nhẹ lòng mới dừng đồng hồ"</h3>
+            <p class="promise-desc" id="promise2Desc">
+              Không cần cọc trước, không chia gói cắt ngang cảm xúc. Tụi mình trò chuyện tới khi bà thực sự thông suốt mới tính phí theo số phút thực tế.
+            </p>
+          </div>
+        </div>
 
-      <div class="key-anchor-card">
-        <span class="key-badge-pill"><svg class="nn-ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M184 0c30.9 0 56 25.1 56 56V456c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.7 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56V56c0-30.9 25.1-56 56-56z"/></svg> 🧠 7.500+ GIỜ ĐỐI THOẠI 1:1</span>
-        <h3 class="text-[15px] sm:text-base font-extrabold text-[#ffdf85]">
-          Tarot x Tâm Lý Học CBT • "Không cần tên tuổi, Không dùng AI"
-        </h3>
-        <p class="text-[12.8px] text-[#faf6f0]/85 mt-1">
-          Đúc kết từ hơn <b>7.500+ giờ lắng nghe hàng trăm câu chuyện thực tế</b>, kết hợp nền tảng kiến thức sâu về <b>Tâm lý học Nhận thức (CBT), Phân tâm học Carl Jung</b> cùng vốn trải nghiệm va đập thực tế đa chiều của sốp. 100% trực giác con người thấu cảm, tuyệt đối không dùng văn mẫu AI và không cần tên thật hay ngày sinh định danh.
-        </p>
+        <div class="promise-row">
+          <span class="promise-num">03</span>
+          <div class="promise-body">
+            <div class="promise-meta-row">
+              <span class="promise-eyebrow" id="promise3Tag">7.500+ GIỜ ĐỐI THOẠI 1:1</span>
+            </div>
+            <h3 class="promise-title" id="promise3Title">Tarot x Tâm Lý Học CBT • "Không cần tên tuổi, Không dùng AI"</h3>
+            <p class="promise-desc" id="promise3Desc">
+              Đúc kết từ hơn <b>7.500+ giờ lắng nghe trực tiếp</b>, kết hợp nền tảng <b>Tâm lý học Nhận thức (CBT), Phân tâm học Carl Jung</b> cùng trải nghiệm thực tế. 100% đối thoại người thật thấu cảm, không dùng văn mẫu và không cần tên thật hay ngày sinh.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3448,31 +3564,11 @@ body.portal-open .cat-cloud-tip {
           </div>
           <div class="love-wall-marquee-container" style="margin: 0; padding: 7px 0; background: rgba(18, 8, 15, 0.65); border-color: rgba(255, 223, 133, 0.28);" title="Dừng lại khi rê chuột vào">
             <div class="love-wall-marquee-track" id="loveWallTrack">
-              <div class="love-wall-item">
-                <span class="love-wall-name">🕊️ D***c:</span>
-                <span class="love-wall-quote">"Reader nói chuyện ấm áp, lắng nghe, mình như được chữa lành sau chuỗi ngày tăm tối..."</span>
-              </div>
-              <div class="love-wall-item">
-                <span class="love-wall-name">🌤️ Q***i:</span>
-                <span class="love-wall-quote">"Phân tích tâm lý nhận thức rất thực tế, trò chuyện xong nhẹ nhõm cả người!"</span>
-              </div>
-              <div class="love-wall-item">
-                <span class="love-wall-name">✨ S***n:</span>
-                <span class="love-wall-quote">"Tháo gỡ đúng nút thắt gốc rễ, 0đ đặt cọc, xem xong nhẹ lòng mới dừng đồng hồ..."</span>
-              </div>
-              <div class="love-wall-item">
-                <span class="love-wall-name">🕊️ D***c:</span>
-                <span class="love-wall-quote">"Reader nói chuyện ấm áp, lắng nghe, mình như được chữa lành sau chuỗi ngày tăm tối..."</span>
-              </div>
-              <div class="love-wall-item">
-                <span class="love-wall-name">🌤️ Q***i:</span>
-                <span class="love-wall-quote">"Phân tích tâm lý nhận thức rất thực tế, trò chuyện xong nhẹ nhõm cả người!"</span>
-              </div>
-              <div class="love-wall-item">
-                <span class="love-wall-name">✨ S***n:</span>
-                <span class="love-wall-quote">"Tháo gỡ đúng nút thắt gốc rễ, 0đ đặt cọc, xem xong nhẹ lòng mới dừng đồng hồ..."</span>
+              <div class="love-wall-item" style="opacity:0.75;">
+                <span class="love-wall-quote">Đang tải hồi âm thật mới nhất từ khách nhà NowNow...</span>
               </div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -5200,10 +5296,10 @@ body.portal-open .cat-cloud-tip {
           'sec-promises': [
             "Tâm sự 0đ trọn đời là lời hứa danh dự của Now đó bà! Xem 1 lần là làm bạn mãi mãi, đêm hôm buồn tủi cứ nhắn nha 🥺💝",
             "0đ đặt cọc trước — Ở đây tụi mình đặt sự nhẹ lòng và tin tưởng của bà lên trên hết, trò chuyện thông suốt rồi mới tính phí ⏳✨",
-            "7.500+ giờ đối thoại 1:1 bằng trực giác con người và tâm lý học CBT, không bao giờ dùng văn mẫu AI phán chung chung đâu bà 🧠💖"
+            "Hơn 7.500 giờ ngồi nghe trực tiếp 1:1, nói thẳng dễ hiểu theo tâm lý thực tế chứ không bao giờ phán chung chung đâu bà 🧠💖"
           ],
           'sec-portals': [
-            "Feedback thật 100% người thật việc thật á bà, bấm mở khung iPhone đọc 45 tin nhắn các bạn tâm sự với Now mà ấm lòng xỉu 📸✨",
+            "Toàn tin nhắn thật 100% khách gửi lại sau phiên xem á bà, bấm mở Hộp Thư đọc thử mà ấm lòng xỉu 📸✨",
             "Bà thử bấm vào cổng 'Tạp Chí Tâm Thức' đọc mấy bài viết 200K view trên Threads của Now đi, góc nhìn tâm lý cực kỳ sắc sảo luôn 🧵🔥"
           ],
           'sec-social': [
@@ -7660,13 +7756,12 @@ Mình muốn đặt lịch xem bài:
         }
       } catch (e) {}
 
-      const loveWallUrl = NOWNOW_EDGE_CACHE_URL
-        ? NOWNOW_EDGE_CACHE_URL
-        : `${NOWNOW_FEEDBACK_API}?action=get_approved`;
+      const baseLoveUrl = NOWNOW_EDGE_CACHE_URL || NOWNOW_FEEDBACK_API;
+      const loveWallUrl = baseLoveUrl.includes('?') ? baseLoveUrl : `${baseLoveUrl}?action=get_approved`;
       fetch(loveWallUrl)
         .then(res => res.json())
         .then(resData => {
-          if (resData.status === 'success' && Array.isArray(resData.data)) {
+          if (resData && resData.status === 'success' && Array.isArray(resData.data)) {
             const mappedSheetReviews = resData.data.map((item) => ({
               name: item.name || 'Khách nhà Now',
               time: item.date || item.time || 'Gần đây',
@@ -7687,12 +7782,24 @@ Mình muốn đặt lịch xem bài:
 
             renderShopeeReviews();
 
-            if (typeof window.renderLoveWallMarqueeVi === 'function' && window.currentNowNowLang !== 'en') {
+            if (typeof window.renderLoveWallMarqueeVi === 'function') {
               window.renderLoveWallMarqueeVi();
+            }
+          } else if (currentReviewDataset.length === 0) {
+            const container = document.getElementById('shopeeReviewContainer');
+            if (container) {
+              container.innerHTML = '<div class="text-center py-8 text-xs text-[#c4b5be]/80">Hiện chưa tải được hồi âm từ web — bà xem tạm <b>Feedback từ ảnh</b> ở tab kế bên nha ✨</div>';
             }
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (currentReviewDataset.length === 0) {
+            const container = document.getElementById('shopeeReviewContainer');
+            if (container) {
+              container.innerHTML = '<div class="text-center py-8 text-xs text-[#c4b5be]/80">Kết nối hơi chậm — bà bấm xem <b>Feedback từ ảnh</b> ở tab kế bên hoặc tải lại trang nha ✨</div>';
+            }
+          }
+        });
     }
 
     /* 6. MỞ CĂN PHÒNG HỒI ÂM TỨC THÌ 0.05 GIÂY KHI CÓ ?session= (OPTIMISTIC INSTANT OPEN + ĐỒNG BỘ NGẦM) */
@@ -8168,15 +8275,15 @@ Mình muốn đặt lịch xem bài:
     // 3 Promises
     '#sec-promises > .text-center > span': 'Signature Values',
     '#sec-promises > .text-center > h2': '3 Promises Only at NowNow Tarot',
-    '#sec-promises .key-anchor-card:nth-of-type(2) .key-badge-pill': '<svg class="nn-ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> 💝 LIFELONG COMPANIONSHIP',
-    '#sec-promises .key-anchor-card:nth-of-type(2) h3': 'Free Venting Forever • "One Reading, Friends for Life"',
-    '#sec-promises .key-anchor-card:nth-of-type(2) p': 'Our connection doesn’t end when the session is over! Whenever life feels heavy or late-night loneliness hits, you can always reach out and vent with me <b>100% free of charge ($0)</b> without booking a new reading (｡•̀ᴗ-)✧.',
-    '#sec-promises .key-anchor-card:nth-of-type(3) .key-badge-pill': '<svg class="nn-ico" viewBox="0 0 384 512" aria-hidden="true"><path d="M32 0C14.3 0 0 14.3 0 32S14.3 64 32 64V75c0 42.4 16.9 83.1 46.9 113.1L146.7 256 78.9 323.9C48.9 353.9 32 394.6 32 437v11c-17.7 0-32 14.3-32 32s14.3 32 32 32H64 320h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V437c0-42.4-16.9-83.1-46.9-113.1L237.3 256l67.9-67.9c30-30 46.9-70.7 46.9-113.1V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H320 64 32zM96 75V64H288V75c0 19-5.6 37.4-16 53H112c-10.3-15.6-16-34-16-53zm16 309c3.5-5.3 7.6-10.3 12.1-14.9L192 301.3l67.9 67.9c4.6 4.6 8.6 9.6 12.1 14.9H112z"/></svg> ⏳ COMPLETE PEACE OF MIND',
-    '#sec-promises .key-anchor-card:nth-of-type(3) h3': '$0 Deposit, Pay Only When Relieved • "Stop the Clock When You’re Ready"',
-    '#sec-promises .key-anchor-card:nth-of-type(3) p': 'Zero upfront deposit and no rigid packages cutting off your emotions mid-sentence. We talk until your mind feels truly clear, and you only pay for the actual minutes spent.',
-    '#sec-promises .key-anchor-card:nth-of-type(4) .key-badge-pill': '<svg class="nn-ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M184 0c30.9 0 56 25.1 56 56V456c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.7 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56V56c0-30.9 25.1-56 56-56z"/></svg> 🧠 7,500+ HOURS OF 1:1 DIALOGUE',
-    '#sec-promises .key-anchor-card:nth-of-type(4) h3': 'Tarot x CBT Psychology • "No Real Names Needed, 100% Human Intuition"',
-    '#sec-promises .key-anchor-card:nth-of-type(4) p': 'Distilled from over <b>7,500+ hours of deep 1:1 listening</b>, combining <b>Cognitive Behavioral Therapy (CBT) principles, Jungian shadow work</b>, and real-world life experience. 100% human empathy—never AI-generated scripts, and no personal birth data or legal names required.',
+    '#promise1Tag': 'LIFELONG COMPANIONSHIP',
+    '#promise1Title': 'Free Venting Forever • "One Reading, Friends for Life"',
+    '#promise1Desc': 'Our connection doesn’t end when the session is over. Whenever life feels heavy or late-night loneliness hits, you can always message and vent <b>100% free ($0)</b> without booking again.',
+    '#promise2Tag': 'COMPLETE PEACE OF MIND',
+    '#promise2Title': '$0 Deposit, Pay Only When Relieved • "Stop the Clock When Ready"',
+    '#promise2Desc': 'Zero upfront deposit and no rigid packages cutting off your emotions. We talk until your mind feels truly clear, and you only pay for the actual minutes spent.',
+    '#promise3Tag': '7,500+ HOURS OF 1:1 DIALOGUE',
+    '#promise3Title': 'Tarot x CBT Psychology • "No Real Names Needed, 100% Human"',
+    '#promise3Desc': 'Built on over <b>7,500+ hours of real 1:1 listening</b>, blending <b>CBT psychology, Carl Jung insights</b>, and grounded life experience. 100% human empathy—no scripted replies, and no real name or birthday required.',
 
     // Portals Section
     '#sec-portals > .text-center > span': 'Curated Sanctuary Archives',
@@ -8188,7 +8295,7 @@ Mình muốn đặt lịch xem bài:
     '#sec-portals button[onclick*="feedbackUnified"] > div:first-child > span:last-child': 'Explore 2 feedback hubs <svg class="nn-ico ml-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>',
     '#sec-portals button[onclick*="feedbackUnified"] h3 span': '⭐ Soulful Reviews from NowNow Clients',
     '#sec-portals button[onclick*="feedbackUnified"] > div:nth-child(2) > span': '2-in-1 ✨',
-    '#sec-portals button[onclick*="feedbackUnified"] > p.italic': '"Explore two real-life archives: Unfiltered iPhone chat screenshots & emotional shift journals with personal replies from Now..."',
+    '#sec-portals button[onclick*="feedbackUnified"] > p.italic': '"Explore two real archives: Unfiltered client chat screenshots & honest post-session reviews with replies from Now..."',
     '#sec-portals button[onclick*="feedbackUnified"] .mt-2\\.5 > div:first-child > span:first-child': '<svg class="nn-ico text-rose-400 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"/></svg> Latest Soulful Echoes',
     '#sec-portals button[onclick*="feedbackUnified"] .mt-2\\.5 > div:first-child > span:last-child': 'Auto-synced from real clients',
     '#sec-portals button[onclick*="feedbackUnified"] > div:last-child': '<span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">📸 Real Chat Captures</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">⭐ Verified Reviews</span><span class="bg-[#ffdf85]/15 px-2.5 py-1 rounded-full font-semibold">🌤️ Emotional Shifts</span>',
@@ -8313,7 +8420,7 @@ Mình muốn đặt lịch xem bài:
     "Miaow~ One session with NowNow unlocks free lifetime venting ($0 forever)! 💝",
     "Mew~ $0 upfront deposit here—you only pay when your heart feels lighter! ✨",
     "Meow~ Combining Tarot with CBT & Carl Jung psychology—no real name or birth date needed! 🧠",
-    "Miaow~ Even 3-month silent exes come back! Open the Feedback Hub to read real iPhone chats! 📱",
+    "Miaow~ Even 3-month silent exes text back sometimes! Open the Feedback Hub to read real client chats 📱",
     "Mew~ Have you read the 52K-view 'TikTok Algorithm of Fate' post in our Journal yet? 🧵",
     "Meow~ Tossing and turning late at night? Pick the Night Owl slot (12 AM – 4 AM)! 🌙",
     "Miaow~ Do you prefer two-way Voice Notes or a live Google Meet call with recording? 🎙️",
@@ -8465,25 +8572,11 @@ I'd love to book a 1:1 Tarot & CBT session:
         if (el) el.innerHTML = enHtml;
       });
       if (loveWallTrackEl) {
-        const enItemsHtml = `
-          <div class="love-wall-item">
-            <span class="love-wall-name">🕊️ D***c:</span>
-            <span class="love-wall-quote">"Warm, empathetic listener—I felt genuinely healed after weeks of feeling lost..."</span>
-          </div>
-          <div class="love-wall-item">
-            <span class="love-wall-name">🌤️ Q***i:</span>
-            <span class="love-wall-quote">"Super grounded CBT psychology insights! Felt a huge weight lifted off my chest!"</span>
-          </div>
-          <div class="love-wall-item">
-            <span class="love-wall-name">✨ S***n:</span>
-            <span class="love-wall-quote">"Untangled the exact root cause, $0 deposit, only stopped the clock when I felt relieved..."</span>
-          </div>
-          <div class="love-wall-item">
-            <span class="love-wall-name">🕊️ M***a:</span>
-            <span class="love-wall-quote">"Now pinpointed my fear of abandonment and overthinking right away—my chest feels so light!"</span>
-          </div>
-        `;
-        loveWallTrackEl.innerHTML = enItemsHtml + enItemsHtml;
+        if (typeof window.renderLoveWallMarqueeVi === 'function' && Array.isArray(currentReviewDataset) && currentReviewDataset.length > 0) {
+          window.renderLoveWallMarqueeVi();
+        } else {
+          loveWallTrackEl.innerHTML = '<div class="love-wall-item" style="opacity:0.75;"><span class="love-wall-quote">Loading verified client reviews from NowNow...</span></div>';
+        }
       }
       if (inputEl) inputEl.setAttribute('placeholder', '✍️ Or type any specific story, context, or preferred time slot right here...');
 
@@ -10390,7 +10483,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       "Bà ngại nói chuyện trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Mục 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự cực kỳ riêng tư luôn 🎙️🛌",
       "Còn nếu muốn đối thoại mặt đối mặt gỡ rối trực tiếp và có video Record nghe lại thì chọn 'Gọi Google Meet' nha bà! 💻✨",
       "Ở nhà NowNow làm gì có chuyện bắt đặt cọc trước! Bà cứ trò chuyện tới khi nào lòng nhẹ tênh mới dừng đồng hồ tính phí nha ⏳💝",
-      `Bấm vào cổng 'Feedback từ Khách Hàng' xem chiếc iPhone 14 Pro đi bà, trọn bộ ${total} bức ảnh chụp tin nhắn thật 100% không che đậy luôn á 📱🔥`,
+      `Bấm vào cổng 'Feedback từ Khách Hàng' coi đi bà, trọn bộ ${total} ảnh chụp tin nhắn thật 100% của khách luôn á 📱🔥`,
       "Mấy bài viết trên Threads của Now toàn 50K đến 200K view thôi, bà mở cổng 'Tạp Chí Tâm Thức' đọc thử mà xem, thấm từng chữ! 🧵📖",
       "Xem 1 lần là mở khóa đặc quyền 'Tâm sự 0đ trọn đời' với Now luôn đó! Về sau buồn tủi cứ nhắn tin tâm sự miễn phí mãi mãi 💝🤝"
     ];
@@ -10405,7 +10498,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       "Silence IS a loud answer. Stop running a full-time PR agency making excuses for someone hurting you... 🕯️",
       "Zero upfront deposit here! We talk until your heart feels genuinely weightless before stopping the clock ⏳💖",
       "One session unlocks free lifelong venting ($0 forever). A loyal friend in your corner through every storm 🤝🌙",
-      `Open the Client Feedback Hub! Swipe through ${total} unfiltered iPhone chat captures and real shift journals 📱⭐`,
+      `Open the Client Feedback Hub! Swipe through ${total} real client chat screenshots and honest notes 📱⭐`,
       "My black fur acts like a cosmic black hole absorbing bad vibes—tap me anytime you need an instant energy cleanse! 🌌🐈‍⬛"
     ];
   };
@@ -10461,7 +10554,7 @@ I'd love to book a 1:1 Tarot & CBT session:
 
     const total = getTotalFb();
     const syncedText = String(text).replace(
-      /\b\d+(?=\s+(?:bức ảnh chụp tin nhắn|tin nhắn các bạn tâm sự|tấm ảnh chụp màn hình|ảnh iPhone|unfiltered iPhone chat|iPhone captures|unfiltered chat screenshots))/gi,
+      /\b\d+(?=\s+(?:bức ảnh chụp tin nhắn|tin nhắn các bạn tâm sự|tấm ảnh chụp màn hình|ảnh tin nhắn thật|unfiltered iPhone chat|iPhone captures|unfiltered chat screenshots))/gi,
       total
     );
 
@@ -10614,8 +10707,8 @@ I'd love to book a 1:1 Tarot & CBT session:
       const tocSub = document.querySelector('#tocDrawer button[onclick*="feedbackUnified"] .toc-item-sub');
       if (tocSub) {
         tocSub.textContent = isEn
-          ? `${total} iPhone captures & shift journals`
-          : `Xem ${total} ảnh iPhone & Nhật ký hồi âm`;
+          ? `${total} real chat screenshots & reviews`
+          : `Xem ${total} ảnh tin nhắn thật & Hồi âm`;
       }
       const counter = document.getElementById('fbSlideCounter');
       if (counter && typeof currentFbIndex !== 'undefined') {

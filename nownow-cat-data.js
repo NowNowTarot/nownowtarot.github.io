@@ -1,474 +1,461 @@
 /* =========================================================================
-   NOWNOW TAROT — KHO DỮ LIỆU THOẠI HOÀNG THƯỢNG MÈO ĐEN & 22 LÁ ẨN CHÍNH
-   Tách riêng khỏi index.html để giảm dung lượng trang chính và tối ưu cache 4G.
+   NOWNOW TAROT — KHO THOẠI MÈO ĐEN & 22 LÁ ẨN CHÍNH (BẢN NON-AI TỰ NHIÊN)
    Đặt file này cùng thư mục với index.html và nownow-cat.json.
    ========================================================================= */
 
 const catTarotMiniCards = [
-  "🎴 <b>0. The Fool (Khởi Đầu Mới):</b> Đừng để nỗi sợ quá khứ trói chân bà nữa! Hãy cho phép bản thân bước một bước liều lĩnh ra khỏi vùng an toàn cũ kỹ nha 🌱✨",
-  "🎴 <b>I. The Magician (Người Kiến Tạo):</b> Mọi nguồn lực bà cần đều đã nằm sẵn trong tay bà rồi. Ngừng nghi ngờ năng lực bản thân (Imposter Syndrome) và bắt đầu hành động thôi! 🪄🔥",
-  "🎴 <b>II. The High Priestess (Trực Giác Tối Thượng):</b> Câu trả lời bà đang ráo riết đi tìm bên ngoài thực ra tiềm thức bà đã biết tỏng từ lâu. Lắng nghe linh cảm đầu tiên của mình nha 🌙🔮",
-  "🎴 <b>III. The Empress (Nữ Hoàng Tự Thân):</b> Đã tới lúc thu hồi năng lượng đang rải khắp nơi về lại để cưng chiều chính mình! Khi cây nở hoa, ong bướm xịn tự khắc tìm tới 👑🌷",
-  "🎴 <b>IV. The Emperor (Ranh Giới Vững Chãi):</b> Dịu dàng không có nghĩa là để ai muốn bước qua ranh giới của mình cũng được. Hãy thiết lập lại kỷ luật và nguyên tắc bảo vệ tâm hồn bà 🛡️⚡",
-  "🎴 <b>V. The Hierophant (Sự Thấu Hiểu Cốt Lõi):</b> Đừng ép mình phải vừa vặn với cái khuôn tiêu chuẩn của người khác. Giá trị của bà nằm ở bản sắc riêng biệt không ai sao chép được 📖🕯️",
-  "🎴 <b>VI. The Lovers (Lựa Chọn Tỉnh Thức):</b> Đừng đưa ra quyết định chỉ vì sợ cô đơn nhất thời. Hãy chọn nơi nào giúp hệ thần kinh của bà được thở phào bình yên nhất 💞⚖️",
-  "🎴 <b>VII. The Chariot (Bứt Phá Vòng Lặp):</b> Cầm chắc dây cương lý trí và cảm xúc! Khi bà quyết tâm tiến về phía trước, không một bóng ma quá khứ nào kéo lùi được bà đâu 🐎🌟",
-  "🎴 <b>VIII. Strength (Nội Lực Dịu Dàng):</b> Bản lĩnh thật sự không phải là gồng mình tỏ ra bất cần, mà là dám ôm lấy những yếu đuối đang run rẩy bên trong mình 🦁💖",
-  "🎴 <b>IX. The Hermit (Khoảng Lặng Chiêm Nghiệm):</b> Tắt bớt tiếng ồn ngoài xã hội đi bà. Lùi lại một nhịp để đối thoại cùng Now chính là chiếc đèn lồng soi thấu nút thắt lúc này 🏮🌌",
-  "🎴 <b>X. Wheel of Fortune (Bánh Xe Chuyển Hóa):</b> Chu kỳ bế tắc cũ đang khép lại rồi! Đổi một thói quen nhỏ hôm nay để kích hoạt thuật toán may mắn mới của vũ trụ nha 🎡✨",
-  "🎴 <b>XI. Justice (Sự Công Bằng Nội Tâm):</b> Ngừng tự kết án bản thân vì lỗi lầm của người khác! Hãy trả lại trách nhiệm cho đúng người và giải phóng tâm trí cho chính bà ⚖️🕊️",
-  "🎴 <b>XII. The Hanged Man (Đảo Ngược Góc Nhìn):</b> Thứ bà đang nghĩ là sự mất mát hay trì hoãn thực chất là chiếc phanh bảo vệ của vũ trụ. Nhìn ngược lại bà sẽ thấy một lối thoát cực sáng 🙃💡",
-  "🎴 <b>XIII. Death (Tái Sinh Từ Tro Tàn):</b> Phải dũng cảm khép lại cánh cửa đã mục nát thì nắng ấm mới tràn vào phòng được. Đừng tiếc một kịch bản đã hết vai diễn nha 🦋🌅",
-  "🎴 <b>XIV. Temperance (Cân Bằng Hoá Giải):</b> Đừng ép bản thân phải lành lặn ngay trong một đêm. Cứ kiên nhẫn dung hòa từng chút một giữa lý trí và vết thương lòng 🧪🌈",
-  "🎴 <b>XV. The Devil (Tháo Xích Thao Túng):</b> Nhận diện ngay sợi dây 'Trauma Bonding' (Gắn kết đau thương) đang trói buộc bà! Bà hoàn toàn có chìa khóa để tự mở lồng bước ra ⛓️🔓",
-  "🎴 <b>XVI. The Tower (Sự Thật Giải Phóng):</b> Những ảo tưởng sụp đổ tuy đau nhưng lại giúp bà khỏi sống trên một nền móng giả dối. Sau cơn địa chấn này là bầu trời trong vắt ⚡🏰",
-  "🎴 <b>XVII. The Star (Ngôi Sao Chữa Lành):</b> Tín hiệu bình yên đang đổ xuống tâm hồn bà rồi! Hãy tin rằng sau tất cả những giông bão vừa qua, bà xứng đáng với những điều dịu dàng nhất 🌟🕊️",
-  "🎴 <b>XVIII. The Moon (Soi Chiếu Vùng Tối):</b> Những nỗi sợ vô hình lúc nửa đêm chỉ là cái bóng phóng đại của não bộ khi mệt mỏi thôi. Đưa nó ra ánh sáng cùng Now là nó tự tan biến à 🌕🐺",
-  "🎴 <b>XIX. The Sun (Nắng Ấm Rực Rỡ):</b> Sương mù tâm trí sắp tan sạch! Một giai đoạn tràn ngập sự thông suốt, tự tin và niềm vui thuần khiết đang chờ đón bà phía trước ☀️🌻",
-  "🎴 <b>XX. Judgement (Tiếng Gọi Thức Tỉnh):</b> Tha thứ cho phiên bản từng khờ dại của chính mình trong quá khứ đi bà. Hồi đó bà đã làm tốt nhất trong khả năng của mình rồi 🎺💖",
-  "🎴 <b>XXI. The World (Trọn Vẹn Hành Trình):</b> Một bài học tâm thức lớn đã hoàn tất! Bà bước ra khỏi câu chuyện này với một phiên bản trưởng thành, sâu sắc và đắt giá hơn gấp bội 🌍👑"
+  "🎴 <b>0. The Fool (Khởi Đầu Mới):</b> Thôi đừng để chuyện cũ níu chân nữa bà ơi. Mạnh dạn bước thử một bước mới đi, biết đâu lại nhẹ người hẳn 🌱✨",
+  "🎴 <b>I. The Magician (Người Kiến Tạo):</b> Bà đủ sức làm được hết á, chỉ là hay tự nghi ngờ mình quá thôi. Tin tay mình một lần rồi làm tới đi nha 🪄🔥",
+  "🎴 <b>II. The High Priestess (Trực Giác):</b> Thật ra trong bụng bà biết đáp án từ lâu rồi, chỉ là chưa dám thừa nhận thôi. Tin linh cảm đầu tiên của mình đi 🌙🔮",
+  "🎴 <b>III. The Empress (Yêu Lấy Mình):</b> Gom năng lượng về chăm lại bản thân đi bà. Mình tươi tắn, vui vẻ trước thì chuyện tốt tự khắc tìm tới 👑🌷",
+  "🎴 <b>IV. The Emperor (Giữ Ranh Giới):</b> Hiền với người ta không có nghĩa là ai muốn nói gì, đối xử sao cũng chịu. Tới lúc bà đặt lại giới hạn cho mình rồi đó 🛡️⚡",
+  "🎴 <b>V. The Hierophant (Sống Đúng Chất):</b> Khỏi phải gồng mình cho giống tiêu chuẩn của ai hết. Bà cứ sống đúng kiểu bà thấy thoải mái nhất là đẹp rồi 📖🕯️",
+  "🎴 <b>VI. The Lovers (Chọn Người Chọn Mình):</b> Đừng chọn đại chỉ vì lúc đó đang cô đơn nha bà. Chọn ai mà ở cạnh họ đầu óc bà được yên ổn nhất á 💞⚖️",
+  "🎴 <b>VII. The Chariot (Đi Tiếp Thôi):</b> Chốt hướng rồi thì đi thẳng một mạch luôn bà. Ngoái lại hoài chỉ tổ nặng lòng chứ chuyện cũ đâu có đổi được 🐎🌟",
+  "🎴 <b>VIII. Strength (Dịu Dàng Với Mình):</b> Mạnh mẽ đâu phải lúc nào cũng gồng lên bất cần. Dám nhận mình đang mệt, đang buồn mới là giỏi đó bà 🦁💖",
+  "🎴 <b>IX. The Hermit (Lùi Lại Một Nhịp):</b> Ngoài kia ồn quá thì tắt bớt đi bà. Ngồi yên lại một chút, nói chuyện tử tế với lòng mình là tự thấy đường ra à 🏮🌌",
+  "🎴 <b>X. Wheel of Fortune (Đổi Gió):</b> Đoạn bế tắc sắp qua rồi đó bà. Hôm nay thử đổi một thói quen nhỏ xíu thôi là thấy không khí khác liền 🎡✨",
+  "🎴 <b>XI. Justice (Công Bằng Cho Mình):</b> Lỗi của ai thì trả về cho người đó đi bà, đừng ôm hết vào người rồi tự dằn vặt một mình nữa nha ⚖️🕊️",
+  "🎴 <b>XII. The Hanged Man (Đổi Góc Nhìn):</b> Có mấy chuyện bị chững lại tưởng xui, ai dè lại là lúc trời giữ bà khỏi đâm đầu vô chỗ dở. Thử nhìn ngược lại coi 🙃💡",
+  "🎴 <b>XIII. Death (Khép Lại):</b> Cánh cửa nào cũ mục quá rồi thì đóng hẳn đi bà, đừng giữ hờ nữa. Khép cái cũ lại thì chuyện mới mới có chỗ bước vô 🦋🌅",
+  "🎴 <b>XIV. Temperance (Từ Từ Thôi):</b> Vết thương nào cũng cần thời gian, đừng ép mình phải hết buồn trong một đêm nha bà. Cứ đỡ hơn hôm qua một chút là ổn rồi 🧪🌈",
+  "🎴 <b>XV. The Devil (Gỡ Ràng Buộc):</b> Nếu một mối quan hệ làm bà cứ vừa đau vừa không dứt ra được, coi chừng bà đang tự trói mình vô thói quen cũ đó. Mở khóa bước ra đi bà ⛓️🔓",
+  "🎴 <b>XVI. The Tower (Vỡ Ảo Tưởng):</b> Sự thật lộ ra lúc đầu hơi sốc thiệt, nhưng thà đau một lần rồi sáng mắt còn hơn sống mãi trong mù mờ bà ha ⚡🏰",
+  "🎴 <b>XVII. The Star (Bình Yên Trở Lại):</b> Qua hết mấy ngày nặng nề này rồi bà sẽ thấy nhẹ hẫng lại thôi. Chuyện dịu dàng vẫn đang chờ bà phía trước á 🌟🕊️",
+  "🎴 <b>XVIII. The Moon (Đừng Tin Nỗi Sợ Đêm Khuya):</b> Mấy nỗi lo lúc nửa đêm toàn bị đầu óc mệt mỏi phóng đại lên thôi. Sáng mai tỉnh táo nhìn lại thấy nó nhỏ xíu à 🌕🐺",
+  "🎴 <b>XIX. The Sun (Sáng Rõ Rồi):</b> Mấy chuyện lấn cấn sắp thông suốt hết rồi bà ơi! Chuẩn bị đón mấy ngày nhẹ đầu và vui vẻ trở lại nha ☀️🌻",
+  "🎴 <b>XX. Judgement (Tha Thứ Cho Mình):</b> Đừng trách bản thân hồi xưa sao khờ quá nữa bà. Lúc đó bà chỉ có chừng đó trải nghiệm, bà đã cố hết sức rồi 🎺💖",
+  "🎴 <b>XXI. The World (Trọn Vẹn):</b> Chúc mừng bà đi qua được một chặng khó nhằn! Sau chuyện này bà vừa cứng cáp hơn vừa hiểu mình muốn gì hơn hẳn luôn 🌍👑"
 ];
 
-// Mảng tương thích với hàm đổi mùa tự động 15s (setSeasonalTheme) ở cuối file
 let catPassiveDialogues = [
-  "Meo~ Xem 1 lần là được làm bạn tâm sự 0đ trọn đời với sốp NowNow đó bà ơi! 💝",
-  "Mew~ 0đ đặt cọc, trò chuyện tới khi lòng thực sự thông suốt mới dừng đồng hồ tính phí nè! ✨",
-  "Meo~ Sốp đọc vị tâm lý bằng CBT & Carl Jung sâu lắm, không phán bừa hay hù dọa đâu 🧠",
-  "Miaow~ Lò vi sóng 3 tháng còn quay lại được, bấm Hộp Thư xem tin nhắn thật đi bà! 📱",
-  "Meo~ Đêm khuya trằn trọc thì chọn khung Cú Đêm (0h - 4h) để Now thức cùng bà nghen! 🌙",
-  "Mew~ Có tâm sự riêng khó nói cứ gõ vào ô chữ mờ ở Mục 2 nha, Now đọc hết á! ✍️",
-  "Miaow~ Đừng để vòng lặp lo âu làm bà nghẹt thở, gỡ từng nút một cùng Now nha! 🌷",
-  "Meo~ Mũ lễ hội xinh xẻo chờ lắng nghe tâm sự của bà nè! 🎩🐾",
-  "Mew~ 90% hormone hạnh phúc Serotonin nằm ở ruột đó, buồn quá thì đi ăn miếng bánh ngọt rồi về đây tâm sự nha! 🍰🐾",
-  "Miaow~ Duyên phận vận hành y như thuật toán Tóp Tóp vậy, đổi hành vi là vũ trụ tự khắc trả kết quả mới liền! ✨",
-  "Meo~ Đừng tự trách mình yếu đuối nữa, dám nhìn thẳng vào nỗi đau của mình đã là người dũng cảm nhất rồi! 🦁💖",
-  "Mew~ Bấm vào tui đi bà! Tui có cả kho bí mật muốn thủ thỉ với riêng bà nè! 🐾💌"
+  "Meo~ Xem bài với Now 1 lần xong là làm bạn luôn, sau này có chuyện buồn cứ nhắn tâm sự 0đ nha bà 💝",
+  "Mew~ Ở đây không cần đặt cọc trước đâu. Nói chuyện tới khi bà thấy nhẹ lòng mới dừng đồng hồ tính phí ✨",
+  "Meo~ Now xem bài kết hợp tâm lý thực tế, nói thẳng dễ hiểu chứ không phán bừa hù dọa đâu nha 🧠",
+  "Miaow~ Có mấy ca tưởng hết duyên mấy tháng rồi vẫn quay lại nhắn tin á, bấm Hộp Thư đọc thử đi bà 📱",
+  "Meo~ Đêm khuya mất ngủ mà lòng rối quá thì chọn ca Cú Đêm (0h - 4h), Now thức nghe cùng bà nghen 🌙",
+  "Mew~ Có chuyện gì riêng khó kể cứ gõ sơ vào ô ở Bước 2 nha, Now đọc kỹ hết á ✍️",
+  "Miaow~ Nghĩ một mình hoài dễ bị quẩn lắm bà, kéo xuống chọn giờ rồi gỡ từng chút với Now đi 🌷",
+  "Meo~ Hôm nay đội cái mũ xinh ngồi đây đợi nghe chuyện của bà nè 🎩🐾",
+  "Mew~ Buồn quá thì đi ăn miếng gì ấm bụng trước đi bà, đói bụng dễ suy nghĩ tiêu cực lắm á 🍰🐾",
+  "Miaow~ Cứ đi mãi một lối cũ thì khó gặp chuyện mới lắm, hôm nay thử đổi gió một chút coi sao bà ✨",
+  "Meo~ Dám thừa nhận mình đang mệt đã là giỏi rồi, đừng tự trách mình yếu đuối nữa nha 🦁💖",
+  "Mew~ Bấm vô tui đi bà, tui có nhiều chuyện muốn kể riêng cho bà nghe lắm nè 🐾💌"
 ];
 
-// -------------------------------------------------------------------------
-// B. ĐẠI TỪ ĐIỂN PHÂN TẦNG TÂM LÝ HỌC & TƯƠNG TÁC (200+ CÂU ĐỘC BẢN)
-// -------------------------------------------------------------------------
-
-// 1. TẦNG TÂM LÝ HỌC CBT & CARL JUNG (35 CÂU)
+// 1. TÂM LÝ ĐỜI THƯỜNG & GỠ RỐI (GẦN GŨI, KHÔNG VĂN SÁCH GIÁO KHOA)
 const CAT_POOL_CBT_JUNG = [
-  "Đừng gồng kiểu 'tui ổn, sao cũng được' nữa bà ơiii. Cái vỏ bọc mạnh mẽ đó lừa được thiên hạ chứ sao qua mắt được mèo đen! 🐾🧠",
-  "Cái tính overthinking của bà thực ra là bộ não đang bật khiên bảo vệ bà khỏi vết thương cũ thôi. Nhma gồng hoài kiệt sức lắm, để Now gỡ cùng bà nha 🕯️",
-  "Bà hay sợ làm người khác buồn nên toàn tự nuốt ấm ức vào lòng đúng hơm? Hội chứng 'People Pleaser' đó, tập thương mình trước tiên nha! 🌱💖",
-  "Không phải bà vô cảm đâu, mà vì tâm hồn bà nhạy cảm quá nên hệ thần kinh tự ngắt cầu dao cảm xúc để không bị quá tải đó 🧠⚡",
-  "Đôi khi vũ trụ phanh gấp một mối quan hệ lại không phải vì bà xui, mà vì bình chứa 110V chưa tải nổi dòng điện 220V thôi nè 🔮",
-  "Thứ làm bà mệt nhoài không phải là chuyện đã xảy ra, mà là việc bà cứ tua đi tua lại nó 1.000 lần trong đầu mỗi đêm á 🌙🌪️",
-  "Carl Jung bảo rồi: Chừng nào bà chưa gọi tên được nỗi sợ trong vô thức ra ánh sáng, nó sẽ âm thầm lái cuộc đời bà và bà gọi đó là số phận! 🕯️🐾",
-  "Bà đang phóng chiếu (Projection) sự tử tế của mình lên người ta rồi tự thất vọng đúng hơm? Hãy nhìn hành động thực tế của họ kìa 🪞",
-  "Cảm giác tội lỗi khi từ chối người khác là dấu hiệu ranh giới cá nhân đang bị thủng. Tập nói 'KHÔNG' để bảo vệ bình yên của mình nha! 🛡️✨",
-  "Có những nút thắt bà nghĩ là do duyên số trêu ngươi, thực ra là 'Đứa trẻ bên trong' (Inner Child) đang tìm lại một tổn thương cũ để cố sửa chữa thôi 🧩",
-  "Đừng sợ cảm xúc tiêu cực. Nỗi buồn hay sự tức giận chỉ là người đưa thư báo cho bà biết giá trị nào của bà vừa bị xâm phạm đó 💌🦁",
-  "Bà biết hiệu ứng 'Chi phí chìm' (Sunk Cost Fallacy) hơm? Đừng vì tiếc 1-2 năm thanh xuân đã lỡ đầu tư mà cược thêm cả tương lai vào một chỗ sai lầm! ⏳✂️",
-  "Bộ não con người nghiện sự quen thuộc hơn là sự hạnh phúc. Nên đôi khi bà nhớ một người không phải vì yêu, mà vì não đang thiếu cơn sóng dopamine quen thuộc thôi 🌊🧠",
-  "Khi bà khao khát được yêu thương nhưng lại cảnh giác cao độ (Hyper-vigilance), bà sẽ vừa đẩy người ta ra xa vừa mong người ta đừng bỏ đi 🥺🛡️",
-  "Đừng lấy thước đo của những ngày mình đang cạn kiệt năng lượng để đánh giá toàn bộ giá trị cuộc đời mình nha bà ơi 🔋🌷",
-  "Nhận thức có 3 tầng: Biết mình buồn -> Hiểu tại sao mình buồn -> Và dừng việc tự phán xét mình vì nỗi buồn đó. Bà đang ở tầng mấy rồi? 🪜✨",
-  "Sự cầu toàn (Perfectionism) nhiều khi không phải là muốn tốt hơn, mà là nỗi sợ bị chỉ trích đang đội lốt sự chăm chỉ đó bà! 🎭🐾",
-  "Nếu một kịch bản cứ lặp đi lặp lại với những gương mặt khác nhau, nghĩa là bài học tâm thức ở vòng đó bà vẫn chưa chịu tốt nghiệp đó 🔄🎓",
-  "90% hormone Serotonin tạo cảm giác an yên được sản xuất ở đường ruột á! Nên hôm nào tâm trạng chạm đáy, nhớ ăn món gì ấm nóng trước khi suy nghĩ nha 🍲🐾",
-  "Đừng cố dùng lý trí để đàn áp cảm xúc. Cảm xúc giống như quả bóng dưới nước vậy, bà càng ấn mạnh xuống thì lúc buông tay nó bật lên càng đau 🎈🌊",
-  "Có những ngày chỉ cần bà thức dậy, đánh răng, ăn đúng bữa và không tự trách bản thân đã là một chiến thắng vĩ đại lắm rồi! 🏆💖",
-  "Trực giác (Intuition) luôn nói thì thầm rất êm và rõ ràng, còn nỗi sợ (Anxiety) thì lúc nào cũng gào thét bắt bà phải cuống cuồng ngay lập tức 🧘‍♀️🔮",
-  "Khi bà thay đổi cách diễn giải một sự kiện trong đầu (Cognitive Reframing), toàn bộ năng lượng và cục diện bên ngoài sẽ tự động xoay trục theo 🔄✨",
-  "Bà không có nghĩa vụ phải làm nhân vật phụ hoàn hảo trong câu chuyện của bất kỳ ai. Hãy về làm nữ chính trong bộ phim của đời mình đi! 🎬👑",
-  "Sự im lặng của vũ trụ trong giai đoạn này không phải là sự bỏ rơi, mà là khoảng trống cần thiết để bà dọn dẹp lại căn phòng nội tâm của mình 🧹🌌"
+  "Thôi đừng gồng kiểu 'tui ổn, sao cũng được' nữa bà ơi. Giấu người ngoài được chứ sao qua mắt được con mèo đen này 🐾",
+  "Hay suy nghĩ nhiều không phải tại bà rảnh đâu, tại hồi trước từng bị đau nên giờ đầu óc cứ phải phòng xa trước cho chắc á 🕯️",
+  "Bà hay sợ người ta phật ý nên toàn tự nuốt ấm ức vô trong đúng hơm? Thương người vừa thôi, chừa phần thương mình nữa nha 🌱💖",
+  "Không phải bà vô cảm đâu. Tại trước giờ nhạy cảm quá, mệt quá nên lòng nó tự đóng lại một chút cho đỡ đau thôi 🧠",
+  "Đôi khi chuyện gì đó chưa thành không phải do bà xui đâu, mà do lúc này nó chưa hợp với sức mình thôi à 🔮",
+  "Thứ làm bà mệt nhất không phải chuyện đã qua, mà là tối nào nằm xuống bà cũng tự tua lại nó cả trăm lần trong đầu á 🌙",
+  "Nỗi sợ nào bà càng né không dám gọi tên ra, nó càng âm thầm kéo bà đi vòng vòng hoài luôn á 🕯️🐾",
+  "Bà hay mặc định người ta cũng tử tế giống mình xong rồi tự hụt hẫng đúng hơm? Nhìn cách họ làm với bà kìa, đừng nghe lời hứa suông 🪞",
+  "Từ chối người khác mà cứ thấy áy náy là bà đang dễ tính với thiên hạ quá rồi đó. Tập nói không đi bà, nhẹ người lắm 🛡️✨",
+  "Có mấy chuyện tưởng do số phận trêu ngươi, hóa ra toàn là vết thương cũ chưa lành nên mình cứ vô thức đụng trúng kiểu người giống nhau 🧩",
+  "Buồn hay giận đâu có gì xấu đâu bà. Nó chỉ đang nhắc bà là có chỗ nào đó đang làm bà không thoải mái thôi 💌",
+  "Đừng vì tiếc 1-2 năm đã lỡ dành cho ai đó mà cố chịu đựng thêm mấy năm nữa nha bà. Sai thì dừng sớm đỡ đau hơn ⏳✂️",
+  "Nhiều lúc bà nhớ một người không phải vì còn yêu nhiều đâu, chỉ là quen có họ mỗi ngày rồi nên thiếu thói quen đó thôi 🌊",
+  "Vừa muốn được thương mà vừa sợ bị tổn thương, thành ra cứ đẩy người ta ra xong lại mong họ đừng đi đúng hơm 🥺",
+  "Mấy hôm đang mệt rã rời thì đừng ngồi tự chấm điểm cuộc đời mình nha bà. Nghỉ ngơi xong mai nhìn lại thấy khác liền 🔋🌷",
+  "Biết mình đang buồn đã tốt, hiểu vì sao mình buồn càng tốt, nhưng nhớ đừng tự mắng mình vì chuyện đó nha bà ✨",
+  "Cầu toàn quá nhiều khi không phải vì siêng đâu, mà tại sợ làm sai rồi bị người ta chê á 🎭🐾",
+  "Nếu cùng một kiểu chuyện buồn mà cứ lặp lại với mấy người khác nhau, chắc tới lúc bà dừng lại xem mình đang vướng ở đâu rồi 🔄",
+  "Đói bụng là đầu óc hay nghĩ quẩn lắm nha. Hôm nào tụt mood quá cứ ăn tô gì nóng nóng trước rồi tính tiếp 🍲🐾",
+  "Cảm xúc càng cố đè xuống thì tới lúc nó trào lên càng mệt. Có buồn thì cứ khóc một trận hoặc kể ra cho nhẹ nha bà 🎈",
+  "Có những ngày chỉ cần ngủ dậy, ăn uống đàng hoàng và không tự dằn vặt mình đã là giỏi lắm rồi á 🏆💖",
+  "Linh cảm thật nó êm lắm, nói một câu là bà thấy rõ liền. Còn lo âu thì cứ ồn ào bắt bà phải cuống lên ngay lập tức 🧘‍♀️🔮",
+  "Cùng một chuyện nhưng đổi góc nhìn một cái là thấy nhẹ đi nửa gánh liền. Lúc rối quá thì kiếm người ngồi gỡ chung cho lẹ 🔄✨",
+  "Bà đâu có trách nhiệm phải làm vừa lòng tất cả mọi người. Lo cho tâm trạng của bà trước tiên đi đã 👑",
+  "Mấy giai đoạn thấy mọi thứ im ắng hẳn lại, cứ coi như trời cho bà chút khoảng trống để thở và sắp xếp lại lòng mình nha 🌌"
 ];
 
-// 2. TẦNG GIẢI MÃ TÌNH CẢM, CRUSH, MẬP MỜ & NYC (35 CÂU)
+// 2. TÌNH CẢM, CRUSH, MẬP MỜ & NGƯỜI YÊU CŨ
 const CAT_POOL_LOVE_DECODE = [
-  "Tui bắt quả tang bà vừa định vào soi trang cá nhân của người ta nữa đúng hơm?! Dừng cái tay lại ngay, rước độc vào tim bây giờ! 🛑😿",
-  "Người ta không trả lời tin nhắn chính là câu trả lời rõ ràng nhất rồi! Đừng tự bịa lý do 'chắc ảnh bận' để bào chữa giùm người làm mình buồn nữa 📱💔",
-  "Đứng giữa bãi đất trống mà huýt sáo thì chẳng có con bướm nào bay tới đâu! Cứ chăm cho cái cây của mình nở hoa rực rỡ đi đã 🌺🦋",
-  "Hợp nhau lúc đi ăn đi chơi thì dễ òm, hợp nhau ở cách giải quyết mâu thuẫn lúc cãi vã mới là thứ quyết định đi được đường dài đó bà! ⚖️🔥",
-  "Khi nào bà ngừng coi chuyện có bồ là cái KPI phải hoàn thành, lúc đó thần thái của bà tự khắc tỏa sáng thu hút đúng tần số xịn à! ✨👑",
-  "Người thật sự thương bà sẽ không bao giờ để bà phải đi hỏi bài Tarot xem 'họ có thương mình không' đâu. Sự chân thành luôn rất rõ ràng! 💡💖",
-  "Cái bẫy nguy hiểm nhất trong mối quan hệ mập mờ (Situationship) là người ta cho bà 10% hy vọng ở hiện tại, còn 90% còn lại là bà tự vẽ ra trong đầu! 🎨🌫️",
-  "Lúc người ta cần thì tìm tới dỗ ngọt, lúc bà cần thì biến mất tăm... Đó là hiệu ứng 'Bánh mì vụn' (Breadcrumbing) thao túng tâm lý đó, tỉnh táo lên nha bà! 🍞🚨",
-  "Một người chọn chiến tranh lạnh (Silent Treatment) bỏ mặc bà tự dằn vặt suốt mấy ngày liền không phải là người điềm tĩnh, mà là thiếu năng lực đối thoại cảm xúc 🧊🛑",
-  "Nếu ở cạnh một người mà bà lúc nào cũng phải đi nhón chân, lựa từng câu chữ vì sợ họ giận, thì đó là đi làm dâu cảm xúc chứ đâu phải yêu đương! 🥺🥀",
-  "Người yêu cũ quay lại sau 3 tháng im lặng giống như cái lò vi sóng hâm lại đồ ăn cũ vậy. Muốn biết có ăn tiếp được không thì phải soi xem nhân bên trong đã đổi chưa! 📻🔍",
-  "Đừng nhầm lẫn giữa 'Phản ứng hóa học mãnh liệt' (Chemistry) với 'Sự tương thích lâu dài' (Compatibility). Nhiều khi tim đập nhanh là do hệ thần kinh đang báo động đỏ đó! 💓⚠️",
-  "Bà thương người ta vì con người thật của họ ở hiện tại, hay bà đang yêu cái 'tiềm năng trong tương lai' mà bà tự kỳ vọng họ sẽ thay đổi vì bà? 💭🪞",
-  "Duyên ngẫu nhiên vận hành y hệt thuật toán Tóp Tóp vậy á! Ngày nào cũng đi đúng 1 cung đường cũ thì lấy đâu ra nhân tố mới nhảy vào đời bà? Đổi lộ trình đi nè! 🛵✨",
-  "Đừng dùng cơ thể hay sự hy sinh vô điều kiện để đổi lấy một danh phận. Thứ gì phải hạ mình xuống để xin xỏ thì cầm trên tay cũng chẳng bao giờ bền 💎🛡️",
-  "Kiểu gắn bó lo âu (Anxious) mà va phải kiểu gắn bó né tránh (Avoidant) là đúng bài 'Kẻ đuổi người chạy' làm khổ nhau tới sáng luôn á! Để Now chỉ cách phá vòng vây nha 🏃‍♀️🌀",
-  "Yêu một người có tam quan vững vàng sướng lắm bà: Họ chấp nhận sự khác biệt và không bao giờ dìm bà xuống để chứng minh họ thượng đẳng 🌿🤝",
-  "Nếu người ta thật sự muốn bước vào cuộc đời bà, họ sẽ tự khắc dẹp đường mà tới, chứ không bắt bà phải đứng chờ ở ngã tư trong mưa đâu ☔🚗",
-  "Đừng đem trái tim đang rỉ máu đi tìm một người chỉ muốn tìm chỗ giải khuây cuối tuần. Bảo vệ viên ngọc của mình kỹ vào nha bà! 💎🐾",
-  "Cắt đứt liên lạc (No Contact) không phải là chiêu trò để kéo người ta quay lại, mà là khoảng lặng bắt buộc để não bà cai nghiện cơn sóng cảm xúc độc hại đó ✂️🧘‍♀️"
+  "Bắt quả tang định vào trang cá nhân người ta coi story nữa đúng hơm?! Cất điện thoại đi bà, coi xong lại mất ngủ bây giờ 🛑😿",
+  "Không trả lời tin nhắn cũng là một câu trả lời rồi đó bà. Đừng tự nghĩ hộ người ta lý do 'chắc ảnh bận' nữa nha 📱💔",
+  "Đừng đứng chờ người ta tới làm mình vui. Bà cứ chăm cho cuộc sống của mình xịn lên, tự khắc gặp đúng người tử tế 🌺🦋",
+  "Lúc vui thì đi ăn đi chơi hợp nhau dễ lắm. Tới lúc cãi nhau coi họ đối xử với bà ra sao mới biết đi đường dài được không ⚖️🔥",
+  "Khi nào bà hết sốt ruột chuyện phải có người yêu, lúc đó thần thái bà tự nhiên thoải mái hẳn, dễ gặp đúng tần số hơn nhiều ✨👑",
+  "Người thật lòng thương bà sẽ không để bà phải thức khuya đi đoán xem trong lòng họ có mình hay không đâu 💡💖",
+  "Chết nhất của kiểu mập mờ là họ cho bà có 1 phần hy vọng thôi, còn 9 phần còn lại là bà tự tưởng tượng thêm trong đầu 🎨🌫️",
+  "Lúc họ rảnh hay buồn thì nhắn ngọt xớt, lúc bà cần thì lặn mất tăm... Kiểu đó không phải bận đâu, là giữ bà làm phương án dự phòng đó 🍞🚨",
+  "Cãi nhau xong im lặng bỏ mặc bà tự suy diễn cả mấy ngày không phải là điềm tĩnh đâu, mà là không chịu đối mặt để giải quyết á 🧊🛑",
+  "Ở cạnh ai mà lúc nào cũng phải rón rén lựa lời vì sợ họ giận, thì mệt gần chết chứ yêu đương gì nổi bà ơi 🥺🥀",
+  "Người yêu cũ im bặt mấy tháng rồi tự dưng quay lại nhắn tin... Khoan vội mềm lòng, phải xem người ta có thật sự đổi tính chưa đã 📻🔍",
+  "Tim đập thình thịch lúc ở cạnh ai đó chưa chắc đã là định mệnh đâu nha, coi chừng là người bà đang hồi hộp lo âu đó 💓⚠️",
+  "Bà đang thương con người thật của họ bây giờ, hay thương cái phiên bản tốt đẹp mà bà tự mong họ sẽ đổi vì bà? Nghĩ kỹ coi 💭🪞",
+  "Ngày nào cũng đi đúng một con đường, gặp đúng mấy người cũ thì khó gặp duyên mới lắm. Cuối tuần thử ra quán lạ ngồi coi sao bà 🛵✨",
+  "Đừng cố hy sinh quá mức để đổi lấy sự công nhận từ ai hết. Thứ gì phải hạ mình xin mới có thì giữ cũng mệt lắm 💎🛡️",
+  "Một người cứ đuổi theo hỏi cho rõ, một người cứ lùi lại im lặng — cặp đó càng cố kéo càng mệt cả đôi. Phải biết điểm dừng nha bà 🏃‍♀️🌀",
+  "Ở cạnh người trưởng thành dễ chịu lắm: họ không ép bà phải giống họ, càng không bao giờ hạ thấp bà để tỏ ra mình giỏi hơn 🌿🤝",
+  "Ai thật sự muốn ở bên bà thì bận cỡ nào họ cũng tự tìm cách tới, không để bà đứng đợi trong mưa đâu ☔🚗",
+  "Đừng đem lòng đang tổn thương đi dựa vào một người chỉ muốn nói chuyện giết thời gian nha bà. Giữ mình kỹ vào 💎🐾",
+  "Cắt liên lạc không phải để thử lòng xem họ có chạy theo không, mà để đầu óc bà có khoảng yên tĩnh cai dần thói quen nhớ họ á ✂️🧘‍♀️"
 ];
 
-// 3. TẦNG SỰ NGHIỆP, ĐỊNH HƯỚNG & ĐỜI SỐNG (25 CÂU)
+// 3. CÔNG VIỆC, ĐỊNH HƯỚNG & ĐỜI SỐNG
 const CAT_POOL_CAREER_LIFE = [
-  "Mấy người thành công trong sách Outliers cũng đâu có tự dưng biết mình giỏi gì từ đầu đâu! Phải va đập đủ nhiều mới biết mình 'lì đòn' với thứ gì nhất á 💪🔥",
-  "Nếu công việc hiện tại vắt kiệt cả sức khỏe thể chất lẫn tinh thần của bà mỗi sáng thức dậy, thì lương cao mấy cũng là đang ứng trước tiền viện phí thôi 🏥💼",
-  "Đừng sợ cảm giác chênh vênh tuổi đôi mươi (Quarter-life Crisis). Phải có lúc sương mù che lối thì bà mới dừng lại để chỉnh đúng chiếc la bàn của đời mình 🧭🌫️",
-  "Bí quyết phát hiện thế mạnh không phải là ngồi trong phòng kín suy nghĩ, mà là thử chạm vào việc mới -> thấy mình chịu được sự nhàm chán của nó lâu hơn người khác -> cày tiếp! 🚀✨",
-  "Áp lực đồng trang lứa (Peer Pressure) xuất hiện khi bà lấy hậu trường ngổn ngang của mình đi so sánh với sân khấu đã chỉnh màu lung linh của người khác đó 📱🎭",
-  "Sinh ra trong hoàn cảnh bình thường hay đang ở phòng trọ nhỏ chỉ là điểm xuất phát, chẳng có lý do gì cấm bà đối xử với bản thân như một nàng công chúa cả! 👑🌷",
-  "Khi bà đang đứng trước ngã ba đường: Chọn con đường hơi đáng sợ vì nó mới mẻ sẽ giúp bà lớn lên, còn chọn con đường chỉ vì sợ hãi sẽ giữ bà dậm chân tại chỗ 🛤️⚡",
-  "Tiền bạc cũng là một dạng năng lượng tâm thức. Khi bà còn mang tâm lý sợ thiếu thốn (Scarcity Mindset), bà sẽ vô thức đẩy các cơ hội lớn ra xa đó 💸🧲",
-  "Đừng đợi tới khi 'hoàn toàn sẵn sàng' mới dám bắt đầu dự án mới hay chuyển việc. Sự tự tin chỉ sinh ra SAU khi bà đã xắn tay áo lên làm thôi! 🛠️🌟",
-  "Nếu môi trường hiện tại toàn năng lượng độc hại chuyên nói xấu và dìm hàng nhau, hãy âm thầm nâng cấp kỹ năng rồi sải cánh bay đi thật đẹp nha bà! 🦅💼",
-  "Trì hoãn (Procrastination) không phải do bà lười biếng đâu, mà là do não bộ đang sợ hãi áp lực phải làm cho thật hoàn hảo nên chọn cách trốn chạy đó 🧠⏳",
-  "Đầu tư vào ngoại hình, kiến thức và sự bình yên trong tâm trí là khoản đầu tư duy nhất trên đời không bao giờ bị lỗ vốn hay phản bội bà! 📈💖"
+  "Đâu có ai mới ra đời đã biết liền mình hợp nghề gì đâu bà. Cứ làm, cứ va vấp một hồi mới biết mình chịu nhiệt được với việc nào nhất 💪🔥",
+  "Việc nào mà sáng nào ngủ dậy bà cũng thấy ngán ngẩm, vắt kiệt sức thì lương cao mấy cũng nên tính đường lui dần nha 🏥💼",
+  "Tuổi đôi mươi thấy chênh vênh là chuyện bình thường lắm bà. Có lúc mù mờ vậy mới chịu dừng lại xem mình thật sự muốn đi hướng nào 🧭🌫️",
+  "Muốn biết mình giỏi gì thì đừng ngồi trong phòng đoán. Thử làm vài thứ mới, coi thứ nào làm hoài mà mình vẫn thấy đỡ chán nhất thì theo 🚀✨",
+  "Bà hay tự áp lực là tại lấy cảnh hậu trường lộn xộn của mình đi so với mấy tấm hình đẹp nhất người ta đăng lên mạng đó 📱🎭",
+  "Xuất phát điểm bình thường hay đang ở trọ nhỏ cũng chẳng sao hết. Miễn bà sống tử tế và biết tự chăm sóc mình là đã rất sang rồi 👑🌷",
+  "Đứng trước ngã rẽ: hướng nào hơi run vì mới mẻ thường giúp bà lớn lên, còn chọn chỉ vì sợ hãi thì dễ đứng yên một chỗ lắm 🛤️⚡",
+  "Lúc nào cũng sợ thiếu tiền thì đầu óc hay co cụm lại, thấy cơ hội tốt cũng ngại không dám nắm á bà 💸🧲",
+  "Đợi tới lúc 'sẵn sàng 100%' chắc đợi tới già luôn bà ơi. Cứ bắt tay vô làm trước đi, làm tới đâu tự tin mọc ra tới đó 🛠️🌟",
+  "Chỗ làm nào suốt ngày nói xấu, dìm nhau thì bà cứ âm thầm học thêm kỹ năng rồi kiếm bến đỗ khác tử tế hơn nha 🦅💼",
+  "Hay chần chừ chưa chịu làm nhiều khi không phải do lười đâu, mà tại sợ làm không hoàn hảo nên cứ né mãi á ⏳",
+  "Chăm sức khỏe, học thêm thứ mình thích với giữ đầu óc nhẹ nhàng là mấy thứ đầu tư không bao giờ lỗ vốn nha bà 📈💖"
 ];
 
-// 4. TẦNG HOÀNG THƯỢNG MÈO ĐEN CHẢNH CHỌE & ĐÁNG YÊU (35 CÂU)
+// 4. MÈO ĐEN CHẢNH CHỌE & ĐÁNG YÊU
 const CAT_POOL_CUTE_SASSY = [
-  "Meo~ Gãi đúng chỗ ngứa dưới cằm tui rồi! Nhma xong việc nhớ dắt Now đi mua súp thưởng cá ngừ cho tui nghen! 🐾🐟",
-  "Chạm tui hoài dạ sen! Tui là linh vật tâm lý học hệ Carl Jung chứ bộ thú nhồi bông hả... nhma vuốt nữa đi, êm quá 😻",
-  "Rừ... rừ... Nghe tiếng mèo kêu tần số 432Hz chữa lành chưa bà? Bấm cái nữa tui bắn tim cho nè (｡･ω･｡)ﾉ♡",
-  "Nựng tui thì miễn phí, mà tâm sự với sốp Now sau khi xem bài xong cũng miễn phí 0đ trọn đời luôn á! Đỉnh hơm? 💝🐾",
-  "Á nha! Chọt trúng cái bụng mỡ của tui rồi! Tui không có mập, tui chỉ bị tràn năng lượng thấu cảm thôi nha! 😾✨",
-  "Bà thấy đôi mắt vàng của tui hơm? Ban đêm phát sáng soi thấu mọi tâm sự giấu kín trong lòng bà luôn đó 👀🌙",
-  "Meo~ Hôm nay ngoài kia có ai ăn hiếp hay làm bà buồn hơm? Chỉ mặt đi tui kêu Now rút bài bóc trần người đó liền! 🐾🔥",
-  "Ngồi canh cái web này từ sáng tới khuya mỏi nhừ 4 cái chân măng cụt luôn á, bà thưởng cho tui 1 cái vuốt đầu đi 🌷",
-  "Bí mật nha: Sốp Now nhìn lý trí sắc sảo vậy thôi chứ nói chuyện dịu dàng, ấm áp số 1 vũ trụ luôn á bà! 🥺💖",
-  "Meo~ Nắm cổ tui kéo đi đâu thì kéo, chứ đừng bỏ rơi tui một mình ở góc màn hình nha, tui sợ cô đơn lắm á 🐾😿",
-  "Chạm nhẹ thôi nha sen, rớt cái mũ lễ hội trên đầu tui bây giờ! Now mới đội cho tui hồi sáng đó 🎩✨",
-  "Tui vừa bấm quẻ bằng đệm thịt chân mèo: Quẻ báo hôm nay bà sẽ trút bỏ được một tảng đá siêu to trong lòng! 🎉🐾",
-  "Sen làm cái gì mà bấm tui miết dạ? Tính thử xem tui có biết nói tiếng người thật không hả? Biết đọc vị tâm lý luôn á nha! 😼🐾",
-  "Ghé nhà Now là coi như bước chân vào trạm sạc tâm hồn rồi, bỏ hết gánh nặng xuống thảm đi tui giữ giùm cho 🛋️✨",
-  "Người ta nuôi mèo tốn tiền mua cát mua hạt, còn Now nuôi tui chỉ tốn công nghe tui mách lẻo xem khách nào đang buồn thôi á 😹💌",
-  "Ê bà, bộ lông đen tuyền của tui là 'Hố đen vũ trụ' chuyên hút sạch năng lượng tiêu cực và xui xẻo của bà đó nha! Chạm vô xả xui liền 🌌🐈‍⬛",
-  "Bà cứ chạm vào tui thoải mái đi, tui được lập trình bằng tình yêu thương nên không bao giờ biết cắn hay quào khách đâu ( ˘ ³˘)♥",
-  "Meo~ Cứ mỗi 3-4 lần bà nựng tui là tui sẽ lén rút tặng bà 1 lá bài Tarot Ẩn Chính miễn phí đó, thử bấm tiếp coi! 🎴🐾",
-  "Tui để ý nãy giờ bà lướt web mà mặt hơi đăm chiêu nha! Giãn cơ mặt ra, cười mỉm một cái cho xinh gái coi nào 😊🌸",
-  "Ai bảo mèo đen là xui? Mèo đen nhà NowNow là thần hộ mệnh mang vía sáng suốt, tỉnh táo và nhẹ lòng tới cho bà đó nha! 🍀🐾",
-  "Nhìn tui nhỏ nhắn xinh xắn vầy thôi chứ trong bụng tui chứa hơn 240 câu thoại tâm lý học không câu nào đụng hàng câu nào luôn á! 🎓😼",
-  "Sen ơi, nếu bà đang nằm lướt điện thoại thì cẩn thận coi chừng mỏi cổ nha, đổi tư thế nằm cho êm đi rồi đọc tiếp 🛌📱"
+  "Meo~ Gãi đúng chỗ ngứa dưới cằm tui rồi! Lát xong việc nhớ nhắc Now mua súp thưởng cá ngừ cho tui nha 🐾🐟",
+  "Chọt tui hoài dạ sen! Tui là mèo canh tiệm chứ bộ thú nhồi bông hả... nhma vuốt thêm cái nữa đi, cũng êm á 😻",
+  "Rừ... rừ... Nghe tui kêu thấy dịu bớt chút nào chưa bà? Bấm cái nữa tui thả tim cho nè (｡･ω･｡)ﾉ♡",
+  "Vuốt tui thì miễn phí, mà xem bài xong tâm sự với Now sau này cũng miễn phí 0đ trọn đời luôn á, lời quá trời 💝🐾",
+  "Á nha! Chọt trúng cái bụng tui rồi! Tui không có mập nha, lông nó xù vậy thôi đó 😾✨",
+  "Thấy đôi mắt vàng của tui hơm? Ban đêm sáng trưng, canh chừng mấy bà hay thức khuya suy nghĩ linh tinh đó 👀🌙",
+  "Meo~ Hôm nay ngoài kia có ai làm bà bực mình hơm? Kể đi lát Now trải bài gỡ phụ cho 🐾🔥",
+  "Ngồi canh cái web này từ sáng tới tối mỏi nhừ 4 cái chân ngắn luôn á, bà vuốt đầu thưởng cho tui một cái đi 🌷",
+  "Nói nhỏ bà nghe: Now trên mạng viết bài sắc sảo vậy thôi chứ nói chuyện trực tiếp dịu dàng, ấm áp lắm luôn 🥺💖",
+  "Meo~ Kéo tui đi đâu thì kéo, chứ đừng bỏ tui một mình ngoài rìa màn hình nha, tui buồn á 🐾😿",
+  "Chạm nhẹ tay thôi sen, rớt cái mũ trên đầu tui bây giờ! Sáng nay mới năn nỉ Now đội cho đó 🎩✨",
+  "Tui vừa bấm quẻ bằng chân mèo: Quẻ báo hôm nay bà sắp trút được một cục đá nặng trong lòng đó nha 🎉🐾",
+  "Bà bấm tui miết luôn á? Tính thử xem tui có bao nhiêu câu để nói đúng hơm, còn nhiều lắm nha 😼🐾",
+  "Ghé nhà Now thì cứ thả lỏng đi bà, ngoài kia mệt bao nhiêu bỏ hết ngoài cửa nha 🛋️✨",
+  "Người ta nuôi mèo tốn tiền mua đồ chơi, còn Now nuôi tui chỉ tốn công nghe tui mách xem nay có ai đang buồn thôi 😹💌",
+  "Bộ lông đen của tui chuyên hút mấy chuyện xui xẻo với bực mình đó bà. Chạm một cái xả xui liền nè 🌌🐈‍⬛",
+  "Bà cứ chạm thoải mái đi, tui hiền khô à, không có biết cào khách đâu ( ˘ ³˘)♥",
+  "Meo~ Cứ vài lần bà vuốt là tui lén rút tặng bà 1 lá bài Tarot miễn phí đó, thử bấm tiếp coi 🎴🐾",
+  "Nãy giờ lướt web mà mặt hơi căng thẳng nha! Thả lỏng vai ra, cười nhẹ một cái coi nào bà ơi 😊🌸",
+  "Ai bảo mèo đen là xui? Mèo đen nhà Now chỉ mang vía sáng suốt với nhẹ lòng tới cho bà thôi nha 🍀🐾",
+  "Nhìn tui nhỏ xíu vậy thôi chứ ngồi đây nghe đủ thứ chuyện tình cảm với công việc của thiên hạ rồi đó 😼",
+  "Nếu bà đang nằm nghiêng lướt điện thoại thì coi chừng mỏi cổ nha, đổi tư thế nằm cho êm đi rồi đọc tiếp 🛌📱"
 ];
 
-// 5. TẦNG DẪN ĐƯỜNG THÔNG MINH & BÍ KÍP ĐẶT LỊCH (25 CÂU)
+// 5. DẪN ĐƯỜNG ĐẶT LỊCH (GỌN, THẬT, KHÔNG NHẮC IPHONE HAY AI)
 const CAT_POOL_GUIDE_BOOKING = [
-  "Bà ngại nói chuyện trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Mục 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự cực kỳ riêng tư luôn 🎙️🛌",
-  "Còn nếu muốn đối thoại mặt đối mặt gỡ rối trực tiếp và có video Record nghe lại thì chọn 'Gọi Google Meet' nha bà! 💻✨",
-  "Ở nhà NowNow làm gì có chuyện bắt đặt cọc trước! Bà cứ trò chuyện tới khi nào lòng nhẹ tênh mới dừng đồng hồ tính phí nha ⏳💝",
-  "Bấm vào cổng 'Feedback từ Khách Hàng' xem chiếc iPhone 14 Pro đi bà, 45 bức ảnh chụp tin nhắn thật 100% không che đậy luôn á 📱🔥",
-  "Mấy bài viết trên Threads của Now toàn 50K đến 200K view thôi, bà mở cổng 'Tạp Chí Tâm Thức' đọc thử mà xem, thấm từng chữ! 🧵📖",
-  "Bà chưa biết chọn bao nhiêu phút hả? Cứ kéo thử thanh trượt ở Mục 3 đi, kéo tới đâu tui phân tích xem giải quyết được gì tới đó liền! 🎚️🐾",
-  "Nhớ chạm chọn mấy cái nút chủ đề ở Mục 2 nha (Tình cảm, Công việc, Vòng lặp...), lúc bấm Đặt lịch tui tự động Copy sẵn cho bà luôn! 📋✨",
-  "Góc trên bên trái có nút 'Menuuu' 3 gạch kìa bà, bấm vào đó nhảy cái vèo tới bất kỳ mục nào trên trang luôn, tiện cực kỳ! 🧭",
-  "Góc trên bên phải có lá cờ Việt Nam 🇻🇳 và Vương Quốc Anh 🇬🇧 kìa, bấm phát là cả trang web lẫn tui đều bắn Tiếng Anh mượt như gió luôn! 🌍",
-  "Xem bài xong Now gửi tặng bà trọn bộ ảnh chụp trải bài kèm file ghi âm riêng tư, vài tháng sau mở nghe lại vẫn thấy thấm! 💌🎧",
-  "Đừng sợ câu chuyện của mình dài dòng hay rối rắm nha! Now đã lắng nghe hơn 7.500+ giờ đối thoại 1:1 rồi, cỡ nào Now cũng gỡ cùng bà được hết! 🤝💖",
-  "Ở NowNow là đối thoại 1:1 người thật việc thật bằng trực giác thấu cảm nha, nói KHÔNG với văn mẫu trí tuệ nhân tạo phán sáo rỗng! 🚫🤖",
-  "Bà không cần phải cung cấp tên thật, ngày tháng năm sinh hay ảnh chụp khuôn mặt gì hết trơn á! Bảo mật danh tính tuyệt đối 100% 🔒✨",
-  "Trong cửa sổ Feedback có tận 2 tab lận nha: Tab 1 là 'Feedback từ ảnh' trên iPhone, còn Tab 2 là 'Feedback trên web' kéo trực tiếp từ Google Sheets về đó! ⭐📊",
-  "Nhiều bà sợ chưa chuẩn bị sẵn câu hỏi thì không xem được. Yên tâm nha, bà chỉ cần kể sơ bối cảnh, Now sẽ tự dẫn dắt và khơi mở từng nút thắt cùng bà! 🕯️🌷",
-  "Khi bà bấm nút 'Nhắn Đặt Lịch Qua Messenger' hoặc 'Instagram', hệ thống tự chép sẵn nội dung rồi mở thẳng ứng dụng cho bà chỉ việc Dán (Paste) thôi! ⚡📲",
-  "Dải chữ đang chạy ngang trong thẻ Feedback là nhật ký hồi âm thật của các bạn vừa xem bài xong gửi về từ Google Sheets đó bà, rê chuột vào là nó dừng lại cho đọc nha! 🕊️💌"
+  "Bà ngại gọi trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Bước 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự riêng tư cực kỳ 🎙️🛌",
+  "Còn muốn nói chuyện trực tiếp gỡ rối liền và có video ghi lại để nghe sau thì chọn 'Gọi Google Meet' nha bà 💻✨",
+  "Ở nhà Now không có bắt đặt cọc trước đâu. Nói chuyện tới khi bà thấy thông suốt, nhẹ lòng mới dừng đồng hồ tính phí ⏳💝",
+  "Bà bấm mở Hộp Thư Feedback coi thử đi, toàn ảnh chụp tin nhắn thật của khách sau khi xem bài xong á, đọc ấm lòng xỉu 📱🔥",
+  "Mấy bài viết trên Threads của Now toàn mấy chục tới 200K view, bà bấm mở Tạp Chí Tâm Thức đọc thử vài bài là hiểu gu liền 🧵📖",
+  "Chưa biết chọn bao nhiêu phút hả? Kéo thử thanh trượt ở dưới đi bà, kéo tới đâu tui gợi ý xem hợp với chuyện gì tới đó liền 🎚️🐾",
+  "Nhớ chạm chọn mấy chủ đề ở Bước 2 (Tình cảm, Công việc, Vòng lặp...), lát bấm Đặt lịch nó tự chép sẵn cho bà khỏi gõ lại 📋✨",
+  "Góc trên bên trái có nút Menu kìa bà, bấm vô là nhảy thẳng tới mục bà cần coi luôn cho lẹ 🧭",
+  "Góc trên bên phải có cờ Việt Nam 🇻🇳 với cờ Anh 🇬🇧, bấm phát là đổi ngôn ngữ cả trang luôn á 🌍",
+  "Xem bài xong Now gửi lại đủ ảnh chụp trải bài kèm file ghi âm riêng, sau này buồn buồn mở nghe lại vẫn thấm 💌🎧",
+  "Chuyện dài hay rối cỡ nào cũng đừng ngại kể nha bà. Now nghe quen cả mấy nghìn giờ rồi, cứ kể tới đâu tụi mình gỡ tới đó 🤝💖",
+  "Ở Now là trò chuyện 1:1 người thật việc thật, lắng nghe kỹ câu chuyện của riêng bà chứ không nói mấy câu chung chung sáo rỗng đâu 🕯️",
+  "Bà không cần đưa tên thật, ngày sinh hay ảnh mặt gì hết nha. Riêng tư tuyệt đối luôn 🔒✨",
+  "Trong Hộp Thư Feedback có 2 tab lận: 1 bên là ảnh chụp tin nhắn khách gửi, 1 bên là hồi âm mới nhất cập nhật trực tiếp từ web ⭐",
+  "Nhiều bà sợ chưa biết đặt câu hỏi sao thì khỏi lo nha. Bà chỉ cần kể sơ chuyện đang vướng, Now sẽ tự dẫn dắt cùng bà 🕯️🌷",
+  "Lúc bấm nút Đặt lịch qua Messenger hay Instagram, nội dung tự chép sẵn rồi, qua khung chat bà chỉ việc Dán rồi gửi thôi ⚡📲",
+  "Dòng chữ chạy ở mục Feedback là hồi âm thật của khách vừa xem xong gửi về đó, bà rê chuột vào là nó dừng lại cho đọc nha 🕊️💌"
 ];
 
-// 6. TẦNG NHỊP SINH HỌC THEO GIỜ TRONG NGÀY (35 CÂU CHIA 7 CA)
+// 6. THEO KHUNG GIỜ TRONG NGÀY
 const CAT_HOURLY_DIAGNOSTICS = {
   dawn: [
-    "Bình minh rồi nè bà ơi! Thức sớm hít một hơi thật sâu, ngày mới năng lượng mới, chuyện cũ hôm qua bỏ lại sau lưng nha ☀️🌱",
-    "Chào buổi sáng người đẹp! Nhớ uống một ly nước ấm đánh thức cơ thể rồi hẵng bắt đầu ngày mới nghen ☕🐾",
-    "Dậy sớm vầy là chuẩn bị đi học/đi làm hay là trằn trọc cả đêm chưa ngủ được dạ bà? Thương cái thân mình một xíu nha 🥺🌅",
-    "Nắng sớm mang tần số chữa lành mạnh lắm á, mở cửa sổ đón chút gió trời cho tâm trí thông thoáng nha bà 🌤️🍃"
+    "Sáng sớm rồi nè bà ơi! Hít sâu một hơi, chuyện cũ hôm qua bỏ lại sau lưng cho ngày mới nhẹ nhàng nha ☀️🌱",
+    "Chào buổi sáng bà đẹp! Nhớ uống ly nước ấm cho tỉnh người rồi hẵng làm việc nghen ☕🐾",
+    "Dậy sớm vầy là chuẩn bị đi học, đi làm hay trằn trọc cả đêm chưa ngủ được dạ bà? Thương mình một chút nha 🥺🌅",
+    "Sáng sớm mát mẻ lắm, mở cửa sổ hít chút gió trời cho đầu óc thoáng ra nha bà 🌤️🍃"
   ],
   morning: [
-    "Đang ngồi công ty hay trường học mà lòng cứ trôi lửng lơ đúng hơm? Hít thở đều, tập trung xử lý từng việc một nha 💻🌤️",
-    "Buổi sáng mà deadline réo quá thì nhớ giải lao 5 phút ngắm tui nè, đừng để cortisol căng thẳng tăng cao nha sen 🐱✨",
-    "Giữa giờ sáng rồi, thẳng cái lưng lên, thả lỏng hai bờ vai đang gồng cứng ra nào bà ơi! 🧘‍♀️💛",
-    "Nếu sáng nay tự dưng thấy lòng nặng trĩu vì một tin nhắn chưa hồi âm, cứ cất điện thoại đi làm việc của mình trước đã nha 📵💪"
+    "Đang ngồi chỗ làm hay trên lớp mà đầu óc cứ trôi đi đâu đúng hơm? Thở đều lại rồi làm từng việc một nha 💻🌤️",
+    "Sáng ra mà việc dí quá thì nghỉ mắt 5 phút ngó tui nè, đừng để căng thẳng quá nha bà 🐱✨",
+    "Giữa buổi sáng rồi, thẳng lưng lên, thả lỏng hai bờ vai đang gồng cứng ra nào bà ơi 🧘‍♀️💛",
+    "Nếu sáng nay thấy nặng lòng vì một tin nhắn chưa thấy trả lời, cứ cất điện thoại làm việc của mình trước đi nha 📵💪"
   ],
   noon: [
-    "Tới giờ cơm trưa rồi bà ơii! Dù buồn tình hay lo việc thì cũng phải ăn no cái bụng trước đã, bụng đói não dễ tiêu cực lắm á 🍱🥢",
-    "Chợp mắt nghỉ trưa 15-20 phút đi bà, sạc lại cục pin sinh học một xíu chiều nay mới tỉnh táo được nè 🔋💤",
-    "Trưa nay bà ăn món gì ngon hơm? Đừng có uống mỗi ly trà sữa trừ cơm đó nha, mèo đen nhìn thấu hết á! 🧋😾",
-    "Giờ nghỉ trưa yên tĩnh vầy mà lướt đọc Tạp Chí Tâm Thức của Now là hợp cảnh số 1 luôn á bà 🧵✨"
+    "Tới giờ ăn trưa rồi bà ơi! Có buồn chuyện gì cũng phải ăn no cái bụng trước, để đói dễ nghĩ quẩn lắm á 🍱🥢",
+    "Chợp mắt nghỉ trưa 15-20 phút đi bà, chiều còn có sức mà tỉnh táo 🔋💤",
+    "Trưa nay ăn gì ngon hơm bà? Đừng uống mỗi ly trà sữa trừ cơm nha, tui nhìn thấy hết đó 🧋😾",
+    "Giờ nghỉ trưa yên tĩnh vầy mà mở Tạp Chí Tâm Thức của Now đọc vài bài là hợp cực kỳ luôn 🧵✨"
   ],
   afternoon: [
-    "Tầm 2-4h chiều đường huyết dễ tụt nè, 90% serotonin nằm ở ruột á, thèm ngọt thì ăn miếng bánh rồi cày tiếp nha 🍰🐾",
-    "Sắp hết giờ làm/giờ học rồi, cố lên xíu nữa thôi! Tối nay về trút bỏ hết áo giáp để tâm sự cùng Now nha 🌇✨",
-    "Buổi chiều nắng bắt đầu dịu lại rồi, nếu trong lòng có nút thắt nào cứ âm ỉ từ sáng tới giờ thì đặt lịch tối nay gỡ luôn cho nhẹ nợ nha ⏳💌",
-    "Uống thêm ngụm nước lọc đi bà ơi, ngồi nhìn màn hình suốt từ trưa tới giờ khô hết cả mắt rồi kìa 💧👀"
+    "Tầm 2-4h chiều hay tụt năng lượng lắm, thèm ngọt thì ăn miếng bánh rồi làm tiếp nha bà 🍰🐾",
+    "Sắp hết giờ làm rồi, cố thêm chút nữa thôi! Tối về thả lỏng hết ra rồi tâm sự với Now nha 🌇✨",
+    "Chiều nắng dịu rồi, trong lòng còn chuyện gì cấn từ sáng tới giờ thì đặt lịch tối gỡ luôn cho nhẹ đầu ⏳💌",
+    "Uống thêm ngụm nước đi bà ơi, nhìn màn hình từ trưa tới giờ khô mắt rồi kìa 💧👀"
   ],
   evening: [
-    "Tan ca về tới nhà rồi thì cởi bỏ hết những gồng gánh ngoài đường đi nha, ở đây bà được quyền yếu đuối và nói thật lòng mình 🛋️💖",
-    "Bữa tối ấm cúng chưa bà? Nếu lòng còn vướng bận chuyện tình cảm thì kéo xuống chọn số phút gửi tin nhắn cho Now nghen 🍲✨",
-    "Buổi tối là khoảng thời gian của riêng bà đó, đừng mang chuyện bực mình ở chỗ làm hay người không xứng đáng lên giường ngủ cùng nha 🛁🌙",
-    "Tầm tối vầy mà bật Voice Note 2 chiều vừa nằm lăn lóc trên nệm vừa thủ thỉ với Now là bao nhiêu mệt mỏi tan biến sạch sành sanh 🎙️🕯️"
+    "Về tới nhà rồi thì bỏ hết mệt mỏi ngoài đường lại đi nha, ở đây bà cứ thoải mái nói thật lòng mình 🛋️💖",
+    "Ăn tối chưa bà? Nếu lòng còn vướng chuyện gì thì kéo xuống chọn số phút nhắn Now nghen 🍲✨",
+    "Buổi tối là giờ của riêng bà đó, đừng mang chuyện bực mình ở công ty hay người không xứng lên giường ngủ cùng nha 🛁🌙",
+    "Tầm tối vầy bật Voice Note 2 chiều, vừa nằm lăn trên nệm vừa kể chuyện với Now là nhẹ người liền 🎙️🕯️"
   ],
   latenight: [
-    "Đêm xuống là lúc các chuyên gia overthinking bắt đầu hoạt động hết công suất nè! Tắt bớt đèn, cuộn chăn ấm đi tui canh chừng cho 🌙🕯️",
-    "Mười một mười hai giờ đêm mà vẫn lướt điện thoại thở dài... Đừng chịu đựng một mình, nhắn Now một tiếng cho nhẹ lòng nha bà 📱🥺",
-    "Ban ngày cười nói tỉnh bơ với cả thế giới, tới lúc tắt đèn nằm xuống nước mắt mới tự dưng trào ra đúng hơm? Lại đây tui ôm một cái nè 🫂🖤",
-    "Khuya rồi đó nha, não bộ sau 22h đêm rất hay phóng đại nỗi cô đơn lên gấp 3 lần. Đừng nhắn tin bốc đồng cho người cũ giờ này nghen! 🛑🌙"
+    "Đêm xuống là lúc đầu óc hay tự suy diễn nhất luôn đó! Tắt bớt đèn, đắp chăn ấm đi tui canh cho 🌙🕯️",
+    "Khuya rồi mà vẫn lướt điện thoại thở dài... Đừng ôm một mình nữa, nhắn Now một tiếng cho nhẹ lòng nha bà 📱🥺",
+    "Ban ngày cười nói tỉnh bơ, tới lúc tắt đèn nằm xuống nước mắt mới trào ra đúng hơm? Lại đây tui ôm một cái nè 🫂🖤",
+    "Sau 10h đêm đầu óc hay phóng đại nỗi buồn lắm. Khoan vội nhắn tin bốc đồng cho người cũ giờ này nha bà 🛑🌙"
   ],
   witching: [
-    "Lại mất ngủ nữa gòi! 1-3h sáng trằn trọc vì người ta không nhắn tin đúng hơm? Chọn khung '🌙 Cú Đêm (0h–4h)' Now thức canh cùng bà nè 🌙🦉",
-    "Đêm khuya thanh vắng là lúc vùng tối tiềm thức (Shadow) cựa mình mạnh nhất. Đừng sợ, có tui và Now ở đây gỡ cùng bà mà 🕯️🖤",
-    "Giờ này cả thành phố ngủ say hết rồi, chỉ còn những tâm hồn nhiều tâm sự nhất mới thức thôi... Tự vỗ về lồng ngực mình đi bà 🥺🫂",
-    "3h sáng mà mắt vẫn mở thao láo suy nghĩ chuyện tương lai... Đặt lịch Cú Đêm hoặc giữ lịch sáng mai để trút gánh nặng ra khỏi đầu rồi ngủ nha 🌌💤"
+    "Lại mất ngủ nữa hả bà? 1-3h sáng trằn trọc khó chịu quá thì chọn ca '🌙 Cú Đêm (0h–4h)' Now thức nghe cùng nè 🌙🦉",
+    "Đêm khuya thanh vắng dễ thấy tủi thân lắm. Đừng lo, có tui với Now ở đây nghe bà kể mà 🕯️🖤",
+    "Giờ này ngoài kia ngủ hết rồi, chỉ còn mấy tâm hồn nhiều chuyện trong lòng mới thức thôi... Tự ôm mình một cái nha bà 🥺🫂",
+    "3h sáng mắt vẫn mở thao láo nghĩ chuyện tương lai... Đặt ca Cú Đêm hoặc giữ lịch sáng mai gỡ cho nhẹ rồi ngủ nha 🌌💤"
   ]
 };
 
-// 7. PHẢN XẠ KHI BẤM LIÊN HOÀN (12 CẤP ĐỘ) & KÉO THẢ / QUAY LẠI TAB
+// 7. PHẢN XẠ BẤM LIÊN TỤC / ĐỔI TAB / KÉO THẢ
 const CAT_SPAM_CLICK_REACTIONS = [
-  "U là trời! Bấm gì mà liên thanh như gõ nhịp trống hội dạ bà! Tui chóng mặt muốn rớt hai con mắt vàng ra ngoài luôn rồi 😵‍💫🐾",
-  "Ê nha ê nha! Chọt hoài tui xòe móng vuốt mèo đen quào rách màn hình bây giờ đó nha sen! 😾⚡",
-  "Biết bà cưng tui rồi nhma bấm vừa vừa thôi, để dành ngón tay kéo xuống dưới chọn số phút đặt lịch xem bài ikkk! 😹💖",
-  "Á á nhột quá! Chọt trúng cọng râu thần giao cách cảm của tui rồi, nhiễu sóng tâm linh bây giờ! 📡🐱",
-  "Tui báo công an phường bây giờ nha! Tội danh: Hành hạ linh vật tâm lý học bằng cách nựng quá liều quy định! 🚨😹",
-  "Bấm nhanh cỡ này chắc ngoài đời lúc nhắn tin cãi nhau với bồ gõ phím tốc độ bàn thờ luôn đúng hơm?! ⌨️🔥",
-  "Thôi mà thôi mà~ Tui đầu hàng vô điều kiện! Tặng bà 100 điểm đáng yêu, giờ tha cho cái đầu tròn của tui đi 🏳️😻",
-  "Chọt thêm cái nữa là tui đòi thu phí 1 bịch hạt Royal Canin kèm 3 thanh súp thưởng Ciao đó nha, không nói nhiều! 🐟💰"
+  "Ui trời! Bấm gì mà nhanh như gõ trống vậy bà, tui chóng mặt muốn rớt hai con mắt ra ngoài luôn rồi 😵‍💫🐾",
+  "Ê nha! Chọt hoài tui xòe móng cào nhẹ cái màn hình bây giờ đó nha sen 😾⚡",
+  "Biết bà cưng tui rồi nhma bấm từ từ thôi, để dành tay kéo xuống đặt lịch với Now đi chứ 😹💖",
+  "Nhột quá bà ơi! Chọt trúng cọng râu của tui rồi kìa 🐱",
+  "Báo công an phường bây giờ nha! Tội danh: nựng mèo quá liều quy định 🚨😹",
+  "Bấm nhanh cỡ này chắc lúc nhắn tin cãi nhau với người yêu gõ phím lẹ lắm luôn đúng hơm?! ⌨️🔥",
+  "Thôi tui đầu hàng! Tặng bà 100 điểm dễ thương, giờ tha cho cái đầu tròn của tui đi 🏳️😻",
+  "Chọt thêm cái nữa là tui đòi thu phí 1 bịch hạt với 3 thanh súp thưởng đó nha 🐟💰"
 ];
 
 const CAT_RETURN_TAB_REACTIONS = [
-  "Hí bà! Đi lướt Facebook/TikTok ngắm thiên hạ xong quay về đây với tui rồi hả? Bắt quả tang tại trận nha! 👀📱",
-  "Bà vừa đi đâu về đó? Tui ngồi canh cái màn hình này chờ bà sốt cả ruột, tưởng bà quên mất lối về nhà Now luôn gòi chứ 🐾😿",
-  "Vừa qua tab Messenger ngó xem người ta có sáng đèn xanh không rồi mới quay lại đây đúng hơm? Khai thật đi! 🔍😼",
-  "Đi một vòng ngoài kia ồn ào mệt mỏi rồi thì quay về góc nhỏ này ngồi xuống uống miếng nước, gỡ rối cùng Now nha 🍵✨",
-  "Ấy chà, người đẹp đã quay trở lại! Tui vẫn giữ nguyên vị trí và câu chuyện đang chờ bà ở ngay dưới kìa 🕯️💖"
+  "Hí bà! Đi lướt Facebook, TikTok một vòng xong quay về đây với tui rồi hả? Bắt quả tang nha 👀📱",
+  "Bà vừa đi đâu đó? Tui ngồi canh màn hình chờ bà sốt cả ruột, tưởng quên mất nhà Now luôn rồi chứ 🐾😿",
+  "Vừa nhảy qua Messenger coi người ta có online không rồi mới quay lại đúng hơm? Khai thật đi 🔍😼",
+  "Ngoài kia ồn quá rồi thì quay về góc nhỏ này uống miếng nước, gỡ rối cùng Now nha 🍵✨",
+  "Người đẹp quay lại rồi! Tui vẫn ngồi yên đây đợi bà nè 🕯️💖"
 ];
 
 const CAT_DRAG_LAND_REACTIONS = [
-  "Hạ cánh an toàn! Đứng góc này phong thủy sáng sủa để canh nhà cho Now chuẩn bài luôn 🐾✨",
-  "Phù~ Bay một vòng muốn rớt cái mũ lễ hội luôn á sen! Góc này mát mẻ nè, duyệt! 😻🎩",
-  "Đặt tui ngồi đây rồi thì nhớ kéo xuống chọn số phút đặt lịch với Now nha bà! 🐾💖",
-  "Chỗ này view đẹp nè, nhìn rõ từng thao tác bà chọn chủ đề luôn. Cứ tự nhiên khám phá nha! 👀🌟",
-  "Cảm ơn sen đã bế tui sang chỗ mới nha, đứng mãi một góc hồi nãy tê hết cả 4 cái chân măng cụt 🐾🛋️",
-  "Rồi xong, đóng đô tại tọa độ mới! Bà cần tui tư vấn mục nào cứ chạm nhẹ vào đầu tui nghen 🧭🐱"
+  "Hạ cánh an toàn! Ngồi góc này rộng rãi thoáng mát, duyệt luôn 🐾✨",
+  "Phù~ Bay một vòng muốn rớt cái mũ luôn á sen! Chỗ này êm nè 😻🎩",
+  "Đặt tui ở đây rồi thì nhớ kéo xuống chọn số phút đặt lịch với Now nha bà 🐾💖",
+  "Góc này nhìn rõ hết trơn luôn, bà cứ tự nhiên xem tiếp nha 👀🌟",
+  "Cảm ơn sen bế tui qua chỗ mới nha, đứng mãi góc kia mỏi hết cả 4 chân 🐾🛋️",
+  "Chốt chỗ ngồi mới! Cần tui chỉ mục nào cứ chạm nhẹ đầu tui nha 🧭🐱"
 ];
 
-// 8. KHO THOẠI TIẾNG ANH ĐA TẦNG (28 CÂU BẢN XỨ)
+// 8. THOẠI TIẾNG ANH TỰ NHIÊN (NON-AI, NO IPHONE)
 const CAT_POOL_EN_CLICK = [
-  "Meow~ Right under the chin! That feels so soothing! Don't forget to treat Now to some tuna later! 🐾🐟",
-  "Hey bestie! Stop acting like 'I am totally fine'. You can fool the world, but not this black cat! 🧠✨",
-  "Caught you red-handed trying to stalk their social profile again! Step away from the screen, protect your heart! 🛑😿",
-  "Silence IS an answer. Stop over-rationalizing excuses for someone who continuously hurts your peace... 🕯️",
-  "Overthinking is just your brain's defense mechanism shielding you from past wounds. Let Now help you unpack it! 🧠🛡️",
-  "When you stop treating a relationship like a life KPI, your authentic frequency naturally attracts the right soul ✨🌺",
-  "Zero upfront deposit here! We talk until your heart feels genuinely light before stopping the clock ⏳💖",
-  "One session unlocks free lifelong venting ($0 forever). A friend in your corner through every midnight storm 🤝🌙",
-  "Choose 'Two-Way Voice Notes' in Step 1 if you are an introvert—cozy up under your blanket and talk freely 🎙️🛌",
-  "Fun neuro fact: 90% of serotonin lives in your gut! When feeling low, grab a warm treat and breathe deeply 🍰🐾",
-  "Carl Jung said it best: Until you make the unconscious conscious, it will direct your life and you will call it fate 🔮🕯️",
-  "Don't let the Sunk Cost Fallacy keep you trapped in a draining situation just because you invested years into it ⏳✂️",
-  "The biggest trap in a situationship is getting 10% real effort while your imagination paints the other 90% 🎨🌫️",
-  "Someone who truly cherishes you will never leave you anxiously wondering where you stand in their life 💡💖",
-  "Check out the Client Feedback Hub! 45 unfiltered iPhone chat captures and real emotional shift journals 📱⭐",
-  "Prefer face-to-face clarity? Pick 'Live Call (Google Meet)' in Step 1—complete with a private recording to rewatch! 💻🎧",
-  "No real names, birth dates, or face photos required! 100% human empathy and cognitive psychology—zero AI scripts 🚫🤖",
-  "Your nervous system isn't broken; it's just exhausted from carrying unspoken boundaries for too long 🛡️🌱"
+  "Meow~ Right under the chin! That's the sweet spot. Don't forget my tuna treats later! 🐾🐟",
+  "Drop the 'I'm totally fine' act, bestie. You might fool everyone else, not this black cat! 🧠✨",
+  "Caught you thinking about checking their profile again! Put the phone down, save your peace 🛑😿",
+  "No reply IS a reply. Stop making excuses for someone who keeps leaving you hanging 🕯️",
+  "Overthinking usually just means you got hurt before and your mind is trying to stay safe. Let's unpack it gently 🧠",
+  "Once you stop rushing to find someone, you relax—and that's when the right people actually notice you ✨🌺",
+  "No deposit needed here. We talk until your chest feels lighter, then stop the clock ⏳💖",
+  "One reading makes us friends for life—free venting anytime you have a rough night 🤝🌙",
+  "Shy about live calls? Pick Two-Way Voice Notes in Step 1—stay under your blanket and talk at your own pace 🎙️🛌",
+  "Quick tip: being hungry makes every problem feel twice as heavy. Grab a warm snack before spiraling 🍰🐾",
+  "Whatever fear you keep avoiding usually ends up quietly steering your choices. Naming it takes its power away 🔮🕯️",
+  "Don't stay somewhere draining just because you already spent years there. Better to step out now than lose more time ⏳✂️",
+  "Half the pain in a blurry situationship is them giving 10% while your head fills in the other 90% 🎨🌫️",
+  "Someone who truly cares won't leave you up at 2 AM guessing where you stand 💡💖",
+  "Open the Feedback Hub to read 45 real client chat screenshots and honest notes from people who sat right where you are 📱⭐",
+  "Prefer talking face-to-face? Pick Google Meet in Step 1—you'll get a private recording to rewatch later 💻🎧",
+  "No real name, birthday, or face photo needed. Just a real human listening and reading with you 🔒✨",
+  "You're not broken—you're just tired from holding everything in for too long 🌱"
 ];
-
 
 const THREADS_POST_COMMENTARY = {
   0: [
-    "Đọc bài này thấm ghê hơm bà? Người có tam quan xịn là không bao giờ phán xét để tỏ vẻ thượng đẳng đâu 🌿✨",
-    "Gật gù hoài dạ! Ở cạnh một người biết tôn trọng sự khác biệt của bà mới là nơi an toàn nhất nè 🛋️💖"
+    "Đọc bài này thấm ha bà? Người chín chắn không bao giờ chê bai người khác chỉ để tỏ ra mình giỏi hơn 🌿✨",
+    "Ở cạnh người tôn trọng sự khác biệt của bà luôn thấy dễ thở nhất luôn á 🛋️💖"
   ],
   1: [
-    "Á à! Đoạn 'một người chiến tranh lạnh, một người gào thét' trúng tim đen bà đúng hơm? Đau nhói luôn á 💔🧊",
-    "Lúc vui thì dễ hợp lắm, lúc đụng chuyện mà dở trò im lặng bỏ mặc mới là thuốc độc giết chết tình cảm đó bà! 🛑⚡"
+    "Đoạn một người im lặng chiến tranh lạnh, một người cuống lên... nghe nhói ha bà 💔🧊",
+    "Lúc vui thì dễ hợp, lúc đụng chuyện mà bỏ mặc nhau mới là thứ làm tình cảm nguội nhanh nhất 🛑⚡"
   ],
   2: [
-    "Nghe mèo dặn nè: Đừng đứng giữa bãi đất trống huýt sáo nữa! Cứ tưới cho cái cây của mình nở hoa rực rỡ đi 🌺🦋",
-    "Khi bà bận yêu và nâng cấp bản thân, tự khắc người cùng tần số cao sẽ bị hút tới à, khỏi cần đi săn lùng! 👑💅"
+    "Thiệt luôn á, cứ chăm cho mình vui vẻ, rạng rỡ trước đi rồi người tử tế tự khắc tới 🌺🦋",
+    "Lúc bà bận thương mình là lúc bà cuốn hút nhất luôn đó 👑💅"
   ],
   3: [
-    "Thấy fact khoa học chấn động hơm? Nhiều khi không phải bà thèm trà sữa bánh ngọt đâu, vi khuẩn đường ruột xúi đó! 🍰😹",
-    "Buồn tình thì đi ăn bát cháo nóng hoặc món gì ấm ruột nha, nạp serotonin cứu hệ thần kinh liền nè! 🍲🧠"
+    "Hèn gì mấy hôm buồn buồn tự dưng thèm đồ ngọt muốn xỉu ha bà 🍰😹",
+    "Buồn quá cứ ăn tô gì nóng nóng trước đi nha, ấm bụng là đầu óc đỡ căng liền 🍲"
   ],
   4: [
-    "Duyên phận y chang thuật toán For You luôn! Cứ đi hoài một con đường cũ thì lấy đâu ra nhân tố mới nhảy vào? 🛵✨",
-    "Mai thử rẽ vào một quán cafe lạ hoặc đổi lộ trình đi làm đi bà, nạp 'từ khóa mới' cho vũ trụ phân phối duyên nha! ☕🧭"
+    "Đi mãi một lối cũ thì khó gặp người mới thiệt á. Cuối tuần thử ghé quán lạ coi sao bà 🛵✨",
+    "Đổi chút thói quen hằng ngày là tự nhiên thấy đời có thêm gió mới liền ☕🧭"
   ],
   5: [
-    "Câu này đắt giá nhất Tạp chí nè: Vũ trụ phanh gấp lại là để bảo vệ bà khỏi bị dòng điện 220V làm nổ tung đó ⚡🛡️",
-    "Thứ chưa thành lúc này là để bà có thời gian nâng cấp bình chứa của mình lên. Đừng vội trách số phận nghen 🕯️🌟"
+    "Có mấy chuyện chưa tới liền đôi khi lại là may đó bà, để mình có thêm thời gian vững vàng hơn ⚡🛡️",
+    "Chưa thành lúc này không có nghĩa là hết cửa, cứ bình tĩnh đi tiếp nha 🕯️🌟"
   ],
   6: [
-    "Vừa thèm yêu đương mà vừa cảnh giác dựng gai nhọn bảo vệ... Tui bắt bài hết trơn nha! Đừng gồng nữa nè 🥺🦔",
-    "Bà không có ế đâu, chẳng qua bộ não đang đặt chuẩn an toàn tối đa để bà khỏi bị tổn thương lần nữa thôi 🛡️💖"
+    "Vừa muốn yêu mà vừa sợ đau nên cứ dựng hàng rào lên... thương ghê 🥺🦔",
+    "Bà không có kén đâu, chỉ là lòng bà đang muốn chắc chắn an toàn trước khi mở cửa lại thôi 🛡️💖"
   ],
   7: [
-    "Muốn biết mình giỏi gì thì xem mình 'lì đòn' và chịu được sự nhàm chán của thứ gì lâu nhất. Quá thực tế luôn! 🔨🔥",
-    "Đừng ngồi một chỗ tưởng tượng nữa bà ơiii, cứ va đập thực tế đủ nhiều là ngọc tự khắc sáng à! 💎🐾"
+    "Muốn biết mình hợp gì thì cứ làm thử coi việc nào mình chịu kiên nhẫn được lâu nhất á 🔨🔥",
+    "Đừng ngồi đoán hoài bà ơi, cứ thử va vấp chút là rõ liền 💎🐾"
   ],
   8: [
-    "Chuẩn không cần chỉnh! Ở trọ hay nhà nghèo chỉ là vạch xuất phát, bà hoàn toàn có quyền cưng chiều bản thân như công chúa! 👑🌷",
-    "Phông bạt mới là vấn đề nhân cách, còn sống tự trọng và tử tế với chính mình thì nghèo mấy cũng sang trọng! ✨💎"
+    "Chuẩn luôn! Ở trọ nhỏ chỉ là điểm xuất phát, đâu có gì cấm bà tự thương mình đàng hoàng đâu 👑🌷",
+    "Sống gọn gàng, tử tế với bản thân thì ở đâu cũng thấy sang hết á ✨💎"
   ],
   9: [
-    "Thời điểm chín muồi là khi tâm lý đã sẵn sàng và bà chịu bước ra ngoài phát tín hiệu kết nối đó nha 📡🌸",
-    "Ru rú trong phòng trùm chăn lướt điện thoại hoài thì thần Cupid cũng chịu thua không bắn tên trúng được đâu! 🏹😹"
+    "Đúng thời điểm là khi lòng bà sẵn sàng và bà chịu bước ra ngoài gặp gỡ đó nha 📡🌸",
+    "Ở lì trong phòng trùm chăn hoài thì duyên mới cũng khó tìm thấy cửa gõ lắm bà 🏹😹"
   ],
   10: [
-    "Bà thấy mình trôi lửng lơ là do não đang bật chế độ bảo vệ chống sập nguồn đó. Đừng tự dằn vặt bản thân nữa nha 🥺🔋",
-    "Tâm hồn nhạy cảm là một món quà chứ không phải gánh nặng. Cho phép mình được nghỉ ngơi một xíu đi nè 🕊️💖"
+    "Thấy mình lơ lửng, chai cảm xúc nhiều khi do mệt quá nên lòng tự nghỉ tạm thôi. Đừng tự trách nha 🥺🔋",
+    "Nhạy cảm không phải tật xấu đâu, chỉ cần bà cho mình nghỉ ngơi nhiều hơn một chút 🕊️💖"
   ],
   11: [
-    "Ui cha! Cái loop phân tích hành vi rồi over-thinking tới buồn nôn... Bệnh chung của mấy bà thông minh đây nè! 😵‍💫🌀",
-    "Dừng mổ xẻ lại bà ơiii! Bước ra khỏi cái vòng lặp đó bằng cách hít sâu 3 nhịp rồi nhắn Now gỡ cùng nha 🧘‍♀️✨"
+    "Cái vòng nghĩ đi nghĩ lại tới nhức đầu luôn... bệnh chung của mấy bà hay để ý kỹ đó 😵‍💫🌀",
+    "Thấy mình bắt đầu nghĩ quẩn thì dừng lại, hít sâu 3 cái rồi nhắn Now gỡ chung cho khỏe nha 🧘‍♀️✨"
   ]
 };
 
-// =========================================================================
-// 2. KHO CHUYỆN PHIẾM HÀI HƯỚC & EASTER EGGS HẬU TRƯỜNG NOWNOW
-// =========================================================================
 const CAT_GOSSIP_STORIES = [
-  "Kể bà nghe chuyện này cười xỉu: Bữa trước có bà khách vừa khóc vừa bốc bài, xong nghe Now đọc trúng tim đen quá tự dưng cười sặc nước ngọt luôn 😹🥤",
-  "Bí mật hậu trường nè: Hồi sáng tui lén cắn góc bộ bài Tarot của Now bị Now phạt úp mặt vào tường 15 phút đó, quê xệ luôn á 😿📦",
-  "Ê bà biết hơm, Now nhìn trên mạng nói chuyện tâm lý điềm tĩnh sắc bén vậy thôi chứ ngoài đời nuôi tui toàn nói giọng em bé cưng nựng sến rện à 😹🍼",
-  "Hôm qua có bà khách xem bài xong nhẹ nhõm tới mức nửa đêm gửi tặng tui hẳn 2 hộp súp thưởng cá hồi, ăn no nứt cả bụng mỡ! 🐟✨",
-  "Tui nghe đồn ai chạm vào đệm thịt chân mèo của tui liên tiếp 7 lần trong ngày hôm nay là tuần này crush tự động rep story đó nha! 🐾🔮",
-  "Nhiều bà hỏi tui mèo đen có biết coi bói không? Tui không biết bói, tui chỉ biết con người các bà hay tự làm khổ mình vì mấy chuyện cỏn con thôi à 😼📜",
-  "Chuyện tâm linh có thật nè: Cứ hễ khách nào book khung Cú Đêm (0h - 4h) mà khóc sướt mướt là y như rằng sáng hôm sau nhắn tin khoe trút được tảng đá trong lòng liền! 🌙✨",
-  "Tui mới hack được nhật ký của Now: Now bảo khách nhà Now toàn mấy người ngoài đời nhìn mạnh mẽ, giỏi giang nhma bên trong thì thiếu thốn sự vỗ về kinh khủng 🥺🫂",
-  "Bà có tin vào trực giác hơm? Hồi nãy lúc bà vừa bấm vào trang web là chuông cảm ứng giác quan của tui reo lên báo: 'Có một tâm hồn xinh đẹp đang cần gỡ rối ghé thăm' liền á! 🔔🌸",
-  "Hôm nọ có ông kia vào hỏi bài xem người yêu cũ có quay lại không, bài ra bảo 'Lo tập trung kiếm tiền đi', ổng nghe lời giờ lên chức quản lý luôn rồi đó, đỉnh hơm! 💼🚀"
+  "Kể bà nghe chuyện vui: bữa trước có bà khách vừa khóc vừa xem bài, nghe Now nói trúng phóc quá tự dưng bật cười sặc nước luôn 😹🥤",
+  "Hồi sáng tui lén gặm góc bộ bài mới của Now bị phạt úp mặt vào tường 15 phút, quê xệ luôn á 😿📦",
+  "Now trên mạng viết bài điềm tĩnh sắc bén vậy thôi chứ ở nhà nựng tui toàn nói giọng em bé sến rện à 😹🍼",
+  "Hôm qua có bà khách xem xong nhẹ lòng quá gửi tặng tui hẳn 2 hộp súp cá hồi, ăn no căng bụng 🐟✨",
+  "Nghe đồn ai chạm vô chân tui 7 lần hôm nay là tuần này có tin vui bất ngờ đó nha, thử coi 🐾🔮",
+  "Nhiều bà hỏi mèo đen có biết coi bói không? Tui không biết bói, tui chỉ thấy mấy bà hay tự làm khổ mình vì mấy chuyện đáng lẽ buông sớm được á 😼📜",
+  "Mấy ca đặt khung Cú Đêm (0h - 4h) lúc đầu khóc sướt mướt, sáng hôm sau toàn nhắn khoe ngủ một giấc tới trưa ngon lành luôn 🌙✨",
+  "Khách nhà Now đa phần bên ngoài nhìn mạnh mẽ, tự lo hết mọi thứ, chỉ tới lúc ngồi đây mới chịu thả lỏng kể hết lòng mình 🥺🫂",
+  "Lúc bà vừa bấm mở trang là tui đã thấy có tâm hồn đang cần gỡ rối ghé chơi rồi nè 🔔🌸",
+  "Hồi trước có anh kia vào hỏi xem người yêu cũ có quay lại không, bài ra khuyên lo sự nghiệp đi, ảnh nghe theo giờ lên chức luôn rồi đó 💼🚀"
 ];
-
 
 window.NOWNOW_CAT_V3_DATA = (function() {
   const POOL_ROYAL_COMEDY = [
-    "Meo~ Gãi đúng chỗ ngứa dưới cằm trẫm rồi! Lát xem bài xong nhớ nhắc Now trích hoa hồng mua cho trẫm 2 thanh súp thưởng Ciao nha sen! 🐾🐟",
-    "Trẫm là Chuyên gia Tâm lý học hệ Carl Jung 4 chân chứ bộ thú nhồi bông hả mà chọt hoài... nhma nựng tiếp đi, cũng êm tay á 😻✨",
-    "Bà biết lương tháng của trẫm ở tiệm NowNow là gì hơm? Là 3 bữa hạt khô với quyền được nằm đè lên bộ bài Tarot mỗi khi Now đang livestream đó! 😹🎴",
-    "Tui vừa bấm quẻ bằng đệm thịt chân mèo hồng hào: Quẻ báo hôm nay bà sẽ trút bỏ được một tảng đá siêu to trong lòng (và tui sắp được ăn pate)! 🎉🐾",
-    "Á nha! Chọt trúng cái bụng mỡ của tui rồi! Tui không có mập, tui chỉ đang tích trữ năng lượng thấu cảm dự phòng cho mùa đông thôi nha! 😾❄️",
-    "Bộ lông đen tuyền của tui là 'Hố đen vũ trụ' chuyên hút sạch năng lượng xui xẻo và mấy người toxic ra khỏi đời bà đó! Chạm vô xả xui liền 🌌🐈‍⬛",
-    "Ngồi canh cái web này từ sáng tới khuya mỏi nhừ 4 cái chân măng cụt luôn á, bà không thương tui bằng cách kéo xuống đặt lịch với Now là tui dỗi thiệt á! 😿🛋️",
-    "Bà thấy đôi mắt vàng rực của tui hơm? Ban đêm phát sáng như đèn pha ô tô, soi thấu mọi tâm sự giấu kín trong lòng bà luôn đó 👀🔦",
-    "Người ta nuôi mèo tốn tiền mua cát mua đồ chơi, còn Now nuôi tui chỉ tốn công nghe tui mách lẻo xem khách nào đang lén khóc một mình thôi á 😹💌",
-    "Chạm nhẹ thôi nha sen, rớt cái mũ lễ hội trên đầu tui bây giờ! Sáng nay tui phải năn nỉ gãy lưỡi Now mới chịu đội cho tui đó 🎩✨",
-    "Hồi nãy có con bướm bay ngang màn hình, tui định vồ mà sực nhớ mình đang trong ca trực tư vấn tâm lý nên phải giữ hình tượng thanh lịch nè 🦋😼",
-    "Ai đồn mèo đen mang lại xui xẻo là chưa gặp Mèo Đen nhà NowNow rồi! Tui là thần hộ mệnh mang vía sáng suốt, tỉnh táo và nhẹ lòng tới cho bà đó nha 🍀🐾",
-    "Tui để ý nãy giờ bà lướt web mà hai đầu lông mày nhíu lại như sắp đánh nhau với deadline vậy! Giãn cơ mặt ra, cười mỉm một cái cho xinh gái coi nào 😊🌸",
-    "Sen ơi, nếu bà đang nằm nghiêng lướt điện thoại thì coi chừng lệch cột sống cổ nha, đổi tư thế nằm cho êm đi rồi tụi mình tâm sự tiếp 🛌📱",
-    "Trẫm vừa ngáp một cái rõ to, không phải vì chán bà đâu nha, mà vì tần số bình yên ở góc nhỏ này làm người ta buồn ngủ dễ chịu quá chừng á (￣o￣) zzZ",
-    "Ghé nhà Now là coi như bước chân vào trạm sạc tâm hồn 5 sao rồi, bỏ hết gánh nặng xuống thảm đi tui lấy móng vuốt cào nát nỗi buồn giùm cho 🛋️⚡",
-    "Hôm qua tui lén nhảy lên bàn gõ bậy mấy chữ lên khung chat của Now, ai dè khách khen 'Trời ơi sao reader hiểu lòng em quá vậy' — tui tự hào tới sáng luôn á! ⌨️😹",
-    "Trẫm tuyên bố miễn thuế 'nựng đầu' trọn đời cho tất cả các tâm hồn xinh đẹp ghé thăm NowNow Tarot hôm nay! Chạm thoải mái đê~ 👑💖",
-    "Mỗi lần bà thở dài một cái là râu mép của tui lại rung lên bần bật báo động đỏ. Có chuyện gì ấm ức khai mau để Now xử lý! 📡🐱",
-    "Lâu lâu cho phép bản thân vô tri một xíu như con mèo nằm phơi nắng đi bà ơi, cứ bắt bộ não chạy 200% công suất hoài sao chịu nổi! ☀️🐾"
+    "Meo~ Gãi đúng chỗ dưới cằm tui rồi! Lát xem bài xong nhớ nhắc Now thưởng tui 2 thanh súp cá ngừ nha 🐾🐟",
+    "Tui là mèo canh tiệm đàng hoàng chứ bộ thú nhồi bông hả mà chọt hoài... nhma nựng tiếp đi, cũng êm á 😻✨",
+    "Lương tháng của tui ở tiệm Now là 3 bữa hạt với quyền được nằm đè lên bộ bài lúc Now đang bận đó 😹🎴",
+    "Tui bấm quẻ bằng chân mèo rồi: hôm nay bà sắp trút được cục đá nặng trong lòng, còn tui sắp được ăn pate 🎉🐾",
+    "Á nha! Chọt trúng bụng tui rồi! Không có mập đâu, lông mùa này nó dày lên vậy thôi á 😾❄️",
+    "Bộ lông đen của tui chuyên hút mấy chuyện xui xẻo ra khỏi đời bà đó, chạm một cái xả xui liền nè 🌌🐈‍⬛",
+    "Ngồi canh web từ sáng tới tối mỏi hết 4 cái chân ngắn rồi, bà thương tui thì kéo xuống đặt lịch với Now đi nha 😿🛋️",
+    "Thấy đôi mắt vàng của tui hơm? Ban đêm sáng trưng, canh chừng mấy bà hay thức khuya nghĩ quẩn đó 👀🔦",
+    "Người ta nuôi mèo tốn tiền mua đồ chơi, Now nuôi tui chỉ tốn công nghe tui mách xem nay có ai đang buồn thôi 😹💌",
+    "Chạm nhẹ tay thôi sen, rớt cái mũ lễ hội trên đầu tui bây giờ! Sáng năn nỉ mãi Now mới đội cho đó 🎩✨",
+    "Nãy có con bướm bay ngang định vồ mà nhớ đang trong ca trực nên phải ngồi im giữ dáng nè 🦋😼",
+    "Ai bảo mèo đen là xui là chưa gặp tui rồi! Tui chỉ mang vía sáng suốt với nhẹ lòng tới cho bà thôi nha 🍀🐾",
+    "Nãy giờ lướt web mà nhíu mày căng quá nha bà! Thả lỏng mặt ra cười nhẹ một cái coi nào 😊🌸",
+    "Đang nằm nghiêng lướt điện thoại thì đổi tư thế đi bà, coi chừng mỏi cổ á 🛌📱",
+    "Tui vừa ngáp một cái, không phải chán bà đâu, tại góc nhỏ này yên ấm quá làm buồn ngủ dễ chịu á (￣o￣) zzZ",
+    "Ghé nhà Now thì cứ bỏ hết gánh nặng ngoài cửa đi bà, ở đây chỉ có lắng nghe thôi 🛋️⚡",
+    "Hôm qua tui lỡ nhảy lên bàn phím gõ bậy mấy chữ, ai dè khách khen dễ thương làm tui phổng mũi tới sáng ⌨️😹",
+    "Hôm nay miễn phí nựng đầu trọn gói cho tất cả mấy bà ghé NowNow Tarot nha, chạm thoải mái đê~ 👑💖",
+    "Mỗi lần bà thở dài là râu tui lại rung lên liền. Có chuyện gì ấm ức kể ra đi để Now gỡ phụ 📡🐱",
+    "Lâu lâu cho phép mình nghỉ ngơi vô lo một xíu như con mèo nằm phơi nắng đi bà, bắt đầu óc chạy miết sao chịu nổi ☀️🐾"
   ];
 
   const POOL_LOVE_ROAST = [
-    "Tui bắt quả tang bà vừa định thoát ra vào soi trang cá nhân của người ta nữa đúng hơm?! Dừng cái tay lại ngay, rước độc vào tim bây giờ! 🛑😿",
-    "Người ta không trả lời tin nhắn chính là câu trả lời rõ ràng nhất rồi! Đừng tự mở xưởng sản xuất lý do 'chắc ảnh bận họp' để bào chữa giùm người làm mình buồn nữa 📱💔",
-    "Đứng giữa bãi đất trống mà huýt sáo thì chẳng có con bướm nào bay tới đâu! Cứ tưới cho cái cây của mình nở hoa rực rỡ đi tự khắc ong bướm xịn tìm tới 🌺🦋",
-    "Hợp nhau lúc đi ăn đi chơi thì dễ òm, hợp nhau ở cách giải quyết mâu thuẫn lúc cãi vã mới là thứ quyết định đi được đường dài đó bà! ⚖️🔥",
-    "Khi nào bà ngừng coi chuyện có bồ là cái KPI phải hoàn thành, lúc đó thần thái của bà tự khắc tỏa sáng thu hút đúng tần số xịn à! ✨👑",
-    "Người thật sự thương bà sẽ không bao giờ để bà phải đi hỏi bài Tarot xem 'họ có thương mình không' đâu. Sự chân thành luôn rõ ràng như ban ngày! 💡💖",
-    "Cái bẫy nguy hiểm nhất trong mối quan hệ mập mờ (Situationship) là người ta cho bà 10% hy vọng ở hiện tại, còn 90% còn lại là bà tự vẽ kịch bản trong đầu! 🎨🌫️",
-    "Lúc người ta cô đơn thì tìm tới dỗ ngọt như rót mật, lúc bà cần thì biến mất tăm... Đó là hiệu ứng 'Bánh mì vụn' (Breadcrumbing) thao túng tâm lý đó, tỉnh táo lên nha! 🍞🚨",
-    "Một người chọn chiến tranh lạnh (Silent Treatment) bỏ mặc bà tự dằn vặt suốt mấy ngày liền không phải là người điềm tĩnh, mà là thiếu năng lực đối thoại cảm xúc 🧊🛑",
-    "Nếu ở cạnh một người mà bà lúc nào cũng phải đi nhón chân, lựa từng câu chữ vì sợ họ phật ý, thì đó là đi làm dâu cảm xúc chứ đâu phải yêu đương! 🥺🥀",
-    "Người yêu cũ quay lại sau 3 tháng im lặng giống hệt cái lò vi sóng hâm lại đồ ăn cũ vậy. Muốn biết có ăn tiếp được không thì phải soi xem nhân bên trong đã đổi chưa! 📻🔍",
-    "Đừng nhầm lẫn giữa 'Phản ứng hóa học mãnh liệt' (Chemistry) với 'Sự tương thích lâu dài' (Compatibility). Nhiều khi tim đập thình thịch là do hệ thần kinh đang báo động đỏ đó! 💓⚠️",
-    "Bà đang thương con người thật của họ ở hiện tại, hay bà đang yêu cái 'tiềm năng trong tương lai' mà bà tự kỳ vọng họ sẽ thay đổi vì bà? Trả lời thật lòng coi! 💭🪞",
-    "Duyên ngẫu nhiên vận hành y hệt thuật toán Tóp Tóp vậy á! Ngày nào cũng đi đúng 1 cung đường cũ thì lấy đâu ra nhân tố mới nhảy vào đời bà? Đổi lộ trình đi nè! 🛵✨",
-    "Thấy người ta đăng story buồn vu vơ cái bà lại tưởng viết cho mình đúng hơm? Tỉnh lại đi sen ơi, có khi người ta chỉ đang buồn vì thua kèo bóng đá thôi á! ⚽😹",
-    "Đừng tự biến mình thành 'Trung tâm phục hồi chức năng tâm lý miễn phí' cho một người chưa trưởng thành rồi gọi đó là tình yêu cao thượng nha bà! 🏥🚫"
+    "Bắt quả tang định thoát ra vào coi trang cá nhân người ta nữa đúng hơm?! Dừng lại ngay, coi xong lại buồn thêm đó 🛑😿",
+    "Không trả lời tin nhắn chính là câu trả lời rõ nhất rồi bà ơi. Đừng tự kiếm lý do 'chắc ảnh bận họp' bào chữa giùm người ta nữa 📱💔",
+    "Cứ chăm cho cuộc sống của mình vui vẻ, rạng rỡ trước đi bà, tự khắc người xứng đáng tìm tới 🌺🦋",
+    "Đi ăn đi chơi lúc vui thì hợp dễ òm. Coi lúc cãi nhau họ có chịu ngồi xuống nói chuyện tử tế với bà không mới quan trọng ⚖️🔥",
+    "Khi nào bà hết sốt ruột chuyện có người yêu, lúc đó thần thái bà thoải mái hẳn, tự nhiên gặp đúng người hợp vía à ✨👑",
+    "Người thật lòng thương bà sẽ không để bà phải đi hỏi khắp nơi xem họ có thương mình không đâu 💡💖",
+    "Mệt nhất của kiểu mập mờ là người ta cho bà chút hy vọng lửng lơ, còn bao nhiêu kỳ vọng còn lại là bà tự vẽ thêm trong đầu 🎨🌫️",
+    "Lúc họ cô đơn thì nhắn ngọt xớt, lúc bà cần thì biến mất tăm... Tỉnh táo lên nha bà, họ chỉ tìm tới lúc rảnh thôi 🍞🚨",
+    "Cãi nhau xong im lặng bỏ mặc bà tự dằn vặt mấy ngày liền không phải điềm tĩnh đâu, mà là né tránh trách nhiệm đó 🧊🛑",
+    "Ở cạnh ai mà lúc nào cũng phải rón rén lựa lời vì sợ họ giận thì mệt mỏi lắm, đâu còn là yêu đương nữa 🥺🥀",
+    "Người yêu cũ im bặt mấy tháng rồi quay lại nhắn tin... Khoan vội mềm lòng, coi họ có thật sự thay đổi chưa đã nha 📻🔍",
+    "Tim đập mạnh lúc ở cạnh ai đó chưa chắc là hợp đâu bà, nhiều khi là do mình đang bất an sợ mất họ đó 💓⚠️",
+    "Bà đang thương con người thật của họ bây giờ, hay thương cái hình mẫu mà bà hy vọng tương lai họ sẽ đổi vì bà? 💭🪞",
+    "Ngày nào cũng đi đúng một lịch trình cũ thì khó gặp nhân tố mới lắm. Cuối tuần thử đổi quán cafe ngồi coi sao bà 🛵✨",
+    "Thấy người ta đăng story buồn vu vơ cái bà lại tưởng viết cho mình đúng hơm? Tỉnh lại đi bà ơi, có khi họ buồn chuyện khác á 😹",
+    "Đừng tự biến mình thành chỗ dựa miễn phí cho một người chưa chịu lớn rồi nghĩ đó là hy sinh vì tình yêu nha bà 🚫"
   ];
 
   const POOL_CBT_JUNG_WITTY = [
-    "Đừng gồng kiểu 'tui ổn, sao cũng được' nữa bà ơiii. Cái vỏ bọc mạnh mẽ đó lừa được thiên hạ chứ sao qua mắt được đôi mắt vàng của mèo đen! 🐾🧠",
-    "Cái tính overthinking của bà thực ra là bộ não đang bật khiên bảo vệ bà khỏi vết thương cũ thôi. Nhma gồng hoài kiệt sức lắm, để Now gỡ cùng bà nha 🕯️",
-    "Bà hay sợ làm người khác buồn nên toàn tự nuốt ấm ức vào lòng đúng hơm? Hội chứng 'People Pleaser' đó, tập thương mình trước tiên nha! 🌱💖",
-    "Không phải bà vô cảm đâu, mà vì tâm hồn bà nhạy cảm quá nên hệ thần kinh tự ngắt cầu dao cảm xúc để không bị quá tải đó 🧠⚡",
-    "Đôi khi vũ trụ phanh gấp một mối quan hệ lại không phải vì bà xui, mà vì bình chứa 110V chưa tải nổi dòng điện 220V thôi nè 🔮",
-    "Thứ làm bà mệt nhoài không phải là chuyện đã xảy ra, mà là việc bà cứ tua đi tua lại nó 1.000 lần trong đầu mỗi đêm như đài phát thanh hỏng nút tắt á 🌙🌪️",
-    "Carl Jung bảo rồi: Chừng nào bà chưa gọi tên được nỗi sợ trong vô thức ra ánh sáng, nó sẽ âm thầm lái cuộc đời bà và bà gọi đó là số phận! 🕯️🐾",
-    "Bà biết hiệu ứng 'Chi phí chìm' (Sunk Cost Fallacy) hơm? Đừng vì tiếc 1-2 năm thanh xuân đã lỡ đầu tư mà cược thêm cả tương lai vào một chỗ sai lầm! ⏳✂️",
-    "Bộ não con người nghiện sự quen thuộc hơn là sự hạnh phúc. Nên đôi khi bà nhớ một người không phải vì yêu, mà vì não đang thiếu cơn sóng dopamine quen thuộc thôi 🌊🧠",
-    "90% hormone Serotonin tạo cảm giác an yên được sản xuất ở đường ruột á! Nên hôm nào tâm trạng chạm đáy, nhớ ăn món gì ấm nóng trước khi suy nghĩ nha 🍲🐾",
-    "Trực giác (Intuition) luôn nói thì thầm rất êm và rõ ràng, còn nỗi sợ (Anxiety) thì lúc nào cũng gào thét bắt bà phải cuống cuồng ngay lập tức 🧘‍♀️🔮",
-    "Bà không có nghĩa vụ phải làm nhân vật phụ hoàn hảo trong câu chuyện của bất kỳ ai. Hãy về làm nữ chính trong bộ phim của đời mình đi! 🎬👑"
+    "Đừng gồng kiểu 'tui ổn, sao cũng được' nữa bà ơi. Giấu thiên hạ được chứ sao qua mắt được con mèo này 🐾",
+    "Hay suy nghĩ nhiều là do hồi trước từng bị đau nên giờ đầu óc cứ phải phòng xa trước thôi. Mệt quá thì để Now gỡ cùng nha 🕯️",
+    "Hay sợ làm người khác buồn nên toàn tự nuốt ấm ức vô lòng đúng hơm? Tập thương mình trước một chút đi bà 🌱💖",
+    "Không phải bà vô cảm đâu, tại trước giờ nhạy cảm quá nên lòng tự đóng bớt lại cho đỡ mệt thôi 🧠",
+    "Có mấy chuyện bị khựng lại không phải do bà xui, mà do lúc này nó chưa hợp với nhịp của bà thôi 🔮",
+    "Thứ làm bà kiệt sức nhất không phải chuyện đã xảy ra, mà là đêm nào bà cũng tự tua lại nó cả trăm lần trong đầu á 🌙",
+    "Nỗi sợ nào càng giấu kín không dám đối diện, nó càng âm thầm kéo bà đi vòng vòng hoài luôn 🕯️🐾",
+    "Đừng vì tiếc 1-2 năm đã bỏ ra mà ráng chịu thêm mấy năm nữa ở chỗ làm mình buồn nha bà ⏳✂️",
+    "Đôi khi bà nhớ một người không phải vì còn yêu nhiều, mà chỉ vì chưa quen cảnh thiếu họ mỗi ngày thôi 🌊",
+    "Đói bụng là đầu óc hay nghĩ tiêu cực lắm á. Hôm nào tụt mood cứ ăn món gì ấm nóng trước rồi hẵng suy nghĩ nha 🍲🐾",
+    "Linh cảm thật nó êm lắm, còn nỗi lo thì lúc nào cũng ồn ào giục bà phải cuống lên ngay lập tức 🧘‍♀️🔮",
+    "Bà đâu cần phải đóng vai phụ hoàn hảo trong chuyện của ai. Lo cho cuộc sống của bà trước đi đã 👑"
   ];
 
   const POOL_GOSSIP_AND_LIFE = [
-    "Kể bà nghe chuyện này cười xỉu: Bữa trước có bà khách vừa khóc vừa bốc bài, xong nghe Now đọc trúng tim đen quá tự dưng cười sặc nước ngọt luôn 😹🥤",
-    "Bí mật hậu trường nè: Hồi sáng tui lén cắn góc bộ bài Tarot của Now bị Now phạt úp mặt vào tường 15 phút đó, quê xệ luôn á 😿📦",
-    "Ê bà biết hơm, Now nhìn trên mạng nói chuyện tâm lý điềm tĩnh sắc bén vậy thôi chứ ngoài đời nuôi tui toàn nói giọng em bé cưng nựng sến rện à 😹🍼",
-    "Hôm qua có bà khách xem bài xong nhẹ nhõm tới mức nửa đêm gửi tặng tui hẳn 2 hộp súp thưởng cá hồi, ăn no nứt cả bụng mỡ! 🐟✨",
-    "Tui nghe đồn ai chạm vào đệm thịt chân mèo của tui liên tiếp 7 lần trong ngày hôm nay là tuần này crush tự động rep story đó nha! 🐾🔮",
-    "Tui mới hack được nhật ký của Now: Now bảo khách nhà Now toàn mấy người ngoài đời nhìn mạnh mẽ, giỏi giang nhma bên trong thì thiếu thốn sự vỗ về kinh khủng 🥺🫂",
-    "Hôm nọ có ông kia vào hỏi bài xem người yêu cũ có quay lại không, bài ra bảo 'Lo tập trung kiếm tiền đi', ổng nghe lời giờ lên chức quản lý luôn rồi đó, đỉnh hơm! 💼🚀",
-    "Sinh ra trong hoàn cảnh bình thường hay đang ở phòng trọ nhỏ chỉ là điểm xuất phát, chẳng có lý do gì cấm bà đối xử với bản thân như một nàng công chúa cả! 👑🌷",
-    "Tui bật mí nha: Now không bao giờ dùng văn mẫu AI hay đọc sách chép lại đâu, từng câu từng chữ đều là trực giác con người thấu cảm 100% đó! 🚫🤖"
+    "Bữa trước có bà khách vừa khóc vừa xem bài, nghe Now đọc trúng phóc quá tự dưng bật cười sặc nước luôn 😹🥤",
+    "Hồi sáng tui lén gặm góc bộ bài mới của Now bị phạt úp mặt vào tường 15 phút, quê xệ luôn á 😿📦",
+    "Now trên mạng nói chuyện điềm tĩnh sắc bén vậy thôi chứ ở nhà nựng tui toàn nói giọng em bé sến rện à 😹🍼",
+    "Hôm qua có bà khách xem bài xong nhẹ lòng quá gửi tặng tui hẳn 2 hộp súp cá hồi, ăn no căng bụng 🐟✨",
+    "Nghe đồn ai chạm vô chân tui 7 lần trong hôm nay là tuần này có tin vui bất ngờ đó nha 🐾🔮",
+    "Khách nhà Now toàn mấy người bên ngoài nhìn mạnh mẽ giỏi giang, tới lúc ngồi đây mới chịu thả lỏng kể hết lòng mình 🥺🫂",
+    "Hôm nọ có anh kia vào hỏi người yêu cũ có quay lại không, bài khuyên tập trung làm ăn đi, ảnh nghe theo giờ lên chức luôn rồi 💼🚀",
+    "Ở trọ nhỏ hay xuất phát điểm bình thường cũng chẳng sao, bà vẫn có quyền tự chăm sóc mình thật tử tế nha 👑🌷",
+    "Now xem bài 1:1 trực tiếp bằng trực giác và trải nghiệm thật, không bao giờ đọc văn mẫu hay nói chung chung đâu 🕯️"
   ];
 
-
   const EN_TAROT_MINI = [
-    "🎴 <b>The Fool:</b> Don't let past fears bind you. Take that leap of faith out of your comfort zone! 🌱✨",
-    "🎴 <b>The Magician:</b> You already have all the resources you need. Silence that imposter syndrome and act! 🪄🔥",
-    "🎴 <b>The High Priestess:</b> The answer you're frantically looking for? Your intuition already knows it. Listen to it 🌙🔮",
-    "🎴 <b>The Empress:</b> Reclaim your energy and nurture yourself. When the garden blooms, butterflies arrive naturally 👑🌷",
-    "🎴 <b>The Emperor:</b> Being gentle doesn't mean having no boundaries. Re-establish the rules to protect your peace 🛡️⚡",
-    "🎴 <b>The Lovers:</b> Don't make permanent choices out of temporary fear. Follow the path that makes your nervous system feel safe 💞⚖️",
-    "🎴 <b>The Chariot:</b> Hold the reins of your mind! Once you decide to move forward, no ghost of the past can pull you back 🐎🌟",
-    "🎴 <b>Strength:</b> True courage isn't acting tough, it's daring to embrace the vulnerable, trembling parts within you 🦁💖",
-    "🎴 <b>The Hermit:</b> Turn down the noise. Stepping back for a deep dialogue with Now is the lantern you need right now 🏮🌌",
-    "🎴 <b>Wheel of Fortune:</b> The old cycle of stagnation is closing! Change one tiny habit today to trigger the universe's algorithm of luck 🎡✨",
-    "🎴 <b>The Tower:</b> Illusions shattering hurts, but it frees you from building your life on a false foundation. Clear skies are coming ⚡🏰"
+    "🎴 <b>The Fool:</b> Don't let old fears hold you back. Take one small step into something new 🌱✨",
+    "🎴 <b>The Magician:</b> You already have what it takes. Stop second-guessing yourself and start 🪄🔥",
+    "🎴 <b>The High Priestess:</b> Deep down you already know the answer. Trust that first quiet gut feeling 🌙🔮",
+    "🎴 <b>The Empress:</b> Pull your energy back and take care of yourself first. Good things follow when you feel whole 👑🌷",
+    "🎴 <b>The Emperor:</b> Being kind doesn't mean letting people walk over you. Time to set clearer boundaries 🛡️⚡",
+    "🎴 <b>The Lovers:</b> Don't choose out of loneliness. Choose what actually brings you peace 💞⚖️",
+    "🎴 <b>The Chariot:</b> Once you decide to move forward, keep going—looking back only slows you down 🐎🌟",
+    "🎴 <b>Strength:</b> Real strength isn't pretending you're fine; it's being honest when you're hurting 🦁💖",
+    "🎴 <b>The Hermit:</b> Tune out the noise for a bit. A quiet honest talk will clear the fog 🏮🌌",
+    "🎴 <b>Wheel of Fortune:</b> This stuck chapter is wrapping up. Change one small daily habit to shake things up 🎡✨",
+    "🎴 <b>The Tower:</b> The truth stings at first, but it beats staying in an illusion. Clearer days are ahead ⚡🏰"
   ];
 
   const EN_GOSSIP = [
-    "🤫 <b>Exclusive Gossip:</b> NowNow looks calm and sharp online, but talks to me in a super cheesy baby voice IRL! 😹🍼",
-    "🤫 <b>Exclusive Gossip:</b> A client felt so relieved after a late-night session they sent me 2 boxes of premium salmon treats! 🐟✨",
-    "🤫 <b>Exclusive Gossip:</b> They say whoever taps my paws 7 times gets a text back from their crush today! 🐾🔮",
-    "🤫 <b>Exclusive Gossip:</b> The universe responds to your actions. Changing your route to work tomorrow might bring a new connection! 🧭✨"
+    "🤫 <b>Behind the scenes:</b> Now looks super calm online, then baby-talks me in the cheesiest voice at home 😹🍼",
+    "🤫 <b>Behind the scenes:</b> A client felt so relieved after a late-night reading they sent me 2 boxes of salmon treats 🐟✨",
+    "🤫 <b>Behind the scenes:</b> Rumor has it tapping my paws 7 times brings a nice surprise text this week 🐾🔮",
+    "🤫 <b>Behind the scenes:</b> Changing up your usual routine—even trying a new café—often brings unexpected luck 🧭✨"
   ];
 
   const CAT_POOL_INDOOR_HOME = [
-    "Bà thấy cô gái nhỏ đang ngồi bên bàn Tarot dưới khung cửa sổ thiên văn kia hơm? Sen Now của tui đang chạm tay vào 3 lá bài và quả cầu pha lê để kết nối năng lượng cho khách đó 🔮🌙",
-    "Mỗi tối sen Now đều thắp nến bên bàn Tarot dưới cửa sổ thiên văn, vừa ngắm chòm sao Bắc Đẩu vừa trải bài tháo gỡ từng nút thắt cho mấy bà 🕯️🃏",
-    "Nhìn bóng lưng nhỏ nhắn của sen Now dưới ánh trăng thương ghê hơm? Ngoài đời nhìn mảnh mai vậy thôi chứ gánh cả bầu trời tâm sự cho hàng trăm khách đó nha 🌙🫂",
-    "Tui nằm sưởi ấm bên bếp lửa, còn sen Now thì ngồi ghế tựa ngắm trăng khuyết ngoài cửa sổ... Căn phòng nhỏ này lúc nào cũng bình yên như một thước phim Ghibli vậy á 🎬✨",
-    "Ê bà nhìn kỹ mái tóc dài cài nơ của sen Now dưới cửa sổ kìa! Nãy giờ ngồi ngắm sao suy tư chuyện nhân sinh cả buổi chưa chịu đi ngủ luôn á 🌌🎀",
-    "Nhiều đêm 2-3 giờ sáng, sen Now vẫn ngồi đúng chiếc ghế kia dưới cửa sổ nghe Voice Note của khách Cú Đêm, còn tui thì nằm cuộn tròn dưới chân giữ ấm cho sen 🦉🕯️",
-    "Bà có bao giờ giống cô gái nhỏ dưới khung cửa sổ kia hơm? Ngồi một mình trong đêm yên tĩnh, nhìn lên bầu trời trăng sao và tự hỏi lòng mình thực sự muốn gì... 🌙💭",
-    "Mỗi lần thấy bóng lưng sen Now ngồi im lặng bên cửa sổ lâu quá, tui lại lon ton chạy lại nhảy lên đùi sen kêu 'meo~' một tiếng để kéo sen về thực tại 🐾💝",
-    "Ánh trăng vàng xuyên qua ô cửa vòm chiếu lên vai áo sen Now đẹp như tranh vẽ luôn ha bà! Ở góc nhỏ này không có sự phán xét, chỉ có sự lắng nghe thôi 🪟✨",
-    "Sen Now bảo ngồi dưới cửa sổ ngắm trăng giúp trực giác trong trẻo hơn để kết nối với các lá bài Tarot. Còn tui thì thấy nằm cạnh bếp lửa ấm bụng hơn nhiều! 🔥😹",
-    "Kể xấu sen Now xíu nha: Trên Threads nói chuyện Carl Jung ngầu lòi sắc bén vậy thôi, chứ tắt máy quay sang nựng tui toàn giọng em bé sến rện 'cục vàng của mẹ ơi' 😹🍼",
-    "Hôm qua tui lén nhảy lên bàn giẫm trúng lá bài The Tower lúc sen Now đang trải bài, làm sen hết hồn tưởng vũ trụ gửi cảnh báo khẩn cấp, ai dè là tui đi tìm pate! 🐾🃏",
-    "Sen Now có cái tật hễ khách nhắn tin kể chuyện buồn là ngồi thở dài theo, xong quay qua ôm tui siết chặt cứng ngắc như ôm gối ôm vậy á, nghẹt thở luôn sen ơi! 🫂😹",
-    "Bí mật động trời: Mỗi lần Now chốt được ca khách xem xong nhẹ lòng, tui lại được thưởng 1 thanh súp Ciao cá hồi. Nên bà mà book lịch là tui có ăn ngon liền á nha! 🐟✨",
-    "2 giờ sáng tui đang nằm cuộn tròn ngủ ngon lành bên bếp lửa thì sen Now bật đèn trải bài ca Cú Đêm, xong tui ngồi gật gù hóng chuyện khách còn chăm chú hơn cả sen! 🦉👀",
-    "Tui với sen Now vừa cãi nhau một trận nảy lửa: Tui đòi nằm đè lên cuốn sổ ghi chép, còn sen thì bảo 'tránh ra cho mẹ làm việc'. Kết quả? Tui thắng, nằm chễm chệ giữa bàn luôn! 😼👑",
-    "Mỗi lần sen Now ngồi viết bài Threads tâm lý học, tui toàn nằm bên bếp lửa ngáp một cái rõ to để nhắc: 'Viết nhanh lên sen ơi, tới giờ khui pate tối rồi!' ⏰🥫",
-    "Sen Now hay bảo tui là 'Trợ lý tâm linh cấp cao', nghe oai ghê chưa? Thực chất công việc chính của tui là sưởi ấm cái thảm nhung và kiểm tra chất lượng hạt mỗi ngày! 🎓🐾",
-    "Hồi sáng tui lén cắn thử góc bộ bài Tarot mới của sen Now xem có vị gì, bị sen phát hiện bắt úp mặt vào tường kiểm điểm 10 phút... quê xệ muốn độn thổ luôn á 😿📦",
-    "Bà đừng tin vẻ mặt điềm tĩnh của sen Now nha! Có bữa đọc feedback khách khen dễ thương quá, sen cười tủm tỉm một mình suốt cả buổi chiều làm tui tưởng sen trúng số! 🥰📱",
-    "Tui để ý cứ hễ trời trở gió se lạnh là sen Now lại nhóm cái bếp lửa này lên, pha ly trà ấm trên bệ lò rồi hai cô trò ngồi nghe nhạc lofi chill tới khuya luôn 🔥🍵",
-    "Sen Now dặn tui: 'Ở nhà tiếp khách phải giữ hình tượng mèo đen huyền bí nha con'. Dạ vâng, huyền bí được đúng 3 phút là tui lăn ngửa phơi bụng đòi gãi cằm liền! 🙃😻",
-    "Có hôm sen Now mải tư vấn cho khách quên luôn giờ cho tui ăn tối, tui bèn ngồi sát bếp lửa nhìn chằm chằm vào lưng sen bằng ánh mắt hình viên đạn... 5 phút sau có pate liền! 🔫😹",
-    "Tui với sen Now có quy ước ngầm: Sen lo gỡ rối nhận thức bằng CBT, còn tui lo phần tỏa năng lượng dễ thương và hút sạch xui xẻo cho khách ghé thăm! 🤝✨",
-    "Meo~ Lướt tới tận cuối trang rồi thì ghé vô căn nhà gỗ của tui và sen Now ngồi nghỉ chân xíu đi bà, ngoài kia gió sương lạnh lắm 🔥🏠",
-    "Ê bà thấy cái lò sưởi gạch góc phải cháy ấm hơm? Nằm duỗi 4 cái chân măng cụt bên ánh lửa hồng vầy bao nhiêu mệt mỏi tan biến hết trơn 🛋️🔥",
-    "Ống khói nhà tui đang nhả toàn trái tim hồng bay lên trời kìa! Gửi hết vía lành, bình an và sự sáng suốt tới cho bà nha ♥✨",
-    "Nhìn qua khung cửa sổ vòm bên trái kìa bà... Trăng khuyết treo lơ lửng giữa trời đêm, lòng bà hôm nay đã nhẹ đi được phần nào chưa? 🌙💖",
-    "Bà mà chưa muốn đặt lịch liền thì bấm mấy ô ngay bên dưới ghé Threads với IG của sen Now chơi nha, ngày nào sen cũng viết tản văn hay lắm 🌷📱",
-    "Trên tường gỗ phía sau có khắc chữ NowNow Tarot in mờ kìa bà, nơi này lúc nào cũng giữ sẵn một ngọn lửa ấm chờ mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
+    "Bà thấy cô gái nhỏ đang ngồi bên bàn Tarot dưới khung cửa sổ kia hơm? Now đang chạm tay vào 3 lá bài chuẩn bị trải cho khách đó 🔮🌙",
+    "Tối nào Now cũng thắp nến bên bàn dưới cửa sổ, ngồi yên lặng gỡ từng nút thắt cho mấy bà 🕯️🃏",
+    "Nhìn bóng lưng nhỏ xíu của Now dưới ánh trăng thương ghê hơm? Ngoài đời mảnh mai vậy chứ nghe biết bao nhiêu tâm sự của khách đó 🌙🫂",
+    "Tui nằm sưởi bên bếp lửa, Now thì ngồi ngắm trăng ngoài cửa sổ... Căn phòng nhỏ này lúc nào cũng yên ấm lắm 🎬✨",
+    "Nhìn mái tóc dài cài nơ của Now dưới cửa sổ kìa, nãy giờ ngồi ngắm sao suy tư cả buổi chưa chịu đi ngủ luôn 🌌🎀",
+    "Mấy đêm 2-3 giờ sáng, Now vẫn ngồi đúng chiếc ghế đó nghe Voice Note của khách Cú Đêm, còn tui cuộn tròn dưới chân giữ ấm 🦉🕯️",
+    "Có bao giờ bà giống cô gái nhỏ dưới khung cửa sổ kia không? Ngồi một mình trong đêm yên tĩnh tự hỏi lòng mình thật sự muốn gì... 🌙💭",
+    "Hễ thấy Now ngồi im bên cửa sổ lâu quá là tui lại lon ton nhảy lên đùi kêu 'meo~' kéo Now về thực tại liền 🐾💝",
+    "Ánh trăng chiếu qua ô cửa vòm lên vai áo Now đẹp ha bà! Ở góc nhỏ này không có phán xét, chỉ có lắng nghe thôi 🪟✨",
+    "Now bảo ngồi cạnh cửa sổ ngắm trăng đầu óc trong trẻo hơn lúc trải bài. Còn tui thấy nằm gần bếp lửa ấm bụng hơn nhiều 🔥😹",
+    "Nói nhỏ bà nghe: trên Threads viết bài sắc bén vậy thôi chứ tắt máy quay sang nựng tui toàn giọng em bé sến rện 😹🍼",
+    "Hôm qua tui lén nhảy lên bàn giẫm trúng lá The Tower lúc Now đang trải bài, làm Now hết hồn tưởng điềm gì, ai dè tui đi đòi pate 🐾🃏",
+    "Now có tật hễ khách kể chuyện buồn là ngồi thở dài theo, xong quay qua ôm tui siết chặt cứng như gối ôm luôn 🫂😹",
+    "Cứ mỗi lần có khách xem xong nhẹ lòng là tui lại được thưởng 1 thanh súp cá hồi. Nên bà đặt lịch là tui cũng vui lây đó nha 🐟✨",
+    "2 giờ sáng tui đang ngủ ngon bên bếp lửa mà nghe Now bật đèn trải bài ca Cú Đêm là tui cũng mở mắt ngồi hóng theo luôn 🦉👀",
+    "Nãy tui với Now vừa tranh nhau chỗ nằm trên bàn: tui đòi nằm đè lên sổ ghi chép, kết quả tui thắng, nằm chễm chệ giữa bàn luôn 😼👑",
+    "Mỗi lần Now ngồi viết bài Threads, tui hay nằm bên bếp lửa ngáp một cái rõ to để nhắc tới giờ khui pate tối rồi ⏰🥫",
+    "Now hay gọi tui là trợ lý cấp cao, nghe oai ghê chứ việc chính của tui là nằm sưởi ấm cái thảm nhung với canh giờ ăn hạt thôi 🎓🐾",
+    "Sáng nay tui lén gặm thử góc bộ bài mới xem có vị gì, bị Now bắt úp mặt vô tường 10 phút... quê muốn xỉu 😿📦",
+    "Có bữa đọc feedback khách khen dễ thương quá, Now ngồi cười tủm tỉm một mình suốt cả chiều làm tui tưởng trúng số luôn á 🥰📱",
+    "Hễ trời trở gió se lạnh là Now lại nhóm bếp lửa này lên, pha ly trà ấm rồi hai cô trò ngồi nghe nhạc chill tới khuya 🔥🍵",
+    "Now dặn tui tiếp khách phải giữ dáng mèo đen huyền bí. Huyền bí được đúng 3 phút là tui lăn ngửa phơi bụng đòi gãi cằm liền 🙃😻",
+    "Có hôm Now mải tư vấn quên giờ cho tui ăn tối, tui ngồi sát bếp lửa nhìn chằm chằm vô lưng... 5 phút sau có pate liền 😹",
+    "Tui với Now chia việc rõ ràng: Now lo gỡ rối tâm lý, còn tui lo phần dễ thương với hút sạch chuyện buồn cho khách ghé thăm 🤝✨",
+    "Meo~ Lướt tới cuối trang rồi thì ghé vô căn nhà gỗ này nghỉ chân xíu đi bà, ngoài kia gió lạnh lắm 🔥🏠",
+    "Thấy cái lò sưởi góc phải cháy ấm hơm? Nằm duỗi 4 cái chân bên ánh lửa vầy bao nhiêu mệt mỏi tan hết trơn 🛋️🔥",
+    "Ống khói nhà tui đang nhả trái tim bay lên trời kìa! Gửi hết bình an với sự sáng suốt tới cho bà nha ♥✨",
+    "Nhìn qua khung cửa sổ bên trái kìa bà... Trăng khuyết treo giữa trời đêm, lòng bà hôm nay đã nhẹ đi phần nào chưa? 🌙💖",
+    "Chưa vội đặt lịch thì bấm mấy ô ngay dưới ghé Threads với IG của Now chơi nha, ngày nào cũng có bài hay lắm 🌷📱",
+    "Trên tường gỗ có khắc chữ NowNow Tarot kìa bà, góc này lúc nào cũng giữ sẵn ngọn lửa ấm đợi mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
   ];
 
   const EN_CAT_INDOOR_HOME = [
-    "Meow~ See that petite girl sitting on the wooden chair under the arched window? That's my human NowNow, quietly gazing at the crescent moon after a deep reading 🌙🪑",
-    "Let me spill some tea on NowNow: online she's all sharp Carl Jung psychology, IRL she baby-talks me by the fireplace in the cheesiest voice ever! 😹🍼",
-    "Yesterday I stepped right onto The Tower card while Now was shuffling—she thought the universe was sending an urgent warning, turns out I just wanted salmon treats! 🐾🃏",
-    "Whenever a late-night reading ends and the client feels relieved, I get rewarded with a tuna puree tube. So booking a session directly feeds this black cat! 🐟✨",
-    "Now tells me to maintain a mysterious black-cat aura for guests... which lasts about 3 minutes before I flop belly-up on this velvet rug demanding chin scratches! 🙃😻",
-    "Sometimes at 2 AM, Now sits quietly by that moonlit window listening to Night Owl voice notes while I curl up by the hearth keeping her feet warm 🦉🕯️",
-    "Come warm your paws by our crackling fireplace! Look at the little hearts floating out of the chimney—sending pure calm straight to your soul ♥🔥",
-    "Look at the crescent moon shining through the window onto Now's shoulder... Has your heart started feeling a little lighter tonight? 🌙💖",
-    "One time I swished my tail and knocked 3 Tarot cards off the table—and they turned out to be the exact 3 cards answering the client's question! 🎯🔮",
-    "If you aren't ready to book a reading yet, tap the social cards right below to hang out on NowNow's Threads & IG 🌷📱"
+    "Meow~ See that girl sitting by the arched window? That's Now, quietly watching the moon after a deep reading 🌙🪑",
+    "Little secret: online Now is sharp and calm, at home she baby-talks me by the fireplace in the cheesiest voice ever 😹🍼",
+    "Yesterday I stepped right onto The Tower card while Now was shuffling—she thought it was a big sign, I just wanted salmon treats 🐾🃏",
+    "Whenever a late-night reading ends and the client feels lighter, I get a tuna treat. So booking literally feeds this cat 🐟✨",
+    "Now tells me to look mysterious for guests... which lasts about 3 minutes before I roll over asking for chin scratches 🙃😻",
+    "At 2 AM, Now often sits by that moonlit window listening to Night Owl voice notes while I keep her feet warm 🦉🕯️",
+    "Come warm up by the fireplace! Look at the little hearts floating out of the chimney—sending calm your way ♥🔥",
+    "Look at the crescent moon shining through the window... Has your heart started feeling a bit lighter tonight? 🌙💖",
+    "Once I swished my tail and knocked 3 cards off the table—and they ended up answering the client's exact question 🎯🔮",
+    "Not ready to book yet? Tap the cards below to hang out on NowNow's Threads & IG 🌷📱"
   ];
-
 
   return {
     POOL_ROYAL_COMEDY,

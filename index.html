@@ -2037,6 +2037,17 @@ body.portal-open .cat-cloud-tip {
         #catNestLottie svg {
           filter: drop-shadow(0 0 8px rgba(255, 210, 125, 0.38)) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
         }
+        #catGardenLottie,
+        #catNestLottie {
+          transform-origin: center bottom;
+          transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
+          will-change: transform, opacity;
+        }
+        #catGardenLottie.cat-pose-morphing,
+        #catNestLottie.cat-pose-morphing {
+          transform: scale(1.09, 0.87) translateY(3px);
+          opacity: 0.78;
+        }
 
         .cat-house-wrapper {
           width: 100%;
@@ -2244,10 +2255,10 @@ body.portal-open .cat-cloud-tip {
           pointer-events: none;
         }
 
-        /* ACTOR MÈO ĐEN THU NHỎ VỪA VẶN VỚI CĂN PHÒNG (116x108px) */
+        /* ACTOR MÈO ĐEN CƠ BẮP VỪA VẶN VỚI CĂN PHÒNG (128x110px) */
         #catNestActor {
-          width: 116px;
-          height: 108px;
+          width: 128px;
+          height: 110px;
           position: relative;
           z-index: 5;
           opacity: 0;
@@ -4133,7 +4144,7 @@ body.portal-open .cat-cloud-tip {
                 <span id="emptyCushionPaw" style="font-size: 10px; opacity: 0.45; transition: opacity 0.3s ease;">🐾</span>
               </div>
               <div id="catNestActor">
-                <div id="catNestLottie" style="width: 112px; height: 104px;"></div>
+                <div id="catNestLottie" style="width: 126px; height: 108px;"></div>
               </div>
             </div>
 
@@ -4491,20 +4502,28 @@ body.portal-open .cat-cloud-tip {
 
     <div data-sound="none" class="cat-sprite-btn" id="catBtnEl" title="Chạm nghe mèo kêu hoặc giữ chuột/ngón tay để kéo mèo đi chơi!">
       <div id="catGardenLottie" class="w-full h-full pointer-events-none"></div>
-      <svg id="catGardenFallbackSvg" viewBox="0 0 120 130" class="w-full h-full overflow-visible pointer-events-none" style="position:absolute;inset:0;">
-        <path class="cat-tail-svg" d="M80 100 C108 95, 114 66, 98 52 C92 46, 86 54, 92 60" fill="none" stroke="#0b0b12" stroke-width="8" stroke-linecap="round" />
-        <path d="M36 114 C33 86, 41 68, 58 68 C75 68, 83 86, 80 114 Z" fill="#161324" stroke="#d9b37c" stroke-width="1.5" />
-        <path d="M40 70 Q58 79 76 70" fill="none" stroke="#d43248" stroke-width="6" stroke-linecap="round" />
-        <circle cx="58" cy="76" r="4.5" fill="#ffdf85" />
-        <circle cx="58" cy="49" r="22" fill="#161324" stroke="#d9b37c" stroke-width="1.5" />
-        <polygon points="38,38 32,15 51,28" fill="#0b0b12" />
-        <polygon points="40,35 36,20 48,29" fill="#8c1d2c" />
-        <polygon points="78,38 84,15 65,28" fill="#0b0b12" />
-        <ellipse cx="49" cy="49" rx="4.6" ry="5" fill="#ffdf85" />
-        <ellipse cx="49" cy="49" rx="1.5" ry="3.8" fill="#05040a" />
-        <ellipse cx="67" cy="49" rx="4.6" ry="5" fill="#ffdf85" />
-        <ellipse cx="67" cy="49" rx="1.5" ry="3.8" fill="#05040a" />
-        <polygon points="56,55 60,55 58,58" fill="#f48fb1" />
+      <svg id="catGardenFallbackSvg" viewBox="0 0 180 154" class="w-full h-full overflow-visible pointer-events-none" style="position:absolute;inset:0;">
+        <path class="cat-tail-svg" d="M122 118 C148 113, 154 84, 138 70 C132 64, 126 72, 132 78" fill="none" stroke="#161324" stroke-width="8" stroke-linecap="round" />
+        <path d="M78 132 C75 104, 83 86, 100 86 C117 86, 125 104, 122 132 Z" fill="#161324" stroke="#d9b37c" stroke-width="1.6" />
+        <ellipse cx="115" cy="113" rx="6" ry="7" fill="#161324" stroke="#d9b37c" stroke-width="1.4" />
+        <circle cx="115" cy="114" r="2" fill="#ff9ebb" />
+        <path d="M81 89 C76 78, 63 72, 52 75 C42 78, 39 92, 41 105 C49 114, 68 114, 81 107 Z" fill="#161324" stroke="#d9b37c" stroke-width="1.7" />
+        <path d="M25 63 C31 60, 41 61, 44 65 L48 96 C46 108, 38 114, 28 112 C20 110, 18 98, 20 80 Z" fill="#161324" stroke="#d9b37c" stroke-width="1.7" />
+        <path d="M24 64 C17 58, 19 45, 28 43 C38 41, 48 45, 50 54 C51 62, 43 66, 24 64 Z" fill="#161324" stroke="#d9b37c" stroke-width="1.7" />
+        <path d="M57 94 C52 90, 51 85, 54 84 C56 83, 57 85, 57 86 C57 85, 58 83, 60 84 C63 85, 62 90, 57 94 Z" fill="#ff9ebb" stroke="#ffe48f" stroke-width="0.7" />
+        <polygon points="66,76 67.3,78.7 70,80 67.3,81.3 66,84 64.7,81.3 62,80 64.7,78.7" fill="#ffe48f" />
+        <path d="M82 88 Q100 95 118 88" fill="none" stroke="#e03850" stroke-width="6" stroke-linecap="round" />
+        <circle cx="100" cy="94" r="4.6" fill="#ffe48f" />
+        <polygon points="80,56 74,33 93,46" fill="#161324" stroke="#d9b37c" stroke-width="1.4" />
+        <polygon points="82,53 78,38 90,47" fill="#b52b40" />
+        <polygon points="120,56 126,33 107,46" fill="#161324" stroke="#d9b37c" stroke-width="1.4" />
+        <polygon points="118,53 122,38 110,47" fill="#b52b40" />
+        <circle cx="100" cy="67" r="22" fill="#161324" stroke="#d9b37c" stroke-width="1.6" />
+        <ellipse cx="91" cy="67" rx="4.6" ry="5" fill="#ffe48f" />
+        <ellipse cx="91" cy="67" rx="1.5" ry="3.8" fill="#05040a" />
+        <ellipse cx="109" cy="67" rx="4.6" ry="5" fill="#ffe48f" />
+        <ellipse cx="109" cy="67" rx="1.5" ry="3.8" fill="#05040a" />
+        <polygon points="98,73 102,73 100,76" fill="#ff9ebb" />
       </svg>
     </div>
   </div>
@@ -5294,6 +5313,7 @@ body.portal-open .cat-cloud-tip {
     }
 
     function triggerCatGentleWiggle() {
+      if (window.__nownowLottieReady) return;
       const catBtn = document.getElementById('catBtnEl');
       if (!catBtn || isDraggingCat) return;
       catBtn.classList.remove('cat-bouncing');
@@ -10967,8 +10987,8 @@ I'd love to book a 1:1 Tarot & CBT session:
 
     if (catBtn) {
       const isMob = window.innerWidth <= 640;
-      catBtn.style.width = isMob ? '64px' : '78px';
-      catBtn.style.height = isMob ? '64px' : '78px';
+      catBtn.style.width = isMob ? '74px' : '88px';
+      catBtn.style.height = isMob ? '74px' : '88px';
     }
 
     if (gardenBubble) {
@@ -11039,6 +11059,9 @@ I'd love to book a 1:1 Tarot & CBT session:
     let currentCatPose = '';
     let tapStreak = 0;
     let tapResetTimer = null;
+    let poseReturnTimer = null;
+    let poseMorphTimer = null;
+    let lastTapPoseTs = 0;
     let activeHatKey = (typeof detectAutoSeasonKey === 'function') ? detectAutoSeasonKey() : 'noel';
     let gardenScale = 1;
     let gardenOpacity = 1;
@@ -11073,13 +11096,48 @@ I'd love to book a 1:1 Tarot & CBT session:
       return cloned;
     }
 
+    function getCatPoseGroup(poseName) {
+      return (poseName === 'idle' || poseName === 'curious' || poseName === 'jump') ? 'sit' : poseName;
+    }
+
+    function applyLottieSegments(seg, immediate) {
+      if (gardenAnim) { try { gardenAnim.playSegments(seg, immediate); } catch (e) {} }
+      if (nestAnim) { try { nestAnim.playSegments(seg, immediate); } catch (e) {} }
+    }
+
     function setUnifiedCatPose(poseName, forceRestart = false) {
       if (!forceRestart && currentCatPose === poseName) return;
+      const prevPose = currentCatPose;
       const seg = SEGMENTS[poseName] || SEGMENTS.idle;
       currentCatPose = poseName;
 
-      if (gardenAnim) { try { gardenAnim.playSegments(seg, true); } catch (e) {} }
-      if (nestAnim) { try { nestAnim.playSegments(seg, true); } catch (e) {} }
+      const sameGroup = prevPose && getCatPoseGroup(prevPose) === getCatPoseGroup(poseName);
+      if (poseMorphTimer) {
+        clearTimeout(poseMorphTimer);
+        poseMorphTimer = null;
+      }
+
+      if (!prevPose) {
+        applyLottieSegments(seg, true);
+      } else if (sameGroup) {
+        // Chuyển trong cùng nhóm dáng ngồi (idle <-> curious <-> jump): nối mượt không chớp hình
+        applyLottieSegments(seg, Boolean(forceRestart));
+      } else {
+        // Chuyển giữa các dáng khác hẳn nhau (ngồi <-> nằm <-> ngủ <-> lăn bụng): đệm nhún đàn hồi 110ms xóa giật cục
+        const gEl = document.getElementById('catGardenLottie');
+        const nEl = document.getElementById('catNestLottie');
+        if (gEl) gEl.classList.add('cat-pose-morphing');
+        if (nEl) nEl.classList.add('cat-pose-morphing');
+
+        poseMorphTimer = setTimeout(() => {
+          applyLottieSegments(seg, true);
+          requestAnimationFrame(() => {
+            if (gEl) gEl.classList.remove('cat-pose-morphing');
+            if (nEl) nEl.classList.remove('cat-pose-morphing');
+          });
+          poseMorphTimer = null;
+        }, 110);
+      }
 
       const badge = document.getElementById('catNestStatusBadge');
       if (badge) {
@@ -11087,10 +11145,10 @@ I'd love to book a 1:1 Tarot & CBT session:
           badge.textContent = 'Đang dạo chơi ngoài vườn...';
         } else {
           const labels = {
-            idle: 'Đang ngồi vẫy đuôi...',
-            curious: 'Đang nghiêng đầu nghe bà...',
-            jump: 'Đang bật nhảy tung tăng!',
-            lying: 'Đang nằm dài sưởi ấm...',
+            idle: 'Đang ngồi gồng tay cơ bắp...',
+            curious: 'Đang vẫy đệm hồng gọi vía...',
+            jump: 'Đang bật nhảy đấm lên trời!',
+            lying: 'Đang nằm dài khoe bắp tay...',
             sleep: 'Đang cuộn tròn ngủ zZz...',
             belly: 'Đang lăn ngửa phơi bụng!'
           };
@@ -11100,16 +11158,29 @@ I'd love to book a 1:1 Tarot & CBT session:
     }
 
     window.__triggerLottieTapPose = function() {
+      lastTapPoseTs = Date.now();
       tapStreak++;
       clearTimeout(tapResetTimer);
       tapResetTimer = setTimeout(() => { tapStreak = 0; }, 1500);
 
+      // Hủy timer quay về cũ để bấm liên tiếp không bao giờ bị giật ngược tư thế
+      if (poseReturnTimer) {
+        clearTimeout(poseReturnTimer);
+        poseReturnTimer = null;
+      }
+
       if (tapStreak >= 2) {
         setUnifiedCatPose('belly', true);
-        setTimeout(() => setUnifiedCatPose(window.__catInHouse ? 'lying' : 'idle'), 3600);
+        poseReturnTimer = setTimeout(() => {
+          poseReturnTimer = null;
+          setUnifiedCatPose(window.__catInHouse ? 'lying' : 'idle', false);
+        }, 3400);
       } else {
         setUnifiedCatPose('jump', true);
-        setTimeout(() => setUnifiedCatPose(window.__catInHouse ? 'lying' : 'curious'), 1050);
+        poseReturnTimer = setTimeout(() => {
+          poseReturnTimer = null;
+          setUnifiedCatPose(window.__catInHouse ? 'lying' : 'curious', false);
+        }, 1020);
       }
     };
 
@@ -11244,6 +11315,7 @@ I'd love to book a 1:1 Tarot & CBT session:
         });
         const fbSvg = document.getElementById('catGardenFallbackSvg');
         if (fbSvg) fbSvg.style.display = 'none';
+        window.__nownowLottieReady = true;
       }
 
       if (nestEl) {
@@ -11293,15 +11365,16 @@ I'd love to book a 1:1 Tarot & CBT session:
 
       setInterval(() => {
         if ((typeof isDraggingCat !== 'undefined' && isDraggingCat) || window.__catHouseTransitioning) return;
+        if (Date.now() - lastTapPoseTs < 4200 || poseReturnTimer) return;
         const idleSec = (Date.now() - (typeof lastInteractionTimestamp !== 'undefined' ? lastInteractionTimestamp : Date.now())) / 1000;
         const hr = new Date().getHours();
 
         if (idleSec >= 20 || hr >= 23 || hr < 4) {
-          setUnifiedCatPose('sleep');
+          setUnifiedCatPose('sleep', false);
         } else if (window.__catInHouse || idleSec >= 9) {
-          if (currentCatPose !== 'sleep') setUnifiedCatPose('lying');
+          if (currentCatPose !== 'sleep') setUnifiedCatPose('lying', false);
         } else {
-          setUnifiedCatPose(currentCatPose === 'idle' ? 'curious' : 'idle');
+          setUnifiedCatPose(currentCatPose === 'idle' ? 'curious' : 'idle', false);
         }
       }, 6500);
     }

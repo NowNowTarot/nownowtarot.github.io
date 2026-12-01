@@ -127,6 +127,9 @@ const CAT_POOL_CBT_JUNG = [
 ];
 
 const CAT_POOL_LOVE_DECODE = [
+  "Đứa nào làm bà khóc sưng mắt tối qua đâu, chỉ mặt ra đây tui giơ cánh tay cơ bắp này lên dằn mặt giùm cho 😾💪",
+  "Mập mờ không chịu rõ ràng hả? Để tui dùng cánh tay lực điền này vẫy gọi đúng người tử tế tới thay thế luôn cho lẹ 🐾💘",
+  "Người ta không đủ sức giữ lời hứa thì thôi bà ơi, để Hoàng Thượng tay to này gánh bớt nỗi buồn cho bà nhẹ vai nha 💪🫂",
   "Bắt quả tang định thoát ra vào coi trang cá nhân người ta nữa đúng hơm?! Cất máy xuống ngay, coi xong lại mất ngủ bây giờ 🛑😿",
   "Không trả lời tin nhắn chính là câu trả lời rõ nhất rồi bà ơi. Đừng tự mở phòng PR biện minh 'chắc ảnh bận' giùm người ta nữa 📱💔",
   "Cứ chăm cho cuộc sống của mình vui vẻ, xịn xò trước đi bà, tự khắc người tử tế sẽ tới gõ cửa 🌺🦋",
@@ -167,6 +170,14 @@ const CAT_POOL_CAREER_LIFE = [
 ];
 
 const CAT_POOL_CUTE_SASSY = [
+  "Thấy cánh tay cơ bắp bên trái của tui hơm? Tập tạ từ hồi gánh deadline với đấm bay mấy đứa red flag giùm khách nhà Now đó 💪😼",
+  "Mặt thì tròn vo vô tri vậy thôi chứ tay phải tui búng phát bay sạch muộn phiền của bà liền á 🐾💥",
+  "Ủa sao tập có một tay? Tại tay kia để dành nhỏ xíu cho dễ thương, còn tay này để gánh cả thế giới giùm bà đó 😹💪",
+  "Chạm vô tui một cái tui gồng chuột cho coi nè! Hình trái tim trên bắp tay là bằng chứng tui mạnh nhưng lòng mềm xỉu 💖💪",
+  "Lúc bình thường tui gồng nắm đấm giữ vía, lúc nghiêng đầu nghe bà kể chuyện tui xòe đệm hồng vẫy gọi duyên lành tới nha 🐾✨",
+  "Ai kêu mèo đen ẻo lả? Tui ăn hạt vị cá hồi kết hợp whey vũ trụ nên tay lực điền cỡ này đó bà ơi 🐟💪",
+  "Chạm đúp 2 cái vô người tui đi, tui lăn ngửa phơi bụng giơ nguyên cánh tay lực điền lên trời cho bà cười xỉu luôn 😹🐾",
+  "Bà khỏi sợ bị ai ăn hiếp nữa nha, có Hoàng Thượng tay đô đứng góc màn hình bảo kê từ sáng tới khuya luôn 🛡️😼",
   "Meo~ Tui vừa nhìn chằm chằm vào bức tường 10 phút... không phải thấy ma đâu, tại tui quên mình định đi đâu á 👁️👄👁️🐾",
   "Gãi đúng chỗ dưới cằm tui rồi! Lát xem bài xong nhớ nhắc Now mua 2 thanh súp cá ngừ trả công nha 🐾🐟",
   "Tui là mèo canh tiệm đàng hoàng chứ bộ cục bông hả mà chọt hoài... nhma vuốt thêm cái nữa đi, cũng êm á 😻✨",
@@ -308,6 +319,8 @@ const CAT_DRAG_LAND_REACTIONS = [
 ];
 
 const CAT_POOL_EN_CLICK = [
+  "See this giant buff arm? Built from flexing away red flags and carrying heavy hearts for NowNow clients 💪😼",
+  "Tiny innocent face, ridiculously swole lucky-cat arm—tap me twice to see my belly-up muscle flex! 🐾💖",
   "Meow~ Right under the chin! That's the sweet spot. Don't forget my tuna treats later! 🐾🐟",
   "I just stared at the wall for 10 minutes... not a ghost, I just forgot what I was doing 👁️👄👁️🐾",
   "Drop the 'I'm totally fine' act, bestie. You might fool everyone else, not this black cat! 🧠✨",
@@ -466,6 +479,9 @@ window.NOWNOW_CAT_V3_DATA = {
   "🤫 <b>Behind the scenes:</b> Changing up your usual routine—even trying a new café—often brings unexpected luck 🧭✨"
 ],
   CAT_POOL_INDOOR_HOME: [
+  "Vô tới nhà nằm sưởi bên bếp lửa rồi mà cái tay cơ bắp của tui vẫn không chịu xả cơ luôn nè, ngầu hơm bà 🔥💪",
+  "Ngủ cuộn tròn zZz nhưng vẫn phải gồng nhẹ bắp tay canh chừng giấc ngủ cho bà với Now đó nha 😴💪",
+  "Lăn ngửa phơi bụng trong nhà ấm quá trời, 3 chân kia bé xíu còn 1 tay to gấp ba giơ lên trời vẫy gọi bình an cho bà 🐾✨",
   "Bà thấy cô gái nhỏ đang ngồi bên bàn Tarot dưới khung cửa sổ kia hơm? Now đang chạm tay vào 3 lá bài chuẩn bị trải cho khách đó 🔮🌙",
   "Tối nào Now cũng thắp nến bên bàn dưới cửa sổ, ngồi yên lặng gỡ từng nút thắt cho mấy bà 🕯️🃏",
   "Nhìn bóng lưng nhỏ xíu của Now dưới ánh trăng thương ghê hơm? Ngoài đời mảnh mai vậy chứ nghe biết bao nhiêu tâm sự của khách đó 🌙🫂",
@@ -496,6 +512,7 @@ window.NOWNOW_CAT_V3_DATA = {
   "Trên tường gỗ có khắc chữ NowNow Tarot kìa bà, góc này lúc nào cũng giữ sẵn ngọn lửa ấm đợi mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
 ],
   EN_CAT_INDOOR_HOME: [
+  "Even curled up by the fireplace, this giant muscular arm stays on guard to protect your peace tonight 🔥💪",
   "Meow~ See that girl sitting by the arched window? That's Now, quietly watching the moon after a deep reading 🌙🪑",
   "Little secret: online Now is sharp and calm, at home she baby-talks me by the fireplace in the cheesiest voice ever 😹🍼",
   "Yesterday I stepped right onto a card while Now was shuffling—she thought it was a cosmic sign, I just wanted salmon treats 🐾🃏",

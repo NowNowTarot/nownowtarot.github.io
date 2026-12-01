@@ -11051,7 +11051,9 @@ I'd love to book a 1:1 Tarot & CBT session:
       jump:    [120, 178],
       lying:   [182, 238],
       sleep:   [242, 298],
-      belly:   [302, 358]
+      belly:   [302, 358],
+      groom:   [362, 418],
+      love:    [422, 478]
     };
 
     let gardenAnim = null;
@@ -11084,8 +11086,7 @@ I'd love to book a 1:1 Tarot & CBT session:
                 { t: 0, s: [100], e: [100], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
                 { t: 179, s: [100], e: [0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
                 { t: 180, s: [0], e: [0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
-                { t: 359, s: [0], e: [100], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
-                { t: 360, s: [100] }
+                { t: 480, s: [0] }
               ]
             };
           } else {
@@ -11145,12 +11146,14 @@ I'd love to book a 1:1 Tarot & CBT session:
           badge.textContent = 'Đang dạo chơi ngoài vườn...';
         } else {
           const labels = {
-            idle: 'Đang ngồi gồng tay cơ bắp...',
-            curious: 'Đang vẫy đệm hồng gọi vía...',
+            idle: 'Đang vẫy tay thần tài cơ bắp...',
+            curious: 'Đang nghiêng đầu vẫy gọi vía...',
             jump: 'Đang bật nhảy đấm lên trời!',
-            lying: 'Đang nằm dài khoe bắp tay...',
-            sleep: 'Đang cuộn tròn ngủ zZz...',
-            belly: 'Đang lăn ngửa phơi bụng!'
+            lying: 'Đang xả cơ nằm dài sưởi ấm...',
+            sleep: 'Đang ngủ cuộn thổi bong bóng zZz...',
+            belly: 'Đang lăn ngửa phơi bụng!',
+            groom: 'Đang xoa má rửa mặt siêu cưng...',
+            love: 'Đang ôm tim lấp lánh gửi bà!'
           };
           badge.textContent = labels[poseName] || 'Đang nằm dài sưởi ấm...';
         }
@@ -11169,12 +11172,18 @@ I'd love to book a 1:1 Tarot & CBT session:
         poseReturnTimer = null;
       }
 
-      if (tapStreak >= 2) {
+      if (tapStreak >= 3) {
         setUnifiedCatPose('belly', true);
         poseReturnTimer = setTimeout(() => {
           poseReturnTimer = null;
           setUnifiedCatPose(window.__catInHouse ? 'lying' : 'idle', false);
         }, 3400);
+      } else if (tapStreak === 2) {
+        setUnifiedCatPose('love', true);
+        poseReturnTimer = setTimeout(() => {
+          poseReturnTimer = null;
+          setUnifiedCatPose(window.__catInHouse ? 'lying' : 'idle', false);
+        }, 3200);
       } else {
         setUnifiedCatPose('jump', true);
         poseReturnTimer = setTimeout(() => {
@@ -11371,8 +11380,11 @@ I'd love to book a 1:1 Tarot & CBT session:
 
         if (idleSec >= 20 || hr >= 23 || hr < 4) {
           setUnifiedCatPose('sleep', false);
-        } else if (window.__catInHouse || idleSec >= 9) {
-          if (currentCatPose !== 'sleep') setUnifiedCatPose('lying', false);
+        } else if (window.__catInHouse) {
+          const nextIndoor = (currentCatPose === 'lying') ? 'groom' : 'lying';
+          if (currentCatPose !== 'sleep') setUnifiedCatPose(nextIndoor, false);
+        } else if (idleSec >= 11) {
+          setUnifiedCatPose(currentCatPose === 'groom' ? 'idle' : 'groom', false);
         } else {
           setUnifiedCatPose(currentCatPose === 'idle' ? 'curious' : 'idle', false);
         }

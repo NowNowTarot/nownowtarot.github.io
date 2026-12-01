@@ -174,9 +174,9 @@ const CAT_POOL_CUTE_SASSY = [
   "Mặt thì tròn vo vô tri vậy thôi chứ tay phải tui búng phát bay sạch muộn phiền của bà liền á 🐾💥",
   "Ủa sao tập có một tay? Tại tay kia để dành nhỏ xíu cho dễ thương, còn tay này để gánh cả thế giới giùm bà đó 😹💪",
   "Chạm vô tui một cái tui gồng chuột cho coi nè! Hình trái tim trên bắp tay là bằng chứng tui mạnh nhưng lòng mềm xỉu 💖💪",
-  "Lúc bình thường tui gồng nắm đấm giữ vía, lúc nghiêng đầu nghe bà kể chuyện tui xòe đệm hồng vẫy gọi duyên lành tới nha 🐾✨",
+  "Lúc đứng canh web tui vẫy cánh tay cơ bắp như mèo thần tài gọi vía lành cho bà, còn vô nhà là xả cơ về dáng mèo tròn nằm sưởi cho êm 🐾✨",
   "Ai kêu mèo đen ẻo lả? Tui ăn hạt vị cá hồi kết hợp whey vũ trụ nên tay lực điền cỡ này đó bà ơi 🐟💪",
-  "Chạm đúp 2 cái vô người tui đi, tui lăn ngửa phơi bụng giơ nguyên cánh tay lực điền lên trời cho bà cười xỉu luôn 😹🐾",
+  "Chạm 2 cái tui ôm tim lấp lánh tặng bà, chạm 3 cái tui xả cơ lăn ngửa phơi bụng liền luôn nha 💖🐾",
   "Bà khỏi sợ bị ai ăn hiếp nữa nha, có Hoàng Thượng tay đô đứng góc màn hình bảo kê từ sáng tới khuya luôn 🛡️😼",
   "Meo~ Tui vừa nhìn chằm chằm vào bức tường 10 phút... không phải thấy ma đâu, tại tui quên mình định đi đâu á 👁️👄👁️🐾",
   "Gãi đúng chỗ dưới cằm tui rồi! Lát xem bài xong nhớ nhắc Now mua 2 thanh súp cá ngừ trả công nha 🐾🐟",
@@ -320,7 +320,7 @@ const CAT_DRAG_LAND_REACTIONS = [
 
 const CAT_POOL_EN_CLICK = [
   "See this giant buff arm? Built from flexing away red flags and carrying heavy hearts for NowNow clients 💪😼",
-  "Tiny innocent face, ridiculously swole lucky-cat arm—tap me twice to see my belly-up muscle flex! 🐾💖",
+  "Tiny innocent face, ridiculously swole lucky-cat waving arm—tap me twice for sparkle hearts, three times for belly rolls! 🐾💖",
   "Meow~ Right under the chin! That's the sweet spot. Don't forget my tuna treats later! 🐾🐟",
   "I just stared at the wall for 10 minutes... not a ghost, I just forgot what I was doing 👁️👄👁️🐾",
   "Drop the 'I'm totally fine' act, bestie. You might fool everyone else, not this black cat! 🧠✨",
@@ -479,9 +479,9 @@ window.NOWNOW_CAT_V3_DATA = {
   "🤫 <b>Behind the scenes:</b> Changing up your usual routine—even trying a new café—often brings unexpected luck 🧭✨"
 ],
   CAT_POOL_INDOOR_HOME: [
-  "Vô tới nhà nằm sưởi bên bếp lửa rồi mà cái tay cơ bắp của tui vẫn không chịu xả cơ luôn nè, ngầu hơm bà 🔥💪",
-  "Ngủ cuộn tròn zZz nhưng vẫn phải gồng nhẹ bắp tay canh chừng giấc ngủ cho bà với Now đó nha 😴💪",
-  "Lăn ngửa phơi bụng trong nhà ấm quá trời, 3 chân kia bé xíu còn 1 tay to gấp ba giơ lên trời vẫy gọi bình an cho bà 🐾✨",
+  "Vô tới nhà sưởi bên bếp lửa là tui xả cơ về dáng mèo mũm mĩm liền cho êm, lúc nào ra ngoài đứng canh web mới bật chế độ tay thần tài nha 🔥🐾",
+  "Ngủ cuộn tròn thổi bong bóng mũi zZz bên bếp lửa ấm quá trời luôn bà ơi 😴🫧",
+  "Lâu lâu tui ngồi xoa má rửa mặt cho đẹp trai để lát ra ngoài vườn còn tiếp khách nhà Now nè 🐾✨",
   "Bà thấy cô gái nhỏ đang ngồi bên bàn Tarot dưới khung cửa sổ kia hơm? Now đang chạm tay vào 3 lá bài chuẩn bị trải cho khách đó 🔮🌙",
   "Tối nào Now cũng thắp nến bên bàn dưới cửa sổ, ngồi yên lặng gỡ từng nút thắt cho mấy bà 🕯️🃏",
   "Nhìn bóng lưng nhỏ xíu của Now dưới ánh trăng thương ghê hơm? Ngoài đời mảnh mai vậy chứ nghe biết bao nhiêu tâm sự của khách đó 🌙🫂",
@@ -512,7 +512,7 @@ window.NOWNOW_CAT_V3_DATA = {
   "Trên tường gỗ có khắc chữ NowNow Tarot kìa bà, góc này lúc nào cũng giữ sẵn ngọn lửa ấm đợi mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
 ],
   EN_CAT_INDOOR_HOME: [
-  "Even curled up by the fireplace, this giant muscular arm stays on guard to protect your peace tonight 🔥💪",
+  "Back home by the fireplace, I switch off buff mode and curl up into a cozy little furball blowing sleep bubbles 😴🫧",
   "Meow~ See that girl sitting by the arched window? That's Now, quietly watching the moon after a deep reading 🌙🪑",
   "Little secret: online Now is sharp and calm, at home she baby-talks me by the fireplace in the cheesiest voice ever 😹🍼",
   "Yesterday I stepped right onto a card while Now was shuffling—she thought it was a cosmic sign, I just wanted salmon treats 🐾🃏",

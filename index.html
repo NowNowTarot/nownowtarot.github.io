@@ -4690,6 +4690,7 @@ body.portal-open .cat-cloud-tip {
         if (!isAudioUnlocked) {
           isAudioUnlocked = true;
           getAudioEngine();
+          if (typeof preloadCatAudioBuffers === 'function') preloadCatAudioBuffers();
         }
       };
       document.addEventListener('touchstart', unlock, { passive: true, once: true });
@@ -4704,95 +4705,219 @@ body.portal-open .cat-cloud-tip {
       }, { passive: true });
     }
 
-    /* HỆ THỐNG TIẾNG MÈO THẬT */
-    const realCatMeowUrls = [
-      'https://actions.google.com/sounds/v1/animals/cat_purr_and_meow.ogg',
-      'https://upload.wikimedia.org/wikipedia/commons/6/62/Meow.ogg',
-      'https://upload.wikimedia.org/wikipedia/commons/0/05/Cat_meow_2.ogg'
-    ];
+    /* HỆ THỐNG TIẾNG MÈO THẬT v3.1 (11 SẮC THÁI ĐA DẠNG ÊM TAI • CHỐNG NHỨC ÓC • CHUÔNG CỔ VÀNG) */
+    const CAT_AUDIO_MAP = {
+      trill:     'cat-trill.mp3',
+      baby:      'cat-baby.mp3',
+      curious:   'cat-curious.mp3',
+      sweet:     'cat-sweet.mp3',
+      tiny:      'cat-tiny.mp3',
+      soft:      'cat-soft.mp3',
+      purrCozy:  'cat-purr-cozy.mp3',
+      purrChirp: 'cat-purr-chirp.mp3',
+      pout:      'cat-pout.mp3',
+      chirp:     'cat-chirp.mp3',
+      greet:     'cat-greet.mp3'
+    };
 
-    const preloadedMeows = realCatMeowUrls.map(url => {
-      const audio = new Audio();
-      audio.dataset.src = url;
-      audio.preload = 'none';
-      audio.volume = 0.85;
-      return audio;
-    });
+    const CAT_MOOD_POOLS = {
+      cute:  ['baby', 'tiny', 'sweet', 'chirp'],
+      happy: ['trill', 'chirp', 'greet', 'curious'],
+      sassy: ['pout', 'curious', 'sweet'],
+      soft:  ['soft', 'pout', 'sweet', 'baby'],
+      purr:  ['purrCozy', 'purrChirp'],
+      auto:  ['trill', 'baby', 'chirp', 'purrChirp', 'sweet', 'pout', 'tiny', 'greet', 'purrCozy', 'curious', 'soft']
+    };
 
-    let meowSoundIndex = 0;
-    let fallbackAudioCtx = null;
+    const catAudioBuffers = {};
+    const catAudioLoading = {};
+    const catHtmlAudioCache = {};
+    let catBufferPreloadStarted = false;
+    let meowCycleIndex = 0;
+    let lastMeowPlayedTs = 0;
+    let lastBellPlayedTs = 0;
+    let lastPlayedMoodKey = '';
+    let activeCatBufferSource = null;
+    let activeCatHtmlAudio = null;
 
-    function playRealisticMeowFallback() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!fallbackAudioCtx) fallbackAudioCtx = new AudioCtx();
-        if (fallbackAudioCtx.state === 'suspended') fallbackAudioCtx.resume();
-
-        const now = fallbackAudioCtx.currentTime;
-        const dur = 0.52;
-
-        const saw = fallbackAudioCtx.createOscillator();
-        const lfo = fallbackAudioCtx.createOscillator();
-        const lfoGain = fallbackAudioCtx.createGain();
-        saw.type = 'sawtooth';
-        lfo.frequency.value = 6.5;
-        lfoGain.gain.value = 9;
-        lfo.connect(lfoGain);
-        lfoGain.connect(saw.frequency);
-
-        saw.frequency.setValueAtTime(490, now);
-        saw.frequency.exponentialRampToValueAtTime(840, now + 0.14);
-        saw.frequency.exponentialRampToValueAtTime(720, now + 0.30);
-        saw.frequency.exponentialRampToValueAtTime(410, now + dur);
-
-        const f1 = fallbackAudioCtx.createBiquadFilter();
-        const f2 = fallbackAudioCtx.createBiquadFilter();
-        f1.type = 'bandpass';
-        f2.type = 'bandpass';
-        f1.Q.value = 4.5;
-        f2.Q.value = 5.5;
-
-        f1.frequency.setValueAtTime(550, now);
-        f1.frequency.exponentialRampToValueAtTime(1150, now + 0.16);
-        f1.frequency.exponentialRampToValueAtTime(480, now + dur);
-
-        f2.frequency.setValueAtTime(1600, now);
-        f2.frequency.exponentialRampToValueAtTime(2450, now + 0.16);
-        f2.frequency.exponentialRampToValueAtTime(1150, now + dur);
-
-        const masterGain = fallbackAudioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.26, now + 0.07);
-        masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.32);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-        saw.connect(f1);
-        saw.connect(f2);
-        f1.connect(masterGain);
-        f2.connect(masterGain);
-        masterGain.connect(fallbackAudioCtx.destination);
-
-        saw.start(now);
-        lfo.start(now);
-        saw.stop(now + dur);
-        lfo.stop(now + dur);
-      } catch (err) {}
+    function getCatAudioUrl(fileName) {
+      const h = window.location.hostname;
+      const isLocalOrProd = (
+        h === 'nownowtarot.github.io' ||
+        h === 'localhost' ||
+        h === '127.0.0.1' ||
+        window.location.protocol === 'file:'
+      );
+      return isLocalOrProd ? fileName : `https://nownowtarot.github.io/${fileName}`;
     }
 
-    function playCuteMeowSound() {
-      const sound = preloadedMeows[meowSoundIndex % preloadedMeows.length];
-      meowSoundIndex++;
-      try {
-        if (!sound.src && sound.dataset.src) sound.src = sound.dataset.src;
-        sound.currentTime = 0;
-        const playPromise = sound.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => playRealisticMeowFallback());
-        }
-      } catch (e) {
-        playRealisticMeowFallback();
+    function getCatHtmlAudio(moodKey) {
+      if (!catHtmlAudioCache[moodKey]) {
+        const audio = new Audio();
+        audio.src = getCatAudioUrl(CAT_AUDIO_MAP[moodKey]);
+        audio.preload = 'auto';
+        audio.playsInline = true;
+        const isPurr = moodKey.startsWith('purr');
+        audio.volume = isPurr ? 0.44 : 0.48;
+        catHtmlAudioCache[moodKey] = audio;
       }
+      return catHtmlAudioCache[moodKey];
+    }
+
+    function loadCatAudioBuffer(moodKey) {
+      if (!CAT_AUDIO_MAP[moodKey] || catAudioBuffers[moodKey] || catAudioLoading[moodKey]) {
+        return catAudioLoading[moodKey] || Promise.resolve(catAudioBuffers[moodKey] || null);
+      }
+      if (window.location.protocol === 'file:') {
+        getCatHtmlAudio(moodKey);
+        return Promise.resolve(null);
+      }
+      const ctx = getAudioEngine();
+      if (!ctx || typeof fetch !== 'function') return Promise.resolve(null);
+
+      catAudioLoading[moodKey] = fetch(getCatAudioUrl(CAT_AUDIO_MAP[moodKey]))
+        .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('HTTP ' + res.status))))
+        .then(arrBuf => ctx.decodeAudioData(arrBuf.slice(0)))
+        .then(decoded => {
+          catAudioBuffers[moodKey] = decoded;
+          return decoded;
+        })
+        .catch(() => null);
+      return catAudioLoading[moodKey];
+    }
+
+    function preloadCatAudioBuffers() {
+      if (catBufferPreloadStarted) return;
+      catBufferPreloadStarted = true;
+      Object.keys(CAT_AUDIO_MAP).forEach(moodKey => {
+        loadCatAudioBuffer(moodKey);
+      });
+    }
+
+    function stopActiveCatSound() {
+      if (activeCatBufferSource) {
+        try { activeCatBufferSource.stop(); } catch (e) {}
+        activeCatBufferSource = null;
+      }
+      if (activeCatHtmlAudio) {
+        try {
+          activeCatHtmlAudio.pause();
+          activeCatHtmlAudio.currentTime = 0;
+        } catch (e) {}
+        activeCatHtmlAudio = null;
+      }
+    }
+
+    function playCollarBellChime() {
+      const nowMs = Date.now();
+      if (nowMs - lastBellPlayedTs < 240) return;
+      lastBellPlayedTs = nowMs;
+      const ctx = getAudioEngine();
+      if (!ctx) return;
+      try {
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.type = 'sine';
+        osc2.type = 'sine';
+        const baseFreq = 2560 + Math.random() * 180;
+        osc1.frequency.setValueAtTime(baseFreq, now);
+        osc2.frequency.setValueAtTime(baseFreq * 2.02, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.24);
+        osc2.stop(now + 0.24);
+      } catch (e) {}
+    }
+
+    function pickFromPool(pool) {
+      if (!pool || !pool.length) return 'trill';
+      if (pool.length === 1) return pool[0];
+      const candidates = pool.filter(k => k !== lastPlayedMoodKey);
+      const list = candidates.length ? candidates : pool;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function resolveCatVoiceMood(requestedMood) {
+      if (requestedMood && CAT_AUDIO_MAP[requestedMood]) return requestedMood;
+      if (window.__catInHouse) {
+        return Math.random() < 0.72 ? pickFromPool(CAT_MOOD_POOLS.purr) : pickFromPool(CAT_MOOD_POOLS.soft);
+      }
+      if (requestedMood && CAT_MOOD_POOLS[requestedMood]) {
+        return pickFromPool(CAT_MOOD_POOLS[requestedMood]);
+      }
+      const cycle = CAT_MOOD_POOLS.auto;
+      const picked = cycle[meowCycleIndex % cycle.length];
+      meowCycleIndex++;
+      return picked;
+    }
+
+    function playCuteMeowSound(requestedMood = 'auto') {
+      const nowMs = Date.now();
+      if (!catBufferPreloadStarted) preloadCatAudioBuffers();
+
+      // Chống nhức óc: nếu vừa kêu trong 700ms mà khách bấm tiếp -> phát tiếng chuông cổ vàng leng keng dịu nhẹ
+      if (nowMs - lastMeowPlayedTs < 700) {
+        playCollarBellChime();
+        return;
+      }
+
+      const moodKey = resolveCatVoiceMood(requestedMood);
+      lastMeowPlayedTs = nowMs;
+      lastPlayedMoodKey = moodKey;
+      stopActiveCatSound();
+
+      const isPurr = moodKey.startsWith('purr');
+      const ctx = getAudioEngine();
+      const buffer = catAudioBuffers[moodKey];
+      if (ctx && buffer) {
+        try {
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const now = ctx.currentTime;
+          const source = ctx.createBufferSource();
+          const warmFilter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          source.buffer = buffer;
+          const pitchSpread = isPurr ? 0.02 : 0.035;
+          source.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitchSpread;
+
+          warmFilter.type = 'lowpass';
+          warmFilter.frequency.setValueAtTime(isPurr ? 2200 : 4600, now);
+          warmFilter.Q.setValueAtTime(0.7, now);
+
+          const targetGain = isPurr ? 0.44 : 0.50;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(targetGain, now + 0.025);
+
+          source.connect(warmFilter);
+          warmFilter.connect(gain);
+          gain.connect(ctx.destination);
+
+          activeCatBufferSource = source;
+          source.onended = () => {
+            if (activeCatBufferSource === source) activeCatBufferSource = null;
+          };
+          source.start(now);
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        const audio = getCatHtmlAudio(moodKey);
+        audio.currentTime = 0;
+        activeCatHtmlAudio = audio;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
     }
 
     /* =========================================================================
@@ -4817,7 +4942,7 @@ body.portal-open .cat-cloud-tip {
       wrap.classList.remove('jiggling');
       void wrap.offsetWidth;
       wrap.classList.add('jiggling');
-      playCuteMeowSound();
+      playCuteMeowSound('cute');
       showCatTip('Meo~ meo! Avatar của sốp nằm ngay chính tâm vũ trụ luôn nè! Xem bài 1 lần làm bạn 0đ trọn đời nha 🎅✨', 4000);
       setTimeout(() => wrap.classList.remove('jiggling'), 700);
     }
@@ -5384,7 +5509,6 @@ body.portal-open .cat-cloud-tip {
                 const commentaryList = THREADS_POST_COMMENTARY[index];
                 if (commentaryList && commentaryList.length) {
                   triggerCatGentleWiggle();
-                  playCuteMeowSound();
                   const comment = commentaryList[Math.floor(Math.random() * commentaryList.length)];
                   showCatTip(comment, 5500);
                 }
@@ -5708,7 +5832,7 @@ body.portal-open .cat-cloud-tip {
         if (!hasDraggedDistance) {
           pokeRealCatMeow();
         } else {
-          playCuteMeowSound();
+          playCuteMeowSound('sassy');
           const msg = (typeof window.__nownowCatPickUnique === 'function') ? window.__nownowCatPickUnique(CAT_DRAG_LAND_REACTIONS) : CAT_DRAG_LAND_REACTIONS[Math.floor(Math.random() * CAT_DRAG_LAND_REACTIONS.length)];
           showCatTip(msg, 4400);
         }
@@ -6458,7 +6582,7 @@ body.portal-open .cat-cloud-tip {
     function triggerCatCountryFunFact(ianaTz, isAutoReset) {
       if (typeof showCatTip !== 'function') return;
       if (typeof triggerCatGentleWiggle === 'function') triggerCatGentleWiggle();
-      if (typeof playCuteMeowSound === 'function') playCuteMeowSound();
+      if (typeof playCuteMeowSound === 'function') playCuteMeowSound('soft');
 
       const meta = getClientTimezoneMeta(ianaTz);
       if (isAutoReset) {
@@ -6599,7 +6723,7 @@ Mình muốn đặt lịch xem bài:
     function handleBookingRedirect(platform) {
   const msg = buildBookingMessage();
   copyToClipboard(msg);
-  playCuteMeowSound();
+  playCuteMeowSound('cute');
 
   const encoded = encodeURIComponent(msg);
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -7793,7 +7917,7 @@ Mình muốn đặt lịch xem bài:
           }
 
           document.getElementById('fbNoticeState').classList.remove('hidden');
-          if (typeof playCuteMeowSound === 'function') playCuteMeowSound();
+          if (typeof playCuteMeowSound === 'function') playCuteMeowSound('happy');
           setTimeout(() => syncApprovedReviewsFromSheets(), 1500);
         })
         .catch(() => {
@@ -10917,7 +11041,6 @@ I'd love to book a 1:1 Tarot & CBT session:
       window.__triggerLottieTapPose();
     }
 
-    if (typeof playCuteMeowSound === 'function') playCuteMeowSound();
     if (typeof triggerCatGentleWiggle === 'function') triggerCatGentleWiggle();
 
     v3SpamStreak = (now - v3LastPoke < 1350) ? (v3SpamStreak + 1) : 1;
@@ -10927,6 +11050,7 @@ I'd love to book a 1:1 Tarot & CBT session:
 
     if (v3SpamStreak >= 4) {
       v3SpamStreak = 0;
+      if (typeof playCuteMeowSound === 'function') playCuteMeowSound('sassy');
       window.showCatTip(
         isEn
           ? "Whoa! Tapping me like a drum! Stop, you're making me dizzy! 😵‍💫🐾"
@@ -10937,6 +11061,7 @@ I'd love to book a 1:1 Tarot & CBT session:
     }
 
     if (v3ClickCount % 4 === 0) {
+      if (typeof playCuteMeowSound === 'function') playCuteMeowSound('happy');
       if (isEn) {
         window.showCatTip(`✨ <b>Cat's Tarot Gift for you:</b><br>${deckEnTarot.next()}`, 6800);
       } else {
@@ -10949,6 +11074,7 @@ I'd love to book a 1:1 Tarot & CBT session:
     }
 
     if (v3ClickCount % 7 === 0) {
+      if (typeof playCuteMeowSound === 'function') playCuteMeowSound('cute');
       if (isEn) {
         window.showCatTip(deckEnGossip.next(), 6500);
       } else {
@@ -10958,8 +11084,18 @@ I'd love to book a 1:1 Tarot & CBT session:
     }
 
     if (window.__catInHouse) {
+      if (typeof playCuteMeowSound === 'function') playCuteMeowSound(Math.random() < 0.72 ? 'purr' : 'soft');
       window.showCatTip(isEn ? deckIndoorEn.next() : deckIndoorVi.next(), 5800);
       return;
+    }
+
+    if (typeof playCuteMeowSound === 'function') {
+      if (v3SpamStreak === 2 && typeof playCollarBellChime === 'function') {
+        playCollarBellChime();
+      } else {
+        const tapMood = (v3SpamStreak === 3) ? 'purr' : 'auto';
+        playCuteMeowSound(tapMood);
+      }
     }
 
     if (isEn) {
@@ -11300,7 +11436,7 @@ I'd love to book a 1:1 Tarot & CBT session:
       triggerCushionRipple();
       if (!window.__catInHouse) {
         enterCatHouse();
-        if (typeof playCuteMeowSound === 'function') playCuteMeowSound();
+        if (typeof playCuteMeowSound === 'function') playCuteMeowSound('purr');
         return;
       }
       window.pokeRealCatMeow();
@@ -11810,7 +11946,6 @@ I'd love to book a 1:1 Tarot & CBT session:
                   lastObservedIndex = index;
                   if (threadsDecks[index]) {
                     if (typeof triggerCatGentleWiggle === 'function') triggerCatGentleWiggle();
-                    if (typeof playCuteMeowSound === 'function') playCuteMeowSound();
                     window.showCatTip(threadsDecks[index].next(), 5500);
                   }
                 }, 2200);

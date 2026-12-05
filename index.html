@@ -81,14 +81,6 @@
         "url": "https://nownowtarot.github.io/",
         "image": "https://nownowtarot.github.io/banner.jpg",
         "priceRange": "29.500₫ - 469.000₫",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Phường An Cựu, Thành phố Huế",
-          "addressLocality": "Thành phố Huế",
-          "addressRegion": "Thành phố Huế",
-          "addressCountry": "VN",
-          "postalCode": "49000"
-        },
         "description": "Phiên trải bài Tarot 1:1 kết hợp Tâm lý học Nhận thức (CBT & Carl Jung). 0đ đặt cọc, nhẹ lòng mới tính phí, mở khóa đặc quyền tâm sự 0đ trọn đời.",
         "provider": {
           "@id": "https://nownowtarot.github.io/#organization"
@@ -724,47 +716,16 @@
     }
     .s3-title-float h2 em { color: var(--gold); font-style: italic; }
 
-    .s3-constellation { position: absolute; inset: 0; pointer-events: none; }
-
-    .star-note {
-      position: absolute;
-      width: clamp(236px, 24vw, 296px);
-      background: var(--surface);
-      border: 1px solid var(--gold-line);
-      border-radius: 16px;
-      padding: 15px 17px;
-      cursor: pointer;
-      pointer-events: auto;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
-      will-change: transform;
-      transition: border-color 0.25s;
-    }
-    .star-note:hover, .star-note.expanded { border-color: var(--gold); z-index: 25; }
-
     .star-note-head {
       display: flex; justify-content: space-between;
       margin-bottom: 8px;
       font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
     }
-    .star-note p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.42; color: var(--ivory); }
     .star-note-more {
       max-height: 0; overflow: hidden; opacity: 0;
       transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
       font-size: 0.76rem; line-height: 1.5; color: var(--gold);
       border-top: 1px solid rgba(219, 192, 142, 0.16);
-    }
-    .star-note.expanded .star-note-more { max-height: 110px; opacity: 1; margin-top: 10px; padding-top: 8px; }
-    .star-note footer { margin-top: 10px; font-size: 0.7rem; color: var(--ivory-muted); display: flex; justify-content: space-between; }
-
-    /* SCENE 4: HOÀNG THƯỢNG & 3-CARD BLIND PICK */
-    .s4-layout {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: minmax(260px, 38vw) 1fr;
-      align-items: center;
-      padding: 72px clamp(20px, 6vw, 84px) 26px;
-      gap: clamp(20px, 4vw, 56px);
     }
 
     .s4-cat-zone { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -792,11 +753,6 @@
     .s4-heading h2 { font-family: var(--serif); font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 500; line-height: 1.12; }
     .s4-heading h2 em { color: var(--gold); font-style: italic; }
     .s4-heading p { font-size: 0.82rem; color: var(--ivory-dim); margin-top: 6px; }
-
-    .blind-fan {
-      display: flex; align-items: center; justify-content: center;
-      gap: clamp(10px, 2vw, 20px); perspective: 1100px; min-height: 196px;
-    }
 
     .blind-card {
       width: clamp(104px, 11vw, 144px);
@@ -839,17 +795,6 @@
       padding: 68px 16px 20px;
     }
 
-    .channel-hub {
-      width: min(94vw, 560px);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      margin-top: 6vh;
-      will-change: transform;
-    }
-
     .hub-seal {
       width: 70px; height: 70px;
       border-radius: 50%;
@@ -860,14 +805,6 @@
       font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--gold);
       will-change: transform;
     }
-
-    .channel-hub h2 {
-      font-family: var(--serif);
-      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-      font-weight: 500;
-      line-height: 1.1;
-    }
-    .channel-hub h2 em { color: var(--gold); font-style: italic; }
 
     .hub-rates {
       display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
@@ -1083,12 +1020,12 @@
       .s2-pills { justify-content: center; }
 
       .s3-title-float { left: 18px; right: 18px; top: 9.5vh; text-align: center; }
-      .star-note { width: 242px; padding: 13px 15px; }
+      
 
-      .s4-layout { grid-template-columns: 1fr; padding: 68px 16px 18px; align-content: space-between; }
+      
       .cat-bubble { margin-top: 128px; padding: 10px 14px; font-size: 0.92rem; }
       .s4-heading h2 { font-size: 1.5rem; }
-      .blind-fan { min-height: 152px; }
+      
       .blind-card { width: 92px; height: 138px; }
       .blind-result { padding: 11px 14px; min-height: 72px; }
       .blind-result p { font-size: 0.95rem; }
@@ -1173,18 +1110,6 @@
     ===================================================================== */
     .cinematic-wrap { height: 365vh; position: relative; z-index: 10; }
     @media (max-width: 860px) { .cinematic-wrap { height: 290vh; } }
-
-    .s3-network-stage {
-      width: min(1040px, 92vw);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      padding-top: 40px;
-      pointer-events: auto;
-    }
     .s3-net-header { text-align: center; }
     .s3-net-eyebrow {
       font-size: 0.72rem;
@@ -1219,15 +1144,7 @@
       pointer-events: none;
     }
     @media (max-width: 760px) { .telemetry-svg { display: none; } }
-
-    .telemetry-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 760px) { .telemetry-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    @media (max-width: 760px) { }
 
     .tele-node {
       background: rgba(14, 10, 12, 0.86);
@@ -1270,17 +1187,6 @@
       font-size: 0.7rem;
       color: var(--ivory-dim);
       margin-top: 3px;
-    }
-
-    /* Dual Opposite-Direction Kinetic Live Feedback Ribbons */
-    .kinetic-ribbons {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow: hidden;
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
     .ribbon-track {
       display: flex;
@@ -1671,7 +1577,7 @@
 
     .session-card {
       width: min(540px, 100%); max-height: 90vh; overflow-y: auto;
-      background: linear-gradient(180deg, rgba(16, 11, 14, 0.92) 0%, rgba(10, 7, 9, 0.96) 100%), url('scene2.webp') center/cover no-repeat;
+      background: linear-gradient(180deg, rgba(16, 11, 14, 0.92) 0%, rgba(10, 7, 9, 0.96) 100%), url('assets/scene2.webp') center/cover no-repeat;
       border: 1.5px solid rgba(219, 192, 142, 0.42); border-radius: 22px; padding: 28px; position: relative;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), inset 0 0 0 6px rgba(10, 7, 9, 0.65), inset 0 0 0 7px rgba(219, 192, 142, 0.16);
     }
@@ -1701,19 +1607,12 @@
       z-index: 18;
       opacity: 0.72;
     }
-
-    /* Fix Navbar Overlap Everywhere */
-    .s3-network-stage {
-      padding-top: 86px !important;
-      gap: 20px !important;
-    }
     .s4-chat-stage {
       padding-top: 86px !important;
       gap: 28px !important;
       align-items: center !important;
     }
     @media (max-width: 860px) {
-      .s3-network-stage { padding-top: 74px !important; gap: 14px !important; }
       .s4-chat-stage { padding-top: 72px !important; gap: 12px !important; }
     }
 
@@ -1790,12 +1689,6 @@
     @keyframes telePulse {
       0%, 100% { box-shadow: 0 0 10px rgba(166, 39, 51, 0.75); transform: scale(1); }
       50% { box-shadow: 0 0 22px rgba(230, 57, 70, 1), 0 0 8px rgba(219, 192, 142, 0.8); transform: scale(1.18); }
-    }
-
-    /* Abstract Translucent Calligraphy Shards (Replacing flat dark pills!) */
-    .kinetic-ribbons {
-      gap: 12px !important;
-      padding: 6px 0;
     }
     .ribbon-chip {
       position: relative;
@@ -2744,7 +2637,7 @@
     /* MOBILE-FIRST PRECISION POLISH (390px - 860px: ZERO OVERLAP, SINGLE-ROW HEADER, 44PX+ TARGETS) */
     @media (max-width: 860px) {
       /* 1. Single-row sleek Topbar (NO 2-line wrapping!) */
-      .topbar {
+      .top-bar {
         height: 56px !important;
         padding: 0 12px !important;
         gap: 6px !important;
@@ -2756,16 +2649,11 @@
       }
       .brand-logo-sm { width: 24px !important; height: 24px !important; flex-shrink: 0; }
       .top-actions { gap: 6px !important; flex-shrink: 0; }
-      .top-icon-btn { width: 34px !important; height: 34px !important; font-size: 0.74rem !important; }
-      .top-cta {
-        padding: 7px 12px !important;
-        font-size: 0.74rem !important;
-        white-space: nowrap !important;
-        min-height: 36px;
-      }
+      
+      
 
       /* 2. Mobile Hero (Scene 0): Clean top stack, cards sit cleanly BELOW CTA buttons! */
-      .s1-hero {
+      .s1-grid {
         top: 66px !important;
         left: 16px !important;
         right: 16px !important;
@@ -2776,16 +2664,16 @@
       .hero-brand-emblem { margin-bottom: 8px !important; gap: 9px !important; }
       .hero-logo-img { width: 38px !important; height: 38px !important; }
       .hero-emblem-tag { font-size: 0.62rem !important; padding-left: 9px !important; letter-spacing: 0.14em !important; }
-      .s1-hero h1 { font-size: clamp(2.05rem, 9.5vw, 2.7rem) !important; line-height: 0.98 !important; }
+      .s1-grid h1 { font-size: clamp(2.05rem, 9.5vw, 2.7rem) !important; line-height: 0.98 !important; }
       .s1-sub { font-size: 0.95rem !important; margin-top: 8px !important; line-height: 1.38 !important; }
-      .s1-desc { font-size: 0.76rem !important; margin-top: 6px !important; line-height: 1.5 !important; }
-      .s1-btns {
+      
+      .s1-actions {
         margin-top: 12px !important;
         display: flex !important;
         flex-wrap: nowrap !important;
         gap: 8px !important;
       }
-      .s1-btns .pill-red, .s1-btns .pill-ghost {
+      .s1-actions .btn-red, .s1-actions .pill-ghost {
         padding: 10px 12px !important;
         font-size: 0.74rem !important;
         min-height: 42px;
@@ -2804,7 +2692,7 @@
         transform: none !important;
         text-align: center !important;
       }
-      .s2-num { font-size: 0.64rem !important; margin-bottom: 6px !important; }
+      
       .s2-story h2 { font-size: clamp(1.5rem, 6.8vw, 2rem) !important; line-height: 1.12 !important; }
       .s2-body { font-size: 0.78rem !important; margin-top: 8px !important; line-height: 1.5 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .s2-inline-scroll { font-size: 0.7rem !important; padding: 8px 10px !important; margin-top: 8px !important; }
@@ -2891,7 +2779,7 @@
       padding: 26px 24px !important;
       background:
         linear-gradient(180deg, rgba(16, 10, 13, 0.88) 0%, rgba(9, 6, 8, 0.96) 55%, rgba(7, 4, 6, 0.98) 100%),
-        url('scene2.webp') center/cover no-repeat !important;
+        url('assets/scene2.webp') center/cover no-repeat !important;
       border: 1px solid rgba(219, 192, 142, 0.44) !important;
       border-radius: 24px !important;
       box-shadow:
@@ -3102,7 +2990,7 @@
     /* =====================================================================
        V9: FROSTED TOPBAR + EDITORIAL SUMI-E MASONRY WEB REVIEWS + CLIENT PHOTOS
     ===================================================================== */
-    .topbar {
+    .top-bar {
       background: rgba(10, 7, 9, 0.76) !important;
       backdrop-filter: blur(16px) !important;
       -webkit-backdrop-filter: blur(16px) !important;
@@ -3244,7 +3132,7 @@
        V10: REMOTE-BROWSER AUDIT FIXES (SOLID FROSTED NAVBAR, BALANCED MASONRY,
        CRISP TOAST, ZERO TAB FLICKER, SCENE 3 TOP CLEARANCE)
     ===================================================================== */
-    .topbar {
+    .top-bar {
       background: rgba(8, 5, 7, 0.94) !important;
       backdrop-filter: blur(22px) !important;
       -webkit-backdrop-filter: blur(22px) !important;
@@ -3307,15 +3195,15 @@
       }
       /* Hide desktop-only sticky overlays that cause mobile visual clutter */
       .eclipse-mask,
-      .astrolabe-wrap,
-      .red-thread-svg,
-      .deck-stage,
-      .rail-dots,
+      .astrolabe,
+      .silk-thread-svg,
+      .deck-layer,
+      .rail,
       .lower-silk-spine {
         display: none !important;
       }
       /* Keep subtle unified dark ink atmosphere across all mobile sections */
-      .bg-stack {
+      .bg-layer {
         position: fixed !important;
         inset: 0 !important;
         z-index: 0 !important;
@@ -3346,7 +3234,7 @@
       }
 
       /* Scene 0 Hero — clean vertical stack */
-      .s1-hero {
+      .s1-grid {
         position: relative !important;
         top: auto !important;
         left: auto !important;
@@ -3355,12 +3243,12 @@
         width: 100% !important;
         max-width: none !important;
       }
-      .s1-btns {
+      .s1-actions {
         flex-direction: column !important;
         gap: 10px !important;
         margin-top: 18px !important;
       }
-      .s1-btns .pill-red, .s1-btns .pill-ghost {
+      .s1-actions .btn-red, .s1-actions .pill-ghost {
         width: 100% !important;
         min-height: 46px !important;
         font-size: 0.84rem !important;
@@ -3456,9 +3344,62 @@
 
   
     /* =====================================================================
-       V12: BULLETPROOF MOBILE FLOW FIX (.s1-grid WAS position:absolute!)
+       V12 MAX-PING: MOBILE FLOW + GPU CLEANUP + FEEDBACK PHOTO THUMBNAILS
     ===================================================================== */
+    .fb-thumb-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(216, 195, 158, 0.45);
+      background: rgba(15, 12, 18, 0.85);
+      flex-shrink: 0;
+    }
+    .fb-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+    .fb-thumb-remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(12, 8, 14, 0.88);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .fb-photo-err {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(168, 36, 48, 0.18);
+      border: 1px solid rgba(230, 57, 70, 0.4);
+      color: #fecaca;
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
     @media (max-width: 860px) {
+      .astrolabe,
+      .silk-thread-svg,
+      .deck-layer,
+      .rail,
+      .eclipse-mask {
+        display: none !important;
+      }
       .s1-grid,
       .s2-story,
       .live-fb-stage,
@@ -3519,8 +3460,7 @@
       .cat-3d-viewer { margin: 0 auto !important; }
       .cat-real-body { margin: 0 auto !important; }
     }
-
-  </style>
+</style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
@@ -3538,7 +3478,7 @@
     <ul class="top-nav" id="topNav">
       <li><button data-s="0" class="active" onclick="goScene(0)" data-vi="Đền Trăng" data-en="Sanctuary">Đền Trăng</button></li>
       <li><button data-s="1" onclick="goScene(1)" data-vi="3 Lời Hứa" data-en="3 Promises">3 Lời Hứa</button></li>
-      <li><button data-s="2" onclick="goScene(2)" data-vi="Thông Số" data-en="Metrics">Hồi Âm Live</button></li>
+      <li><button data-s="2" onclick="goScene(2)" data-vi="Hồi Âm Live" data-en="Live Reviews">Hồi Âm Live</button></li>
       <li><button data-s="3" onclick="goScene(3)" data-vi="Trò Chuyện Mèo" data-en="Cat Chat">Trò Chuyện Mèo</button></li>
       <li><button data-s="4" onclick="scrollToSection('sec-booking')" data-vi="Đặt Lịch" data-en="Book">Đặt Lịch</button></li>
       <li><button data-s="5" onclick="scrollToSection('sec-feedback')" data-vi="Kho Hồi Âm" data-en="Reviews">Kho Hồi Âm</button></li>
@@ -3565,11 +3505,10 @@
   <div class="cinematic-wrap" id="cinematicWrap">
     <main class="stage" id="stage">
       <div class="bg-layer">
-        <div class="bg-slide" id="bg0" style="background-image:url('scene1.webp')"></div>
-        <div class="bg-slide" id="bg1" style="background-image:url('scene2.webp')"></div>
-        <div class="bg-slide" id="bg2" style="background-image:url('scene3.webp')"></div>
-        <div class="bg-slide" id="bg3" style="background-image:url('scene3.webp')"></div>
-        <div class="bg-slide" id="bg4" style="background-image:url('scene5.webp')"></div>
+        <div class="bg-slide" id="bg0" style="background-image:url('assets/scene1.webp')"></div>
+        <div class="bg-slide" id="bg1" style="background-image:url('assets/scene2.webp')"></div>
+        <div class="bg-slide" id="bg2" style="background-image:url('assets/scene3.webp')"></div>
+        <div class="bg-slide" id="bg3" style="background-image:url('assets/scene3.webp')"></div>
       </div>
       <div class="eclipse-mask" id="eclipseMask" aria-hidden="true"></div>
       <div class="bg-vignette"></div>
@@ -3634,7 +3573,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="tarot_moon.webp" alt="0đ Đặt Cọc - Nhẹ Lòng Mới Tính Phí" />
+              <img src="assets/tarot_moon.webp" alt="0đ Đặt Cọc - Nhẹ Lòng Mới Tính Phí" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA I · THE MOON</small>
@@ -3659,7 +3598,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="tarot_star.webp" alt="Tarot x CBT &amp; Carl Jung" />
+              <img src="assets/tarot_star.webp" alt="Tarot x CBT &amp; Carl Jung" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA II · THE STAR</small>
@@ -3683,7 +3622,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="tarot_cat.webp" alt="Bạn Tâm Sự 0đ Trọn Đời" />
+              <img src="assets/tarot_cat.webp" alt="Bạn Tâm Sự 0đ Trọn Đời" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA III · COMPANION</small>
@@ -3740,15 +3679,15 @@
             </div>
             <div class="mobile-promise-cards" aria-label="3 lá bài Lời Hứa NowNow Tarot">
               <button type="button" class="m-pcard active" onclick="focusSpreadCard(0)">
-                <img src="tarot_moon.webp" alt="0đ Đặt Cọc">
+                <img src="assets/tarot_moon.webp" alt="0đ Đặt Cọc">
                 <span>I · 0đ Cọc</span>
               </button>
               <button type="button" class="m-pcard" onclick="focusSpreadCard(1)">
-                <img src="tarot_star.webp" alt="Tarot x CBT">
+                <img src="assets/tarot_star.webp" alt="Tarot x CBT">
                 <span>II · CBT</span>
               </button>
               <button type="button" class="m-pcard" onclick="focusSpreadCard(2)">
-                <img src="tarot_cat.webp" alt="Tâm Sự 0đ">
+                <img src="assets/tarot_cat.webp" alt="Tâm Sự 0đ">
                 <span>III · 0đ Đời</span>
               </button>
             </div>
@@ -3791,7 +3730,7 @@
               <model-viewer
                 id="realCat3D"
                 class="cat-3d-viewer"
-                src="cat.glb"
+                src="assets/cat.glb"
                 alt="Hoàng Thượng Mèo 3D"
                 loading="eager"
                 reveal="auto"
@@ -3813,9 +3752,9 @@
                 ar="false">
               </model-viewer>
               <div class="cat-real-body" id="catLivingBody" style="display:none;" title="Vuốt đầu, chạm mũi hoặc lắc chuông cổ Hoàng Thượng">
-                <img src="cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle">
-                <img src="cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy">
-                <img src="cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play">
+                <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle">
+                <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy">
+                <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play">
                 <!-- Clean Invisible Interactive Touch Zones (NO visual overlay!) -->
                 <div class="cat-zone cat-zone-head" data-zone="head" aria-label="Vuốt đầu Hoàng Thượng"></div>
                 <div class="cat-zone cat-zone-nose" data-zone="nose" aria-label="Chạm mũi Hoàng Thượng"></div>
@@ -3910,7 +3849,7 @@
                   <div class="cat-slider-fill" id="catSliderFill"></div>
                 </div>
                 <div class="cat-slider-runner" id="catSliderRunner" aria-hidden="true">
-                  <img src="cat-real-play.webp" alt="Hoàng Thượng Mèo Đen" class="cat-runner-real-img">
+                  <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen" class="cat-runner-real-img">
                 </div>
                 <input type="range" id="durationSlider" class="cat-range-native" min="15" max="180" step="5" value="30" aria-label="Thanh trượt mèo đen chọn số phút trải bài">
               </div>
@@ -4100,7 +4039,7 @@
   <section class="eclipse-portal" id="eclipsePortal" aria-hidden="true">
     <div class="portal-ring-bg"></div>
     <div class="portal-content" style="position:relative;">
-      <img src="cat-real-bite.png" alt="Mèo Đen Bám Cạnh Cổng Nhật Thực" class="portal-bite-cat">
+      <img src="assets/cat-real-bite.png" alt="Mèo Đen Bám Cạnh Cổng Nhật Thực" class="portal-bite-cat">
       <button class="portal-back" onclick="closeChannelPortal()">← Quay lại dòng chảy Đền Trăng</button>
       <div class="hub-seal" style="width:62px;height:62px;font-size:1.15rem;">NN</div>
       <h2 style="font-family:var(--serif);font-size:clamp(1.85rem,4vw,2.75rem);font-weight:500;line-height:1.1;">
@@ -4205,12 +4144,13 @@
               </span>
               <div style="min-width:0;">
                 <div style="font-size:0.78rem; font-weight:700; color:var(--gold);">Đính kèm ảnh kỷ niệm cùng Now</div>
-                <div style="font-size:0.68rem; color:var(--ivory-dim);">Ảnh trải bài hoặc khoảnh khắc chữa lành · tối đa 3 ảnh</div>
+                <div style="font-size:0.68rem; color:var(--ivory-dim);">Ảnh trải bài hoặc khoảnh khắc chữa lành · tối đa 2 ảnh</div>
               </div>
             </div>
             <span class="sess-upload-pill" id="fbPhotoCountBadge">+ Chọn ảnh</span>
             <input type="file" id="fbImageInput" accept="image/*" multiple style="display:none;">
           </label>
+          <div id="fbPhotoErrorNotice" class="fb-photo-err hidden"></div>
           <div id="fbImagePreviewRow" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
         </div>
 
@@ -4227,10 +4167,10 @@
 
         <button type="button" id="fbSubmitBtn" class="sess-submit-btn" onclick="submitClientFeedback()">
           <div style="text-align:left;">
-            <div style="font-size:0.9rem; font-weight:700; color:var(--ivory);">Đóng Dấu Triện &amp; Gửi Hồi Âm</div>
-            <div style="font-size:0.7rem; color:var(--gold); margin-top:2px;">✨ Mở khóa đặc quyền Tâm sự 0đ trọn đời</div>
+            <div id="fbSubmitTitle" style="font-size:0.9rem; font-weight:700; color:var(--ivory);">Đóng Dấu Triện &amp; Gửi Hồi Âm</div>
+            <div id="fbSubmitSub" style="font-size:0.7rem; color:var(--gold); margin-top:2px;">✨ Mở khóa đặc quyền Tâm sự 0đ trọn đời</div>
           </div>
-          <span class="sess-submit-pill">Gửi ngay →</span>
+          <span id="fbSubmitPill" class="sess-submit-pill">Gửi ngay →</span>
         </button>
       </div>
 
@@ -4386,7 +4326,7 @@
       document.body.classList.remove('portal-active');
       document.getElementById('eclipsePortal')?.setAttribute('aria-hidden', 'true');
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChannelPortal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeChannelPortal(); closeLightbox(); closeSessionModal(); } });
 
     function copyTextSilently(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4411,6 +4351,7 @@
     }
 
     function launchChannelPortal(platform) {
+      if (typeof window.__nnTrackPortalBooking === 'function') window.__nnTrackPortalBooking(platform);
       const msg = buildBookingMessage();
       copyTextSilently(msg);
       playChime(988, 0.42);
@@ -4474,7 +4415,7 @@
         cbt: 'Cho mình 1 góc nhìn tâm lý CBT tỉnh táo đi',
         pet: '*Vuốt đầu Hoàng Thượng Mèo Đen* 🐾'
       };
-      appendChatMsg('user', customUserText ? customUserText.replace(/</g, '&lt;') : (userLabels[mode] || 'Meo meo!'));
+      appendChatMsg('user', customUserText ? escapeHtml(customUserText) : (userLabels[mode] || 'Meo meo!'));
       playRandomCatAudio();
 
       const d = window.NOWNOW_CAT_V3_DATA || {};
@@ -4487,6 +4428,7 @@
           if (typeof raw === 'string') {
             replyHtml = raw;
             const bm = raw.match(/<b>([^<]+)<\/b>/);
+            if (bm && bm[1] && typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('tarot', bm[1].replace(/:$/, '').trim());
             if (bm) lastPickedCardTitle = bm[1].replace(/:$/, '').trim();
           } else {
             replyHtml = `🎴 <b>${raw.name || 'The Star'}:</b> ${raw.msg || raw.meaning || ''}`;
@@ -4582,17 +4524,11 @@
 
     const cinematicWrap = document.getElementById('cinematicWrap');
     const progressEl = document.getElementById('silkProgressFill');
-    const bgs = [0,1,2,3,4].map(i => document.getElementById('bg' + i));
+    const bgs = [0,1,2,3].map(i => document.getElementById('bg' + i));
     const scenes = [0,1,2,3].map(i => document.getElementById('scene' + i));
     const cards = [0,1,2].map(i => document.getElementById('card' + i));
     const cardFlips = [0,1,2].map(i => document.getElementById('cardFlip' + i));
-    const tNodes = [0,1,2,3].map(i => document.getElementById('tNode' + i));
-    const telemetryWire = document.getElementById('telemetryWire');
-    const wireLen = telemetryWire ? telemetryWire.getTotalLength() : 960;
-    if (telemetryWire) {
-      telemetryWire.style.strokeDasharray = wireLen;
-      telemetryWire.style.strokeDashoffset = wireLen;
-    }
+
 
     const eclipseMask = document.getElementById('eclipseMask');
     const astrolabe = document.getElementById('astrolabe');
@@ -4764,13 +4700,7 @@
       const s2Op = s2In * (1 - s2Out);
       scenes[2].style.opacity = s2Op.toFixed(3);
       scenes[2].classList.toggle('active-ptr', s2Op > 0.45);
-      const wireProg = smoothstep(1.45, 2.18, p);
-      if (telemetryWire) telemetryWire.style.strokeDashoffset = (wireLen * (1 - wireProg)).toFixed(1);
-      tNodes.forEach((node, idx) => {
-        if (!node) return;
-        const nT = smoothstep(1.42 + idx * 0.12, 1.72 + idx * 0.12, p);
-        node.style.transform = `translate3d(0, ${lerp(24, 0, nT).toFixed(1)}px, 0) scale(${lerp(0.92, 1, nT).toFixed(3)})`;
-      });
+
 
       // 8. Scene 3 (Real Black Cat Live Chat)
       const s3In = smoothstep(2.38, 2.88, p);
@@ -4886,9 +4816,12 @@
         if (nSub) nSub.textContent = `${meta.nightStartLocal} – ${meta.nightEndLocal} (giờ bạn)`;
       }
     }
-    function setTimeframe(tf) { currentTimeframe = tf; document.getElementById('tfDayBtn')?.classList.toggle('active', tf === 'day'); document.getElementById('tfNightBtn')?.classList.toggle('active', tf === 'night'); updateSliderUI(); }
-    function setDurationMinutes(m) { currentMinutes = parseInt(m, 10); const sl = document.getElementById('durationSlider'); if (sl) sl.value = currentMinutes; updateSliderUI(); }
-    function setChannelType(ch) { currentChannelType = ch; document.getElementById('chVoiceBtn')?.classList.toggle('active', ch.includes('Voice')); document.getElementById('chMeetBtn')?.classList.toggle('active', ch.includes('Meet')); updateBookingPreview(); }
+    function setTimeframe(tf) {
+      setTimeout(() => { if (typeof window.__nnTrackBooking === 'function') window.__nnTrackBooking('button'); }, 0); currentTimeframe = tf; document.getElementById('tfDayBtn')?.classList.toggle('active', tf === 'day'); document.getElementById('tfNightBtn')?.classList.toggle('active', tf === 'night'); updateSliderUI(); }
+    function setDurationMinutes(m) {
+      setTimeout(() => { if (typeof window.__nnTrackBooking === 'function') window.__nnTrackBooking('button'); }, 0); currentMinutes = parseInt(m, 10); const sl = document.getElementById('durationSlider'); if (sl) sl.value = currentMinutes; updateSliderUI(); }
+    function setChannelType(ch) {
+      setTimeout(() => { if (typeof window.__nnTrackBooking === 'function') window.__nnTrackBooking('button'); }, 0); currentChannelType = ch; document.getElementById('chVoiceBtn')?.classList.toggle('active', ch.includes('Voice')); document.getElementById('chMeetBtn')?.classList.toggle('active', ch.includes('Meet')); updateBookingPreview(); }
     function toggleTopicChip(btn) { btn.classList.toggle('selected'); updateBookingPreview(); }
     let _lastSliderMin = 30;
     let _catRunTimer = null;
@@ -5033,27 +4966,20 @@
       }
       if (badge) badge.textContent = `(${webReviewsList.length})`;
 
-      // Sort reviews with client-uploaded photos & rich stories first!
-      const sorted = webReviewsList.slice().sort((a, b) => {
-        const ia = parseReviewImages(a.images).length > 0 ? 1 : 0;
-        const ib = parseReviewImages(b.images).length > 0 ? 1 : 0;
-        if (ib !== ia) return ib - ia;
-        return String(b.message || b.feedback || '').length - String(a.message || a.feedback || '').length;
-      });
-
-      const slice = sorted.slice(0, webReviewsShown);
+      // Keep newest-first order directly from API get_approved
+      const slice = webReviewsList.slice(0, webReviewsShown);
       const cardsHtml = slice.map(rv => {
         const rawName = rv.clientName || rv.name || 'Khách NowNow';
-        const author = maskCustomerName(rawName);
-        const initChar = String(rawName).trim().charAt(0).toUpperCase() || 'K';
-        const dateStr = formatReviewDate(rv.submittedAt || rv.date || rv.time || rv.timestamp || '');
-        const msg = String(rv.message || rv.feedback || '').replace(/</g, '&lt;');
-        const reply = String(rv.shopReply || rv.reply || '').replace(/</g, '&lt;');
+        const author = escapeHtml(maskCustomerName(rawName));
+        const initChar = escapeHtml(String(rawName).trim().charAt(0).toUpperCase() || 'K');
+        const dateStr = escapeHtml(formatReviewDate(rv.submittedAt || rv.date || rv.time || rv.timestamp || ''));
+        const msg = escapeHtml(rv.message || rv.feedback || '');
+        const reply = escapeHtml(rv.shopReply || rv.reply || '');
         const imgs = parseReviewImages(rv.images || rv.photos || rv.photoUrls);
 
         const imgsHtml = imgs.length ? `<div class="rv-photos-grid">${imgs.map(src => {
-          const safeSrc = src.replace(/"/g, '&quot;');
-          const safeClick = src.replace(/'/g, "\\'");
+          const safeSrc = escapeHtml(src);
+          const safeClick = escapeHtml(String(src).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
           return `<div class="rv-photo-frame" onclick="openLightbox('${safeClick}')"><img src="${safeSrc}" referrerpolicy="no-referrer" alt="Ảnh kỷ niệm khách gửi" loading="lazy" onerror="handleDrivePhotoFallback(this)"></div>`;
         }).join('')}</div>` : '';
 
@@ -5098,7 +5024,7 @@
         const who = maskCustomerName(r.clientName || r.name);
         const raw = String(r.message || r.feedback || '').replace(/\s+/g, ' ').trim();
         const short = raw.length > 110 ? raw.slice(0, 110) + '…' : raw;
-        return { who, tag: 'Hồi âm live', msg: short.replace(/</g, '&lt;') };
+        return { who, tag: 'Hồi âm live', msg: escapeHtml(short) };
       }).filter(x => x.msg.length > 4);
       if (liveMapped.length) {
         LIVE_FEEDBACK_POOL = liveMapped;
@@ -5107,17 +5033,25 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function fetchLiveWebReviews() {
       fetch(`${NOWNOW_FEEDBACK_API}?action=get_approved`)
         .then(r => r.json())
         .then(data => {
           const list = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : (Array.isArray(data && data.reviews) ? data.reviews : []));
           if (list.length) {
-            webReviewsList = list.slice().reverse();
+            // API get_approved already returns newest-first
+            webReviewsList = list.slice();
             renderWebReviews();
             updateKineticRibbons(webReviewsList);
-            const mEl = document.getElementById('metricFbCount');
-            if (mEl) mEl.textContent = `${52 + webReviewsList.length}+`;
           } else { renderWebReviews(); }
         })
         .catch(() => renderWebReviews());
@@ -5172,7 +5106,7 @@
         <article class="journal-card spot-card ${(activeJournalFilter === 'all' && !journalExpanded && i >= 6) ? 'hidden-post' : ''}">
           <div>
             <div class="journal-meta"><span class="journal-num">#${String(p.num).padStart(2, '0')}</span><span class="journal-stat">${p.stat}</span></div>
-            <p class="journal-quote" style="margin-top:10px;">${p.body.replace(/</g, '&lt;')}</p>
+            <p class="journal-quote" style="margin-top:10px;">${escapeHtml(p.body)}</p>
           </div>
           <a href="${p.link}" target="_blank" rel="noopener" class="journal-link">Đọc bài gốc trên Threads ↗</a>
         </article>`).join('');
@@ -5196,6 +5130,67 @@
        8. SUMI-E INK WASH SESSION FEEDBACK ROOM (?session=NNT-...)
     ========================================================================= */
     let activeClientSessionId = '', activeClientName = 'bạn', fbSelectedImagesBase64 = [];
+    const FB_SUBMITTED_CACHE_KEY = 'nownow_submitted_sessions_v1';
+    let fbDraftTimer = null;
+    let fbLastSentDraftSig = '';
+    let fbPeakDraftInThisOpen = '';
+    let fbCurrentOpenToken = '';
+    let fbTrackSent = false;
+    let fbTrackTimer = null;
+
+    function isAdminTrackingBypass() {
+      try {
+        const qsAdmin = new URLSearchParams(window.location.search).get('admin');
+        if (qsAdmin === '1') {
+          localStorage.setItem('nownow_admin_ignore', '1');
+          return true;
+        }
+        if (qsAdmin === '0') {
+          localStorage.removeItem('nownow_admin_ignore');
+          return false;
+        }
+        return localStorage.getItem('nownow_admin_ignore') === '1';
+      } catch (e) { return false; }
+    }
+
+    function isLikelyBotClient() {
+      try {
+        if (navigator.webdriver) return true;
+        const ua = navigator.userAgent || '';
+        return /(bot|crawler|spider|facebookexternalhit|facebot|telegrambot|slackbot|twitterbot|linkedinbot|headless|lighthouse|pagespeed|curl|wget)/i.test(ua);
+      } catch (e) { return false; }
+    }
+
+    function getSubmittedSessionsCache() {
+      try { return JSON.parse(localStorage.getItem(FB_SUBMITTED_CACHE_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+
+    function markSessionSubmittedLocal(sessionId) {
+      if (!sessionId) return;
+      try {
+        const cache = getSubmittedSessionsCache();
+        cache[sessionId] = Date.now();
+        localStorage.setItem(FB_SUBMITTED_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    function armHumanSessionTrack(sessionId) {
+      if (fbTrackSent || !sessionId || isAdminTrackingBypass() || isLikelyBotClient()) return;
+      const fireTrack = () => {
+        if (fbTrackSent || document.hidden) return;
+        fbTrackSent = true;
+        clearTimeout(fbTrackTimer);
+        window.removeEventListener('pointerdown', fireTrack);
+        window.removeEventListener('keydown', fireTrack);
+        const tz = window.currentClientTimezone || 'Asia/Ho_Chi_Minh';
+        fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(sessionId)}&tz=${encodeURIComponent(tz)}&track=1`, { keepalive: true }).catch(() => {});
+      };
+      window.addEventListener('pointerdown', fireTrack, { once: true, passive: true });
+      window.addEventListener('keydown', fireTrack, { once: true, passive: true });
+      fbTrackTimer = setTimeout(fireTrack, 3000);
+    }
+
     function checkUrlForSessionParam() {
       const params = new URLSearchParams(window.location.search);
       let session = params.get('session') || params.get('id');
@@ -5205,34 +5200,62 @@
         else if (hs.includes('id=')) session = new URLSearchParams(hs).get('id');
       }
       if (!session || ['sec-booking','sec-feedback','sec-journal'].includes(session.trim())) return false;
+
       activeClientSessionId = session.trim().toUpperCase();
       activeClientName = params.get('name') || 'bạn';
+      fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
+      fbPeakDraftInThisOpen = '';
+      fbLastSentDraftSig = '';
+      fbTrackSent = false;
+      fbSelectedImagesBase64 = [];
+      renderFbPhotoPreviews();
+
       document.getElementById('fbClientNameSpan').textContent = activeClientName;
       document.getElementById('fbFormClientName').textContent = activeClientName;
       document.getElementById('sessionFeedbackModal').classList.add('open');
+
       if (!/^NNT-[A-Z0-9]{4,12}$/i.test(activeClientSessionId)) {
         showSessionNotice('Mã phiên chưa hợp lệ', 'Liên kết hồi âm này chưa đúng định dạng. Bạn kiểm tra lại tin nhắn từ NowNow giúp mình nhé.');
         return true;
       }
-      const tz = window.currentClientTimezone || 'Asia/Ho_Chi_Minh';
-      fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}&tz=${encodeURIComponent(tz)}&track=1`, { keepalive: true }).catch(() => {});
+
+      // Optimistic Instant Open: check local submitted cache first
+      const submittedCache = getSubmittedSessionsCache();
+      if (submittedCache[activeClientSessionId]) {
+        showSessionNotice('Phong Thư Đã Được Niêm Phong ✨', 'Cảm ơn bạn đã gửi hồi âm cho phiên trải bài này rồi nhé!');
+      } else {
+        document.getElementById('fbLoadingState').classList.add('hidden');
+        document.getElementById('fbFormState').classList.remove('hidden');
+      }
+
+      // Background verify against Worker / Code.gs (handles valid, completed, invalid)
       fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`)
         .then(r => r.json())
         .then(data => {
-          if (data && (data.status === 'already_submitted' || data.submitted)) {
-            showSessionNotice('Phong Thư Đã Được Niêm Phong', 'Cảm ơn bạn đã gửi hồi âm cho phiên trải bài này rồi nhé!');
-          } else {
-            if (data && data.clientName) { activeClientName = data.clientName; document.getElementById('fbFormClientName').textContent = activeClientName; }
+          if (!data) return;
+          if (data.status === 'completed' || data.status === 'already_submitted' || data.submitted) {
+            markSessionSubmittedLocal(activeClientSessionId);
+            showSessionNotice('Phong Thư Đã Được Niêm Phong ✨', 'Cảm ơn bạn đã gửi hồi âm cho phiên trải bài này rồi nhé!');
+          } else if (data.status === 'invalid') {
+            showSessionNotice('Liên kết chưa hợp lệ', data.message || 'Mã phiên trải bài này không tồn tại hoặc đã bị thu hồi. Bạn nhắn NowNow kiểm tra lại nhé!');
+          } else if (data.status === 'valid') {
+            if (data.clientName) {
+              activeClientName = data.clientName;
+              document.getElementById('fbClientNameSpan').textContent = activeClientName;
+              document.getElementById('fbFormClientName').textContent = activeClientName;
+            }
             document.getElementById('fbLoadingState').classList.add('hidden');
+            document.getElementById('fbNoticeState').classList.add('hidden');
             document.getElementById('fbFormState').classList.remove('hidden');
+            armHumanSessionTrack(activeClientSessionId);
           }
         })
         .catch(() => {
-          document.getElementById('fbLoadingState').classList.add('hidden');
-          document.getElementById('fbFormState').classList.remove('hidden');
+          // Keep optimistic form open on transient network hiccup
         });
       return true;
     }
+
     function showSessionNotice(title, body, allowRetry = false) {
       document.getElementById('fbLoadingState').classList.add('hidden');
       document.getElementById('fbFormState').classList.add('hidden');
@@ -5241,16 +5264,31 @@
       document.getElementById('fbRetryEditBtn').classList.toggle('hidden', !allowRetry);
       document.getElementById('fbNoticeState').classList.remove('hidden');
     }
-    function retrySessionForm() { document.getElementById('fbNoticeState').classList.add('hidden'); document.getElementById('fbFormState').classList.remove('hidden'); }
+
+    function retrySessionForm() {
+      document.getElementById('fbNoticeState').classList.add('hidden');
+      document.getElementById('fbFormState').classList.remove('hidden');
+    }
+
+    function setFbSubmitBtnState(isSending) {
+      const btn = document.getElementById('fbSubmitBtn');
+      const titleEl = document.getElementById('fbSubmitTitle');
+      const pillEl = document.getElementById('fbSubmitPill');
+      if (btn) btn.disabled = !!isSending;
+      if (titleEl) titleEl.textContent = isSending ? 'Đang đóng dấu triện phong thư...' : 'Đóng Dấu Triện & Gửi Hồi Âm';
+      if (pillEl) pillEl.textContent = isSending ? 'Đang gửi...' : 'Gửi ngay →';
+    }
+
     function insertSessionPrompt(snippet) {
       const ta = document.getElementById('fbMessageText');
       if (!ta) return;
       const cur = ta.value;
       ta.value = cur ? (cur.trimEnd() + ' ' + snippet) : snippet;
       ta.focus();
-      document.getElementById('fbCharCounter').textContent = `${ta.value.length} ký tự`;
+      onFbDraftInput();
       playChime(780, 0.14);
     }
+
     function showBonusTarotGift() {
       const box = document.getElementById('fbBonusTarotBox');
       const txt = document.getElementById('fbBonusTarotText');
@@ -5258,56 +5296,273 @@
       const deck = (typeof catTarotMiniCards !== 'undefined' && Array.isArray(catTarotMiniCards) && catTarotMiniCards.length) ? catTarotMiniCards : [];
       if (deck.length) {
         const raw = deck[Math.floor(Math.random() * deck.length)];
-        txt.innerHTML = typeof raw === 'string' ? raw : `🎴 <b>${raw.name || 'The Star'}:</b> ${raw.msg || ''}`;
+        txt.innerHTML = typeof raw === 'string' ? raw : `🎴 <b>${escapeHtml(raw.name || 'The Star')}:</b> ${escapeHtml(raw.msg || '')}`;
       } else {
         txt.innerHTML = '🎴 <b>Ngôi Sao (The Star):</b> Mọi nút thắt rồi sẽ giãn ra đúng lúc, hãy dịu dàng với chính mình tối nay nhé ✨';
       }
       box.classList.remove('hidden');
     }
-    function closeSessionModal() { document.getElementById('sessionFeedbackModal').classList.remove('open'); }
-    function submitClientFeedback() {
-      const msgText = (document.getElementById('fbMessageText')?.value || '').trim();
-      if (msgText.length < 5) { showToast('Bạn viết thêm vài dòng cảm nhận trước khi gửi nhé!'); return; }
-      const btn = document.getElementById('fbSubmitBtn');
-      if (btn) { btn.disabled = true; btn.textContent = 'Đang đóng dấu triện...'; }
-      const payload = {
-        session: activeClientSessionId, clientName: activeClientName, platform: 'Website',
-        clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
-        stateBefore: '', stateAfter: '', touchpoints: '',
-        message: msgText, allowShare: !!document.getElementById('fbAllowShare')?.checked, images: fbSelectedImagesBase64
-      };
-      fetch(NOWNOW_FEEDBACK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(r => r.json())
-        .then(() => { playChime(880, 0.35); showSessionNotice('Thư Đã Được Niêm Phong ✨', 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'); showBonusTarotGift(); })
-        .catch(() => { if (btn) { btn.disabled = false; btn.textContent = 'Đóng Dấu Triện & Gửi Thư'; } showSessionNotice('Kết nối hơi chập chờn', 'Thư chưa kịp gửi đi, bạn thử gửi lại nhé!', true); });
+
+    function closeSessionModal() {
+      sendFeedbackDraftToSheets(true);
+      document.getElementById('sessionFeedbackModal').classList.remove('open');
     }
-    document.getElementById('fbImageInput')?.addEventListener('change', e => {
-      const files = Array.from(e.target.files || []).slice(0, 3);
-      fbSelectedImagesBase64 = [];
-      const row = document.getElementById('fbImagePreviewRow');
-      if (row) row.innerHTML = '';
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxDim = 960;
+
+    function cleanFbDraftText(raw) {
+      if (!raw) return '';
+      const lines = String(raw).replace(/\r\n?/g, '\n').split('\n');
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i];
+        if (/^\s*✅\s*Đã gửi chính thức/i.test(line)) return '';
+        if (/^\s*(?:🕒|🏷️\s*Chọn:)/.test(line)) continue;
+        line = line.replace(/^\s*(?:✍️\s*Nháp:|Nháp:)\s*/i, '');
+        if (line.trim() !== '' || out.length > 0) out.push(line);
+      }
+      while (out.length > 0 && out[out.length - 1].trim() === '') out.pop();
+      return out.join('\n').trim();
+    }
+
+    function sendFeedbackDraftToSheets(useBeacon = false) {
+      if (!activeClientSessionId || isAdminTrackingBypass()) return;
+      const formEl = document.getElementById('fbFormState');
+      if (!formEl || formEl.classList.contains('hidden')) return;
+      const ta = document.getElementById('fbMessageText');
+      const draftText = ta ? cleanFbDraftText(ta.value) : '';
+      if (draftText.length >= fbPeakDraftInThisOpen.length && draftText.length > 0) {
+        fbPeakDraftInThisOpen = draftText;
+      }
+      const isCleared = !draftText && fbPeakDraftInThisOpen.length > 0;
+      if (!draftText && !isCleared) return;
+
+      const payloadDraftText = isCleared ? fbPeakDraftInThisOpen : draftText;
+      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText;
+      if (sig === fbLastSentDraftSig) return;
+      fbLastSentDraftSig = sig;
+
+      if (!fbCurrentOpenToken) fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const bodyStr = JSON.stringify({
+        action: 'save_feedback_draft',
+        session: activeClientSessionId,
+        openToken: fbCurrentOpenToken,
+        draftText: payloadDraftText,
+        draftTags: '',
+        cleared: isCleared
+      });
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon(NOWNOW_FEEDBACK_API, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+          return;
+        } catch (e) {}
+      }
+      fetch(NOWNOW_FEEDBACK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr
+      }).catch(() => {});
+    }
+
+    function onFbDraftInput() {
+      const ta = document.getElementById('fbMessageText');
+      const cnt = document.getElementById('fbCharCounter');
+      if (ta) {
+        const cleaned = cleanFbDraftText(ta.value);
+        if (cleaned.length >= fbPeakDraftInThisOpen.length && cleaned.length > 0) {
+          fbPeakDraftInThisOpen = cleaned;
+        }
+        if (cnt) cnt.textContent = `${ta.value.length} ký tự`;
+      }
+      clearTimeout(fbDraftTimer);
+      fbDraftTimer = setTimeout(() => sendFeedbackDraftToSheets(false), 1200);
+    }
+
+    function recompressDataUrlToBudget(dataUrl, maxChars = 21500) {
+      return new Promise((resolve) => {
+        if (!dataUrl || dataUrl.length <= maxChars) return resolve(dataUrl);
+        const img = new Image();
+        img.onload = () => {
+          const steps = [[640, 0.64], [540, 0.56], [460, 0.50], [380, 0.44], [320, 0.38]];
+          let out = dataUrl;
+          for (let i = 0; i < steps.length && out.length > maxChars; i++) {
+            const [maxDim, qual] = steps[i];
             let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) { const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r); }
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
             canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            const b64 = canvas.toDataURL('image/jpeg', 0.78);
-            fbSelectedImagesBase64.push(b64);
-            if (row) { const el = document.createElement('img'); el.src = b64; el.style.cssText = 'width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--gold-soft);'; row.appendChild(el); }
+            out = canvas.toDataURL('image/jpeg', qual);
+          }
+          resolve(out);
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function compressImageFileToBase64(file, maxChars = 34000) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const renderAt = (maxDim, qual) => {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              return canvas.toDataURL('image/jpeg', qual);
+            };
+            const steps = [[860, 0.76], [720, 0.68], [600, 0.62], [500, 0.56], [420, 0.50], [360, 0.45]];
+            let dataUrl = renderAt(steps[0][0], steps[0][1]);
+            for (let i = 1; i < steps.length && dataUrl.length > maxChars; i++) {
+              dataUrl = renderAt(steps[i][0], steps[i][1]);
+            }
+            resolve(dataUrl);
           };
+          img.onerror = () => resolve(null);
           img.src = ev.target.result;
         };
+        reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       });
-    });
-    document.getElementById('fbMessageText')?.addEventListener('input', e => { document.getElementById('fbCharCounter').textContent = `${e.target.value.length} ký tự`; });
+    }
 
+    function removeFbPhoto(idx) {
+      fbSelectedImagesBase64.splice(idx, 1);
+      renderFbPhotoPreviews();
+    }
+
+    function renderFbPhotoPreviews() {
+      const row = document.getElementById('fbImagePreviewRow');
+      const badge = document.getElementById('fbPhotoCountBadge');
+      if (badge) {
+        badge.textContent = fbSelectedImagesBase64.length > 0
+          ? `Đã chọn ${fbSelectedImagesBase64.length}/2 ảnh ✨`
+          : '+ Chọn ảnh';
+      }
+      if (!row) return;
+      if (!fbSelectedImagesBase64.length) {
+        row.innerHTML = '';
+        return;
+      }
+      row.innerHTML = fbSelectedImagesBase64.map((src, i) => `
+        <div class="fb-thumb-wrap">
+          <img src="${src}" alt="Ảnh kỷ niệm khách gửi" onclick="openLightbox(fbSelectedImagesBase64[${i}])">
+          <button type="button" class="fb-thumb-remove" onclick="removeFbPhoto(${i})" title="Xóa ảnh" aria-label="Xóa ảnh">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function handleFbPhotoChange(inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files.length) return;
+      const errBox = document.getElementById('fbPhotoErrorNotice');
+      if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+
+      const remain = Math.max(0, 2 - fbSelectedImagesBase64.length);
+      if (remain === 0) {
+        showToast('Bạn đã chọn đủ tối đa 2 ảnh kỷ niệm rồi nhé!');
+        inputEl.value = '';
+        return;
+      }
+
+      const files = Array.from(inputEl.files).slice(0, remain);
+      const projectedTotal = fbSelectedImagesBase64.length + files.length;
+      const budgetPerImg = projectedTotal >= 2 ? 21500 : 34000;
+      let failedCount = 0;
+
+      for (const f of files) {
+        const b64 = await compressImageFileToBase64(f, budgetPerImg);
+        if (b64) fbSelectedImagesBase64.push(b64);
+        else failedCount++;
+      }
+
+      // Ensure both images stay <= 21,500 chars so 2 images always fit Google Sheets 49k cell fallback & Worker 650KB
+      if (fbSelectedImagesBase64.length >= 2) {
+        for (let i = 0; i < fbSelectedImagesBase64.length; i++) {
+          if (fbSelectedImagesBase64[i].length > 21500) {
+            fbSelectedImagesBase64[i] = await recompressDataUrlToBudget(fbSelectedImagesBase64[i], 21500);
+          }
+        }
+      }
+
+      if (failedCount > 0 && errBox) {
+        errBox.textContent = '⚠️ Có ảnh định dạng lạ (như HEIC đời cũ) trình duyệt không đọc được — bạn chọn ảnh JPG/PNG hoặc chụp màn hình lại giúp Now nhé!';
+        errBox.classList.remove('hidden');
+      }
+      inputEl.value = '';
+      renderFbPhotoPreviews();
+    }
+
+    function submitClientFeedback() {
+      const msgText = (document.getElementById('fbMessageText')?.value || '').trim();
+      const hasImgs = Array.isArray(fbSelectedImagesBase64) && fbSelectedImagesBase64.length > 0;
+      if (!msgText && !hasImgs) {
+        showToast('Bạn viết đôi dòng cảm nhận hoặc đính kèm ảnh kỷ niệm trước khi gửi nhé!');
+        return;
+      }
+      clearTimeout(fbDraftTimer);
+      setFbSubmitBtnState(true);
+
+      const payload = {
+        session: activeClientSessionId,
+        clientName: activeClientName,
+        platform: 'Website',
+        clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
+        stateBefore: '',
+        stateAfter: '',
+        touchpoints: '',
+        message: msgText,
+        allowShare: !!document.getElementById('fbAllowShare')?.checked,
+        images: fbSelectedImagesBase64
+      };
+
+      fetch(NOWNOW_FEEDBACK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(async (r) => {
+          let data = null;
+          try { data = await r.json(); } catch (e) {}
+          return { ok: r.ok, status: r.status, data };
+        })
+        .then(({ ok, data }) => {
+          if (ok && data && data.status === 'success') {
+            markSessionSubmittedLocal(activeClientSessionId);
+            playChime(880, 0.35);
+            showSessionNotice('Thư Đã Được Niêm Phong ✨', 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!');
+            showBonusTarotGift();
+          } else if (data && data.status === 'denied') {
+            markSessionSubmittedLocal(activeClientSessionId);
+            setFbSubmitBtnState(false);
+            showSessionNotice('Phong Thư Đã Được Niêm Phong', data.message || 'Phiên trải bài này đã có hồi âm rồi, hệ thống đã khóa để bảo vệ dữ liệu nhé!');
+          } else if (data && data.status === 'empty') {
+            setFbSubmitBtnState(false);
+            showToast(data.message || 'Bạn viết đôi dòng cảm nhận hoặc đính kèm ảnh trước khi gửi nhé!');
+          } else {
+            setFbSubmitBtnState(false);
+            showSessionNotice('Kết nối hơi chập chờn', (data && data.message) || 'Thư chưa kịp gửi đi, nội dung & ảnh của bạn vẫn còn nguyên — thử gửi lại nhé!', true);
+          }
+        })
+        .catch(() => {
+          setFbSubmitBtnState(false);
+          showSessionNotice('Kết nối hơi chập chờn', 'Thư chưa kịp gửi đi, nội dung & ảnh của bạn vẫn còn nguyên — thử gửi lại nhé!', true);
+        });
+    }
+
+    document.getElementById('fbImageInput')?.addEventListener('change', e => handleFbPhotoChange(e.target));
+    document.getElementById('fbMessageText')?.addEventListener('input', onFbDraftInput);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) sendFeedbackDraftToSheets(true);
+    });
+    window.addEventListener('pagehide', () => sendFeedbackDraftToSheets(true));
 
     /* =========================================================================
        V3 MASTERPIECE ENGINES: LIVING TOUCHABLE CAT + GLOBAL AMBIENT MIST DUST
@@ -5363,6 +5618,7 @@
 
       // Natural Real-Photo Blinking (crossfades cleanly to real closed-eye photo for 190ms!)
       setInterval(() => {
+        if (document.hidden || !body || body.style.display === 'none' || body.offsetParent === null) return;
         if (!body.classList.contains('state-happy') && !body.classList.contains('state-play')) {
           body.classList.add('state-happy');
           setTimeout(() => {
@@ -5484,8 +5740,21 @@
 
     function initLiveFeedbackStream() {
       for (let i = 0; i < 3; i++) pushLiveFeedbackItem();
-      setInterval(pushLiveFeedbackItem, 2500);
+      let liveSceneVisible = true;
+      const liveTarget = document.getElementById('scene2') || document.getElementById('liveFbFeed');
+      if (liveTarget && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          liveSceneVisible = entries.some(en => en.isIntersecting);
+        }, { threshold: 0.05 });
+        obs.observe(liveTarget);
+      }
+      const isLiveStageActive = () => !document.hidden && (window.innerWidth <= 860 ? liveSceneVisible : Math.abs(currentP - 2) < 0.85);
       setInterval(() => {
+        if (!isLiveStageActive()) return;
+        pushLiveFeedbackItem();
+      }, 2500);
+      setInterval(() => {
+        if (!isLiveStageActive()) return;
         const img = document.getElementById('liveSpotImg');
         const tag = document.getElementById('liveSpotTag');
         if (!img) return;
@@ -5569,7 +5838,9 @@
         });
       }
 
+      let dustRafId = null;
       function draw() {
+        if (document.hidden) { dustRafId = null; return; }
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < motes.length; i++) {
           const m = motes[i];
@@ -5585,9 +5856,12 @@
           ctx.fillStyle = m.isRed ? `rgba(230, 57, 70, ${alpha.toFixed(2)})` : `rgba(219, 192, 142, ${alpha.toFixed(2)})`;
           ctx.fill();
         }
-        requestAnimationFrame(draw);
+        dustRafId = requestAnimationFrame(draw);
       }
-      requestAnimationFrame(draw);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !dustRafId) dustRafId = requestAnimationFrame(draw);
+      });
+      dustRafId = requestAnimationFrame(draw);
     }
 
     /* =========================================================================
@@ -5620,906 +5894,374 @@
       renderJournalPosts();
       fetchLiveWebReviews();
       checkUrlForSessionParam();
+      initClarityAndDigitalFootprint();
     });
-  </script>
 
-  <!-- NowNow Digital Footprint Tracker V10.0 + Microsoft Clarity (zlt6vho938) -->
-  <script>
-
-     const NOWNOW_FEEDBACK_API = "https://nownow-lovewall.tienhung202204.workers.dev/";
-    // [CHẶNG 3 — TÙY CHỌN 0Đ]: Dán URL Cloudflare Worker (file cloudflare-worker-lovewall.js) vào đây để tải Love Wall <50ms
-    const NOWNOW_EDGE_CACHE_URL = "https://nownow-lovewall.tienhung202204.workers.dev/";
-    // [CHẶNG 2 — TÙY CHỌN 0Đ]: Dán Project ID từ clarity.microsoft.com (VD: "p9x8k2m1ab") để bật Heatmap & Video Replay
-    const NOWNOW_CLARITY_ID = "zlt6vho938";
-    let activeClientSessionId = null;
-    let activeClientName = "bà";
-
-    // 🛡️ BẢO MẬT: HÀM MÃ HÓA KÝ TỰ ĐẶC BIỆT CHỐNG STORED XSS
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    /* 1. CÁC HÀM TƯƠNG TÁC TRONG CHIẾC HỘP HỒI ÂM (CHỌN TAG, ẢNH, TRACKING NHÁP, ĐÓNG, GỬI) */
-    let fbSelectedImagesBase64 = [];
-    let fbDraftDebounceTimer = null;
-    let fbLastSentDraftSig = '';
-    let fbCurrentOpenToken = '';
-    let fbPeakDraftInThisOpen = '';
-
-    function insertFbPrompt(prefixText) {
-      const ta = document.getElementById('fbMessageText');
-      if (!ta) return;
-      const cur = ta.value.trim();
-      ta.value = cur ? (cur + '\n' + prefixText) : prefixText;
-      ta.focus();
-      onFbDraftInput();
-      if (typeof playIOSButtonSound === 'function') playIOSButtonSound('tap');
-    }
-
-    function recompressDataUrlToBudget(dataUrl, maxChars) {
-      return new Promise((resolve) => {
-        if (!dataUrl || dataUrl.length <= maxChars) {
-          resolve(dataUrl);
-          return;
-        }
-        const img = new Image();
-        img.onload = () => {
-          const renderAt = (maxDim, qual) => {
-            let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            return canvas.toDataURL('image/jpeg', qual);
-          };
-          const steps = [[720, 0.68], [600, 0.62], [500, 0.56], [420, 0.50], [360, 0.45]];
-          let out = dataUrl;
-          for (let i = 0; i < steps.length; i++) {
-            out = renderAt(steps[i][0], steps[i][1]);
-            if (out.length <= maxChars) break;
-          }
-          resolve(out);
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
-    function compressImageFileToBase64(file, maxChars = 34000) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const renderAt = (maxDim, qual) => {
-              let w = img.width, h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-                else { w = Math.round(w * maxDim / h); h = maxDim; }
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              return canvas.toDataURL('image/jpeg', qual);
-            };
-            const steps = [[860, 0.76], [720, 0.68], [600, 0.62], [500, 0.56], [420, 0.50], [360, 0.45]];
-            let dataUrl = renderAt(steps[0][0], steps[0][1]);
-            for (let i = 1; i < steps.length && dataUrl.length > maxChars; i++) {
-              dataUrl = renderAt(steps[i][0], steps[i][1]);
-            }
-            resolve(dataUrl);
-          };
-          img.onerror = () => resolve(null);
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function handleDrivePhotoFallback(imgEl) {
-      if (!imgEl) return;
-      const curSrc = imgEl.getAttribute('src') || '';
-      const idMatch = curSrc.match(/[?&]id=([A-Za-z0-9_-]+)/);
-      if (idMatch && idMatch[1] && !imgEl.dataset.retriedLh3) {
-        imgEl.dataset.retriedLh3 = '1';
-        imgEl.src = 'https://lh3.googleusercontent.com/d/' + idMatch[1] + '=w1000';
-        return;
+    /* =========================================================================
+       10. MICROSOFT CLARITY (zlt6vho938) & DIGITAL FOOTPRINT TRACKER V11.4
+       (100% matched to Code.gs V11.4 Regexes & Cloudflare Worker V11.4)
+    ========================================================================= */
+    function computeHwSignatureV11() {
+      const raw = [
+        window.screen.width + 'x' + window.screen.height,
+        window.devicePixelRatio || 1,
+        navigator.hardwareConcurrency || 0,
+        navigator.deviceMemory || 0,
+        navigator.maxTouchPoints || 0,
+        (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'VN'
+      ].join('|');
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-      const wrap = imgEl.closest('.shopee-review-photo-item');
-      if (wrap) wrap.style.display = 'none';
+      const code6 = (h >>> 0).toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').padStart(6, '0').slice(-6);
+      return 'HW-' + code6;
     }
 
-    async function handleFbPhotoSelect(inputEl) {
-      if (!inputEl || !inputEl.files || inputEl.files.length === 0) return;
-      const errBox = document.getElementById('fbPhotoErrorNotice');
-      if (errBox) {
-        errBox.classList.add('hidden');
-        errBox.textContent = '';
+    function initClarityAndDigitalFootprint() {
+      const NOWNOW_CLARITY_ID = 'zlt6vho938';
+      if (isAdminTrackingBypass() || isLikelyBotClient()) return;
+
+      // 1. Microsoft Clarity Loader
+      if (!window.clarity) {
+        (function(c, l, a, r, i, t, y) {
+          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', NOWNOW_CLARITY_ID);
       }
 
-      const files = Array.from(inputEl.files).slice(0, 2 - fbSelectedImagesBase64.length);
-      const projectedTotal = fbSelectedImagesBase64.length + files.length;
-      const budgetPerImg = projectedTotal >= 2 ? 21500 : 34000;
-      let failedCount = 0;
-
-      for (const f of files) {
-        const b64 = await compressImageFileToBase64(f, budgetPerImg);
-        if (b64) {
-          fbSelectedImagesBase64.push(b64);
-        } else {
-          failedCount++;
-        }
-      }
-
-      // Nếu tổng cộng có 2 ảnh, đảm bảo cả ảnh đầu tiên cũng gọn <= 21.500 ký tự để không bao giờ vượt trần 49.000 của Sheets
-      if (fbSelectedImagesBase64.length >= 2) {
-        for (let i = 0; i < fbSelectedImagesBase64.length; i++) {
-          if (fbSelectedImagesBase64[i].length > 21500) {
-            fbSelectedImagesBase64[i] = await recompressDataUrlToBudget(fbSelectedImagesBase64[i], 21500);
-          }
-        }
-      }
-
-      if (failedCount > 0 && errBox) {
-        errBox.textContent = '⚠️ Có ảnh định dạng lạ (VD HEIC đời cũ) trình duyệt không đọc được — bà chọn ảnh JPG/PNG hoặc chụp màn hình lại giúp Now nha!';
-        errBox.classList.remove('hidden');
-      }
-
-      inputEl.value = '';
-      renderFbPhotoPreviews();
-    }
-
-    function removeFbPhoto(idx) {
-      fbSelectedImagesBase64.splice(idx, 1);
-      renderFbPhotoPreviews();
-    }
-
-    function openFbImageLightbox(url) {
-      if (!url) return;
-      let lb = document.getElementById('fbImageLightboxModal');
-      if (!lb) {
-        lb = document.createElement('div');
-        lb.id = 'fbImageLightboxModal';
-        lb.style.cssText = 'position:fixed;inset:0;z-index:320;background:rgba(5,2,8,0.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;';
-        lb.onclick = () => lb.remove();
-        document.body.appendChild(lb);
-      }
-      lb.innerHTML = `
-        <img src="${escapeHtml(url)}" referrerpolicy="no-referrer" onerror="handleDrivePhotoFallback(this)" alt="Ảnh kỷ niệm khách gửi" style="max-width:92vw;max-height:86vh;border-radius:18px;border:1.5px solid rgba(255,223,133,0.65);box-shadow:0 20px 60px rgba(0,0,0,0.9);object-fit:contain;">
-      `;
-    }
-
-    function renderFbPhotoPreviews() {
-      const box = document.getElementById('fbPhotoPreviewList');
-      const badge = document.getElementById('fbPhotoCountBadge');
-      if (badge) {
-        badge.textContent = fbSelectedImagesBase64.length > 0
-          ? `Đã chọn ${fbSelectedImagesBase64.length}/2 ảnh ✨`
-          : '+ Chọn ảnh';
-      }
-      if (!box) return;
-      if (fbSelectedImagesBase64.length === 0) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-        return;
-      }
-      box.classList.remove('hidden');
-      box.innerHTML = fbSelectedImagesBase64.map((src, i) => `
-        <div class="fb-thumb-wrap">
-          <img src="${src}" alt="Ảnh khách gửi" class="w-full h-full object-cover cursor-pointer" onclick="openFbImageLightbox(fbSelectedImagesBase64[${i}])">
-          <button type="button" onclick="removeFbPhoto(${i})" class="fb-thumb-remove" title="Xóa ảnh">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function cleanFbDraftText(raw) {
-      if (!raw) return '';
-      const lines = String(raw).replace(/\r\n?/g, '\n').split('\n');
-      const out = [];
-      for (let i = 0; i < lines.length; i++) {
-        let line = lines[i];
-        if (/^\s*✅\s*Đã gửi chính thức/i.test(line)) return '';
-        if (/^\s*(?:🕒|🏷️\s*Chọn:)/.test(line)) continue;
-        line = line.replace(/^\s*(?:✍️\s*Nháp:|Nháp:)\s*/i, '');
-        if (line.trim() !== '' || out.length > 0) out.push(line);
-      }
-      while (out.length > 0 && out[out.length - 1].trim() === '') out.pop();
-      return out.join('\n').trim();
-    }
-
-    function sendFeedbackDraftToSheets(useBeacon = false) {
-      if (!activeClientSessionId) return;
+      // 2. Persistent Visitor ID & Per-Tab Session ID
+      const FP_VID_KEY = 'nownow_fp_visitor_id_v1';
+      const FP_SES_KEY = 'nownow_fp_session_id_v1';
+      let visitorId = '';
+      let sessionId = '';
+      let isFirstSyncOfSession = true;
       try {
-        const qsAdmin = new URLSearchParams(window.location.search).get('admin');
-        if (qsAdmin === '1' || localStorage.getItem('nownow_admin_ignore') === '1') return;
-      } catch (e) {}
-      const formEl = document.getElementById('fbFormState');
-      if (!formEl || formEl.classList.contains('hidden')) return;
-      const ta = document.getElementById('fbMessageText');
-      const draftText = ta ? cleanFbDraftText(ta.value) : '';
-      const draftTags = '';
-
-      if (draftText.length >= fbPeakDraftInThisOpen.length && draftText.length > 0) {
-        fbPeakDraftInThisOpen = draftText;
+        visitorId = localStorage.getItem(FP_VID_KEY) || '';
+        const genId6 = () => (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6).padEnd(6, 'X');
+        if (!visitorId || !/^#NNT-[A-Z0-9]{4,8}$/.test(visitorId)) {
+          visitorId = '#NNT-' + genId6();
+          localStorage.setItem(FP_VID_KEY, visitorId);
+        }
+        sessionId = sessionStorage.getItem(FP_SES_KEY) || '';
+        if (!sessionId) {
+          sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+          sessionStorage.setItem(FP_SES_KEY, sessionId);
+        } else {
+          isFirstSyncOfSession = false;
+        }
+      } catch (e) {
+        visitorId = '#NNT-' + (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6).padEnd(6, 'X');
+        sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
       }
 
-      const isCleared = !draftText && !draftTags && fbPeakDraftInThisOpen.length > 0;
-      if (!draftText && !draftTags && !isCleared) return;
+      const hwSignature = computeHwSignatureV11();
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const deviceLabel = isIOS ? `📱 iPhone (${window.screen.width}x${window.screen.height})`
+        : (isAndroid ? `📱 Android (${window.screen.width}x${window.screen.height})` : `💻 Desktop (${window.screen.width}x${window.screen.height})`);
+      const hwMem = navigator.deviceMemory ? `${navigator.deviceMemory}GB` : '';
+      const hwCores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency}c` : '';
+      const hwTag = [hwMem, hwCores].filter(Boolean).join('/');
+      const deviceLang = `${deviceLabel}${hwTag ? ` (${hwTag})` : ''} • 🌙 Dark • ${(lang || 'vi').toUpperCase()} • [${hwSignature}]`;
 
-      const payloadDraftText = isCleared ? fbPeakDraftInThisOpen : draftText;
-      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText + '||' + draftTags;
-      if (sig === fbLastSentDraftSig) return;
-      fbLastSentDraftSig = sig;
-
-      if (!fbCurrentOpenToken) {
-        fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
+      // Traffic source detection
+      const qs = new URLSearchParams(window.location.search);
+      const utmSrc = (qs.get('utm_source') || qs.get('src') || '').toLowerCase();
+      const utmPost = qs.get('post') || qs.get('p') || qs.get('utm_content') || '';
+      const ref = (document.referrer || '').toLowerCase();
+      let sourceStr = '🌐 Direct / Trực tiếp';
+      if (utmSrc.includes('thread') || ref.includes('threads.net') || ref.includes('threads.com')) {
+        sourceStr = utmPost ? `🧵 App Threads [Bài #${utmPost}]` : '🧵 App Threads';
+      } else if (utmSrc.includes('ig') || utmSrc.includes('insta') || ref.includes('instagram.com')) {
+        sourceStr = '📸 App Instagram';
+      } else if (utmSrc.includes('fb') || utmSrc.includes('facebook') || ref.includes('facebook.com') || ref.includes('fb.com')) {
+        sourceStr = '📘 App Facebook';
+      } else if (utmSrc.includes('zalo') || /zalo/i.test(ua)) {
+        sourceStr = '💬 App Zalo';
+      } else if (utmSrc.includes('tiktok') || ref.includes('tiktok.com')) {
+        sourceStr = '🎵 App TikTok';
+      } else if (ref.includes('google.')) {
+        sourceStr = '🔍 Google Search';
+      } else if (qs.get('session') || qs.get('id')) {
+        sourceStr = '💌 Link Feedback';
+      } else if (utmSrc) {
+        sourceStr = '🔗 ' + utmSrc;
       }
 
-      const bodyStr = JSON.stringify({
-        action: 'save_feedback_draft',
-        session: activeClientSessionId,
-        openToken: fbCurrentOpenToken,
-        draftText: payloadDraftText,
-        draftTags: isCleared ? '' : draftTags,
-        cleared: isCleared
+      const fpState = {
+        activeSec: 0,
+        lastSentActiveSec: 0,
+        maxScrollPct: 0,
+        currentSection: 'Trang chính',
+        sectionDwellSec: { 'Trang chính': 0 },
+        fbViewedPhotos: new Set(),
+        fbWebTabOpened: false,
+        threadsReadNums: new Set(),
+        threadsOrigClicks: 0,
+        visitedSocials: new Set(),
+        sliderStops: [],
+        catPokes: 0,
+        catTarot: 0,
+        catGossip: 0,
+        catCards: [],
+        sliderChanges: 0,
+        lastSliderMin: typeof currentMinutes !== 'undefined' ? currentMinutes : 30,
+        userModifiedBooking: false,
+        userModifiedTopics: false,
+        selectedTopics: [],
+        draftNote: '',
+        peakDraftNote: '',
+        finalAction: (qs.get('session') || qs.get('id')) ? '💌 Mở link Feedback' : 'Đang xem trang'
+      };
+
+      window.__nnRecordCatAction = function(mode, cardName) {
+        fpState.catPokes++;
+        if (mode === 'tarot') {
+          fpState.catTarot++;
+          if (cardName && !fpState.catCards.includes(cardName)) {
+            fpState.catCards.push(cardName);
+            if (fpState.catCards.length > 5) fpState.catCards.shift();
+          }
+        } else if (mode === 'gossip' || mode === 'secret') {
+          fpState.catGossip++;
+        }
+      };
+
+      function fmtMinSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${Math.floor(s / 60)}p ${String(s % 60).padStart(2, '0')}s`;
+      }
+
+      // Active dwell timer (ticks current visible section)
+      setInterval(() => {
+        if (document.hidden) return;
+        fpState.activeSec += 1;
+        const sec = fpState.currentSection || 'Trang chính';
+        fpState.sectionDwellSec[sec] = (fpState.sectionDwellSec[sec] || 0) + 1;
+      }, 1000);
+
+      // Scroll depth tracking
+      window.addEventListener('scroll', () => {
+        const maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxH) * 100)));
+        if (pct > fpState.maxScrollPct) fpState.maxScrollPct = pct;
+      }, { passive: true });
+
+      // Section dwell observer
+      const secMap = [
+        ['scene0', 'Trang chính'],
+        ['scene1', 'Giới thiệu'],
+        ['scene2', 'Hồi âm Live'],
+        ['scene3', 'Mèo Đen AI'],
+        ['sec-booking', 'Bảng giá & Đặt lịch'],
+        ['sec-feedback', 'Hộp thư Feedback'],
+        ['sec-journal', 'Nhật ký Threads']
+      ];
+      if ('IntersectionObserver' in window) {
+        const secObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              const pair = secMap.find(x => x[0] === en.target.id);
+              if (pair) fpState.currentSection = pair[1];
+            }
+          });
+        }, { threshold: 0.35 });
+        secMap.forEach(([id]) => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+      }
+
+      // Booking slider + preset buttons (15p/30p/60p/2h/3h, Day/Night, Voice/Meet)
+      window.__nnTrackBooking = function(kind) {
+        fpState.userModifiedBooking = true;
+        const mins = typeof currentMinutes !== 'undefined' ? currentMinutes : fpState.lastSliderMin;
+        fpState.lastSliderMin = mins;
+        const stopTag = `${mins}p`;
+        if (fpState.sliderStops[fpState.sliderStops.length - 1] !== stopTag) {
+          fpState.sliderStops.push(stopTag);
+          if (fpState.sliderStops.length > 5) fpState.sliderStops.shift();
+        }
+        if (kind === 'slider') fpState.sliderChanges++;
+      };
+      window.__nnTrackPortalBooking = function(ch) {
+        fpState.finalAction = /insta|ig/i.test(String(ch || '')) ? '🔥 Bấm Đặt lịch Instagram' : '🔥 Bấm Đặt lịch Messenger';
+        syncFootprint(true);
+      };
+      document.getElementById('durationSlider')?.addEventListener('input', () => {
+        window.__nnTrackBooking('slider');
       });
-      if (useBeacon && navigator.sendBeacon) {
-        try {
-          navigator.sendBeacon(NOWNOW_FEEDBACK_API, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
-          return;
-        } catch (e) {}
-      }
-      fetch(NOWNOW_FEEDBACK_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: bodyStr
-      }).catch(() => {});
-    }
-
-    function onFbDraftInput() {
-      const ta = document.getElementById('fbMessageText');
-      const cnt = document.getElementById('fbCharCounter');
-      if (ta) {
-        const cleaned = cleanFbDraftText(ta.value);
-        if (cleaned.length >= fbPeakDraftInThisOpen.length && cleaned.length > 0) {
-          fbPeakDraftInThisOpen = cleaned;
+      document.getElementById('bookingTopicInput')?.addEventListener('input', (e) => {
+        const val = (e.target.value || '').trim().slice(0, 220);
+        fpState.draftNote = val;
+        if (val.length >= fpState.peakDraftNote.length && val.length > 0) {
+          fpState.peakDraftNote = val;
         }
-        if (cnt) {
-          const len = ta.value.trim().length;
-          cnt.textContent = len > 0 ? `${len} ký tự ✨` : '0 ký tự';
+        fpState.userModifiedTopics = true;
+      });
+
+      // Click signal hooks (Cat, Feedback Photos/Web Tab, Threads Posts, Topic Chips, Booking CTAs)
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('button, a, .journal-card, .ember-bar');
+        if (!el) return;
+        const txt = (el.textContent || '').trim();
+        const href = (el.getAttribute('href') || '').toLowerCase();
+        const oc = (el.getAttribute('onclick') || '');
+
+        if (oc.includes('catChatReply') && !oc.includes("'tarot'")) {
+          fpState.catPokes++;
+          if (oc.includes("'gossip'") || oc.includes("'secret'")) fpState.catGossip++;
         }
-      }
-      if (fbDraftDebounceTimer) clearTimeout(fbDraftDebounceTimer);
-      fbDraftDebounceTimer = setTimeout(() => sendFeedbackDraftToSheets(false), 1200);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && activeClientSessionId) sendFeedbackDraftToSheets(true);
-    });
-    window.addEventListener('pagehide', () => {
-      if (activeClientSessionId) sendFeedbackDraftToSheets(true);
-    });
-
-    function toggleFbTag(el) {
-      if (!el) return;
-      el.classList.toggle('active');
-      onFbDraftInput();
-      if (typeof playIOSButtonSound === 'function') playIOSButtonSound('tap');
-    }
-
-    function closeFeedbackSanctuary() {
-      const modal = document.getElementById('sessionFeedbackModal');
-      if (modal) modal.classList.remove('open');
-      document.body.classList.remove('portal-open');
-      if (typeof playIOSButtonSound === 'function') playIOSButtonSound('close');
-    }
-
-    function returnToFeedbackForm() {
-      document.getElementById('fbNoticeState')?.classList.add('hidden');
-      document.getElementById('fbRetryEditBtn')?.classList.add('hidden');
-      document.getElementById('fbFormState')?.classList.remove('hidden');
-      const submitBtn = document.getElementById('fbSubmitBtn');
-      if (submitBtn) submitBtn.disabled = false;
-      document.getElementById('fbMessageText')?.focus();
-      if (typeof playIOSButtonSound === 'function') playIOSButtonSound('tap');
-    }
-
-    function submitFeedbackToSheets() {
-      const taEl = document.getElementById('fbMessageText');
-      const msgText = taEl ? taEl.value.trim() : '';
-      const allowShare = document.getElementById('fbAllowShareCheck').checked;
-
-      if (!msgText && fbSelectedImagesBase64.length === 0) {
-        if (taEl) {
-          taEl.focus();
-          taEl.style.borderColor = '#e85d75';
-          taEl.style.boxShadow = '0 0 0 3px rgba(232, 93, 117, 0.28)';
-          setTimeout(() => {
-            taEl.style.borderColor = '';
-            taEl.style.boxShadow = '';
-          }, 1800);
+        if (oc.includes('selectFeedbackPhoto')) {
+          const m = oc.match(/selectFeedbackPhoto\((\d+)\)/);
+          if (m) fpState.fbViewedPhotos.add(Number(m[1]) + 1);
         }
-        const cnt = document.getElementById('fbCharCounter');
-        if (cnt) {
-          cnt.textContent = '✍️ Bà viết vài chữ hoặc chọn ảnh trước khi gửi nha!';
-          cnt.style.color = '#ffdf85';
+        if (oc.includes('stepFeedbackPhoto')) {
+          if (typeof currentFbIdx === 'number') fpState.fbViewedPhotos.add(currentFbIdx + 1);
         }
-        if (typeof playIOSButtonSound === 'function') playIOSButtonSound('tap');
-        return;
+        if (oc.includes("switchFeedbackTab('web')")) {
+          fpState.fbWebTabOpened = true;
+        }
+        if (href.includes('threads.net') || href.includes('threads.com')) {
+          fpState.threadsOrigClicks++;
+          const card = el.closest('.journal-card');
+          const numEl = card ? card.querySelector('.j-num, .journal-num') : null;
+          const nm = (numEl ? numEl.textContent : txt).match(/#?(\d+)/);
+          if (nm) fpState.threadsReadNums.add(Number(nm[1]));
+        }
+        if (oc.includes('toggleTopicChip') || el.classList.contains('topic-chip')) {
+          fpState.userModifiedTopics = true;
+          if (txt && !fpState.selectedTopics.includes(txt)) fpState.selectedTopics.push(txt);
+        }
+        if (el.tagName === 'A' && href) {
+          if (href.includes('instagram.com')) fpState.visitedSocials.add('Instagram');
+          else if (href.includes('facebook.com') || href.includes('fb.com')) fpState.visitedSocials.add('Facebook');
+          else if (href.includes('threads.net') || href.includes('threads.com')) fpState.visitedSocials.add('Threads');
+          else if (href.includes('tiktok.com')) fpState.visitedSocials.add('TikTok');
+        }
+      }, { passive: true });
+
+      function buildFootprintPayload() {
+        const deltaSec = Math.max(0, fpState.activeSec - fpState.lastSentActiveSec);
+        fpState.lastSentActiveSec = fpState.activeSec;
+
+        // 1. explored (exact Code.gs mergeSmartSegments contract)
+        const expParts = [];
+        const dwellArr = Object.entries(fpState.sectionDwellSec)
+          .filter(([, sec]) => sec >= 2)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([name, sec]) => `${name} (${fmtMinSec(sec)})`);
+        if (dwellArr.length) {
+          expParts.push(`Đọc kỹ: ${dwellArr.join(', ')}${fpState.maxScrollPct > 0 ? ` [Cuộn ${fpState.maxScrollPct}%]` : ''}`);
+        } else if (fpState.maxScrollPct > 0) {
+          expParts.push(`Cuộn ${fpState.maxScrollPct}%`);
+        }
+        if (fpState.fbViewedPhotos.size > 0 || fpState.fbWebTabOpened) {
+          const fbBits = [];
+          if (fpState.fbViewedPhotos.size > 0) fbBits.push(`Xem ${fpState.fbViewedPhotos.size}/52 ảnh`);
+          if (fpState.fbWebTabOpened) fbBits.push('Tab Web');
+          expParts.push(`Feedback (${fbBits.join(' + ')})`);
+        }
+        if (fpState.threadsReadNums.size > 0 || fpState.threadsOrigClicks > 0) {
+          const nums = Array.from(fpState.threadsReadNums).sort((a, b) => a - b).map(n => `#${n}`).join(', ');
+          expParts.push(`Threads (${nums ? 'Bài ' + nums : 'Đã mở Tạp chí'}${fpState.threadsOrigClicks > 0 ? ` • Gốc: ${fpState.threadsOrigClicks}` : ''})`);
+        }
+        if (fpState.visitedSocials.size > 0) {
+          expParts.push('Ghé: ' + Array.from(fpState.visitedSocials).join(', '));
+        }
+        const explored = expParts.length ? expParts.join(' • ') : 'Trang chính [Mới vào trang]';
+
+        // 2. catStats (exact Code.gs mergeCatInteractionStats contract)
+        const totalCat = fpState.catPokes + fpState.catTarot + fpState.catGossip;
+        let catStats = '🐾 0 lần (Chưa chạm mèo)';
+        if (totalCat > 0) {
+          const cBits = [];
+          if (fpState.catPokes > 0) cBits.push(`Chạm: ${fpState.catPokes}`);
+          if (fpState.catTarot > 0) cBits.push(`Rút Tarot: ${fpState.catTarot}`);
+          if (fpState.catGossip > 0) cBits.push(`Bí mật: ${fpState.catGossip}`);
+          catStats = `🐾 ${totalCat} lần (${cBits.join(' • ')})`;
+          if (fpState.catCards.length) catStats += `\n🎴 Lá đã rút: ${fpState.catCards.join(', ')}`;
+        }
+
+        // 3. bookingConfig (exact Code.gs mergeBookingConfiguration contract)
+        let bookingConfig = '— (Chưa chỉnh)';
+        if (fpState.userModifiedBooking) {
+          const mins = typeof currentMinutes !== 'undefined' ? currentMinutes : fpState.lastSliderMin;
+          const tf = typeof currentTimeframe !== 'undefined' ? currentTimeframe : 'day';
+          const chRaw = typeof currentChannelType !== 'undefined' ? currentChannelType : 'Voice Note';
+          const chShort = /meet/i.test(chRaw) ? 'Google Meet' : 'Voice Note';
+          const tfLabel = tf === 'night' ? 'Cú Đêm' : 'Ban Ngày';
+          const priceK = typeof calculatePriceK === 'function' ? calculatePriceK(mins, tf) : 99;
+          const finalCfg = `✅ Chốt: ${chShort} • ${tfLabel} • ${mins}p (${priceK}K)`;
+          if (fpState.sliderChanges > 0) {
+            const stopsStr = fpState.sliderStops.length ? fpState.sliderStops.join(' ➔ ') : `${mins}p`;
+            bookingConfig = `🎚️ Kéo thanh trượt (${fpState.sliderChanges} lần • ${stopsStr}) ➔ ${finalCfg}`;
+          } else {
+            bookingConfig = finalCfg;
+          }
+        }
+
+        // 4. topicAndDraft (exact Code.gs mergeTopicAndDraftSmart contract: newline separated, ✍️ Nháp: / 👻 Đã gõ rồi xóa:)
+        const topicLines = [];
+        if (fpState.selectedTopics.length) {
+          topicLines.push('🏷️ Chủ đề: ' + fpState.selectedTopics.slice(0, 4).join(' • '));
+        }
+        if (fpState.draftNote) {
+          topicLines.push('✍️ Nháp: ' + fpState.draftNote);
+        } else if (fpState.peakDraftNote) {
+          topicLines.push('👻 Đã gõ rồi xóa: ' + fpState.peakDraftNote);
+        }
+        const topicAndDraft = topicLines.length ? topicLines.join('\n') : '— (Chưa chọn)';
+
+        const payload = {
+          type: 'footprint',
+          action: 'log_footprint',
+          visitorId,
+          hwSignature,
+          sessionId,
+          isNewSession: isFirstSyncOfSession,
+          source: sourceStr,
+          deviceLang,
+          clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
+          durationSec: fpState.activeSec,
+          deltaSec,
+          explored,
+          catStats,
+          bookingConfig,
+          topicAndDraft,
+          userModifiedBooking: fpState.userModifiedBooking,
+          userModifiedTopics: fpState.userModifiedTopics,
+          finalAction: fpState.finalAction
+        };
+        isFirstSyncOfSession = false;
+        return payload;
       }
 
-      // Hủy ngay bộ đếm lưu nháp để tránh bắn song song với lệnh gửi chính thức
-      if (fbDraftDebounceTimer) {
-        clearTimeout(fbDraftDebounceTimer);
-        fbDraftDebounceTimer = null;
-      }
-
-      const submitBtn = document.getElementById('fbSubmitBtn');
-      if (submitBtn) submitBtn.disabled = true; // Khóa nút ngay lập tức chống bấm đúp
-
-      const payload = {
-        session: activeClientSessionId,
-        clientName: activeClientName,
-        platform: "Website",
-        clientTimezone: window.currentClientTimezone || NOWNOW_DETECTED_IANA_TZ || 'Asia/Ho_Chi_Minh',
-        stateBefore: '',
-        stateAfter: '',
-        touchpoints: '',
-        message: msgText,
-        allowShare: allowShare,
-        images: fbSelectedImagesBase64
-      };
-
-      // Bật màn hình niêm phong thư
-      document.getElementById('fbFormState').classList.add('hidden');
-      document.getElementById('fbNoticeState').classList.add('hidden');
-      document.getElementById('fbRetryEditBtn')?.classList.add('hidden');
-      const loadingBox = document.getElementById('fbLoadingState');
-      document.getElementById('fbLoadingTitle').textContent = "Đang niêm phong lá thư bằng sáp vàng...";
-      document.getElementById('fbLoadingSub').textContent = "Bé Mèo Đen đang chạy đi cất hồi âm của bà vào chiếc hộp kỷ niệm nhà NowNow 🐾";
-      loadingBox.classList.remove('hidden');
-
-      const fillBar = document.getElementById('fbSealProgressFill');
-      if (fillBar) {
-        fillBar.classList.remove('filling');
-        void fillBar.offsetWidth;
-        fillBar.classList.add('filling');
-      }
-
-      const showRecoverableSubmitError = (errMsg) => {
-        loadingBox.classList.add('hidden');
-        document.getElementById('fbBonusTarotBox')?.classList.add('hidden');
-        document.getElementById('fbNoticeIcon').textContent = '⚠️';
-        document.getElementById('fbNoticeTitle').textContent = 'Có chút gián đoạn!';
-        document.getElementById('fbNoticeDesc').textContent = errMsg || 'Mạng bị chập chờn hoặc phản hồi hơi chậm — bài viết & ảnh của bà vẫn được giữ nguyên, bấm nút bên dưới để gửi lại nha!';
-        document.getElementById('fbRetryEditBtn')?.classList.remove('hidden');
-        document.getElementById('fbNoticeState').classList.remove('hidden');
-        if (submitBtn) submitBtn.disabled = false;
-      };
-
-      // Gửi dữ liệu về Cloudflare Fast-Ack (tự thử lại ngầm 1 lần nếu mạng 4G chớp rớt, timeout 15 giây)
-      const sendFeedbackOnce = (attempt = 1) => {
-        const submitController = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const submitTimeout = submitController ? setTimeout(() => submitController.abort(), 15000) : null;
-
+      function syncFootprint(useBeacon = false) {
+        const bodyStr = JSON.stringify(buildFootprintPayload());
+        if (useBeacon && navigator.sendBeacon) {
+          try {
+            navigator.sendBeacon(NOWNOW_FEEDBACK_API, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+            return;
+          } catch (e) {}
+        }
         fetch(NOWNOW_FEEDBACK_API, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          ...(submitController ? { signal: submitController.signal } : {})
-        })
-        .then(res => res.json())
-        .then(data => {
-          if (submitTimeout) clearTimeout(submitTimeout);
-          loadingBox.classList.add('hidden');
-
-          if (!data || data.status === 'error') {
-            showRecoverableSubmitError(data && data.message ? data.message : null);
-            return;
-          }
-
-          if (data.status === 'empty') {
-            document.getElementById('fbFormState').classList.remove('hidden');
-            if (submitBtn) submitBtn.disabled = false;
-            if (taEl) taEl.focus();
-            return;
-          }
-
-          // NẾU SERVER TỪ CHỐI (DO ĐÃ CÓ HỒI ÂM TRƯỚC ĐÓ)
-          if (data.status === 'denied') {
-            try { localStorage.setItem('nownow_fb_submitted_' + activeClientSessionId, '1'); } catch (e) {}
-            document.getElementById('fbRetryEditBtn')?.classList.add('hidden');
-            document.getElementById('fbNoticeIcon').textContent = '🔒';
-            document.getElementById('fbNoticeTitle').textContent = 'Phiên này đã có hồi âm!';
-            document.getElementById('fbNoticeDesc').textContent = data.message || 'Phiên trải bài này đã có hồi âm, hệ thống đã khóa để bảo vệ dữ liệu!';
-            document.getElementById('fbNoticeState').classList.remove('hidden');
-            return;
-          }
-
-          // NẾU GỬI THÀNH CÔNG HỢP LỆ
-          try { localStorage.setItem('nownow_fb_submitted_' + activeClientSessionId, '1'); } catch (e) {}
-          document.getElementById('fbRetryEditBtn')?.classList.add('hidden');
-          document.getElementById('fbNoticeIcon').textContent = '🎉🐾';
-          document.getElementById('fbNoticeTitle').textContent = 'Đã Gửi Hồi Âm Thành Công!';
-          document.getElementById('fbNoticeDesc').innerHTML = `Cảm ơn <b>${escapeHtml(activeClientName)}</b> đã mở lòng cùng NowNow. Giờ đây bà đã chính thức mở khóa đặc quyền <b>Làm bạn tâm sự 0đ trọn đời</b> rồi nha (｡･ω･｡)ﾉ♡`;
-
-          const tarotBox = document.getElementById('fbBonusTarotBox');
-          const tarotText = document.getElementById('fbBonusTarotText');
-          if (tarotBox && tarotText && typeof catTarotMiniCards !== 'undefined') {
-            const randomCard = catTarotMiniCards[Math.floor(Math.random() * catTarotMiniCards.length)];
-            tarotText.innerHTML = randomCard;
-            tarotBox.classList.remove('hidden');
-          }
-
-          document.getElementById('fbNoticeState').classList.remove('hidden');
-          if (typeof playCuteMeowSound === 'function') playCuteMeowSound('happy');
-          setTimeout(() => syncApprovedReviewsFromSheets(), 1500);
-        })
-        .catch(() => {
-          if (submitTimeout) clearTimeout(submitTimeout);
-          if (attempt < 2) {
-            setTimeout(() => sendFeedbackOnce(attempt + 1), 1200);
-          } else {
-            showRecoverableSubmitError();
-          }
-        });
-      };
-
-      try {
-        sendFeedbackOnce(1);
-      } catch (e) {
-        showRecoverableSubmitError();
-      }
-    }
-
-    /* 2. CHUYỂN TAB ẢNH / WEB */
-    let currentFeedbackTab = 'photos';
-    function switchFeedbackTab(tabKey) {
-      currentFeedbackTab = tabKey;
-      if (typeof playIOSButtonSound === 'function') playIOSButtonSound('tap');
-
-      const btnWeb = document.getElementById('tabBtnWeb');
-      const btnPhotos = document.getElementById('tabBtnPhotos');
-      const paneWeb = document.getElementById('paneFeedbackWeb');
-      const panePhotos = document.getElementById('paneFeedbackPhotos');
-
-      if (!paneWeb || !panePhotos) return;
-
-      if (tabKey === 'web') {
-        btnWeb.classList.add('active');
-        btnPhotos.classList.remove('active');
-        paneWeb.classList.add('active');
-        panePhotos.classList.remove('active');
-      } else {
-        btnPhotos.classList.add('active');
-        btnWeb.classList.remove('active');
-        panePhotos.classList.add('active');
-        paneWeb.classList.remove('active');
-        if (typeof preloadAdjacentFeedbackSlides === 'function') {
-          preloadAdjacentFeedbackSlides(currentFbIndex);
-        }
-      }
-    }
-
-    /* 3. HÀM MÃ HÓA TÊN KHÁCH (chang -> c***g, áp dụng cho tất cả) */
-    function maskCustomerName(name) {
-      if (!name) return 'K***h';
-      const str = String(name).trim();
-      if (str.length <= 1) return str + '***';
-      if (str.length === 2) return str[0] + '***' + str[1];
-      return str[0] + '***' + str[str.length - 1];
-    }
-
-    /* 4. DỮ LIỆU HỒI ÂM ĐỒNG BỘ 100% TỪ GOOGLE SHEETS */
-    let currentReviewDataset = [];
-
-    // SẮP XẾP FEEDBACK MỚI NHẤT HIỆN LÊN ĐẦU TIÊN (THEO THỜI GIAN GỬI GIẢM DẦN)
-    function sortReviewsLongestAndPhotoFirst(list) {
-      if (!Array.isArray(list)) return [];
-      const toSortableDate = (obj) => {
-        const raw = String((obj && (obj.submittedAt || obj.date || obj.time)) || '').trim();
-        // Chỉ dùng để so sánh nếu đúng dạng YYYY-MM-DD...
-        return /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw : '';
-      };
-      return [...list].sort((a, b) => {
-        const tA = toSortableDate(a);
-        const tB = toSortableDate(b);
-        if (tB !== tA) return tB.localeCompare(tA);
-        return 0; // Giữ nguyên thứ tự mới nhất từ Google Sheets nếu trùng mốc thời gian
-      });
-    }
-
-    function renderShopeeReviews() {
-      const container = document.getElementById('shopeeReviewContainer');
-      if (!container) return;
-
-      if (currentReviewDataset.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-xs text-[#c4b5be]/80 italic">
-            Đang đồng bộ các hồi âm thực tế mới nhất từ Google Sheets của NowNow... ✨
-          </div>`;
-        return;
+          body: bodyStr,
+          keepalive: true
+        }).catch(() => {});
       }
 
-      const sortedDataset = sortReviewsLongestAndPhotoFirst(currentReviewDataset);
-      let html = '';
-      sortedDataset.forEach((r) => {
-        const rawReply = (r.shopReply || '').trim();
-        const maskedName = maskCustomerName(r.name);
-        const avatarLetter = (r.name || 'K').trim().charAt(0).toUpperCase();
-
-        // 🛡️ LÀM SẠCH KÝ TỰ ĐẶC BIỆT CHỐNG XSS
-        const safeName = escapeHtml(maskedName);
-        const safeAvatar = escapeHtml(avatarLetter);
-        const safeTime = escapeHtml(r.time || 'Gần đây');
-        const safeService = escapeHtml(r.service || 'Phiên trải bài thấu cảm 1:1');
-        const safeStateBefore = escapeHtml(r.stateBefore || '');
-        const safeStateAfter = escapeHtml(r.stateAfter || '');
-        const safeTouchpoints = escapeHtml(r.touchpoints || '');
-        const safeMessage = escapeHtml(r.message || '');
-        const safeReply = escapeHtml(rawReply);
-
-        html += `
-          <div class="shopee-review-card">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <div class="shopee-user-avatar">${safeAvatar}</div>
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[13.5px] font-bold text-white">${safeName}</span>
-                  </div>
-                </div>
-              </div>
-              <span class="text-[10px] text-[#c4b5be]/50">${safeTime}</span>
-            </div>
-
-            <div style="opacity: 0.42;" class="mt-2 mb-2.5 space-y-1 transition-opacity hover:opacity-80">
-              <div class="text-[9.5px] text-[#c4b5be] font-normal">
-                <svg class="nn-ico text-[8px] mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M208 32l32 96 96 32-96 32-32 96-32-96-96-32 96-32 32-96zm192 224l20 60 60 20-60 20-20 60-20-60-60-20 60-20 20-60zM128 320l16 48 48 16-48 16-16 48-16-48-48-16 48-16 16-48z"/></svg> ${safeService}
-              </div>
-              ${(safeStateBefore || safeStateAfter || safeTouchpoints) ? `<div class="flex flex-wrap gap-1">
-                ${safeStateBefore ? `<span class="text-[9px] bg-white/[0.03] border border-white/10 px-2 py-0.5 rounded-full text-[#c4b5be]">Trước: ${safeStateBefore}</span>` : ''}
-                ${safeStateAfter ? `<span class="text-[9px] bg-white/[0.03] border border-white/10 px-2 py-0.5 rounded-full text-[#c4b5be]">Sau: ${safeStateAfter}</span>` : ''}
-                ${safeTouchpoints ? `<span class="text-[9px] bg-white/[0.03] border border-white/10 px-2 py-0.5 rounded-full text-[#c4b5be]">${safeTouchpoints}</span>` : ''}
-              </div>` : ''}
-            </div>
-
-            <div class="my-3 pl-3 py-1 border-l-2 border-[#ffdf85]">
-              ${safeMessage ? `<p class="text-[14.5px] sm:text-[15.5px] font-bold text-[#faf6f0] leading-relaxed tracking-wide" style="text-shadow: 0 1px 10px rgba(255, 223, 133, 0.18);">"${safeMessage}"</p>` : ''}
-              ${r.images ? `<div class="shopee-review-photos">${String(r.images).split('\n').map(u => u.trim()).filter(u => u.startsWith('http') || u.startsWith('data:image/')).map(u => `<div class="shopee-review-photo-item" onclick="openFbImageLightbox('${escapeHtml(u)}')"><img src="${escapeHtml(u)}" referrerpolicy="no-referrer" alt="Ảnh khách gửi" loading="lazy" onerror="handleDrivePhotoFallback(this)"></div>`).join('')}</div>` : ''}
-            </div>
-
-            ${safeReply ? `
-            <div class="shopee-shop-reply">
-              <div class="text-[10.5px] font-bold text-[#ffdf85] mb-0.5">
-                <svg class="nn-ico fa-rotate-180 mr-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M205 34.8c11.5 5.1 19 16.6 19 29.2v64H336c97.2 0 176 78.8 176 176c0 113.3-81.5 163.9-100.2 174.1c-2.5 1.4-5.3 1.9-8.1 1.9c-10.9 0-19.7-8.9-19.7-19.7c0-7.5 4.3-14.4 9.8-19.5c9.4-8.8 22.2-26.4 22.2-56.7c0-53-43-96-96-96H224v64c0 12.6-7.4 24.1-19 29.2s-25 3-34.4-5.4l-160-144C3.9 225.7 0 217.1 0 208s3.9-17.7 10.6-23.8l160-144c9.4-8.5 22.9-10.6 34.4-5.4z"/></svg> Phản hồi của NowNow Tarot:
-              </div>
-              <p class="text-[12px] text-[#f2dec4]/95 italic leading-relaxed">
-                ${safeReply}
-              </p>
-            </div>` : ''}
-          </div>
-        `;
-      });
-
-      container.innerHTML = html;
+      setTimeout(() => { if (!document.hidden) syncFootprint(false); }, 4500);
+      setInterval(() => { if (!document.hidden && fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false); }, 25000);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) syncFootprint(true); });
+      window.addEventListener('pagehide', () => syncFootprint(true));
     }
-
-    /* 5. KÉO 100% FEEDBACK THẬT ĐÃ DUYỆT TỪ GOOGLE SHEETS */
-    window.renderLoveWallMarqueeVi = function() {
-      const track = document.getElementById('loveWallTrack');
-      if (!track || !Array.isArray(currentReviewDataset) || currentReviewDataset.length === 0) return false;
-      let htmlContent = '';
-      const list = [...currentReviewDataset, ...currentReviewDataset];
-      list.forEach(item => {
-        const icon = item.stateAfter ? escapeHtml(item.stateAfter.split(' ')[0] || '💌') : '💌';
-        const msgRaw = item.message
-          ? (item.message.length > 85 ? (item.message.substring(0, 85) + '...') : item.message)
-          : 'Đã gửi ảnh kỷ niệm cùng NowNow ✨';
-        const cleanMsg = escapeHtml(msgRaw);
-        const masked = escapeHtml(maskCustomerName(item.name));
-        htmlContent += `
-          <div class="love-wall-item">
-            <span class="love-wall-name">${icon} ${masked}:</span>
-            <span class="love-wall-quote">"${cleanMsg}"</span>
-          </div>
-        `;
-      });
-      track.innerHTML = htmlContent;
-      return true;
-    };
-
-    function syncApprovedReviewsFromSheets() {
-      try { localStorage.removeItem('nownow_cached_reviews'); } catch (e) {}
-
-      try {
-        const cachedReal = localStorage.getItem('nownow_real_sheet_reviews');
-        if (cachedReal) {
-          const parsed = JSON.parse(cachedReal);
-          if (Array.isArray(parsed)) {
-            currentReviewDataset = sortReviewsLongestAndPhotoFirst(parsed);
-            renderShopeeReviews();
-          }
-        }
-      } catch (e) {}
-
-      const baseLoveUrl = NOWNOW_EDGE_CACHE_URL || NOWNOW_FEEDBACK_API;
-      const loveWallUrl = baseLoveUrl.includes('?') ? baseLoveUrl : `${baseLoveUrl}?action=get_approved`;
-      fetch(loveWallUrl)
-        .then(res => res.json())
-        .then(resData => {
-          if (resData && resData.status === 'success' && Array.isArray(resData.data)) {
-            const mappedSheetReviews = resData.data.map((item) => ({
-              name: item.name || 'Khách nhà Now',
-              time: item.date || item.time || 'Gần đây',
-              submittedAt: item.submittedAt || item.date || item.time || '',
-              service: 'Phiên trải bài thấu cảm 1:1',
-              stateBefore: item.stateBefore || '',
-              stateAfter: item.stateAfter || '',
-              touchpoints: item.touchpoints || '',
-              message: item.message || '',
-              shopReply: item.shopReply || item.reply || item.nowReply || '',
-              images: (item.images && !String(item.images).trim().startsWith('⚠️')) ? item.images : ''
-            }));
-            currentReviewDataset = sortReviewsLongestAndPhotoFirst(mappedSheetReviews);
-
-            try {
-              localStorage.setItem('nownow_real_sheet_reviews', JSON.stringify(currentReviewDataset));
-            } catch (e) {}
-
-            renderShopeeReviews();
-
-            if (typeof window.renderLoveWallMarqueeVi === 'function') {
-              window.renderLoveWallMarqueeVi();
-            }
-          } else if (currentReviewDataset.length === 0) {
-            const container = document.getElementById('shopeeReviewContainer');
-            if (container) {
-              container.innerHTML = '<div class="text-center py-8 text-xs text-[#c4b5be]/80">Hiện chưa tải được hồi âm từ web — bà xem tạm <b>Feedback từ ảnh</b> ở tab kế bên nha ✨</div>';
-            }
-          }
-        })
-        .catch(() => {
-          if (currentReviewDataset.length === 0) {
-            const container = document.getElementById('shopeeReviewContainer');
-            if (container) {
-              container.innerHTML = '<div class="text-center py-8 text-xs text-[#c4b5be]/80">Kết nối hơi chậm — bà bấm xem <b>Feedback từ ảnh</b> ở tab kế bên hoặc tải lại trang nha ✨</div>';
-            }
-          }
-        });
-    }
-
-    /* 6. MỞ CĂN PHÒNG HỒI ÂM TỨC THÌ 0.05 GIÂY KHI CÓ ?session= (OPTIMISTIC INSTANT OPEN + ĐỒNG BỘ NGẦM) */
-    function checkUrlForSessionParam() {
-      let session = null;
-      const params = new URLSearchParams(window.location.search);
-      session = params.get('session') || params.get('id');
-
-      if (!session && window.location.hash) {
-        const hashStr = window.location.hash.substring(1);
-        if (hashStr.startsWith('session=') || hashStr.includes('&session=')) {
-          session = new URLSearchParams(hashStr).get('session');
-        } else if (hashStr.startsWith('id=') || hashStr.includes('&id=')) {
-          session = new URLSearchParams(hashStr).get('id');
-        }
-      }
-
-      const reservedHashes = ['feedbackUnified', 'feedback', 'viral', 'shopeeFeedback', 'sec-booking'];
-      if (!session || reservedHashes.includes(session.trim())) return false;
-
-      activeClientSessionId = session.trim().toUpperCase();
-      const modal = document.getElementById('sessionFeedbackModal');
-      if (!modal) return false;
-
-      const urlName = params.get('name');
-      activeClientName = urlName || 'bà';
-      const nameSpan = document.getElementById('fbClientNameSpan');
-      if (nameSpan) nameSpan.textContent = activeClientName;
-
-      document.body.classList.add('portal-open');
-      modal.classList.add('open');
-
-      const loadingBox = document.getElementById('fbLoadingState');
-      const formBox = document.getElementById('fbFormState');
-      const noticeBox = document.getElementById('fbNoticeState');
-      const isValidNntFormat = /^NNT-[A-Z0-9]{4,12}$/i.test(activeClientSessionId);
-
-      // 1. Nếu mã sai định dạng ngay từ đầu -> Báo ngay trong 0ms không cần chờ mạng
-      if (!isValidNntFormat) {
-        loadingBox.classList.add('hidden');
-        formBox.classList.add('hidden');
-        document.getElementById('fbBonusTarotBox')?.classList.add('hidden');
-        document.getElementById('fbNoticeIcon').textContent = '🕯️';
-        document.getElementById('fbNoticeTitle').textContent = 'Căn phòng không khả dụng';
-        document.getElementById('fbNoticeDesc').textContent = 'Mã phiên trải bài không hợp lệ hoặc đã hết hạn.';
-        noticeBox.classList.remove('hidden');
-        return true;
-      }
-
-      // 2. Kiểm tra bộ nhớ máy khách: Nếu máy này vừa gửi xong phiên này -> Báo hoàn tất ngay trong 0ms
-      try {
-        if (localStorage.getItem('nownow_fb_submitted_' + activeClientSessionId) === '1') {
-          const cachedMetaRaw = localStorage.getItem('nownow_ses_meta_' + activeClientSessionId);
-          if (cachedMetaRaw) {
-            const cm = JSON.parse(cachedMetaRaw);
-            if (cm && cm.clientName) activeClientName = cm.clientName;
-          }
-          loadingBox.classList.add('hidden');
-          formBox.classList.add('hidden');
-          document.getElementById('fbBonusTarotBox')?.classList.add('hidden');
-          document.getElementById('fbNoticeIcon').textContent = '✨💖';
-          document.getElementById('fbNoticeTitle').textContent = `Now ôm ${activeClientName} một cái thật chặt!`;
-          document.getElementById('fbNoticeDesc').textContent = 'Hồi âm này bà đã gửi cho Now rồi nè. Cảm ơn bà đã mở lòng cùng tụi mình nha!';
-          noticeBox.classList.remove('hidden');
-          return true;
-        }
-
-        // Khởi tạo phiên mở mới sạch tinh (chỉ khôi phục tên khách, TUYỆT ĐỐI không đổ nháp cũ vào khung gõ)
-        fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
-        fbPeakDraftInThisOpen = '';
-        fbLastSentDraftSig = '';
-        const initTa = document.getElementById('fbMessageText');
-        if (initTa) initTa.value = '';
-        const initCnt = document.getElementById('fbCharCounter');
-        if (initCnt) initCnt.textContent = '0 ký tự';
-
-        const cachedMetaRaw = localStorage.getItem('nownow_ses_meta_' + activeClientSessionId);
-        if (cachedMetaRaw) {
-          const cm = JSON.parse(cachedMetaRaw);
-          if (cm && cm.clientName && cm.clientName !== 'bà') {
-            activeClientName = cm.clientName;
-            if (nameSpan) nameSpan.textContent = activeClientName;
-          }
-        }
-      } catch (e) {}
-
-      // 3. MỞ KHÓA TỨC THÌ (0.05 GIÂY - KHÔNG BẮT KHÁCH ĐỨNG CHỜ SPINNER):
-      // Hiện ngay Form Hồi Âm để khách đọc và gõ được liền, trong khi Mèo Đen đồng bộ tên khách & lượt mở link ở hậu trường!
-      loadingBox.classList.add('hidden');
-      noticeBox.classList.add('hidden');
-      formBox.classList.remove('hidden');
-
-      const clientTzParam = window.currentClientTimezone || NOWNOW_DETECTED_IANA_TZ || 'Asia/Ho_Chi_Minh';
-      let hasSentHumanSessionView = false;
-
-      const scheduleHumanSessionViewTrack = () => {
-        if (hasSentHumanSessionView) return;
-        // 1. Bỏ qua nếu đang ở chế độ Admin (?admin=1 hoặc đã bật nownow_admin_ignore)
-        try {
-          if (params.get('admin') === '1' || localStorage.getItem('nownow_admin_ignore') === '1') return;
-        } catch (e) {}
-
-        // 2. Chặn Bot/Crawler xem trước link (Meta/Instagram/Facebook/Telegram/Headless...)
-        const ua = navigator.userAgent || '';
-        const isLikelyBot =
-          Boolean(navigator.webdriver) ||
-          /facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|twitterbot|slackbot|discordbot|telegrambot|whatsapp|linkedinbot|pinterest|googlebot|bingbot|applebot|headlesschrome|phantomjs|puppeteer|playwright|lighthouse|bytespider|crawler|spider|preview/i.test(ua) ||
-          window.innerWidth === 0 ||
-          window.innerHeight === 0;
-        if (isLikelyBot) return;
-
-        let trackTimer = null;
-        const sendHumanTrack = () => {
-          if (hasSentHumanSessionView) return;
-          if (document.visibilityState === 'hidden') return;
-          hasSentHumanSessionView = true;
-          if (trackTimer) clearTimeout(trackTimer);
-          window.removeEventListener('pointerdown', sendHumanTrack);
-          window.removeEventListener('keydown', sendHumanTrack);
-          window.removeEventListener('touchstart', sendHumanTrack);
-          document.removeEventListener('visibilitychange', onVisChange);
-
-          const trackUrl = `${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}&tz=${encodeURIComponent(clientTzParam)}&track=1`;
-          fetch(trackUrl, { keepalive: true }).catch(() => {});
-        };
-
-        const armTrack = () => {
-          if (hasSentHumanSessionView || trackTimer) return;
-          trackTimer = setTimeout(sendHumanTrack, 3000);
-          window.addEventListener('pointerdown', sendHumanTrack, { once: true, passive: true });
-          window.addEventListener('keydown', sendHumanTrack, { once: true, passive: true });
-          window.addEventListener('touchstart', sendHumanTrack, { once: true, passive: true });
-        };
-
-        const onVisChange = () => {
-          if (document.visibilityState === 'visible') armTrack();
-        };
-
-        if (document.visibilityState === 'visible') {
-          armTrack();
-        } else {
-          document.addEventListener('visibilitychange', onVisChange);
-        }
-      };
-
-      const verifySessionInBackground = (attempt = 1) => {
-        const sesController = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const sesTimeout = sesController ? setTimeout(() => sesController.abort(), 10000) : null;
-        const verifyUrl = `${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`;
-
-        fetch(verifyUrl, sesController ? { signal: sesController.signal } : {})
-          .then(res => res.json())
-          .then(data => {
-            if (sesTimeout) clearTimeout(sesTimeout);
-
-            if (data && data.status === 'error' && attempt < 2) {
-              setTimeout(() => verifySessionInBackground(attempt + 1), 800);
-              return;
-            }
-
-            // Nếu khách đang bấm nút Gửi rồi thì không ghi đè màn hình đang gửi
-            if (!loadingBox.classList.contains('hidden')) return;
-
-            if (data && data.status === 'valid') {
-              scheduleHumanSessionViewTrack();
-              if (data.clientName && data.clientName !== 'bà') {
-                activeClientName = data.clientName;
-                if (nameSpan) nameSpan.textContent = activeClientName;
-                if (typeof window.__updateTrackerFeedbackClientName === 'function') {
-                  window.__updateTrackerFeedbackClientName(activeClientName);
-                }
-              }
-              // Không đổ draftText từ server lên khung gõ khách; chỉ lưu tên khách vào localStorage
-              try {
-                localStorage.setItem('nownow_ses_meta_' + activeClientSessionId, JSON.stringify({
-                  clientName: activeClientName
-                }));
-              } catch (e) {}
-            } else if (data && data.status === 'completed') {
-              try { localStorage.setItem('nownow_fb_submitted_' + activeClientSessionId, '1'); } catch (e) {}
-              formBox.classList.add('hidden');
-              document.getElementById('fbBonusTarotBox')?.classList.add('hidden');
-              document.getElementById('fbNoticeIcon').textContent = '✨💖';
-              document.getElementById('fbNoticeTitle').textContent = `Now ôm ${data.clientName || activeClientName} một cái thật chặt!`;
-              document.getElementById('fbNoticeDesc').textContent = data.message || 'Bà đã gửi lời nhắn cho phiên này rồi nha!';
-              noticeBox.classList.remove('hidden');
-            } else if (data && data.status === 'invalid') {
-              formBox.classList.add('hidden');
-              document.getElementById('fbBonusTarotBox')?.classList.add('hidden');
-              document.getElementById('fbNoticeIcon').textContent = '🕯️';
-              document.getElementById('fbNoticeTitle').textContent = 'Căn phòng không khả dụng';
-              document.getElementById('fbNoticeDesc').textContent = data.message || 'Mã phiên trải bài không tồn tại hoặc đã hết hạn.';
-              noticeBox.classList.remove('hidden');
-            }
-          })
-          .catch(() => {
-            if (sesTimeout) clearTimeout(sesTimeout);
-            if (attempt < 2) {
-              setTimeout(() => verifySessionInBackground(attempt + 1), 800);
-            }
-          });
-      };
-
-      verifySessionInBackground(1);
-      return true;
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const hasActiveSessionModal = checkUrlForSessionParam();
-      renderShopeeReviews();
-      // Nếu khách đang mở link ?session=..., ưu tiên 100% băng thông cho request kiểm tra phiên,
-      // lùi việc tải danh sách Love Wall nền lại 2.2 giây để Google Apps Script phản hồi tức thì!
-      if (hasActiveSessionModal) {
-        setTimeout(() => syncApprovedReviewsFromSheets(), 2200);
-      } else {
-        syncApprovedReviewsFromSheets();
-      }
-    });
-  
   </script>
+
+
 </body>
 </html>

@@ -4075,6 +4075,27 @@
       setCatState(fast ? 'run' : 'walk', 10);
     }
 
+    function getHourlyCatGreeting() {
+      const hr = new Date().getHours();
+      let bucket = 'evening';
+      if (hr >= 5 && hr < 8) bucket = 'dawn';
+      else if (hr >= 8 && hr < 11) bucket = 'morning';
+      else if (hr >= 11 && hr < 14) bucket = 'noon';
+      else if (hr >= 14 && hr < 18) bucket = 'afternoon';
+      else if (hr >= 18 && hr < 22) bucket = 'evening';
+      else if (hr >= 22) bucket = 'latenight';
+      else bucket = 'witching';
+      const d = window.NOWNOW_CAT_V3_DATA || {};
+      if (lang === 'en') {
+        return pickNonRepeat('en_greet', [...(d.EN_CAT_INDOOR_HOME || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]) || 'Meow~ Welcome to NowNow Moon Sanctuary 🐾';
+      }
+      if (typeof CAT_HOURLY_DIAGNOSTICS !== 'undefined' && CAT_HOURLY_DIAGNOSTICS[bucket]) {
+        return pickNonRepeat('hourly_' + bucket, CAT_HOURLY_DIAGNOSTICS[bucket]);
+      }
+      return pickNonRepeat('home_vi', d.CAT_POOL_INDOOR_HOME || []) || 'Meo~ Chào bà ghé căn phòng nhỏ của Now nha 🐾';
+    }
+
+    let catAutoChatterCount = 0;
     function pickAutonomousBehavior() {
       const r = Math.random();
       if (r < 0.26) {
@@ -4088,6 +4109,16 @@
           onArrive: () => {
             const next = ['idle', 'groom', 'curious', 'idle'][Math.floor(Math.random() * 4)];
             setCatState(next, 4 + Math.random() * 3.5);
+            catAutoChatterCount++;
+            const bub = document.getElementById('catHeadBubble');
+            if (catAutoChatterCount % 2 === 0 && bub && !bub.classList.contains('show')) {
+              const d = window.NOWNOW_CAT_V3_DATA || {};
+              const pool = lang === 'en'
+                ? [...(d.EN_CAT_INDOOR_HOME || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
+                : [...(d.CAT_POOL_INDOOR_HOME || []), ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : [])];
+              const line = pickNonRepeat('auto_' + lang, pool);
+              if (line) showCatHeadBubble(line, 5200);
+            }
           }
         });
       } else {
@@ -4150,10 +4181,16 @@
           ? [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_CAT_INDOOR_HOME || [])]
           : [...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : []), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : (d.POOL_ROYAL_COMEDY || []))];
         replyHtml = pickNonRepeat(isEn ? 'en_pet' : 'pet', pool) || (isEn ? 'Meow~ Nice pets! Now is right by the window if you want a 1-on-1 reading 🐾' : 'Meo~ Vuốt êm tay quá nha sen! Muốn trải bài sâu 1:1 thì bấm Đặt lịch 0đ nhé 🐾');
+      } else if (mode === 'home') {
+        const pool = isEn ? (d.EN_CAT_INDOOR_HOME || []) : (d.CAT_POOL_INDOOR_HOME || []);
+        replyHtml = pickNonRepeat(isEn ? 'en_home' : 'home', pool) || (isEn ? 'So warm by the fireplace while Now watches the moon by the window 🌙🔥' : 'Tui nằm sưởi bên bếp lửa, Now thì ngồi ngắm trăng ngoài cửa sổ... Căn phòng nhỏ này ấm lắm 🌙🔥');
+      } else if (mode === 'return') {
+        const pool = isEn ? (typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []) : (typeof CAT_RETURN_TAB_REACTIONS !== 'undefined' ? CAT_RETURN_TAB_REACTIONS : []);
+        replyHtml = pickNonRepeat(isEn ? 'en_ret' : 'ret', pool) || (isEn ? 'Welcome back! I was right here waiting by the rug 🐾💖' : 'Người đẹp quay lại rồi! Tui vẫn ngồi đây đợi bà nè 🕯️💖');
       } else {
         const merged = isEn
-          ? [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_CAT_INDOOR_HOME || [])]
-          : [...(d.POOL_ROYAL_COMEDY || []), ...(d.POOL_LOVE_ROAST || []), ...(d.POOL_CBT_JUNG_WITTY || [])];
+          ? [...(d.EN_CAT_INDOOR_HOME || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
+          : [...(d.CAT_POOL_INDOOR_HOME || []), ...(typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' ? CAT_DRAG_LAND_REACTIONS : []), ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(d.POOL_ROYAL_COMEDY || [])];
         replyHtml = pickNonRepeat(isEn ? 'en_any' : 'any', merged) || (isEn ? 'Meow~ I am right here by the rug! Tap Draw 1 Tarot for a message 🐾' : 'Meo~ Tui chạy tới rồi nè! Bấm Rút 1 lá Tarot xem thông điệp hôm nay nhé 🐾');
       }
 
@@ -4751,14 +4788,25 @@
           return;
         }
 
-        // Fireplace hotspot -> flare fire & cat curls up warmly
+        // Fireplace hotspot -> flare fire & cat curls up warmly + indoor home story
         if (rx >= 0.08 && rx <= 0.35 && ry >= 0.34 && ry <= 0.74) {
           hearthFlareBoost = 1.0;
           playChime(660, 0.2);
           commandCatWalkTo(0.28, 0.86, {
             onArrive: () => {
               setCatState('sleep', 8);
-              showCatHeadBubble(lang === 'en' ? 'So warm by the fireplace... zZz 🐾🔥' : 'Lò sưởi ấm áp quá... cho tui cuộn tròn ngủ một lát nha sen 🐾🔥', 5200);
+              catChatReply('home', '', { silentAudio: true, skipCenterRun: true });
+            }
+          });
+          return;
+        }
+
+        // Window / Now hotspot -> cat trots near Now & shares indoor-home story
+        if (rx >= 0.42 && rx <= 0.65 && ry >= 0.14 && ry <= 0.68) {
+          playChime(760, 0.16);
+          commandCatWalkTo(0.56, 0.78, {
+            onArrive: () => {
+              catChatReply('home', '', { skipCenterRun: true, x: e.clientX, y: e.clientY });
             }
           });
           return;
@@ -4797,12 +4845,30 @@
         if (bgImg) bgImg.style.transform = 'translate3d(0, 0, 0)';
       }, { passive: true });
 
+      let hourlyGreetingShown = false;
       if (sec && 'IntersectionObserver' in window) {
         const activeObs = new IntersectionObserver(entries => {
           catArenaInView = entries.some(en => en.isIntersecting);
-        }, { threshold: 0.08 });
+          if (catArenaInView && !hourlyGreetingShown) {
+            hourlyGreetingShown = true;
+            setTimeout(() => {
+              const line = getHourlyCatGreeting();
+              if (line) showCatHeadBubble(line, 5800);
+            }, 650);
+          }
+        }, { threshold: 0.12 });
         activeObs.observe(sec);
       }
+
+      let hiddenSince = 0;
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          hiddenSince = Date.now();
+        } else if (hiddenSince > 0 && (Date.now() - hiddenSince) > 15000 && catArenaInView) {
+          hiddenSince = 0;
+          catChatReply('return', '', { silentAudio: true, skipCenterRun: true });
+        }
+      });
 
       initRoomAtmosphereCanvas();
     }

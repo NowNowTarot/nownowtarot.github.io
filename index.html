@@ -1386,72 +1386,60 @@
       cursor: pointer;
     }
 
-    /* CHAPTER V: COMPANION 3D CAT (#sec-companion), JOURNAL (#sec-journal), FAQ (#sec-faq) */
+    /* CHAPTER V: COMPANION 3D CAT SANCTUARY (#sec-companion), JOURNAL (#sec-journal), FAQ (#sec-faq) */
     .cat-arena {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 400px;
       border-radius: var(--r-lg);
       background:
-        radial-gradient(ellipse 68% 58% at 50% 68%, rgba(219, 192, 142, 0.08) 0%, rgba(16, 13, 11, 0.45) 60%, var(--bg-input) 100%);
+        radial-gradient(ellipse 72% 62% at 50% 62%, rgba(219, 192, 142, 0.08) 0%, rgba(16, 12, 10, 0.72) 60%, var(--bg-input) 100%);
       border: 1px solid var(--border-subtle);
       overflow: hidden;
-      cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
     }
-    .cat-walker {
+    .cat-3d-canvas {
       position: absolute;
-      left: 0;
-      top: 0;
-      width: 210px;
-      height: 210px;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      transition: transform 2.1s cubic-bezier(0.37, 0, 0.25, 1);
-      z-index: 6;
-    }
-    .cat-walker-inner {
-      position: relative;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-silk);
     }
-    .cat-moon-pedestal {
+    .cat-3d-canvas.is-loaded {
+      opacity: 1;
+    }
+    .cat-room-badge {
       position: absolute;
-      left: 50%;
-      bottom: 8px;
-      width: 76%;
-      height: 46px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(219, 192, 142, 0.28) 0%, transparent 74%);
+      left: 14px;
+      top: 12px;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(12, 10, 9, 0.76);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 500;
       pointer-events: none;
-      z-index: 1;
     }
-    .cat-walker.is-walking .cat-walker-inner {
-      animation: catWalkBob 460ms ease-in-out infinite;
-    }
-    @keyframes catWalkBob {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      25% { transform: translate3d(0, -5px, 0) rotate(-1.4deg); }
-      75% { transform: translate3d(0, -4px, 0) rotate(1.4deg); }
-    }
-    .cat-walker.cat-hop .cat-walker-inner {
-      animation: catArenaHop 520ms var(--ease-silk);
-    }
-    @keyframes catArenaHop {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      38% { transform: translate3d(0, -20px, 0) scale(1.04, 0.96); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+    .cat-room-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
     }
     .cat-head-bubble {
       position: absolute;
-      bottom: calc(100% - 10px);
       left: 50%;
+      top: 42%;
       width: max-content;
       max-width: min(320px, 82vw);
       padding: 9px 14px;
@@ -1466,7 +1454,7 @@
       pointer-events: none;
       opacity: 0;
       z-index: 20;
-      transform: translate3d(calc(-50% + var(--bub-shift-x, 0px)), 6px, 0) scale(0.95);
+      transform: translate3d(-50%, -100%, 0) scale(0.94);
       transition: opacity 0.24s ease, transform 0.24s var(--ease-silk);
     }
     .cat-head-bubble.is-tarot {
@@ -1483,7 +1471,7 @@
       content: '';
       position: absolute;
       bottom: -6px;
-      left: calc(50% - var(--bub-shift-x, 0px));
+      left: 50%;
       width: 10px;
       height: 10px;
       background: var(--bg-card-solid);
@@ -1493,36 +1481,23 @@
     }
     .cat-head-bubble.show {
       opacity: 1;
-      transform: translate3d(calc(-50% + var(--bub-shift-x, 0px)), 0, 0) scale(1);
+      transform: translate3d(-50%, calc(-100% - 8px), 0) scale(1);
     }
     .cat-head-bubble b { color: var(--gold); }
-    .cat-3d-viewer {
+    .cat-fallback-wrap {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      --poster-color: transparent;
-      --progress-bar-color: #dbc08e;
-      --progress-bar-height: 2px;
-      outline: none;
-      cursor: grab;
-      z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .cat-3d-viewer.is-loaded {
-      opacity: 1;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: auto;
     }
-    .cat-3d-viewer:active { cursor: grabbing; }
     .cat-real-body {
       position: relative;
       width: 188px;
       height: 188px;
       cursor: pointer;
-      z-index: 3;
       animation: catGentleBreath 4.2s ease-in-out infinite;
     }
     @keyframes catGentleBreath {
@@ -1545,47 +1520,17 @@
     .cat-real-body.state-happy .pose-idle { opacity: 0; }
     .cat-real-body.state-play .pose-play { opacity: 1; }
     .cat-real-body.state-play .pose-idle { opacity: 0; }
-
     .cat-touch-particle {
       position: absolute;
       pointer-events: none;
       z-index: 15;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       color: var(--gold);
       animation: catParticleRise 1s var(--ease-silk) forwards;
     }
     @keyframes catParticleRise {
       0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.75); }
-      100% { opacity: 0; transform: translate(-50%, -140%) scale(1.2); }
-    }
-    .arena-paw-print {
-      position: absolute;
-      left: 0; top: 0;
-      font-size: 0.85rem;
-      color: var(--gold-soft);
-      pointer-events: none;
-      z-index: 2;
-      animation: pawFadeTrail 2.2s ease-out forwards;
-    }
-    @keyframes pawFadeTrail {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(var(--paw-rot, 0deg)); }
-      18% { opacity: 0.7; transform: translate(-50%, -50%) scale(1) rotate(var(--paw-rot, 0deg)); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.88) rotate(var(--paw-rot, 0deg)); }
-    }
-    .arena-firefly-ring {
-      position: absolute;
-      left: 0; top: 0;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle, rgba(219, 192, 142, 0.55) 0%, transparent 72%);
-      pointer-events: none;
-      z-index: 3;
-      animation: fireflyPulse 1.4s var(--ease-silk) forwards;
-    }
-    @keyframes fireflyPulse {
-      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.45); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+      100% { opacity: 0; transform: translate(-50%, -150%) scale(1.25); }
     }
     .cat-playground-dock {
       margin-top: 14px;
@@ -2304,8 +2249,7 @@
       .cf-card { width: min(255px, 74vw); height: 306px; }
 
       /* Companion Mobile */
-      .cat-arena { height: 310px; }
-      .cat-walker { width: 164px; height: 164px; }
+      .cat-arena { height: 330px; }
       .cat-real-body { width: 150px; height: 150px; }
       .cat-playground-dock {
         flex-wrap: nowrap;
@@ -2742,43 +2686,20 @@
       </div>
 
       <div class="silk-panel ink-reveal">
-        <div class="cat-arena" id="catArena" aria-label="Sân chơi Mèo Lữ Hành 3D">
-          <div class="cat-walker" id="catWalker">
-            <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
-              <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
-            </div>
-            <div class="cat-walker-inner" id="catWalkerInner">
-              <div class="cat-moon-pedestal" aria-hidden="true"></div>
-              <!-- 3D Cat Model: "The cat is a traveler" by July (CC-BY-4.0), lazy-loaded near viewport -->
-              <model-viewer
-                id="realCat3D"
-                class="cat-3d-viewer"
-                alt="Mèo Lữ Hành NowNow Tarot 3D"
-                loading="lazy"
-                reveal="auto"
-                autoplay
-                time-scale="0.85"
-                camera-controls
-                camera-orbit="12deg 78deg 108%"
-                min-camera-orbit="auto 48deg auto"
-                max-camera-orbit="auto 92deg auto"
-                bounds="tight"
-                field-of-view="30deg"
-                exposure="1.08"
-                tone-mapping="aces"
-                shadow-intensity="0.85"
-                shadow-softness="0.9"
-                disable-zoom
-                interaction-prompt="none"
-                environment-image="neutral"
-                touch-action="pan-y"
-                ar="false">
-              </model-viewer>
-              <div class="cat-real-body" id="catLivingBody" title="Chạm vào Hoàng Thượng Mèo Đen">
-                <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle" loading="lazy">
-                <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy" loading="lazy">
-                <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play" loading="lazy">
-              </div>
+        <div class="cat-arena" id="catArena" aria-label="Phòng Mèo Đền Trăng 3D">
+          <div class="cat-room-badge" id="catRoomStateBadge">
+            <span class="cat-room-dot" aria-hidden="true"></span>
+            <span id="catRoomStateText" data-i18n="cat_state_idle">Đang dạo quanh phòng trà...</span>
+          </div>
+          <canvas id="cat3dCanvas" class="cat-3d-canvas" aria-label="Sân chơi Mèo 3D tương tác"></canvas>
+          <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
+            <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
+          </div>
+          <div class="cat-fallback-wrap" id="catFallbackWrap">
+            <div class="cat-real-body" id="catLivingBody" title="Chạm vào Hoàng Thượng Mèo Đen">
+              <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle" loading="lazy">
+              <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy" loading="lazy">
+              <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play" loading="lazy">
             </div>
           </div>
         </div>
@@ -3048,7 +2969,6 @@
     const NOWNOW_FEEDBACK_API = 'https://nownow-lovewall.tienhung202204.workers.dev/';
     const FB_PAGE_ID = '61585601939659';
     const NOWNOW_CLARITY_ID = 'zlt6vho938';
-    const MODEL_VIEWER_SRC = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
 
     const FEEDBACK_LIST = [
       'fb53','fb52','fb51','fb50','fb49','fb48','fb47','fb46','fb45','fb44','fb43','fb42','fb41','fb40','fb39','fb38',
@@ -3225,7 +3145,13 @@
         fb_scrub_hint: 'Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to',
         cat_eyebrow: 'Chương V · Thư Giãn & Giải Đáp',
         cat_heading_html: 'Gặp Bạn <em>Mèo Lữ Hành</em> Giữ Cửa',
-        cat_sub: 'Chạm bất kỳ đâu trên nền để gọi bé mèo chạy tới, hoặc bấm rút nhanh 1 lá Tarot trước khi đặt lịch.',
+        cat_sub: 'Chạm bất kỳ đâu trên sàn phòng trà để gọi bé mèo chạy tới, chạm vào bé để nựng, hoặc bấm rút 1 lá Tarot.',
+        cat_state_idle: 'Đang dạo quanh phòng trà...',
+        cat_state_walk: 'Đang tản bộ trong phòng...',
+        cat_state_run: 'Đang chạy lon ton tới chỗ bạn!',
+        cat_state_sit: 'Đang ngồi ngắm ánh nến...',
+        cat_state_sleep: 'Đang cuộn tròn ngủ gật...',
+        cat_state_play: 'Vừa nhảy lên thích thú ✨',
         cat_btn_tarot: '🎴 Rút 1 lá Tarot',
         cat_btn_love: '💘 Tình yêu',
         cat_btn_cbt: '🧠 Góc nhìn CBT',
@@ -3373,7 +3299,13 @@
         fb_scrub_hint: 'Swipe, tap arrows, or drag the slider to browse 52 original screenshots · Tap center image to zoom',
         cat_eyebrow: 'Chapter V · Unwind & FAQ',
         cat_heading_html: 'Meet the <em>Traveler Cat</em> Gatekeeper',
-        cat_sub: 'Tap anywhere in the arena to call the cat over, or draw 1 quick Tarot card before booking.',
+        cat_sub: 'Tap anywhere on the tea-room floor to call the cat over, tap the cat to pet, or draw 1 Tarot card.',
+        cat_state_idle: 'Exploring the tea room...',
+        cat_state_walk: 'Strolling across the rug...',
+        cat_state_run: 'Trotting right over to you!',
+        cat_state_sit: 'Sitting peacefully by the candle...',
+        cat_state_sleep: 'Curled up for a cozy nap...',
+        cat_state_play: 'Happy little hop ✨',
         cat_btn_tarot: '🎴 Draw 1 Tarot',
         cat_btn_love: '💘 Love',
         cat_btn_cbt: '🧠 CBT View',
@@ -4044,7 +3976,10 @@
     }
 
     /* =========================================================================
-       6. LAZY-LOADED 3D CAT PLAYGROUND (#sec-companion)
+       6. LAZY-LOADED THREE.JS 3D CAT TEA ROOM SANCTUARY (#sec-companion)
+       - Rigged & Animated CC0 Cat (assets/cat.glb: 12 clips: idle, idle_alt,
+         walk, run, jump, eat, sit, sleep, call...)
+       - Autonomous State Machine + Click-Floor Raycaster + Pat-Cat Reaction
     ========================================================================= */
     function pickNonRepeat(key, pool) {
       if (!pool || !pool.length) return '';
@@ -4058,228 +3993,91 @@
 
     let catTapTimestamps = [];
     let catHeadBubbleTimer = null;
-    let catTimeScaleTimer = null;
-    let modelViewerLoadTriggered = false;
+    let threeLoadTriggered = false;
     let cat3dReady = false;
     let catArenaInView = false;
 
-    const catPlaygroundState = {
-      x: 0,
-      y: 0,
-      initialized: false,
-      isMoving: false,
-      roamTimer: null,
-      moveEndTimer: null,
-      pawTimers: []
+    const catRoomEngine = {
+      scene: null,
+      camera: null,
+      renderer: null,
+      mixer: null,
+      catGroup: null,
+      actions: {},
+      currentAction: null,
+      currentState: 'idle',
+      targetPos: null,
+      moveSpeed: 0.9,
+      onArriveCb: null,
+      stateTimer: 3.5,
+      clock: null,
+      candleLight: null,
+      flameMesh: null,
+      fireflyRing: null,
+      fireflyRingLife: 0,
+      motes: null,
+      mouseParallaxX: 0,
+      mouseParallaxY: 0,
+      rafId: null,
+      headAnchorY: 0.72,
+      THREE: null
     };
 
-    function isCatArenaActive() {
-      return !document.hidden && catArenaInView;
+    function setCatRoomStatus(key) {
+      const el = document.getElementById('catRoomStateText');
+      if (el) el.textContent = t(key);
     }
 
-    function getArenaMetrics() {
-      const arena = document.getElementById('catArena');
-      const walker = document.getElementById('catWalker');
-      if (!arena || !walker) return null;
-      const aw = arena.clientWidth || 340;
-      const ah = arena.clientHeight || 310;
-      const ww = walker.offsetWidth || (window.innerWidth <= 860 ? 164 : 210);
-      const wh = walker.offsetHeight || ww;
-      const padX = ww * 0.5 + 14;
-      const minX = Math.min(aw * 0.5, padX);
-      const maxX = Math.max(aw * 0.5, aw - padX);
-      const minY = Math.min(ah * 0.62, Math.max(wh * 0.5 + 68, ah * 0.44));
-      const maxY = Math.max(minY, ah - wh * 0.5 - 8);
-      return { arena, walker, aw, ah, ww, wh, minX, maxX, minY, maxY };
-    }
-
-    function updateCatBubbleEdgeClamp(targetX, arenaW) {
+    function updateBubbleScreenPosition() {
       const bub = document.getElementById('catHeadBubble');
-      if (!bub || !arenaW) return;
-      const halfBub = Math.min(170, arenaW * 0.44);
-      let shiftX = 0;
-      if (targetX < halfBub + 12) shiftX = (halfBub + 12) - targetX;
-      else if (targetX > arenaW - halfBub - 12) shiftX = (arenaW - halfBub - 12) - targetX;
-      const maxShift = Math.max(0, halfBub - 26);
-      shiftX = clamp(shiftX, -maxShift, maxShift);
-      bub.style.setProperty('--bub-shift-x', shiftX.toFixed(1) + 'px');
-    }
-
-    function setCatOrbit(orbitStr) {
-      const mv = document.getElementById('realCat3D');
-      if (!mv || !cat3dReady) return;
-      try { mv.setAttribute('camera-orbit', orbitStr); } catch (e) {}
-    }
-
-    function spawnArenaPawPrint(x, y, angleDeg) {
       const arena = document.getElementById('catArena');
-      if (!arena) return;
-      const p = document.createElement('span');
-      p.className = 'arena-paw-print';
-      p.textContent = '🐾';
-      p.style.left = x.toFixed(1) + 'px';
-      p.style.top = y.toFixed(1) + 'px';
-      p.style.setProperty('--paw-rot', (angleDeg || 0).toFixed(0) + 'deg');
-      arena.appendChild(p);
-      setTimeout(() => p.remove(), 2250);
-    }
-
-    function spawnFireflyRing(x, y) {
-      const arena = document.getElementById('catArena');
-      if (!arena) return;
-      const ring = document.createElement('span');
-      ring.className = 'arena-firefly-ring';
-      ring.style.left = x.toFixed(1) + 'px';
-      ring.style.top = y.toFixed(1) + 'px';
-      arena.appendChild(ring);
-      setTimeout(() => ring.remove(), 1450);
-    }
-
-    function triggerCatHop() {
-      const walker = document.getElementById('catWalker');
-      if (!walker) return;
-      walker.classList.remove('cat-hop');
-      void walker.offsetWidth;
-      walker.classList.add('cat-hop');
-      setTimeout(() => walker.classList.remove('cat-hop'), 540);
-    }
-
-    function clearCatMoveTimers() {
-      clearTimeout(catPlaygroundState.moveEndTimer);
-      catPlaygroundState.pawTimers.forEach(t => clearTimeout(t));
-      catPlaygroundState.pawTimers = [];
-    }
-
-    function placeCatImmediate(x, y) {
-      const m = getArenaMetrics();
-      if (!m) return;
-      const cx = clamp(x, m.minX, m.maxX);
-      const cy = clamp(y, m.minY, m.maxY);
-      catPlaygroundState.x = cx;
-      catPlaygroundState.y = cy;
-      catPlaygroundState.initialized = true;
-      m.walker.style.transition = 'none';
-      m.walker.style.transform = `translate3d(${(cx - m.ww / 2).toFixed(1)}px, ${(cy - m.wh / 2).toFixed(1)}px, 0)`;
-      updateCatBubbleEdgeClamp(cx, m.aw);
-      void m.walker.offsetWidth;
-      m.walker.style.transition = '';
-    }
-
-    function moveCatTo(targetX, targetY, opts = {}) {
-      const m = getArenaMetrics();
-      if (!m) return;
-      if (!catPlaygroundState.initialized) {
-        placeCatImmediate(m.aw * 0.5, clamp(m.ah * 0.62, m.minY, m.maxY));
+      if (!bub || !arena) return;
+      if (cat3dReady && catRoomEngine.catGroup && catRoomEngine.camera && catRoomEngine.THREE) {
+        const v = new catRoomEngine.THREE.Vector3(
+          catRoomEngine.catGroup.position.x,
+          catRoomEngine.catGroup.position.y + catRoomEngine.headAnchorY,
+          catRoomEngine.catGroup.position.z
+        );
+        v.project(catRoomEngine.camera);
+        const w = arena.clientWidth || 340;
+        const h = arena.clientHeight || 340;
+        const sx = clamp((v.x * 0.5 + 0.5) * w, Math.min(170, w * 0.44), Math.max(w - 170, w * 0.56));
+        const sy = clamp((-v.y * 0.5 + 0.5) * h, 86, h - 44);
+        bub.style.left = sx.toFixed(1) + 'px';
+        bub.style.top = sy.toFixed(1) + 'px';
+      } else {
+        bub.style.left = '50%';
+        bub.style.top = '34%';
       }
-      clearCatMoveTimers();
-
-      const fromX = catPlaygroundState.x;
-      const fromY = catPlaygroundState.y;
-      const toX = clamp(targetX, m.minX, m.maxX);
-      const toY = clamp(targetY, m.minY, m.maxY);
-      const dx = toX - fromX;
-      const dy = toY - fromY;
-      const dist = Math.hypot(dx, dy);
-      const durationMs = opts.durationMs || 2100;
-
-      if (dist < 14) {
-        setCatOrbit('12deg 78deg 108%');
-        if (typeof opts.onArrive === 'function') opts.onArrive();
-        return;
-      }
-
-      if (dx > 12) setCatOrbit('40deg 76deg 108%');
-      else if (dx < -12) setCatOrbit('-40deg 76deg 108%');
-
-      catPlaygroundState.x = toX;
-      catPlaygroundState.y = toY;
-      catPlaygroundState.isMoving = true;
-
-      m.walker.style.transition = `transform ${durationMs}ms cubic-bezier(0.37, 0, 0.25, 1)`;
-      m.walker.classList.add('is-walking');
-      m.walker.style.transform = `translate3d(${(toX - m.ww / 2).toFixed(1)}px, ${(toY - m.wh / 2).toFixed(1)}px, 0)`;
-      updateCatBubbleEdgeClamp(toX, m.aw);
-
-      const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-      const pawCount = dist > 180 ? 3 : 2;
-      for (let i = 1; i <= pawCount; i++) {
-        const frac = i / (pawCount + 1);
-        const px = fromX + dx * frac + (i % 2 === 0 ? 7 : -7);
-        const py = fromY + dy * frac + m.wh * 0.34;
-        const tid = setTimeout(() => {
-          if (isCatArenaActive()) spawnArenaPawPrint(px, py, angleDeg);
-        }, Math.round(durationMs * frac * 0.78));
-        catPlaygroundState.pawTimers.push(tid);
-      }
-
-      catPlaygroundState.moveEndTimer = setTimeout(() => {
-        catPlaygroundState.isMoving = false;
-        m.walker.classList.remove('is-walking');
-        setCatOrbit('12deg 78deg 108%');
-        if (typeof opts.onArrive === 'function') opts.onArrive();
-      }, durationMs + 40);
-    }
-
-    function moveCatToCenter(onArrive) {
-      const m = getArenaMetrics();
-      if (!m) { if (typeof onArrive === 'function') onArrive(); return; }
-      moveCatTo(m.aw * 0.5, clamp(m.ah * 0.64, m.minY, m.maxY), { durationMs: 900, onArrive });
-    }
-
-    function scheduleNextCatRoam() {
-      clearTimeout(catPlaygroundState.roamTimer);
-      catPlaygroundState.roamTimer = setTimeout(() => {
-        if (!isCatArenaActive() || catPlaygroundState.isMoving) {
-          scheduleNextCatRoam();
-          return;
-        }
-        const m = getArenaMetrics();
-        if (m) {
-          const nx = m.minX + Math.random() * Math.max(10, m.maxX - m.minX);
-          const ny = m.minY + Math.random() * Math.max(10, m.maxY - m.minY);
-          moveCatTo(nx, ny, { durationMs: 2100 });
-        }
-        scheduleNextCatRoam();
-      }, 5000 + Math.random() * 2500);
     }
 
     function showCatHeadBubble(htmlText, durationMs = 5400, opts = {}) {
       const bub = document.getElementById('catHeadBubble');
       const txtEl = document.getElementById('catHeadBubbleText');
       if (!bub || !txtEl || !htmlText) return;
-      const m = getArenaMetrics();
-      if (m) updateCatBubbleEdgeClamp(catPlaygroundState.x || m.aw * 0.5, m.aw);
       bub.classList.toggle('is-tarot', !!opts.isTarot);
       txtEl.innerHTML = htmlText;
+      updateBubbleScreenPosition();
       bub.classList.add('show');
       clearTimeout(catHeadBubbleTimer);
       catHeadBubbleTimer = setTimeout(() => bub.classList.remove('show'), durationMs);
     }
 
-    function triggerCat3DCuteReaction(clientX, clientY) {
-      const walker = document.getElementById('catWalker');
-      const mv = document.getElementById('realCat3D');
-      if (walker) {
-        const rect = walker.getBoundingClientRect();
-        const bx = typeof clientX === 'number' ? clamp(clientX - rect.left, 24, rect.width - 24) : rect.width * 0.5;
-        const by = typeof clientY === 'number' ? clamp(clientY - rect.top, 24, rect.height - 24) : rect.height * 0.42;
-        ['🐾', '✨', '♥'].forEach((sym, i) => {
-          const sp = document.createElement('span');
-          sp.className = 'cat-touch-particle';
-          sp.textContent = sym;
-          sp.style.left = (bx + (i - 1) * 20).toFixed(0) + 'px';
-          sp.style.top = (by + (Math.random() - 0.5) * 18).toFixed(0) + 'px';
-          walker.appendChild(sp);
-          setTimeout(() => sp.remove(), 1020);
-        });
-      }
-      if (mv && cat3dReady) {
-        try {
-          mv.timeScale = 1.6;
-          clearTimeout(catTimeScaleTimer);
-          catTimeScaleTimer = setTimeout(() => { try { mv.timeScale = 0.85; } catch (e) {} }, 1600);
-        } catch (e) {}
-      }
+    function spawnCatParticles(clientX, clientY) {
+      const arena = document.getElementById('catArena');
+      if (!arena) return;
+      const rect = arena.getBoundingClientRect();
+      const bx = typeof clientX === 'number' ? clamp(clientX - rect.left, 30, rect.width - 30) : rect.width * 0.5;
+      const by = typeof clientY === 'number' ? clamp(clientY - rect.top, 30, rect.height - 30) : rect.height * 0.45;
+      ['🐾', '✨', '♥'].forEach((sym, i) => {
+        const sp = document.createElement('span');
+        sp.className = 'cat-touch-particle';
+        sp.textContent = sym;
+        sp.style.left = (bx + (i - 1) * 22).toFixed(0) + 'px';
+        sp.style.top = (by + (Math.random() - 0.5) * 18).toFixed(0) + 'px';
+        arena.appendChild(sp);
+        setTimeout(() => sp.remove(), 1020);
+      });
     }
 
     function setRealCatState(state, durationMs = 1500) {
@@ -4294,6 +4092,96 @@
       }
     }
 
+    function playCatAnim(name, fadeSec = 0.28, loopOnce = false) {
+      const eng = catRoomEngine;
+      if (!eng.mixer || !eng.actions) return;
+      const next = eng.actions[name] || eng.actions.idle || Object.values(eng.actions)[0];
+      if (!next) return;
+      if (eng.currentAction === next && !loopOnce) return;
+      if (loopOnce && eng.THREE) {
+        next.setLoop(eng.THREE.LoopOnce, 1);
+        next.clampWhenFinished = true;
+      } else if (eng.THREE) {
+        next.setLoop(eng.THREE.LoopRepeat, Infinity);
+        next.clampWhenFinished = false;
+      }
+      next.reset();
+      if (eng.currentAction) {
+        eng.currentAction.crossFadeTo(next, fadeSec, false);
+      }
+      next.play();
+      eng.currentAction = next;
+    }
+
+    function commandCatMoveTo(x, z, opts = {}) {
+      const eng = catRoomEngine;
+      if (!cat3dReady || !eng.catGroup || !eng.THREE) {
+        if (typeof opts.onArrive === 'function') opts.onArrive();
+        return;
+      }
+      const tx = clamp(x, -1.9, 1.9);
+      const tz = clamp(z, -0.95, 1.05);
+      const dist = Math.hypot(tx - eng.catGroup.position.x, tz - eng.catGroup.position.z);
+      if (dist < 0.14) {
+        if (typeof opts.onArrive === 'function') opts.onArrive();
+        return;
+      }
+      const useRun = opts.run || dist > 1.35;
+      eng.targetPos = new eng.THREE.Vector3(tx, 0, tz);
+      eng.moveSpeed = useRun ? 1.85 : 0.88;
+      eng.onArriveCb = opts.onArrive || null;
+      eng.currentState = useRun ? 'run' : 'walk';
+      playCatAnim(useRun ? 'run' : 'walk', 0.22);
+      setCatRoomStatus(useRun ? 'cat_state_run' : 'cat_state_walk');
+    }
+
+    function pickAutonomousCatBehavior() {
+      const eng = catRoomEngine;
+      if (!cat3dReady || !eng.catGroup) return;
+      const roll = Math.random();
+      if (roll < 0.56) {
+        const nx = (Math.random() - 0.5) * 3.3;
+        const nz = (Math.random() - 0.5) * 1.7;
+        commandCatMoveTo(nx, nz, {
+          run: false,
+          onArrive: () => {
+            const rest = Math.random();
+            if (rest < 0.38) {
+              eng.currentState = 'sit';
+              playCatAnim('sit', 0.32);
+              setCatRoomStatus('cat_state_sit');
+              eng.stateTimer = 4.5 + Math.random() * 3.5;
+            } else if (rest < 0.62) {
+              eng.currentState = 'sleep';
+              playCatAnim('sleep', 0.4);
+              setCatRoomStatus('cat_state_sleep');
+              eng.stateTimer = 5.5 + Math.random() * 4;
+            } else if (rest < 0.8) {
+              eng.currentState = 'idle_alt';
+              playCatAnim('idle_alt', 0.3);
+              setCatRoomStatus('cat_state_idle');
+              eng.stateTimer = 3.8 + Math.random() * 2.5;
+            } else {
+              eng.currentState = 'eat';
+              playCatAnim('eat', 0.3);
+              setCatRoomStatus('cat_state_idle');
+              eng.stateTimer = 3.2 + Math.random() * 2;
+            }
+          }
+        });
+      } else if (roll < 0.8) {
+        eng.currentState = 'sit';
+        playCatAnim('sit', 0.32);
+        setCatRoomStatus('cat_state_sit');
+        eng.stateTimer = 4 + Math.random() * 3;
+      } else {
+        eng.currentState = 'idle_alt';
+        playCatAnim('idle_alt', 0.3);
+        setCatRoomStatus('cat_state_idle');
+        eng.stateTimer = 3.5 + Math.random() * 2.5;
+      }
+    }
+
     function catChatReply(mode, customUserText = '', opts = {}) {
       const isEn = lang === 'en';
       if (!opts.silentAudio) playRandomCatAudio();
@@ -4305,9 +4193,6 @@
       if (mode === 'spam') {
         const spPool = isEn ? (typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []) : (typeof CAT_SPAM_CLICK_REACTIONS !== 'undefined' ? CAT_SPAM_CLICK_REACTIONS : []);
         replyHtml = pickNonRepeat('spam', spPool) || (isEn ? 'Whoa! Easy there, I am getting dizzy 🐾' : 'Ui trời! Bấm nhanh quá tui chóng mặt rồi sen ơi 🐾');
-      } else if (mode === 'drag') {
-        const drPool = isEn ? (d.EN_CAT_INDOOR_HOME || []) : (typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' ? CAT_DRAG_LAND_REACTIONS : []);
-        replyHtml = pickNonRepeat('drag', drPool) || (isEn ? 'Phew~ Nice angle right here 🐾✨' : 'Phù~ Xoay một vòng chóng mặt quá sen, góc này đẹp rồi đó 🐾✨');
       } else if (mode === 'tarot') {
         const deck = isEn
           ? (d.EN_TAROT_MINI || [])
@@ -4360,19 +4245,28 @@
 
       setRealCatState(mode === 'pet' ? 'happy' : 'play', 2200);
 
-      if (isTopicOrTarot && !opts.skipCenterRun) {
-        scheduleNextCatRoam();
-        moveCatToCenter(() => {
-          triggerCatHop();
-          triggerCat3DCuteReaction();
-          showCatHeadBubble(replyHtml, 7800, { isTarot: true });
+      if (isTopicOrTarot && !opts.skipCenterRun && cat3dReady) {
+        commandCatMoveTo(0, 0.15, {
+          run: true,
+          onArrive: () => {
+            if (catRoomEngine.catGroup) catRoomEngine.catGroup.rotation.y = 0;
+            playCatAnim(mode === 'tarot' ? 'jump' : 'call', 0.2, true);
+            setCatRoomStatus('cat_state_play');
+            catRoomEngine.stateTimer = 6.5;
+            spawnCatParticles();
+            showCatHeadBubble(replyHtml, 7800, { isTarot: true });
+            setTimeout(() => { if (!catRoomEngine.targetPos) playCatAnim('sit', 0.35); }, 1100);
+          }
         });
       } else {
-        if (!opts.skip3dBounce) {
-          triggerCatHop();
-          triggerCat3DCuteReaction(opts.x, opts.y);
+        if (cat3dReady) {
+          playCatAnim(mode === 'pet' || mode === 'spam' ? 'jump' : 'call', 0.2, true);
+          setCatRoomStatus('cat_state_play');
+          catRoomEngine.stateTimer = 4.5;
+          setTimeout(() => { if (!catRoomEngine.targetPos) playCatAnim('idle', 0.35); }, 1050);
         }
-        showCatHeadBubble(replyHtml, opts.durationMs || 5400, { isTarot: mode === 'tarot' });
+        spawnCatParticles(opts.x, opts.y);
+        showCatHeadBubble(replyHtml, opts.durationMs || 5600, { isTarot: mode === 'tarot' });
       }
     }
 
@@ -4381,7 +4275,6 @@
       catTapTimestamps = catTapTimestamps.filter(ts => now - ts < 2500);
       catTapTimestamps.push(now);
       if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
-      scheduleNextCatRoam();
       if (catTapTimestamps.length >= 3) {
         catTapTimestamps = [];
         catChatReply('spam', '', { x: clientX, y: clientY });
@@ -4390,138 +4283,366 @@
       }
     }
 
-    function ensureModelViewerLoaded() {
-      if (modelViewerLoadTriggered) return;
-      modelViewerLoadTriggered = true;
+    async function ensureModelViewerLoaded() {
+      if (threeLoadTriggered) return;
+      threeLoadTriggered = true;
 
-      const mv = document.getElementById('realCat3D');
-      const fallbackBody = document.getElementById('catLivingBody');
-      if (!mv) return;
+      const canvas = document.getElementById('cat3dCanvas');
+      const arena = document.getElementById('catArena');
+      const fallbackWrap = document.getElementById('catFallbackWrap');
+      if (!canvas || !arena) return;
 
-      // Verify WebGL support before downloading Three.js + cat.glb
+      // Verify WebGL before downloading Three.js
       try {
-        const cvs = document.createElement('canvas');
-        const gl = cvs.getContext('webgl2') || cvs.getContext('webgl');
+        const testCvs = document.createElement('canvas');
+        const gl = testCvs.getContext('webgl2') || testCvs.getContext('webgl');
         if (!gl) return;
       } catch (e) { return; }
 
-      mv.addEventListener('load', () => {
-        cat3dReady = true;
-        mv.classList.add('is-loaded');
-        try {
-          mv.timeScale = 0.85;
-          if (typeof mv.play === 'function') mv.play();
-          if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
-        } catch (e) {}
-        if (fallbackBody) fallbackBody.style.display = 'none';
-      }, { once: true });
+      try {
+        const [THREE, gltfMod] = await Promise.all([
+          import('https://esm.sh/three@0.169.0'),
+          import('https://esm.sh/three@0.169.0/examples/jsm/loaders/GLTFLoader.js')
+        ]);
+        const { GLTFLoader } = gltfMod;
+        const eng = catRoomEngine;
+        eng.THREE = THREE;
 
-      mv.addEventListener('error', () => {
-        cat3dReady = false;
-        mv.classList.remove('is-loaded');
-        if (fallbackBody) fallbackBody.style.display = 'block';
-      }, { once: true });
+        const w = arena.clientWidth || 640;
+        const h = arena.clientHeight || 380;
 
-      // Start 12s safety fallback ONLY once lazy load starts
-      setTimeout(() => {
-        if (!cat3dReady && !mv.loaded) {
-          mv.classList.remove('is-loaded');
-          if (fallbackBody) fallbackBody.style.display = 'block';
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0c0a09, 0.085);
+
+        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 30);
+        camera.position.set(0, 2.25, 4.45);
+        camera.lookAt(0, 0.34, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+
+        // Warm Sumi-e Tea Room Lighting
+        scene.add(new THREE.HemisphereLight(0xfff1d6, 0x1a120f, 1.05));
+
+        const keyLight = new THREE.DirectionalLight(0xffe6bd, 1.35);
+        keyLight.position.set(2.8, 5.2, 3.2);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 14;
+        keyLight.shadow.camera.left = -3.2;
+        keyLight.shadow.camera.right = 3.2;
+        keyLight.shadow.camera.top = 3.2;
+        keyLight.shadow.camera.bottom = -3.2;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const moonRim = new THREE.DirectionalLight(0x9ab8e0, 0.52);
+        moonRim.position.set(-3.2, 2.8, -3.0);
+        scene.add(moonRim);
+
+        // 1. Dark Walnut Tea Room Floor
+        const floorMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(14, 10),
+          new THREE.MeshStandardMaterial({ color: 0x15100e, roughness: 0.86, metalness: 0.06 })
+        );
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.receiveShadow = true;
+        floorMesh.name = 'tea_floor';
+        scene.add(floorMesh);
+
+        // 2. Center Sumi-e Crimson & Gold Round Rug
+        const rugOuter = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.58, 1.62, 0.014, 48),
+          new THREE.MeshStandardMaterial({ color: 0xdbc08e, roughness: 0.75, metalness: 0.2 })
+        );
+        rugOuter.position.y = 0.007;
+        rugOuter.receiveShadow = true;
+        scene.add(rugOuter);
+
+        const rugInner = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.48, 1.50, 0.018, 48),
+          new THREE.MeshStandardMaterial({ color: 0x6f1820, roughness: 0.88, metalness: 0.05 })
+        );
+        rugInner.position.y = 0.009;
+        rugInner.receiveShadow = true;
+        scene.add(rugInner);
+
+        // 3. Cozy Tea Cushion (Zabuton) on back-right
+        const cushion = new THREE.Mesh(
+          new THREE.BoxGeometry(0.86, 0.14, 0.72),
+          new THREE.MeshStandardMaterial({ color: 0x4c1419, roughness: 0.9 })
+        );
+        cushion.position.set(1.55, 0.07, -0.78);
+        cushion.rotation.y = -0.35;
+        cushion.castShadow = true;
+        cushion.receiveShadow = true;
+        scene.add(cushion);
+
+        // 4. Warm Flickering Candle Lantern on back-left
+        const candleBase = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.16, 0.2, 0.05, 24),
+          new THREE.MeshStandardMaterial({ color: 0x3b2c20, roughness: 0.6, metalness: 0.35 })
+        );
+        candleBase.position.set(-1.62, 0.025, -0.82);
+        candleBase.castShadow = true;
+        scene.add(candleBase);
+
+        const candleBody = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.085, 0.092, 0.26, 20),
+          new THREE.MeshStandardMaterial({ color: 0xf3e4c8, roughness: 0.72, emissive: 0x3a2410, emissiveIntensity: 0.25 })
+        );
+        candleBody.position.set(-1.62, 0.17, -0.82);
+        candleBody.castShadow = true;
+        scene.add(candleBody);
+
+        const flameMesh = new THREE.Mesh(
+          new THREE.ConeGeometry(0.036, 0.11, 12),
+          new THREE.MeshBasicMaterial({ color: 0xffd27d })
+        );
+        flameMesh.position.set(-1.62, 0.35, -0.82);
+        scene.add(flameMesh);
+
+        const candleLight = new THREE.PointLight(0xffb85c, 2.2, 6.5, 1.8);
+        candleLight.position.set(-1.62, 0.52, -0.82);
+        scene.add(candleLight);
+
+        // 5. Click Target Firefly Ring on Floor
+        const fireflyRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.12, 0.18, 32),
+          new THREE.MeshBasicMaterial({ color: 0xdbc08e, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+        );
+        fireflyRing.rotation.x = -Math.PI / 2;
+        fireflyRing.position.y = 0.022;
+        scene.add(fireflyRing);
+
+        // 6. Subtle Floating Golden Motes (18 points)
+        const moteCount = 18;
+        const motePos = new Float32Array(moteCount * 3);
+        for (let i = 0; i < moteCount; i++) {
+          motePos[i * 3] = (Math.random() - 0.5) * 4.8;
+          motePos[i * 3 + 1] = 0.25 + Math.random() * 1.9;
+          motePos[i * 3 + 2] = (Math.random() - 0.5) * 2.8;
         }
-      }, 12000);
+        const moteGeo = new THREE.BufferGeometry();
+        moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+        const motes = new THREE.Points(
+          moteGeo,
+          new THREE.PointsMaterial({ color: 0xdbc08e, size: 0.045, transparent: true, opacity: 0.55 })
+        );
+        scene.add(motes);
 
-      mv.setAttribute('src', 'assets/cat.glb');
+        eng.scene = scene;
+        eng.camera = camera;
+        eng.renderer = renderer;
+        eng.candleLight = candleLight;
+        eng.flameMesh = flameMesh;
+        eng.fireflyRing = fireflyRing;
+        eng.motes = motes;
+        eng.clock = new THREE.Clock();
 
-      if (!document.querySelector('script[data-model-viewer="1"]')) {
-        const s = document.createElement('script');
-        s.type = 'module';
-        s.src = MODEL_VIEWER_SRC;
-        s.setAttribute('data-model-viewer', '1');
-        document.head.appendChild(s);
+        // 7. Load Rigged Animated Cat GLB (assets/cat.glb)
+        const loader = new GLTFLoader();
+        loader.load(
+          'assets/cat.glb',
+          gltf => {
+            const catGroup = new THREE.Group();
+            const model = gltf.scene;
+            model.traverse(obj => {
+              if (obj.isMesh) {
+                if (obj.name && obj.name.toLowerCase().includes('lod1')) {
+                  obj.visible = false;
+                  return;
+                }
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+              }
+            });
+
+            // Normalize scale so cat stands ~0.78 units tall (cute & clear in room)
+            const box = new THREE.Box3().setFromObject(model);
+            const size = new THREE.Vector3();
+            box.getSize(size);
+            const scaleFactor = size.y > 0.05 ? (0.78 / size.y) : 1.35;
+            model.scale.setScalar(scaleFactor);
+            model.position.y = -box.min.y * scaleFactor;
+
+            catGroup.add(model);
+            catGroup.position.set(0, 0, 0.1);
+            scene.add(catGroup);
+
+            const mixer = new THREE.AnimationMixer(model);
+            const actions = {};
+            (gltf.animations || []).forEach(clip => {
+              const key = clip.name.toLowerCase();
+              actions[key] = mixer.clipAction(clip);
+            });
+
+            eng.catGroup = catGroup;
+            eng.mixer = mixer;
+            eng.actions = actions;
+            eng.headAnchorY = 0.88;
+            cat3dReady = true;
+
+            playCatAnim('idle', 0.1);
+            canvas.classList.add('is-loaded');
+            if (fallbackWrap) fallbackWrap.style.display = 'none';
+            setCatRoomStatus('cat_state_idle');
+
+            // Raycaster for floor click (call cat) vs direct cat click (pet cat)
+            const raycaster = new THREE.Raycaster();
+            const ptr = new THREE.Vector2();
+            canvas.addEventListener('click', ev => {
+              const rect = canvas.getBoundingClientRect();
+              ptr.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+              ptr.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+              raycaster.setFromCamera(ptr, camera);
+
+              const catHits = raycaster.intersectObject(catGroup, true);
+              if (catHits.length > 0) {
+                handleCat3DTap(ev.clientX, ev.clientY);
+                return;
+              }
+              const floorHits = raycaster.intersectObject(floorMesh, false);
+              if (floorHits.length > 0) {
+                const pt = floorHits[0].point;
+                const tx = clamp(pt.x, -1.9, 1.9);
+                const tz = clamp(pt.z, -0.95, 1.05);
+                fireflyRing.position.set(tx, 0.024, tz);
+                fireflyRing.scale.setScalar(0.5);
+                eng.fireflyRingLife = 1.0;
+                playChime(780, 0.14);
+                commandCatMoveTo(tx, tz, {
+                  onArrive: () => {
+                    playCatAnim('call', 0.22, true);
+                    eng.stateTimer = 4.2;
+                    setCatRoomStatus('cat_state_sit');
+                    catChatReply('any', '', { skipCenterRun: true, x: ev.clientX, y: ev.clientY });
+                  }
+                });
+              }
+            });
+
+            // Subtle desktop mouse parallax
+            arena.addEventListener('pointermove', ev => {
+              if (window.innerWidth <= 860) return;
+              const rect = arena.getBoundingClientRect();
+              eng.mouseParallaxX = ((ev.clientX - rect.left) / rect.width - 0.5) * 0.45;
+              eng.mouseParallaxY = ((ev.clientY - rect.top) / rect.height - 0.5) * 0.18;
+            }, { passive: true });
+            arena.addEventListener('pointerleave', () => {
+              eng.mouseParallaxX = 0;
+              eng.mouseParallaxY = 0;
+            }, { passive: true });
+
+            // Resize handler
+            const onResize = () => {
+              const nw = arena.clientWidth || 340;
+              const nh = arena.clientHeight || 330;
+              camera.aspect = nw / nh;
+              camera.updateProjectionMatrix();
+              renderer.setSize(nw, nh, false);
+            };
+            window.addEventListener('resize', onResize, { passive: true });
+
+            // Main 60fps Render & State Machine Loop (auto-pauses offscreen)
+            function animateLoop() {
+              eng.rafId = requestAnimationFrame(animateLoop);
+              if (document.hidden || !catArenaInView) return;
+
+              const dt = Math.min(eng.clock.getDelta(), 0.05);
+              const elapsed = eng.clock.elapsedTime;
+              if (eng.mixer) eng.mixer.update(dt);
+
+              // Candle warm flicker
+              if (eng.candleLight) {
+                eng.candleLight.intensity = 2.05 + Math.sin(elapsed * 7.4) * 0.16 + Math.cos(elapsed * 13.1) * 0.08;
+              }
+              if (eng.flameMesh) {
+                eng.flameMesh.scale.set(1, 0.92 + Math.sin(elapsed * 11) * 0.12, 1);
+              }
+
+              // Floating gold dust motes
+              if (eng.motes) {
+                const posArr = eng.motes.geometry.attributes.position.array;
+                for (let i = 0; i < moteCount; i++) {
+                  posArr[i * 3 + 1] += dt * 0.08;
+                  if (posArr[i * 3 + 1] > 2.2) posArr[i * 3 + 1] = 0.22;
+                }
+                eng.motes.geometry.attributes.position.needsUpdate = true;
+              }
+
+              // Firefly floor ring pulse fade
+              if (eng.fireflyRingLife > 0) {
+                eng.fireflyRingLife = Math.max(0, eng.fireflyRingLife - dt * 1.1);
+                const s = 0.5 + (1 - eng.fireflyRingLife) * 1.6;
+                eng.fireflyRing.scale.setScalar(s);
+                eng.fireflyRing.material.opacity = eng.fireflyRingLife * 0.85;
+              }
+
+              // Cat locomotion & autonomous state machine
+              if (eng.targetPos) {
+                const dx = eng.targetPos.x - catGroup.position.x;
+                const dz = eng.targetPos.z - catGroup.position.z;
+                const dist = Math.hypot(dx, dz);
+                const step = eng.moveSpeed * dt;
+                if (dist <= step + 0.04) {
+                  catGroup.position.x = eng.targetPos.x;
+                  catGroup.position.z = eng.targetPos.z;
+                  eng.targetPos = null;
+                  const cb = eng.onArriveCb;
+                  eng.onArriveCb = null;
+                  if (typeof cb === 'function') cb();
+                } else {
+                  const targetRot = Math.atan2(dx, dz);
+                  let diff = targetRot - catGroup.rotation.y;
+                  while (diff > Math.PI) diff -= Math.PI * 2;
+                  while (diff < -Math.PI) diff += Math.PI * 2;
+                  catGroup.rotation.y += diff * Math.min(1, dt * 8.5);
+                  catGroup.position.x += (dx / dist) * step;
+                  catGroup.position.z += (dz / dist) * step;
+                }
+              } else {
+                eng.stateTimer -= dt;
+                if (eng.stateTimer <= 0) pickAutonomousCatBehavior();
+              }
+
+              // Gentle camera parallax
+              camera.position.x += (eng.mouseParallaxX - camera.position.x) * Math.min(1, dt * 3.5);
+              camera.position.y += ((2.25 - eng.mouseParallaxY) - camera.position.y) * Math.min(1, dt * 3.5);
+              camera.lookAt(0, 0.34, 0);
+
+              updateBubbleScreenPosition();
+              renderer.render(scene, camera);
+            }
+            animateLoop();
+          },
+          undefined,
+          () => {
+            // Keep 2D fallback smoothly if cat.glb fails to load
+            cat3dReady = false;
+          }
+        );
+      } catch (e) {
+        cat3dReady = false;
       }
     }
 
     function initCatPlayground() {
-      const arena = document.getElementById('catArena');
       const body2d = document.getElementById('catLivingBody');
-      const mv = document.getElementById('realCat3D');
       const sec = document.getElementById('sec-companion');
-      if (!arena) return;
-
-      const centerPlace = () => {
-        const m = getArenaMetrics();
-        if (!m) return;
-        if (!catPlaygroundState.initialized) {
-          placeCatImmediate(m.aw * 0.5, clamp(m.ah * 0.64, m.minY, m.maxY));
-        } else {
-          placeCatImmediate(catPlaygroundState.x, catPlaygroundState.y);
-        }
-      };
-      centerPlace();
-      window.addEventListener('resize', centerPlace, { passive: true });
-
-      arena.addEventListener('click', e => {
-        if (e.target.closest('#catWalker')) return;
-        const rect = arena.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const clickY = e.clientY - rect.top;
-        spawnFireflyRing(clickX, clickY);
-        playChime(780, 0.14);
-        scheduleNextCatRoam();
-        moveCatTo(clickX, clickY, {
-          durationMs: 1300,
-          onArrive: () => {
-            triggerCatHop();
-            triggerCat3DCuteReaction();
-            catChatReply('any', '', { skip3dBounce: true, skipCenterRun: true, durationMs: 5400 });
-          }
-        });
-      });
-
       if (body2d) {
         body2d.addEventListener('click', e => {
           e.stopPropagation();
           handleCat3DTap(e.clientX, e.clientY);
         });
       }
-
-      if (mv) {
-        let downX = 0, downY = 0, startTheta = null, isDragging3D = false, lastDragDeltaDeg = 0;
-        const getOrbitThetaDeg = () => {
-          try {
-            const orb = typeof mv.getCameraOrbit === 'function' ? mv.getCameraOrbit() : null;
-            return orb ? (orb.theta * 180 / Math.PI) : null;
-          } catch (e) { return null; }
-        };
-        mv.addEventListener('pointerdown', e => {
-          e.stopPropagation();
-          downX = e.clientX; downY = e.clientY;
-          isDragging3D = true; lastDragDeltaDeg = 0;
-          startTheta = getOrbitThetaDeg();
-        });
-        mv.addEventListener('camera-change', e => {
-          if (!isDragging3D || startTheta === null) return;
-          if (e.detail && e.detail.source === 'user-interaction') {
-            const cur = getOrbitThetaDeg();
-            if (cur !== null) lastDragDeltaDeg = Math.max(lastDragDeltaDeg, Math.abs(cur - startTheta));
-          }
-        });
-        const finishPtr = e => {
-          if (!isDragging3D) return;
-          isDragging3D = false;
-          const dist = Math.hypot((e.clientX || downX) - downX, (e.clientY || downY) - downY);
-          if (dist < 10 && lastDragDeltaDeg < 12) {
-            handleCat3DTap(e.clientX, e.clientY);
-          } else if (lastDragDeltaDeg > 35) {
-            if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('drag');
-            catChatReply('drag', '', { x: e.clientX, y: e.clientY, skipCenterRun: true });
-          }
-        };
-        mv.addEventListener('pointerup', finishPtr);
-        window.addEventListener('pointerup', finishPtr, { passive: true });
-      }
-
-      // Lazy-load model-viewer only when user scrolls within 400px of #sec-companion
       if (sec && 'IntersectionObserver' in window) {
         const lazyObs = new IntersectionObserver(entries => {
           if (entries.some(en => en.isIntersecting)) {
@@ -4533,11 +4654,9 @@
 
         const activeObs = new IntersectionObserver(entries => {
           catArenaInView = entries.some(en => en.isIntersecting);
-        }, { threshold: 0.15 });
+        }, { threshold: 0.08 });
         activeObs.observe(sec);
       }
-
-      scheduleNextCatRoam();
     }
 
     /* =========================================================================

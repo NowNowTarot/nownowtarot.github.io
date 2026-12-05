@@ -1386,44 +1386,62 @@
       cursor: pointer;
     }
 
-    /* CHAPTER V: COMPANION 3D CAT SANCTUARY (#sec-companion), JOURNAL (#sec-journal), FAQ (#sec-faq) */
+    /* CHAPTER V: LIVING TAROT HOUSE & REALISTIC BLACK CAT (#sec-companion) */
     .cat-arena {
       position: relative;
       width: 100%;
-      height: 400px;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      max-height: 520px;
       border-radius: var(--r-lg);
-      background:
-        radial-gradient(ellipse 72% 62% at 50% 62%, rgba(219, 192, 142, 0.08) 0%, rgba(16, 12, 10, 0.72) 60%, var(--bg-input) 100%);
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
+      box-shadow: var(--shadow-card);
     }
-    .cat-3d-canvas {
+    .room-bg-img {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      object-position: center 48%;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.35s var(--ease-silk);
+      will-change: transform;
+    }
+    .room-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 88% 82% at 50% 48%, transparent 56%, rgba(12, 10, 9, 0.72) 100%),
+        linear-gradient(180deg, rgba(12, 10, 9, 0.22) 0%, transparent 25%, transparent 78%, rgba(12, 10, 9, 0.52) 100%);
+    }
+    .room-fx-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      z-index: 4;
-      opacity: 0;
-      transition: opacity 0.45s var(--ease-silk);
-    }
-    .cat-3d-canvas.is-loaded {
-      opacity: 1;
+      z-index: 3;
+      pointer-events: none;
     }
     .cat-room-badge {
       position: absolute;
       left: 14px;
       top: 12px;
-      z-index: 8;
+      z-index: 12;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 5px 12px;
       border-radius: var(--r-pill);
-      background: rgba(12, 10, 9, 0.76);
+      background: rgba(12, 10, 9, 0.78);
       border: 1px solid var(--border-subtle);
       color: var(--gold);
       font-size: 0.72rem;
@@ -1436,29 +1454,176 @@
       border-radius: 50%;
       background: var(--gold);
     }
-    .cat-head-bubble {
+    .cat-walker {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(112px, 14.5vw, 152px);
+      height: clamp(112px, 14.5vw, 152px);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 1.85s cubic-bezier(0.37, 0, 0.25, 1);
+      z-index: 8;
+      pointer-events: auto;
+    }
+    .cat-walker-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      will-change: transform;
+    }
+    .cat-ground-shadow {
       position: absolute;
       left: 50%;
-      top: 42%;
+      bottom: 6px;
+      width: 74%;
+      height: 20px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(6, 4, 3, 0.72) 0%, rgba(6, 4, 3, 0.3) 55%, transparent 78%);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .cat-walker.is-walking .cat-walker-inner {
+      animation: catWalkBob 420ms ease-in-out infinite;
+    }
+    @keyframes catWalkBob {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      25% { transform: translate3d(0, -6px, 0) rotate(-2deg); }
+      75% { transform: translate3d(0, -5px, 0) rotate(2deg); }
+    }
+    .cat-walker.anim-jump .cat-walker-inner {
+      animation: catHopBounce 580ms var(--ease-silk);
+    }
+    .cat-walker.anim-jump .cat-ground-shadow {
+      transform: translateX(-50%) scale(0.62);
+      opacity: 0.45;
+    }
+    @keyframes catHopBounce {
+      0% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      20% { transform: translate3d(0, 4px, 0) scale(1.08, 0.9); }
+      50% { transform: translate3d(0, -28px, 0) scale(0.95, 1.06); }
+      82% { transform: translate3d(0, 3px, 0) scale(1.04, 0.95); }
+      100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+    }
+    .cat-walker.anim-groom .cat-walker-inner {
+      animation: catGroomSway 1.2s ease-in-out infinite;
+    }
+    @keyframes catGroomSway {
+      0%, 100% { transform: rotate(-2.5deg) scale(1, 1); }
+      50% { transform: rotate(2.5deg) scale(1.02, 0.98); }
+    }
+    .cat-walker.anim-belly .cat-walker-inner {
+      animation: catBellyWiggle 0.9s ease-in-out infinite;
+    }
+    @keyframes catBellyWiggle {
+      0%, 100% { transform: rotate(-6deg) translateY(2px); }
+      50% { transform: rotate(6deg) translateY(-2px); }
+    }
+    .cat-walker.anim-sleep .cat-ground-shadow {
+      transform: translateX(-50%) scale(1.18, 0.95);
+    }
+    .cat-real-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      z-index: 3;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.62));
+      transition: transform 0.28s var(--ease-silk);
+      animation: catGentleBreath 3.8s ease-in-out infinite;
+    }
+    .cat-real-body.facing-left {
+      transform: scaleX(-1);
+    }
+    @keyframes catGentleBreath {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.025); }
+    }
+    .cat-real-body.facing-left {
+      animation: catGentleBreathFlip 3.8s ease-in-out infinite;
+    }
+    @keyframes catGentleBreathFlip {
+      0%, 100% { transform: scaleX(-1) scaleY(1); }
+      50% { transform: scaleX(-1) scaleY(1.025); }
+    }
+    .cat-pose-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s ease;
+    }
+    .cat-pose-img.pose-idle { opacity: 1; z-index: 1; }
+    .cat-real-body.state-happy .pose-happy,
+    .cat-real-body.state-love .pose-happy,
+    .cat-real-body.state-groom .pose-happy { opacity: 1; z-index: 3; }
+    .cat-real-body.state-happy .pose-idle,
+    .cat-real-body.state-love .pose-idle,
+    .cat-real-body.state-groom .pose-idle { opacity: 0; }
+    .cat-real-body.state-play .pose-play,
+    .cat-real-body.state-jump .pose-play,
+    .cat-real-body.state-belly .pose-play { opacity: 1; z-index: 3; }
+    .cat-real-body.state-play .pose-idle,
+    .cat-real-body.state-jump .pose-idle,
+    .cat-real-body.state-belly .pose-idle { opacity: 0; }
+    .cat-real-body.state-sleep .pose-sleep,
+    .cat-real-body.state-lying .pose-sleep { opacity: 1; z-index: 3; }
+    .cat-real-body.state-sleep .pose-idle,
+    .cat-real-body.state-lying .pose-idle { opacity: 0; }
+
+    .cat-zzz-fx {
+      position: absolute;
+      right: 8%;
+      top: 10%;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 10;
+    }
+    .cat-walker.anim-sleep .cat-zzz-fx {
+      animation: catZzzFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes catZzzFloat {
+      0% { opacity: 0; transform: translate(0, 8px) scale(0.8); }
+      35% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
+    }
+    .cat-head-bubble {
+      position: absolute;
+      bottom: calc(100% - 4px);
+      left: 50%;
       width: max-content;
-      max-width: min(320px, 82vw);
+      max-width: min(310px, 80vw);
       padding: 9px 14px;
       border-radius: var(--r-md);
       background: var(--bg-card-solid);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       color: var(--text-primary);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.48;
       text-align: center;
       pointer-events: none;
       opacity: 0;
       z-index: 20;
-      transform: translate3d(-50%, -100%, 0) scale(0.94);
+      transform: translate3d(calc(-50% + var(--bub-shift-x, 0px)), 6px, 0) scale(0.95);
       transition: opacity 0.24s ease, transform 0.24s var(--ease-silk);
     }
     .cat-head-bubble.is-tarot {
-      max-width: min(360px, 86vw);
+      max-width: min(350px, 84vw);
       border-color: var(--gold);
     }
     .cat-head-bubble-text {
@@ -1471,7 +1636,7 @@
       content: '';
       position: absolute;
       bottom: -6px;
-      left: 50%;
+      left: calc(50% - var(--bub-shift-x, 0px));
       width: 10px;
       height: 10px;
       background: var(--bg-card-solid);
@@ -1481,50 +1646,43 @@
     }
     .cat-head-bubble.show {
       opacity: 1;
-      transform: translate3d(-50%, calc(-100% - 8px), 0) scale(1);
+      transform: translate3d(calc(-50% + var(--bub-shift-x, 0px)), 0, 0) scale(1);
     }
     .cat-head-bubble b { color: var(--gold); }
-    .cat-fallback-wrap {
+    .arena-paw-print {
       position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: auto;
-    }
-    .cat-real-body {
-      position: relative;
-      width: 188px;
-      height: 188px;
-      cursor: pointer;
-      animation: catGentleBreath 4.2s ease-in-out infinite;
-    }
-    @keyframes catGentleBreath {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-    .cat-pose-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      left: 0; top: 0;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      z-index: 5;
+      animation: pawFadeTrail 2.2s ease-out forwards;
     }
-    .cat-pose-img.pose-idle { opacity: 1; z-index: 1; }
-    .cat-pose-img.pose-happy { opacity: 0; z-index: 2; }
-    .cat-pose-img.pose-play { opacity: 0; z-index: 3; }
-    .cat-real-body.state-happy .pose-happy { opacity: 1; }
-    .cat-real-body.state-happy .pose-idle { opacity: 0; }
-    .cat-real-body.state-play .pose-play { opacity: 1; }
-    .cat-real-body.state-play .pose-idle { opacity: 0; }
+    @keyframes pawFadeTrail {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(var(--paw-rot, 0deg)); }
+      18% { opacity: 0.72; transform: translate(-50%, -50%) scale(1) rotate(var(--paw-rot, 0deg)); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.88) rotate(var(--paw-rot, 0deg)); }
+    }
+    .arena-firefly-ring {
+      position: absolute;
+      left: 0; top: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, rgba(219, 192, 142, 0.55) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 6;
+      animation: fireflyPulse 1.3s var(--ease-silk) forwards;
+    }
+    @keyframes fireflyPulse {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.45); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+    }
     .cat-touch-particle {
       position: absolute;
       pointer-events: none;
       z-index: 15;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--gold);
       animation: catParticleRise 1s var(--ease-silk) forwards;
     }
@@ -2249,8 +2407,8 @@
       .cf-card { width: min(255px, 74vw); height: 306px; }
 
       /* Companion Mobile */
-      .cat-arena { height: 330px; }
-      .cat-real-body { width: 150px; height: 150px; }
+      .cat-arena { aspect-ratio: 4 / 3; min-height: 290px; max-height: 360px; }
+      .cat-walker { width: 106px; height: 106px; }
       .cat-playground-dock {
         flex-wrap: nowrap;
         justify-content: flex-start;
@@ -2686,20 +2844,29 @@
       </div>
 
       <div class="silk-panel ink-reveal">
-        <div class="cat-arena" id="catArena" aria-label="Phòng Mèo Đền Trăng 3D">
+        <div class="cat-arena" id="catArena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
+          <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Now" class="room-bg-img" id="roomBgImg" loading="lazy">
+          <div class="room-vignette" aria-hidden="true"></div>
+          <canvas id="roomFxCanvas" class="room-fx-canvas" aria-hidden="true"></canvas>
+
           <div class="cat-room-badge" id="catRoomStateBadge">
             <span class="cat-room-dot" aria-hidden="true"></span>
-            <span id="catRoomStateText" data-i18n="cat_state_idle">Đang dạo quanh phòng trà...</span>
+            <span id="catRoomStateText" data-i18n="cat_state_idle">Đang dạo quanh thảm đỏ...</span>
           </div>
-          <canvas id="cat3dCanvas" class="cat-3d-canvas" aria-label="Sân chơi Mèo 3D tương tác"></canvas>
-          <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
-            <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
-          </div>
-          <div class="cat-fallback-wrap" id="catFallbackWrap">
-            <div class="cat-real-body" id="catLivingBody" title="Chạm vào Hoàng Thượng Mèo Đen">
-              <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle" loading="lazy">
-              <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy" loading="lazy">
-              <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play" loading="lazy">
+
+          <div class="cat-walker" id="catWalker">
+            <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
+              <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
+            </div>
+            <div class="cat-walker-inner" id="catWalkerInner">
+              <div class="cat-ground-shadow" aria-hidden="true"></div>
+              <span class="cat-zzz-fx" aria-hidden="true">zZz</span>
+              <div class="cat-real-body" id="catLivingBody" title="Chạm vào Hoàng Thượng Mèo Đen">
+                <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle" loading="lazy">
+                <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy" loading="lazy">
+                <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu vui đùa" class="cat-pose-img pose-play" loading="lazy">
+                <img src="assets/cat-real-sleep.webp" alt="Hoàng Thượng Mèo Đen cuộn tròn ngủ bên lò sưởi" class="cat-pose-img pose-sleep" loading="lazy">
+              </div>
             </div>
           </div>
         </div>
@@ -3144,8 +3311,8 @@
         fb_recent: 'Gần đây',
         fb_scrub_hint: 'Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to',
         cat_eyebrow: 'Chương V · Thư Giãn & Giải Đáp',
-        cat_heading_html: 'Gặp Bạn <em>Mèo Lữ Hành</em> Giữ Cửa',
-        cat_sub: 'Chạm bất kỳ đâu trên sàn phòng trà để gọi bé mèo chạy tới, chạm vào bé để nựng, hoặc bấm rút 1 lá Tarot.',
+        cat_heading_html: 'Góc Nhỏ <em>Đền Trăng</em> &amp; Hoàng Thượng Mèo Đen',
+        cat_sub: 'Chạm lên sàn gỗ gọi bé mèo chạy tới, chạm lò sưởi cho bé ngủ ấm, chạm bàn Tarot hoặc nựng trực tiếp bé mèo.',
         cat_state_idle: 'Đang dạo quanh phòng trà...',
         cat_state_walk: 'Đang tản bộ trong phòng...',
         cat_state_run: 'Đang chạy lon ton tới chỗ bạn!',
@@ -3177,7 +3344,7 @@
         faq_a3: 'Khách có thể chọn Voice Note 2 chiều hoặc gọi Google Meet (không cần lộ mặt). Sau phiên xem, khách nhận đầy đủ ảnh trải bài cùng file ghi âm hoặc link Record riêng tư để nghe lại bất cứ lúc nào, đồng thời mở khóa đặc quyền tâm sự 0đ trọn đời.',
         footer_tagline: 'Tarot × Tâm Lý Học Nhận Thức (CBT & Carl Jung)',
         footer_sound: '🔔 Âm thanh',
-        dock_cat: '🐾 Mèo 3D',
+        dock_cat: '🐾 Góc Mèo',
         dock_cta: 'Đặt Lịch · 0đ Đặt Cọc',
         portal_title_html: 'Chọn kênh <em style="color:var(--gold); font-style:italic;">chuyển thẳng</em> tới NowNow',
         portal_ctx: '0đ đặt cọc · Tự động sao chép sẵn lời chào đặt lịch để bạn dán gửi ngay',
@@ -3298,8 +3465,8 @@
         fb_recent: 'Recent',
         fb_scrub_hint: 'Swipe, tap arrows, or drag the slider to browse 52 original screenshots · Tap center image to zoom',
         cat_eyebrow: 'Chapter V · Unwind & FAQ',
-        cat_heading_html: 'Meet the <em>Traveler Cat</em> Gatekeeper',
-        cat_sub: 'Tap anywhere on the tea-room floor to call the cat over, tap the cat to pet, or draw 1 Tarot card.',
+        cat_heading_html: 'The Moon <em>Sanctuary Room</em> &amp; Black Cat',
+        cat_sub: 'Tap the wooden floor to call the cat, tap the fireplace for a cozy nap, tap the Tarot table, or pet the cat directly.',
         cat_state_idle: 'Exploring the tea room...',
         cat_state_walk: 'Strolling across the rug...',
         cat_state_run: 'Trotting right over to you!',
@@ -3331,7 +3498,7 @@
         faq_a3: 'You can choose 2-Way Voice Notes or a Google Meet call (camera optional). Afterward, you receive full card spread photos plus audio files or a private recording link to revisit anytime, and unlock free lifelong check-ins.',
         footer_tagline: 'Tarot × Cognitive Psychology (CBT & Carl Jung)',
         footer_sound: '🔔 Sound',
-        dock_cat: '🐾 3D Cat',
+        dock_cat: '🐾 Cat Room',
         dock_cta: 'Book · $0 Deposit',
         portal_title_html: 'Choose your <em style="color:var(--gold); font-style:italic;">direct channel</em> to NowNow',
         portal_ctx: '$0 deposit · Your booking message is copied automatically, ready to paste and send',
@@ -3976,10 +4143,11 @@
     }
 
     /* =========================================================================
-       6. LAZY-LOADED THREE.JS 3D CAT TEA ROOM SANCTUARY (#sec-companion)
-       - Rigged & Animated CC0 Cat (assets/cat.glb: 12 clips: idle, idle_alt,
-         walk, run, jump, eat, sit, sleep, call...)
-       - Autonomous State Machine + Click-Floor Raycaster + Pat-Cat Reaction
+       6. LIVING TAROT HOUSE & 8-STATE REALISTIC BLACK CAT (#sec-companion)
+       - Painterly Sumi-e Room (Fireplace, Arched Astrology Window, Now, Tarot Table)
+       - Live Hearth Embers, Candle Flicker & Starlight Canvas (auto-pauses offscreen)
+       - 8-State Choreography from nownow-cat.json:
+         idle, curious, jump, lying, sleep, belly, groom, love
     ========================================================================= */
     function pickNonRepeat(key, pool) {
       if (!pool || !pool.length) return '';
@@ -3993,83 +4161,77 @@
 
     let catTapTimestamps = [];
     let catHeadBubbleTimer = null;
-    let threeLoadTriggered = false;
-    let cat3dReady = false;
     let catArenaInView = false;
+    let hearthFlareBoost = 0;
 
-    const catRoomEngine = {
-      scene: null,
-      camera: null,
-      renderer: null,
-      mixer: null,
-      catGroup: null,
-      actions: {},
-      currentAction: null,
-      currentState: 'idle',
-      targetPos: null,
-      moveSpeed: 0.9,
-      onArriveCb: null,
-      stateTimer: 3.5,
-      clock: null,
-      candleLight: null,
-      flameMesh: null,
-      fireflyRing: null,
-      fireflyRingLife: 0,
-      motes: null,
-      mouseParallaxX: 0,
-      mouseParallaxY: 0,
-      rafId: null,
-      headAnchorY: 0.72,
-      THREE: null
+    const catHouseState = {
+      x: 0,
+      y: 0,
+      initialized: false,
+      isMoving: false,
+      behavior: 'idle',
+      roamTimer: null,
+      moveEndTimer: null,
+      pawTimers: []
     };
+
+    function ensureModelViewerLoaded() {
+      // No heavy external 3D download required; room & realistic cat run natively at 60fps
+    }
 
     function setCatRoomStatus(key) {
       const el = document.getElementById('catRoomStateText');
       if (el) el.textContent = t(key);
     }
 
-    function updateBubbleScreenPosition() {
-      const bub = document.getElementById('catHeadBubble');
+    function getRoomFloorBounds() {
       const arena = document.getElementById('catArena');
-      if (!bub || !arena) return;
-      if (cat3dReady && catRoomEngine.catGroup && catRoomEngine.camera && catRoomEngine.THREE) {
-        const v = new catRoomEngine.THREE.Vector3(
-          catRoomEngine.catGroup.position.x,
-          catRoomEngine.catGroup.position.y + catRoomEngine.headAnchorY,
-          catRoomEngine.catGroup.position.z
-        );
-        v.project(catRoomEngine.camera);
-        const w = arena.clientWidth || 340;
-        const h = arena.clientHeight || 340;
-        const sx = clamp((v.x * 0.5 + 0.5) * w, Math.min(170, w * 0.44), Math.max(w - 170, w * 0.56));
-        const sy = clamp((-v.y * 0.5 + 0.5) * h, 86, h - 44);
-        bub.style.left = sx.toFixed(1) + 'px';
-        bub.style.top = sy.toFixed(1) + 'px';
-      } else {
-        bub.style.left = '50%';
-        bub.style.top = '34%';
-      }
+      const walker = document.getElementById('catWalker');
+      if (!arena || !walker) return null;
+      const aw = arena.clientWidth || 640;
+      const ah = arena.clientHeight || 360;
+      const ww = walker.offsetWidth || (window.innerWidth <= 860 ? 106 : 138);
+      const wh = walker.offsetHeight || ww;
+      // Foreground wooden floor & crimson rug zone (bottom 40% of the room painting)
+      const minX = Math.max(ww * 0.5 + 14, aw * 0.14);
+      const maxX = Math.min(aw - ww * 0.5 - 14, aw * 0.86);
+      const minY = Math.max(wh * 0.5 + 72, ah * 0.68);
+      const maxY = Math.max(minY + 4, ah - wh * 0.5 - 6);
+      return { arena, walker, aw, ah, ww, wh, minX, maxX, minY, maxY };
+    }
+
+    function updateCatBubbleEdgeClamp(targetX, arenaW) {
+      const bub = document.getElementById('catHeadBubble');
+      if (!bub || !arenaW) return;
+      const halfBub = Math.min(165, arenaW * 0.43);
+      let shiftX = 0;
+      if (targetX < halfBub + 12) shiftX = (halfBub + 12) - targetX;
+      else if (targetX > arenaW - halfBub - 12) shiftX = (arenaW - halfBub - 12) - targetX;
+      const maxShift = Math.max(0, halfBub - 26);
+      shiftX = clamp(shiftX, -maxShift, maxShift);
+      bub.style.setProperty('--bub-shift-x', shiftX.toFixed(1) + 'px');
     }
 
     function showCatHeadBubble(htmlText, durationMs = 5400, opts = {}) {
       const bub = document.getElementById('catHeadBubble');
       const txtEl = document.getElementById('catHeadBubbleText');
       if (!bub || !txtEl || !htmlText) return;
+      const b = getRoomFloorBounds();
+      if (b) updateCatBubbleEdgeClamp(catHouseState.x || b.aw * 0.5, b.aw);
       bub.classList.toggle('is-tarot', !!opts.isTarot);
       txtEl.innerHTML = htmlText;
-      updateBubbleScreenPosition();
       bub.classList.add('show');
       clearTimeout(catHeadBubbleTimer);
       catHeadBubbleTimer = setTimeout(() => bub.classList.remove('show'), durationMs);
     }
 
-    function spawnCatParticles(clientX, clientY) {
+    function spawnCatParticles(clientX, clientY, syms = ['🐾', '✨', '♥']) {
       const arena = document.getElementById('catArena');
       if (!arena) return;
       const rect = arena.getBoundingClientRect();
-      const bx = typeof clientX === 'number' ? clamp(clientX - rect.left, 30, rect.width - 30) : rect.width * 0.5;
-      const by = typeof clientY === 'number' ? clamp(clientY - rect.top, 30, rect.height - 30) : rect.height * 0.45;
-      ['🐾', '✨', '♥'].forEach((sym, i) => {
+      const bx = typeof clientX === 'number' ? clamp(clientX - rect.left, 28, rect.width - 28) : (catHouseState.x || rect.width * 0.5);
+      const by = typeof clientY === 'number' ? clamp(clientY - rect.top, 28, rect.height - 28) : ((catHouseState.y || rect.height * 0.72) - 42);
+      syms.forEach((sym, i) => {
         const sp = document.createElement('span');
         sp.className = 'cat-touch-particle';
         sp.textContent = sym;
@@ -4080,106 +4242,185 @@
       });
     }
 
-    function setRealCatState(state, durationMs = 1500) {
+    function spawnArenaPawPrint(x, y, angleDeg) {
+      const arena = document.getElementById('catArena');
+      if (!arena) return;
+      const p = document.createElement('span');
+      p.className = 'arena-paw-print';
+      p.textContent = '🐾';
+      p.style.left = x.toFixed(1) + 'px';
+      p.style.top = y.toFixed(1) + 'px';
+      p.style.setProperty('--paw-rot', (angleDeg || 0).toFixed(0) + 'deg');
+      arena.appendChild(p);
+      setTimeout(() => p.remove(), 2250);
+    }
+
+    function spawnFireflyRing(x, y) {
+      const arena = document.getElementById('catArena');
+      if (!arena) return;
+      const ring = document.createElement('span');
+      ring.className = 'arena-firefly-ring';
+      ring.style.left = x.toFixed(1) + 'px';
+      ring.style.top = y.toFixed(1) + 'px';
+      arena.appendChild(ring);
+      setTimeout(() => ring.remove(), 1350);
+    }
+
+    // Apply any of the 8 nownow-cat.json states: idle, curious, jump, lying, sleep, belly, groom, love
+    function setCatBehavior(state, durationMs = 0) {
+      const walker = document.getElementById('catWalker');
       const body = document.getElementById('catLivingBody');
-      if (!body) return;
+      if (!walker || !body) return;
       clearTimeout(window._catStateTimer);
-      body.classList.remove('state-happy', 'state-play');
-      if (state === 'happy') body.classList.add('state-happy');
-      else if (state === 'play') body.classList.add('state-play');
-      if (state !== 'idle' && durationMs > 0) {
-        window._catStateTimer = setTimeout(() => body.classList.remove('state-happy', 'state-play'), durationMs);
-      }
-    }
+      catHouseState.behavior = state;
 
-    function playCatAnim(name, fadeSec = 0.28, loopOnce = false) {
-      const eng = catRoomEngine;
-      if (!eng.mixer || !eng.actions) return;
-      const next = eng.actions[name] || eng.actions.idle || Object.values(eng.actions)[0];
-      if (!next) return;
-      if (eng.currentAction === next && !loopOnce) return;
-      if (loopOnce && eng.THREE) {
-        next.setLoop(eng.THREE.LoopOnce, 1);
-        next.clampWhenFinished = true;
-      } else if (eng.THREE) {
-        next.setLoop(eng.THREE.LoopRepeat, Infinity);
-        next.clampWhenFinished = false;
-      }
-      next.reset();
-      if (eng.currentAction) {
-        eng.currentAction.crossFadeTo(next, fadeSec, false);
-      }
-      next.play();
-      eng.currentAction = next;
-    }
+      body.classList.remove('state-happy', 'state-play', 'state-sleep', 'state-lying', 'state-love', 'state-groom', 'state-jump', 'state-belly');
+      walker.classList.remove('anim-jump', 'anim-groom', 'anim-belly', 'anim-sleep');
 
-    function commandCatMoveTo(x, z, opts = {}) {
-      const eng = catRoomEngine;
-      if (!cat3dReady || !eng.catGroup || !eng.THREE) {
-        if (typeof opts.onArrive === 'function') opts.onArrive();
-        return;
-      }
-      const tx = clamp(x, -1.9, 1.9);
-      const tz = clamp(z, -0.95, 1.05);
-      const dist = Math.hypot(tx - eng.catGroup.position.x, tz - eng.catGroup.position.z);
-      if (dist < 0.14) {
-        if (typeof opts.onArrive === 'function') opts.onArrive();
-        return;
-      }
-      const useRun = opts.run || dist > 1.35;
-      eng.targetPos = new eng.THREE.Vector3(tx, 0, tz);
-      eng.moveSpeed = useRun ? 1.85 : 0.88;
-      eng.onArriveCb = opts.onArrive || null;
-      eng.currentState = useRun ? 'run' : 'walk';
-      playCatAnim(useRun ? 'run' : 'walk', 0.22);
-      setCatRoomStatus(useRun ? 'cat_state_run' : 'cat_state_walk');
-    }
-
-    function pickAutonomousCatBehavior() {
-      const eng = catRoomEngine;
-      if (!cat3dReady || !eng.catGroup) return;
-      const roll = Math.random();
-      if (roll < 0.56) {
-        const nx = (Math.random() - 0.5) * 3.3;
-        const nz = (Math.random() - 0.5) * 1.7;
-        commandCatMoveTo(nx, nz, {
-          run: false,
-          onArrive: () => {
-            const rest = Math.random();
-            if (rest < 0.38) {
-              eng.currentState = 'sit';
-              playCatAnim('sit', 0.32);
-              setCatRoomStatus('cat_state_sit');
-              eng.stateTimer = 4.5 + Math.random() * 3.5;
-            } else if (rest < 0.62) {
-              eng.currentState = 'sleep';
-              playCatAnim('sleep', 0.4);
-              setCatRoomStatus('cat_state_sleep');
-              eng.stateTimer = 5.5 + Math.random() * 4;
-            } else if (rest < 0.8) {
-              eng.currentState = 'idle_alt';
-              playCatAnim('idle_alt', 0.3);
-              setCatRoomStatus('cat_state_idle');
-              eng.stateTimer = 3.8 + Math.random() * 2.5;
-            } else {
-              eng.currentState = 'eat';
-              playCatAnim('eat', 0.3);
-              setCatRoomStatus('cat_state_idle');
-              eng.stateTimer = 3.2 + Math.random() * 2;
-            }
-          }
-        });
-      } else if (roll < 0.8) {
-        eng.currentState = 'sit';
-        playCatAnim('sit', 0.32);
+      if (state === 'jump') {
+        body.classList.add('state-jump');
+        void walker.offsetWidth;
+        walker.classList.add('anim-jump');
+        setCatRoomStatus('cat_state_play');
+      } else if (state === 'love' || state === 'happy') {
+        body.classList.add('state-love');
+        setCatRoomStatus('cat_state_play');
+      } else if (state === 'groom') {
+        body.classList.add('state-groom');
+        walker.classList.add('anim-groom');
         setCatRoomStatus('cat_state_sit');
-        eng.stateTimer = 4 + Math.random() * 3;
-      } else {
-        eng.currentState = 'idle_alt';
-        playCatAnim('idle_alt', 0.3);
+      } else if (state === 'belly') {
+        body.classList.add('state-belly');
+        walker.classList.add('anim-belly');
+        setCatRoomStatus('cat_state_play');
+      } else if (state === 'sleep' || state === 'lying') {
+        body.classList.add('state-sleep');
+        walker.classList.add('anim-sleep');
+        setCatRoomStatus('cat_state_sleep');
+      } else if (state === 'curious') {
+        body.classList.add('state-play');
         setCatRoomStatus('cat_state_idle');
-        eng.stateTimer = 3.5 + Math.random() * 2.5;
+      } else {
+        setCatRoomStatus('cat_state_idle');
       }
+
+      if (durationMs > 0) {
+        window._catStateTimer = setTimeout(() => {
+          if (!catHouseState.isMoving) setCatBehavior('idle');
+        }, durationMs);
+      }
+    }
+
+    function clearCatMoveTimers() {
+      clearTimeout(catHouseState.moveEndTimer);
+      catHouseState.pawTimers.forEach(tid => clearTimeout(tid));
+      catHouseState.pawTimers = [];
+    }
+
+    function placeCatImmediate(x, y) {
+      const b = getRoomFloorBounds();
+      if (!b) return;
+      const cx = clamp(x, b.minX, b.maxX);
+      const cy = clamp(y, b.minY, b.maxY);
+      catHouseState.x = cx;
+      catHouseState.y = cy;
+      catHouseState.initialized = true;
+      b.walker.style.transition = 'none';
+      b.walker.style.transform = `translate3d(${(cx - b.ww / 2).toFixed(1)}px, ${(cy - b.wh / 2).toFixed(1)}px, 0)`;
+      updateCatBubbleEdgeClamp(cx, b.aw);
+      void b.walker.offsetWidth;
+      b.walker.style.transition = '';
+    }
+
+    function moveCatTo(targetX, targetY, opts = {}) {
+      const b = getRoomFloorBounds();
+      if (!b) { if (typeof opts.onArrive === 'function') opts.onArrive(); return; }
+      if (!catHouseState.initialized) placeCatImmediate(b.aw * 0.48, b.maxY - 6);
+      clearCatMoveTimers();
+
+      const fromX = catHouseState.x;
+      const fromY = catHouseState.y;
+      const toX = clamp(targetX, b.minX, b.maxX);
+      const toY = clamp(targetY, b.minY, b.maxY);
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const dist = Math.hypot(dx, dy);
+
+      const body = document.getElementById('catLivingBody');
+      if (body && Math.abs(dx) > 10) {
+        body.classList.toggle('facing-left', dx < 0);
+      }
+
+      if (dist < 16) {
+        if (typeof opts.onArrive === 'function') opts.onArrive();
+        return;
+      }
+
+      const fast = opts.run || dist > b.aw * 0.34;
+      const durationMs = opts.durationMs || (fast ? 1150 : 1850);
+      catHouseState.x = toX;
+      catHouseState.y = toY;
+      catHouseState.isMoving = true;
+
+      setCatBehavior('idle');
+      setCatRoomStatus(fast ? 'cat_state_run' : 'cat_state_walk');
+      b.walker.style.transition = `transform ${durationMs}ms cubic-bezier(0.37, 0, 0.25, 1)`;
+      b.walker.classList.add('is-walking');
+      b.walker.style.transform = `translate3d(${(toX - b.ww / 2).toFixed(1)}px, ${(toY - b.wh / 2).toFixed(1)}px, 0)`;
+      updateCatBubbleEdgeClamp(toX, b.aw);
+
+      const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+      const pawCount = dist > 160 ? 3 : 2;
+      for (let i = 1; i <= pawCount; i++) {
+        const frac = i / (pawCount + 1);
+        const px = fromX + dx * frac + (i % 2 === 0 ? 6 : -6);
+        const py = fromY + dy * frac + b.wh * 0.4;
+        const tid = setTimeout(() => {
+          if (catArenaInView && !document.hidden) spawnArenaPawPrint(px, py, angleDeg);
+        }, Math.round(durationMs * frac * 0.78));
+        catHouseState.pawTimers.push(tid);
+      }
+
+      catHouseState.moveEndTimer = setTimeout(() => {
+        catHouseState.isMoving = false;
+        b.walker.classList.remove('is-walking');
+        if (typeof opts.onArrive === 'function') opts.onArrive();
+      }, durationMs + 40);
+    }
+
+    function scheduleNextCatRoam() {
+      clearTimeout(catHouseState.roamTimer);
+      catHouseState.roamTimer = setTimeout(() => {
+        if (!catArenaInView || document.hidden || catHouseState.isMoving) {
+          scheduleNextCatRoam();
+          return;
+        }
+        const b = getRoomFloorBounds();
+        if (b) {
+          const roll = Math.random();
+          if (roll < 0.28) {
+            // Walk near the warm fireplace on the left and curl up for a nap!
+            moveCatTo(b.aw * 0.27, b.maxY - 12, {
+              onArrive: () => setCatBehavior('sleep')
+            });
+          } else if (roll < 0.72) {
+            // Stroll across the crimson rug
+            const nx = b.minX + Math.random() * Math.max(10, b.maxX - b.minX);
+            const ny = b.minY + Math.random() * Math.max(6, b.maxY - b.minY);
+            moveCatTo(nx, ny, {
+              onArrive: () => {
+                const post = ['idle', 'groom', 'curious', 'belly'][Math.floor(Math.random() * 4)];
+                setCatBehavior(post, 4200);
+              }
+            });
+          } else {
+            // Cute idle behavior in place (groom / belly / curious)
+            const inPlace = ['groom', 'curious', 'belly', 'sleep'][Math.floor(Math.random() * 4)];
+            setCatBehavior(inPlace, 4500);
+          }
+        }
+        scheduleNextCatRoam();
+      }, 5200 + Math.random() * 2800);
     }
 
     function catChatReply(mode, customUserText = '', opts = {}) {
@@ -4221,7 +4462,7 @@
         updateBookingPreview();
       } else if (mode === 'gossip') {
         const pool = isEn ? (d.EN_GOSSIP || []) : ((typeof CAT_GOSSIP_STORIES !== 'undefined' && CAT_GOSSIP_STORIES.length) ? CAT_GOSSIP_STORIES : (d.POOL_GOSSIP_AND_LIFE || []));
-        replyHtml = pickNonRepeat(isEn ? 'en_gossip' : 'gossip', pool) || (isEn ? 'Secret: Now looks super calm in sessions, yet talks to me in baby voice at home 🐾' : 'Kể sen nghe, Now ở ngoài điềm tĩnh sắc bén vậy thôi chứ ở nhà nựng ta toàn nói giọng em bé không á 🐾');
+        replyHtml = pickNonRepeat(isEn ? 'en_gossip' : 'gossip', pool) || (isEn ? 'Secret: Now looks calm by the window, yet talks to me in baby voice all evening 🐾' : 'Kể sen nghe, Now ngồi nhìn cửa sổ trầm tư vậy thôi chứ quay lại nựng ta toàn nói giọng em bé không á 🐾');
       } else if (mode === 'love') {
         const pool = isEn ? (typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []) : ((typeof CAT_POOL_LOVE_DECODE !== 'undefined' ? CAT_POOL_LOVE_DECODE : d.POOL_LOVE_ROAST) || []);
         replyHtml = pickNonRepeat(isEn ? 'en_love' : 'love', pool) || (isEn ? 'Someone who truly cares will not leave you awake at 2 AM guessing where you stand 🐾' : 'Người thật sự thương bạn sẽ không để bạn phải thức tới 2 giờ sáng đoán xem mình có quan trọng không đâu sen ơi 🐾');
@@ -4235,37 +4476,31 @@
         const pool = isEn
           ? [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_CAT_INDOOR_HOME || [])]
           : [...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : []), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : (d.POOL_ROYAL_COMEDY || []))];
-        replyHtml = pickNonRepeat(isEn ? 'en_pet' : 'pet', pool) || (isEn ? 'Meow~ Nice pets! Scroll up to Book if you want a deeper 1-on-1 reading 🐾' : 'Meo~ Vuốt êm tay quá nha sen! Muốn trải bài sâu 1:1 thì bấm Đặt lịch 0đ nhé 🐾');
+        replyHtml = pickNonRepeat(isEn ? 'en_pet' : 'pet', pool) || (isEn ? 'Meow~ Nice pets! Now is right by the window if you want a 1-on-1 reading 🐾' : 'Meo~ Vuốt êm tay quá nha sen! Muốn trải bài sâu 1:1 thì bấm Đặt lịch 0đ nhé 🐾');
       } else {
         const merged = isEn
           ? [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_CAT_INDOOR_HOME || [])]
           : [...(d.POOL_ROYAL_COMEDY || []), ...(d.POOL_LOVE_ROAST || []), ...(d.POOL_CBT_JUNG_WITTY || [])];
-        replyHtml = pickNonRepeat(isEn ? 'en_any' : 'any', merged) || (isEn ? 'Meow~ I am right here! Tap Draw 1 Tarot for a quick message 🐾' : 'Meo~ Tui chạy tới rồi nè! Bấm Rút 1 lá Tarot xem thông điệp hôm nay nhé 🐾');
+        replyHtml = pickNonRepeat(isEn ? 'en_any' : 'any', merged) || (isEn ? 'Meow~ I am right here by the rug! Tap Draw 1 Tarot for a message 🐾' : 'Meo~ Tui chạy tới rồi nè! Bấm Rút 1 lá Tarot xem thông điệp hôm nay nhé 🐾');
       }
 
-      setRealCatState(mode === 'pet' ? 'happy' : 'play', 2200);
-
-      if (isTopicOrTarot && !opts.skipCenterRun && cat3dReady) {
-        commandCatMoveTo(0, 0.15, {
+      if (isTopicOrTarot && !opts.skipCenterRun) {
+        scheduleNextCatRoam();
+        const b = getRoomFloorBounds();
+        const destX = b ? b.aw * 0.52 : 300;
+        const destY = b ? b.maxY - 8 : 260;
+        moveCatTo(destX, destY, {
           run: true,
           onArrive: () => {
-            if (catRoomEngine.catGroup) catRoomEngine.catGroup.rotation.y = 0;
-            playCatAnim(mode === 'tarot' ? 'jump' : 'call', 0.2, true);
-            setCatRoomStatus('cat_state_play');
-            catRoomEngine.stateTimer = 6.5;
-            spawnCatParticles();
+            setCatBehavior(mode === 'tarot' ? 'jump' : 'love', 3000);
+            spawnCatParticles(undefined, undefined, mode === 'tarot' ? ['✨', '🎴', '✨'] : ['♥', '✨', '🐾']);
             showCatHeadBubble(replyHtml, 7800, { isTarot: true });
-            setTimeout(() => { if (!catRoomEngine.targetPos) playCatAnim('sit', 0.35); }, 1100);
           }
         });
       } else {
-        if (cat3dReady) {
-          playCatAnim(mode === 'pet' || mode === 'spam' ? 'jump' : 'call', 0.2, true);
-          setCatRoomStatus('cat_state_play');
-          catRoomEngine.stateTimer = 4.5;
-          setTimeout(() => { if (!catRoomEngine.targetPos) playCatAnim('idle', 0.35); }, 1050);
-        }
-        spawnCatParticles(opts.x, opts.y);
+        const reactState = mode === 'spam' ? 'jump' : (mode === 'pet' ? 'love' : 'curious');
+        setCatBehavior(reactState, 2600);
+        spawnCatParticles(opts.x, opts.y, reactState === 'love' ? ['♥', '🐾', '✨'] : ['🐾', '✨', '♥']);
         showCatHeadBubble(replyHtml, opts.durationMs || 5600, { isTarot: mode === 'tarot' });
       }
     }
@@ -4275,6 +4510,7 @@
       catTapTimestamps = catTapTimestamps.filter(ts => now - ts < 2500);
       catTapTimestamps.push(now);
       if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
+      scheduleNextCatRoam();
       if (catTapTimestamps.length >= 3) {
         catTapTimestamps = [];
         catChatReply('spam', '', { x: clientX, y: clientY });
@@ -4283,380 +4519,188 @@
       }
     }
 
-    async function ensureModelViewerLoaded() {
-      if (threeLoadTriggered) return;
-      threeLoadTriggered = true;
-
-      const canvas = document.getElementById('cat3dCanvas');
+    function initRoomAtmosphereCanvas() {
+      const cvs = document.getElementById('roomFxCanvas');
       const arena = document.getElementById('catArena');
-      const fallbackWrap = document.getElementById('catFallbackWrap');
-      if (!canvas || !arena) return;
+      if (!cvs || !arena) return;
+      const ctx = cvs.getContext('2d');
+      let w = 0, h = 0;
 
-      // Verify WebGL before downloading Three.js
-      try {
-        const testCvs = document.createElement('canvas');
-        const gl = testCvs.getContext('webgl2') || testCvs.getContext('webgl');
-        if (!gl) return;
-      } catch (e) { return; }
+      const embers = Array.from({ length: 16 }, () => ({
+        x: 0.17 + Math.random() * 0.14,
+        y: 0.56 + Math.random() * 0.16,
+        vy: 0.04 + Math.random() * 0.06,
+        vx: (Math.random() - 0.5) * 0.025,
+        r: 1.2 + Math.random() * 1.8,
+        life: Math.random()
+      }));
 
-      try {
-        const [THREE, gltfMod] = await Promise.all([
-          import('https://esm.sh/three@0.169.0'),
-          import('https://esm.sh/three@0.169.0/examples/jsm/loaders/GLTFLoader.js')
-        ]);
-        const { GLTFLoader } = gltfMod;
-        const eng = catRoomEngine;
-        eng.THREE = THREE;
+      const stars = Array.from({ length: 14 }, () => ({
+        x: 0.45 + Math.random() * 0.28,
+        y: 0.12 + Math.random() * 0.34,
+        phase: Math.random() * Math.PI * 2,
+        r: 0.9 + Math.random() * 1.1
+      }));
 
-        const w = arena.clientWidth || 640;
-        const h = arena.clientHeight || 380;
-
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x0c0a09, 0.085);
-
-        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 30);
-        camera.position.set(0, 2.25, 4.45);
-        camera.lookAt(0, 0.34, 0);
-
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(w, h, false);
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
-
-        // Warm Sumi-e Tea Room Lighting
-        scene.add(new THREE.HemisphereLight(0xfff1d6, 0x1a120f, 1.05));
-
-        const keyLight = new THREE.DirectionalLight(0xffe6bd, 1.35);
-        keyLight.position.set(2.8, 5.2, 3.2);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
-        keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 14;
-        keyLight.shadow.camera.left = -3.2;
-        keyLight.shadow.camera.right = 3.2;
-        keyLight.shadow.camera.top = 3.2;
-        keyLight.shadow.camera.bottom = -3.2;
-        keyLight.shadow.bias = -0.0005;
-        scene.add(keyLight);
-
-        const moonRim = new THREE.DirectionalLight(0x9ab8e0, 0.52);
-        moonRim.position.set(-3.2, 2.8, -3.0);
-        scene.add(moonRim);
-
-        // 1. Dark Walnut Tea Room Floor
-        const floorMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(14, 10),
-          new THREE.MeshStandardMaterial({ color: 0x15100e, roughness: 0.86, metalness: 0.06 })
-        );
-        floorMesh.rotation.x = -Math.PI / 2;
-        floorMesh.receiveShadow = true;
-        floorMesh.name = 'tea_floor';
-        scene.add(floorMesh);
-
-        // 2. Center Sumi-e Crimson & Gold Round Rug
-        const rugOuter = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.58, 1.62, 0.014, 48),
-          new THREE.MeshStandardMaterial({ color: 0xdbc08e, roughness: 0.75, metalness: 0.2 })
-        );
-        rugOuter.position.y = 0.007;
-        rugOuter.receiveShadow = true;
-        scene.add(rugOuter);
-
-        const rugInner = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.48, 1.50, 0.018, 48),
-          new THREE.MeshStandardMaterial({ color: 0x6f1820, roughness: 0.88, metalness: 0.05 })
-        );
-        rugInner.position.y = 0.009;
-        rugInner.receiveShadow = true;
-        scene.add(rugInner);
-
-        // 3. Cozy Tea Cushion (Zabuton) on back-right
-        const cushion = new THREE.Mesh(
-          new THREE.BoxGeometry(0.86, 0.14, 0.72),
-          new THREE.MeshStandardMaterial({ color: 0x4c1419, roughness: 0.9 })
-        );
-        cushion.position.set(1.55, 0.07, -0.78);
-        cushion.rotation.y = -0.35;
-        cushion.castShadow = true;
-        cushion.receiveShadow = true;
-        scene.add(cushion);
-
-        // 4. Warm Flickering Candle Lantern on back-left
-        const candleBase = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.16, 0.2, 0.05, 24),
-          new THREE.MeshStandardMaterial({ color: 0x3b2c20, roughness: 0.6, metalness: 0.35 })
-        );
-        candleBase.position.set(-1.62, 0.025, -0.82);
-        candleBase.castShadow = true;
-        scene.add(candleBase);
-
-        const candleBody = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.085, 0.092, 0.26, 20),
-          new THREE.MeshStandardMaterial({ color: 0xf3e4c8, roughness: 0.72, emissive: 0x3a2410, emissiveIntensity: 0.25 })
-        );
-        candleBody.position.set(-1.62, 0.17, -0.82);
-        candleBody.castShadow = true;
-        scene.add(candleBody);
-
-        const flameMesh = new THREE.Mesh(
-          new THREE.ConeGeometry(0.036, 0.11, 12),
-          new THREE.MeshBasicMaterial({ color: 0xffd27d })
-        );
-        flameMesh.position.set(-1.62, 0.35, -0.82);
-        scene.add(flameMesh);
-
-        const candleLight = new THREE.PointLight(0xffb85c, 2.2, 6.5, 1.8);
-        candleLight.position.set(-1.62, 0.52, -0.82);
-        scene.add(candleLight);
-
-        // 5. Click Target Firefly Ring on Floor
-        const fireflyRing = new THREE.Mesh(
-          new THREE.RingGeometry(0.12, 0.18, 32),
-          new THREE.MeshBasicMaterial({ color: 0xdbc08e, side: THREE.DoubleSide, transparent: true, opacity: 0 })
-        );
-        fireflyRing.rotation.x = -Math.PI / 2;
-        fireflyRing.position.y = 0.022;
-        scene.add(fireflyRing);
-
-        // 6. Subtle Floating Golden Motes (18 points)
-        const moteCount = 18;
-        const motePos = new Float32Array(moteCount * 3);
-        for (let i = 0; i < moteCount; i++) {
-          motePos[i * 3] = (Math.random() - 0.5) * 4.8;
-          motePos[i * 3 + 1] = 0.25 + Math.random() * 1.9;
-          motePos[i * 3 + 2] = (Math.random() - 0.5) * 2.8;
-        }
-        const moteGeo = new THREE.BufferGeometry();
-        moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-        const motes = new THREE.Points(
-          moteGeo,
-          new THREE.PointsMaterial({ color: 0xdbc08e, size: 0.045, transparent: true, opacity: 0.55 })
-        );
-        scene.add(motes);
-
-        eng.scene = scene;
-        eng.camera = camera;
-        eng.renderer = renderer;
-        eng.candleLight = candleLight;
-        eng.flameMesh = flameMesh;
-        eng.fireflyRing = fireflyRing;
-        eng.motes = motes;
-        eng.clock = new THREE.Clock();
-
-        // 7. Load Rigged Animated Cat GLB (assets/cat.glb)
-        const loader = new GLTFLoader();
-        loader.load(
-          'assets/cat.glb',
-          gltf => {
-            const catGroup = new THREE.Group();
-            const model = gltf.scene;
-            model.traverse(obj => {
-              if (obj.isMesh) {
-                if (obj.name && obj.name.toLowerCase().includes('lod1')) {
-                  obj.visible = false;
-                  return;
-                }
-                obj.castShadow = true;
-                obj.receiveShadow = true;
-              }
-            });
-
-            // Normalize scale so cat stands ~0.78 units tall (cute & clear in room)
-            const box = new THREE.Box3().setFromObject(model);
-            const size = new THREE.Vector3();
-            box.getSize(size);
-            const scaleFactor = size.y > 0.05 ? (0.78 / size.y) : 1.35;
-            model.scale.setScalar(scaleFactor);
-            model.position.y = -box.min.y * scaleFactor;
-
-            catGroup.add(model);
-            catGroup.position.set(0, 0, 0.1);
-            scene.add(catGroup);
-
-            const mixer = new THREE.AnimationMixer(model);
-            const actions = {};
-            (gltf.animations || []).forEach(clip => {
-              const key = clip.name.toLowerCase();
-              actions[key] = mixer.clipAction(clip);
-            });
-
-            eng.catGroup = catGroup;
-            eng.mixer = mixer;
-            eng.actions = actions;
-            eng.headAnchorY = 0.88;
-            cat3dReady = true;
-
-            playCatAnim('idle', 0.1);
-            canvas.classList.add('is-loaded');
-            if (fallbackWrap) fallbackWrap.style.display = 'none';
-            setCatRoomStatus('cat_state_idle');
-
-            // Raycaster for floor click (call cat) vs direct cat click (pet cat)
-            const raycaster = new THREE.Raycaster();
-            const ptr = new THREE.Vector2();
-            canvas.addEventListener('click', ev => {
-              const rect = canvas.getBoundingClientRect();
-              ptr.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-              ptr.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-              raycaster.setFromCamera(ptr, camera);
-
-              const catHits = raycaster.intersectObject(catGroup, true);
-              if (catHits.length > 0) {
-                handleCat3DTap(ev.clientX, ev.clientY);
-                return;
-              }
-              const floorHits = raycaster.intersectObject(floorMesh, false);
-              if (floorHits.length > 0) {
-                const pt = floorHits[0].point;
-                const tx = clamp(pt.x, -1.9, 1.9);
-                const tz = clamp(pt.z, -0.95, 1.05);
-                fireflyRing.position.set(tx, 0.024, tz);
-                fireflyRing.scale.setScalar(0.5);
-                eng.fireflyRingLife = 1.0;
-                playChime(780, 0.14);
-                commandCatMoveTo(tx, tz, {
-                  onArrive: () => {
-                    playCatAnim('call', 0.22, true);
-                    eng.stateTimer = 4.2;
-                    setCatRoomStatus('cat_state_sit');
-                    catChatReply('any', '', { skipCenterRun: true, x: ev.clientX, y: ev.clientY });
-                  }
-                });
-              }
-            });
-
-            // Subtle desktop mouse parallax
-            arena.addEventListener('pointermove', ev => {
-              if (window.innerWidth <= 860) return;
-              const rect = arena.getBoundingClientRect();
-              eng.mouseParallaxX = ((ev.clientX - rect.left) / rect.width - 0.5) * 0.45;
-              eng.mouseParallaxY = ((ev.clientY - rect.top) / rect.height - 0.5) * 0.18;
-            }, { passive: true });
-            arena.addEventListener('pointerleave', () => {
-              eng.mouseParallaxX = 0;
-              eng.mouseParallaxY = 0;
-            }, { passive: true });
-
-            // Resize handler
-            const onResize = () => {
-              const nw = arena.clientWidth || 340;
-              const nh = arena.clientHeight || 330;
-              camera.aspect = nw / nh;
-              camera.updateProjectionMatrix();
-              renderer.setSize(nw, nh, false);
-            };
-            window.addEventListener('resize', onResize, { passive: true });
-
-            // Main 60fps Render & State Machine Loop (auto-pauses offscreen)
-            function animateLoop() {
-              eng.rafId = requestAnimationFrame(animateLoop);
-              if (document.hidden || !catArenaInView) return;
-
-              const dt = Math.min(eng.clock.getDelta(), 0.05);
-              const elapsed = eng.clock.elapsedTime;
-              if (eng.mixer) eng.mixer.update(dt);
-
-              // Candle warm flicker
-              if (eng.candleLight) {
-                eng.candleLight.intensity = 2.05 + Math.sin(elapsed * 7.4) * 0.16 + Math.cos(elapsed * 13.1) * 0.08;
-              }
-              if (eng.flameMesh) {
-                eng.flameMesh.scale.set(1, 0.92 + Math.sin(elapsed * 11) * 0.12, 1);
-              }
-
-              // Floating gold dust motes
-              if (eng.motes) {
-                const posArr = eng.motes.geometry.attributes.position.array;
-                for (let i = 0; i < moteCount; i++) {
-                  posArr[i * 3 + 1] += dt * 0.08;
-                  if (posArr[i * 3 + 1] > 2.2) posArr[i * 3 + 1] = 0.22;
-                }
-                eng.motes.geometry.attributes.position.needsUpdate = true;
-              }
-
-              // Firefly floor ring pulse fade
-              if (eng.fireflyRingLife > 0) {
-                eng.fireflyRingLife = Math.max(0, eng.fireflyRingLife - dt * 1.1);
-                const s = 0.5 + (1 - eng.fireflyRingLife) * 1.6;
-                eng.fireflyRing.scale.setScalar(s);
-                eng.fireflyRing.material.opacity = eng.fireflyRingLife * 0.85;
-              }
-
-              // Cat locomotion & autonomous state machine
-              if (eng.targetPos) {
-                const dx = eng.targetPos.x - catGroup.position.x;
-                const dz = eng.targetPos.z - catGroup.position.z;
-                const dist = Math.hypot(dx, dz);
-                const step = eng.moveSpeed * dt;
-                if (dist <= step + 0.04) {
-                  catGroup.position.x = eng.targetPos.x;
-                  catGroup.position.z = eng.targetPos.z;
-                  eng.targetPos = null;
-                  const cb = eng.onArriveCb;
-                  eng.onArriveCb = null;
-                  if (typeof cb === 'function') cb();
-                } else {
-                  const targetRot = Math.atan2(dx, dz);
-                  let diff = targetRot - catGroup.rotation.y;
-                  while (diff > Math.PI) diff -= Math.PI * 2;
-                  while (diff < -Math.PI) diff += Math.PI * 2;
-                  catGroup.rotation.y += diff * Math.min(1, dt * 8.5);
-                  catGroup.position.x += (dx / dist) * step;
-                  catGroup.position.z += (dz / dist) * step;
-                }
-              } else {
-                eng.stateTimer -= dt;
-                if (eng.stateTimer <= 0) pickAutonomousCatBehavior();
-              }
-
-              // Gentle camera parallax
-              camera.position.x += (eng.mouseParallaxX - camera.position.x) * Math.min(1, dt * 3.5);
-              camera.position.y += ((2.25 - eng.mouseParallaxY) - camera.position.y) * Math.min(1, dt * 3.5);
-              camera.lookAt(0, 0.34, 0);
-
-              updateBubbleScreenPosition();
-              renderer.render(scene, camera);
-            }
-            animateLoop();
-          },
-          undefined,
-          () => {
-            // Keep 2D fallback smoothly if cat.glb fails to load
-            cat3dReady = false;
-          }
-        );
-      } catch (e) {
-        cat3dReady = false;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = arena.clientWidth || 640;
+        h = arena.clientHeight || 360;
+        cvs.width = Math.round(w * dpr);
+        cvs.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      let lastT = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (document.hidden || !catArenaInView) { lastT = now; return; }
+        const dt = Math.min((now - lastT) / 1000, 0.05);
+        lastT = now;
+        const sec = now * 0.001;
+        if (hearthFlareBoost > 0) hearthFlareBoost = Math.max(0, hearthFlareBoost - dt * 1.4);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Warm flickering fireplace glow on left hearth + floor
+        const flicker = 0.85 + Math.sin(sec * 6.8) * 0.09 + Math.cos(sec * 12.4) * 0.06 + hearthFlareBoost * 0.35;
+        const fx = w * 0.23, fy = h * 0.64;
+        const gradFire = ctx.createRadialGradient(fx, fy, 4, fx, fy, w * 0.32);
+        gradFire.addColorStop(0, `rgba(255, 178, 84, ${(0.22 * flicker).toFixed(3)})`);
+        gradFire.addColorStop(0.5, `rgba(219, 120, 48, ${(0.09 * flicker).toFixed(3)})`);
+        gradFire.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = gradFire;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Soft Tarot table candlelight halo
+        const cx = w * 0.58, cy = h * 0.54;
+        const gradCandle = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.14);
+        gradCandle.addColorStop(0, `rgba(255, 224, 150, ${(0.18 * (0.9 + Math.sin(sec * 9.2) * 0.1)).toFixed(3)})`);
+        gradCandle.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = gradCandle;
+        ctx.fillRect(cx - w * 0.15, cy - w * 0.15, w * 0.3, w * 0.3);
+
+        // 3. Twinkling window stars
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const al = 0.25 + (Math.sin(sec * 1.8 + st.phase) * 0.5 + 0.5) * 0.65;
+          ctx.beginPath();
+          ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 232, 198, ${al.toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // 4. Rising warm hearth embers
+        for (let i = 0; i < embers.length; i++) {
+          const em = embers[i];
+          em.y -= em.vy * dt * (1 + hearthFlareBoost);
+          em.x += (em.vx + Math.sin(sec * 3 + i) * 0.008) * dt;
+          em.life -= dt * 0.42;
+          if (em.life <= 0 || em.y < 0.36) {
+            em.x = 0.17 + Math.random() * 0.13;
+            em.y = 0.62 + Math.random() * 0.10;
+            em.life = 0.7 + Math.random() * 0.3;
+          }
+          ctx.beginPath();
+          ctx.arc(em.x * w, em.y * h, em.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 198, 112, ${(em.life * 0.78).toFixed(2)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
     }
 
     function initCatPlayground() {
-      const body2d = document.getElementById('catLivingBody');
+      const arena = document.getElementById('catArena');
+      const body = document.getElementById('catLivingBody');
+      const bgImg = document.getElementById('roomBgImg');
       const sec = document.getElementById('sec-companion');
-      if (body2d) {
-        body2d.addEventListener('click', e => {
+      if (!arena) return;
+
+      const placeInitial = () => {
+        const b = getRoomFloorBounds();
+        if (!b) return;
+        if (!catHouseState.initialized) placeCatImmediate(b.aw * 0.48, b.maxY - 8);
+        else placeCatImmediate(catHouseState.x, catHouseState.y);
+      };
+      placeInitial();
+      window.addEventListener('resize', placeInitial, { passive: true });
+
+      if (body) {
+        body.addEventListener('click', e => {
           e.stopPropagation();
           handleCat3DTap(e.clientX, e.clientY);
         });
       }
-      if (sec && 'IntersectionObserver' in window) {
-        const lazyObs = new IntersectionObserver(entries => {
-          if (entries.some(en => en.isIntersecting)) {
-            ensureModelViewerLoaded();
-            lazyObs.disconnect();
-          }
-        }, { rootMargin: '400px 0px' });
-        lazyObs.observe(sec);
 
+      // Click anywhere in the Tarot Room:
+      // - Fireplace area -> flare fire + cat curls up to sleep warmly!
+      // - Tarot table area -> cat runs up and draws a Tarot card!
+      // - Floor / Rug -> firefly ring + cat trots over!
+      arena.addEventListener('click', e => {
+        if (e.target.closest('#catWalker')) return;
+        const rect = arena.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        const rx = clickX / rect.width;
+        const ry = clickY / rect.height;
+
+        if (rx >= 0.08 && rx <= 0.35 && ry >= 0.34 && ry <= 0.74) {
+          // Fireplace hotspot
+          hearthFlareBoost = 1.0;
+          playChime(660, 0.2);
+          scheduleNextCatRoam();
+          moveCatTo(rect.width * 0.27, rect.height * 0.84, {
+            onArrive: () => {
+              setCatBehavior('sleep');
+              showCatHeadBubble(lang === 'en' ? 'So warm by the fireplace... zZz 🐾🔥' : 'Lò sưởi ấm áp quá... cho tui cuộn tròn ngủ một lát nha sen 🐾🔥', 5200);
+            }
+          });
+          return;
+        }
+
+        if (rx >= 0.48 && rx <= 0.72 && ry >= 0.46 && ry <= 0.68) {
+          // Tarot table hotspot
+          catChatReply('tarot', '', { x: e.clientX, y: e.clientY });
+          return;
+        }
+
+        // Open floor / crimson rug tap-to-call
+        spawnFireflyRing(clickX, clickY);
+        playChime(780, 0.14);
+        scheduleNextCatRoam();
+        moveCatTo(clickX, clickY, {
+          onArrive: () => {
+            catChatReply('any', '', { skipCenterRun: true, x: e.clientX, y: e.clientY });
+          }
+        });
+      });
+
+      // Subtle desktop mouse parallax on the room painting
+      if (bgImg) {
+        arena.addEventListener('pointermove', e => {
+          if (window.innerWidth <= 860) return;
+          const rect = arena.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width - 0.5) * -10;
+          const py = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+          bgImg.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+        }, { passive: true });
+        arena.addEventListener('pointerleave', () => {
+          bgImg.style.transform = 'translate3d(0, 0, 0)';
+        }, { passive: true });
+      }
+
+      if (sec && 'IntersectionObserver' in window) {
         const activeObs = new IntersectionObserver(entries => {
           catArenaInView = entries.some(en => en.isIntersecting);
         }, { threshold: 0.08 });
         activeObs.observe(sec);
       }
+
+      initRoomAtmosphereCanvas();
+      scheduleNextCatRoam();
     }
 
     /* =========================================================================

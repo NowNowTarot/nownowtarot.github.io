@@ -3289,6 +3289,171 @@
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85), 0 0 20px rgba(166, 39, 51, 0.45) !important;
     }
 
+  
+    /* =====================================================================
+       V11: CLEAN MOBILE-FIRST NATURAL VERTICAL FLOW (ZERO OVERLAP, ZERO CHAOS!)
+    ===================================================================== */
+    .mobile-promise-cards { display: none; }
+
+    @media (max-width: 860px) {
+      /* Turn sticky 4-scene container into clean natural vertical sections */
+      .cinematic-wrap {
+        height: auto !important;
+      }
+      .stage {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      /* Hide desktop-only sticky overlays that cause mobile visual clutter */
+      .eclipse-mask,
+      .astrolabe-wrap,
+      .red-thread-svg,
+      .deck-stage,
+      .rail-dots,
+      .lower-silk-spine {
+        display: none !important;
+      }
+      /* Keep subtle unified dark ink atmosphere across all mobile sections */
+      .bg-stack {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 0 !important;
+        opacity: 0.36 !important;
+        pointer-events: none !important;
+      }
+      #bg0 { opacity: 1 !important; transform: none !important; }
+      #bg1, #bg2, #bg3, #bg4 { display: none !important; }
+
+      .scenes-layer {
+        position: relative !important;
+        z-index: 5 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .scene {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        padding: 78px 18px 44px !important;
+        border-bottom: 1px solid rgba(219, 192, 142, 0.12);
+        scroll-margin-top: 56px;
+      }
+      #scene0 {
+        padding: 88px 18px 48px !important;
+        background: radial-gradient(ellipse 90% 50% at 50% 10%, rgba(122, 28, 36, 0.24), transparent 72%);
+      }
+
+      /* Scene 0 Hero — clean vertical stack */
+      .s1-hero {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: none !important;
+      }
+      .s1-btns {
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-top: 18px !important;
+      }
+      .s1-btns .pill-red, .s1-btns .pill-ghost {
+        width: 100% !important;
+        min-height: 46px !important;
+        font-size: 0.84rem !important;
+      }
+
+      /* Scene 1 (3 Lời Hứa) + Clean Mobile 3-Card Tarot Showcase */
+      .s2-story {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        text-align: left !important;
+        width: 100% !important;
+      }
+      .s2-body {
+        display: block !important;
+        -webkit-line-clamp: unset !important;
+        overflow: visible !important;
+        font-size: 0.86rem !important;
+        line-height: 1.65 !important;
+      }
+      .s2-pills { justify-content: flex-start !important; margin-top: 14px !important; }
+      .mobile-promise-cards {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .m-pcard {
+        background: rgba(14, 9, 12, 0.86);
+        border: 1px solid rgba(219, 192, 142, 0.24);
+        border-radius: 14px;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .m-pcard img {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 9px;
+        display: block;
+      }
+      .m-pcard span {
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--ivory-dim);
+      }
+      .m-pcard.active {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(122, 28, 36, 0.45);
+      }
+      .m-pcard.active span { color: var(--gold); }
+
+      /* Scene 2 (Live Feedback) — clean breathing stack */
+      .live-fb-stage {
+        width: 100% !important;
+        padding-top: 0 !important;
+        gap: 14px !important;
+      }
+      .live-stream-panel {
+        height: 310px !important;
+      }
+
+      /* Scene 3 (Real Black Cat + Chat) — clean breathing stack */
+      .s4-chat-stage {
+        width: 100% !important;
+        padding-top: 0 !important;
+        gap: 14px !important;
+      }
+      .cat-3d-viewer { width: 210px !important; height: 210px !important; }
+      .cat-real-body { width: 180px !important; }
+      .cat-chat-panel {
+        max-height: none !important;
+        width: 100% !important;
+        padding: 14px !important;
+      }
+      .cat-chat-log { height: 175px !important; }
+
+      /* Lower Sanctuary clean spacing */
+      .lower-sanctuary::before { display: none !important; }
+      .sanctuary-sec { padding: 54px 16px !important; }
+      .silk-panel { padding: 16px !important; border-radius: 18px !important; }
+      .step-block { padding: 16px !important; }
+      .tf-grid { grid-template-columns: 1fr !important; }
+    }
+
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
@@ -3506,6 +3671,20 @@
               <button class="s2-tab active" onclick="focusSpreadCard(0)">I · 0đ Đặt Cọc</button>
               <button class="s2-tab" onclick="focusSpreadCard(1)">II · Tarot × CBT</button>
               <button class="s2-tab" onclick="focusSpreadCard(2)">III · Tâm Sự 0đ</button>
+            </div>
+            <div class="mobile-promise-cards" aria-label="3 lá bài Lời Hứa NowNow Tarot">
+              <button type="button" class="m-pcard active" onclick="focusSpreadCard(0)">
+                <img src="tarot_moon.webp" alt="0đ Đặt Cọc">
+                <span>I · 0đ Cọc</span>
+              </button>
+              <button type="button" class="m-pcard" onclick="focusSpreadCard(1)">
+                <img src="tarot_star.webp" alt="Tarot x CBT">
+                <span>II · CBT</span>
+              </button>
+              <button type="button" class="m-pcard" onclick="focusSpreadCard(2)">
+                <img src="tarot_cat.webp" alt="Tâm Sự 0đ">
+                <span>III · 0đ Đời</span>
+              </button>
             </div>
           </div>
         </section>
@@ -4319,6 +4498,7 @@
       document.getElementById('s2Body').textContent = lang === 'vi' ? d.bodyVi : d.bodyEn;
       document.getElementById('s2Extra').textContent = d.extra;
       document.querySelectorAll('.s2-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.m-pcard').forEach((b, i) => b.classList.toggle('active', i === idx));
       renderFrame(currentP);
     }
 
@@ -4382,6 +4562,17 @@
 
       const fullMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progressEl) progressEl.style.width = (clamp(window.scrollY / fullMax, 0, 1) * 100).toFixed(2) + '%';
+
+      // On mobile, use pure natural vertical flow — ZERO sticky opacity collisions or overlapping scenes!
+      if (mobile) {
+        scenes.forEach(sc => {
+          if (sc) { sc.style.opacity = '1'; sc.style.pointerEvents = 'auto'; }
+        });
+        if (s1L1) s1L1.style.transform = 'none';
+        if (s1L2) s1L2.style.transform = 'none';
+        if (s2Story) s2Story.style.transform = 'none';
+        return;
+      }
 
       // 1. Red Silk Thread O(1) lookup
       const drawPct = clamp(0.06 + (p / 3) * 0.94, 0, 1);
@@ -4543,6 +4734,10 @@
 
     function goScene(idx) {
       closeChannelPortal();
+      if (window.innerWidth <= 860) {
+        document.getElementById('scene' + idx)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const maxCinematic = Math.max(1, cinematicWrap.offsetHeight - window.innerHeight);
       window.scrollTo({ top: (idx / 3) * maxCinematic, behavior: 'smooth' });
     }

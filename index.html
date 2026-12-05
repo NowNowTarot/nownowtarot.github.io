@@ -596,17 +596,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 38% 36%;
-      transform: scale(1.09);
-      transform-origin: left top;
+      object-position: center center;
+      transform: none;
     }
     .hero-art-shade {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle 160px at 100% 100%, rgba(12, 10, 9, 0.96) 0%, rgba(12, 10, 9, 0.65) 50%, transparent 100%),
-        linear-gradient(180deg, rgba(12, 10, 9, 0.14) 0%, rgba(12, 10, 9, 0.08) 55%, rgba(12, 10, 9, 0.86) 100%);
+        linear-gradient(180deg, rgba(12, 10, 9, 0.08) 0%, rgba(12, 10, 9, 0.04) 60%, rgba(12, 10, 9, 0.62) 100%);
     }
     .hero-art-seal {
       position: absolute;
@@ -2387,7 +2385,7 @@
         </div>
 
         <div class="hero-art-frame">
-          <img src="assets/scene1.webp" alt="Không gian phòng trà đêm Sumi-e NowNow Tarot">
+          <img src="assets/hero-sanctuary.webp" alt="Phòng trà Tarot ấm cúng cùng Hoàng Thượng Mèo Đen NowNow Tarot">
           <div class="hero-art-shade" aria-hidden="true"></div>
           <div class="hero-art-seal" aria-hidden="true">NN</div>
         </div>
@@ -4656,7 +4654,7 @@
         ctx.fillRect(0, 0, w, h);
 
         // 2. Tarot table candlelight halo
-        const cx = w * 0.58, cy = h * 0.54;
+        const cx = w * 0.82, cy = h * 0.44;
         const gradCandle = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.14);
         gradCandle.addColorStop(0, `rgba(255, 224, 150, ${(0.18 * (0.9 + Math.sin(sec * 9.2) * 0.1)).toFixed(3)})`);
         gradCandle.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -4767,7 +4765,7 @@
         }
 
         // Tarot table hotspot -> draw 1 Tarot card
-        if (rx >= 0.48 && rx <= 0.72 && ry >= 0.46 && ry <= 0.68) {
+        if (rx >= 0.64 && rx <= 0.92 && ry >= 0.44 && ry <= 0.72) {
           catChatReply('tarot', '', { x: e.clientX, y: e.clientY });
           return;
         }

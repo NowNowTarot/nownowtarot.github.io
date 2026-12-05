@@ -2858,9 +2858,9 @@
        V6: TRUE 3D BLACK CAT (<model-viewer> assets/cat.glb) AUTO-MOUNT
     ===================================================================== */
     .cat-3d-viewer {
-      display: none;
-      width: clamp(260px, 30vw, 400px);
-      height: clamp(260px, 30vw, 400px);
+      display: block !important;
+      width: clamp(280px, 31vw, 410px);
+      height: clamp(280px, 31vw, 410px);
       background: transparent !important;
       --poster-color: transparent;
       --progress-bar-color: #dbc08e;
@@ -3097,6 +3097,147 @@
       color: var(--ivory);
     }
     .sess-bonus-tarot b { color: var(--gold); }
+
+  
+    /* =====================================================================
+       V9: FROSTED TOPBAR + EDITORIAL SUMI-E MASONRY WEB REVIEWS + CLIENT PHOTOS
+    ===================================================================== */
+    .topbar {
+      background: rgba(10, 7, 9, 0.76) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid rgba(219, 192, 142, 0.12) !important;
+    }
+
+    /* Editorial Masonry Grid — ZERO ugly stretched black voids on short reviews! */
+    .reviews-grid {
+      display: block !important;
+      column-count: 2 !important;
+      column-gap: 18px !important;
+    }
+    @media (max-width: 760px) {
+      .reviews-grid { column-count: 1 !important; }
+    }
+    .review-card {
+      break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+      margin-bottom: 18px !important;
+      padding: 20px 22px !important;
+      border-radius: 18px !important;
+      background:
+        radial-gradient(circle at 95% 0%, rgba(122, 28, 36, 0.14), transparent 55%),
+        linear-gradient(165deg, rgba(20, 13, 16, 0.88) 0%, rgba(10, 7, 9, 0.94) 100%) !important;
+      border: 1px solid rgba(219, 192, 142, 0.24) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 240, 215, 0.08);
+      display: flex !important;
+      flex-direction: column;
+      gap: 12px !important;
+    }
+    .rv-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rv-user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rv-avatar-seal {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9b222e, #4a0d14 80%);
+      border: 1px solid rgba(219, 192, 142, 0.52);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(122, 28, 36, 0.4);
+    }
+    .rv-verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      opacity: 0.82;
+    }
+    .rv-date-pill {
+      font-size: 0.68rem;
+      color: var(--ivory-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(219, 192, 142, 0.14);
+      white-space: nowrap;
+    }
+    .rv-quote-wrap {
+      position: relative;
+      padding-left: 14px;
+      border-left: 2px solid rgba(219, 192, 142, 0.45);
+    }
+    .rv-quote-text {
+      font-size: 0.87rem;
+      color: #f4ece0;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+    .rv-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .rv-photo-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      background: #0b0709;
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .rv-photo-frame:hover { transform: scale(1.025); border-color: var(--gold); }
+    .rv-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rv-reply-box {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.16), rgba(16, 10, 13, 0.65));
+      border: 1px solid rgba(166, 39, 51, 0.32);
+      border-left: 2.5px solid var(--crimson-bright);
+    }
+    .rv-reply-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .rv-reply-head img {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(219, 192, 142, 0.5);
+    }
+    .rv-reply-text {
+      font-size: 0.8rem;
+      color: var(--ivory-dim);
+      font-style: italic;
+      line-height: 1.62;
+    }
 
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
@@ -3356,19 +3497,25 @@
                 id="realCat3D"
                 class="cat-3d-viewer"
                 src="cat.glb"
-                alt="Hoàng Thượng Mèo Đen 3D"
+                alt="Hoàng Thượng Mèo 3D"
+                loading="eager"
+                reveal="auto"
                 camera-controls
-                camera-orbit="25deg 78deg 105%"
+                camera-orbit="15deg 78deg 105%"
+                min-camera-orbit="auto 45deg auto"
+                max-camera-orbit="auto 105deg auto"
                 auto-rotate
-                rotation-per-second="10deg"
+                auto-rotate-delay="0"
+                rotation-per-second="14deg"
                 disable-zoom
                 interaction-prompt="none"
-                shadow-intensity="0.85"
-                exposure="1.08"
+                environment-image="neutral"
+                shadow-intensity="1"
+                exposure="1.15"
                 touch-action="pan-y"
                 ar="false">
               </model-viewer>
-              <div class="cat-real-body" id="catLivingBody" title="Vuốt đầu, chạm mũi hoặc lắc chuông cổ Hoàng Thượng">
+              <div class="cat-real-body" id="catLivingBody" style="display:none;" title="Vuốt đầu, chạm mũi hoặc lắc chuông cổ Hoàng Thượng">
                 <img src="cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle">
                 <img src="cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy">
                 <img src="cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play">
@@ -3378,7 +3525,7 @@
                 <div class="cat-zone cat-zone-bell" data-zone="bell" aria-label="Lắc chuông đồng trên cổ"></div>
               </div>
               <div class="cat-cinema-caption" style="margin-top:-18px;">Hoàng Thượng Mèo Đen</div>
-              <div class="cat-mood-pill" id="catMoodPill">🐾 <b id="catMoodLabel">Chạm vuốt hoặc nhắn chuyện với bé</b></div>
+              <div class="cat-mood-pill" id="catMoodPill">🐾 <b id="catMoodLabel">Xoay 360° hoặc chạm vào Hoàng Thượng 3D</b></div>
             </div>
 
             <div class="cat-chat-panel">
@@ -4521,27 +4668,91 @@
       if (str.length === 2) return str[0] + '***' + str[1];
       return str[0] + '***' + str[str.length - 1];
     }
-    let webReviewsList = [], webReviewsShown = 6;
+    function handleDrivePhotoFallback(imgEl) {
+      if (!imgEl) return;
+      const curSrc = imgEl.getAttribute('src') || '';
+      const idMatch = curSrc.match(/[?&]id=([A-Za-z0-9_-]+)/) || curSrc.match(/\/d\/([A-Za-z0-9_-]+)/);
+      if (idMatch && idMatch[1] && !imgEl.dataset.retriedLh3) {
+        imgEl.dataset.retriedLh3 = '1';
+        imgEl.src = 'https://lh3.googleusercontent.com/d/' + idMatch[1] + '=w1000';
+        return;
+      }
+      const wrap = imgEl.closest('.rv-photo-frame');
+      if (wrap) wrap.style.display = 'none';
+    }
+
+    function parseReviewImages(rawImages) {
+      if (!rawImages) return [];
+      const arr = Array.isArray(rawImages)
+        ? rawImages
+        : String(rawImages).split(/[\n,]+/);
+      return arr
+        .map(u => String(u || '').trim())
+        .filter(u => u.startsWith('http') || u.startsWith('data:image/'));
+    }
+
+    function formatReviewDate(raw) {
+      if (!raw) return 'Gần đây';
+      const m = String(raw).match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return String(raw).slice(0, 16);
+    }
+
+    let webReviewsList = [], webReviewsShown = 8;
     function renderWebReviews() {
       const grid = document.getElementById('webReviewsGrid');
       const moreBtn = document.getElementById('loadMoreWebReviewsBtn');
       const badge = document.getElementById('webReviewCountBadge');
       if (!grid) return;
       if (!webReviewsList.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--ivory-dim);">Chưa tải được hồi âm web. Bạn chuyển sang tab <strong>Feedback từ Ảnh (52)</strong> ngay bên cạnh nhé!</div>';
+        grid.innerHTML = '<div style="text-align:center; padding:24px; color:var(--ivory-dim);">Chưa tải được hồi âm web. Bạn chuyển sang tab <strong>Feedback từ Ảnh (52)</strong> ngay bên cạnh nhé!</div>';
         return;
       }
       if (badge) badge.textContent = `(${webReviewsList.length})`;
-      const slice = webReviewsList.slice(0, webReviewsShown);
+
+      // Sort reviews with client-uploaded photos & rich stories first!
+      const sorted = webReviewsList.slice().sort((a, b) => {
+        const ia = parseReviewImages(a.images).length > 0 ? 1 : 0;
+        const ib = parseReviewImages(b.images).length > 0 ? 1 : 0;
+        if (ib !== ia) return ib - ia;
+        return String(b.message || b.feedback || '').length - String(a.message || a.feedback || '').length;
+      });
+
+      const slice = sorted.slice(0, webReviewsShown);
       grid.innerHTML = slice.map(rv => {
-        const author = maskCustomerName(rv.clientName || rv.name || 'Khách NowNow');
-        const dateStr = rv.submittedAt || rv.date || rv.timestamp || '';
-        const msg = (rv.message || rv.feedback || '').replace(/</g, '&lt;');
-        const reply = (rv.shopReply || rv.reply || '').replace(/</g, '&lt;');
-        const imgs = Array.isArray(rv.images) ? rv.images.filter(Boolean) : [];
-        const imgsHtml = imgs.length ? `<div class="review-photos">${imgs.map(src => `<img src="${src}" alt="Ảnh hồi âm" class="review-photo-thumb" loading="lazy" onclick="openLightbox('${src.replace(/'/g, "\'")}')">`).join('')}</div>` : '';
-        const replyHtml = reply ? `<div class="review-reply"><strong>NowNow phản hồi:</strong> ${reply}</div>` : '';
-        return `<article class="review-card spot-card"><div class="review-head"><span class="review-author">${author}</span><span class="review-date">${dateStr}</span></div><div class="review-body">${msg}</div>${imgsHtml}${replyHtml}</article>`;
+        const rawName = rv.clientName || rv.name || 'Khách NowNow';
+        const author = maskCustomerName(rawName);
+        const initChar = String(rawName).trim().charAt(0).toUpperCase() || 'K';
+        const dateStr = formatReviewDate(rv.submittedAt || rv.date || rv.time || rv.timestamp || '');
+        const msg = String(rv.message || rv.feedback || '').replace(/</g, '&lt;');
+        const reply = String(rv.shopReply || rv.reply || '').replace(/</g, '&lt;');
+        const imgs = parseReviewImages(rv.images || rv.photos || rv.photoUrls);
+
+        const imgsHtml = imgs.length ? `<div class="rv-photos-grid">${imgs.map(src => {
+          const safeSrc = src.replace(/"/g, '&quot;');
+          const safeClick = src.replace(/'/g, "\\'");
+          return `<div class="rv-photo-frame" onclick="openLightbox('${safeClick}')"><img src="${safeSrc}" referrerpolicy="no-referrer" alt="Ảnh kỷ niệm khách gửi" loading="lazy" onerror="handleDrivePhotoFallback(this)"></div>`;
+        }).join('')}</div>` : '';
+
+        const replyHtml = reply ? `<div class="rv-reply-box"><div class="rv-reply-head"><img src="image_403e9a.png" alt="NowNow" onerror="this.style.display='none'"><span>NowNow Tarot phản hồi</span></div><div class="rv-reply-text">${reply}</div></div>` : '';
+
+        return `<article class="review-card spot-card">
+          <div class="rv-header-row">
+            <div class="rv-user-left">
+              <span class="rv-avatar-seal">${initChar}</span>
+              <div>
+                <div class="review-author" style="line-height:1.15;">${author}</div>
+                <div class="rv-verified-tag">✦ Đã trải bài 1:1</div>
+              </div>
+            </div>
+            <span class="rv-date-pill">${dateStr}</span>
+          </div>
+          <div class="rv-quote-wrap">
+            ${msg ? `<div class="rv-quote-text">${msg}</div>` : ''}
+            ${imgsHtml}
+          </div>
+          ${replyHtml}
+        </article>`;
       }).join('');
       bindSpotlightHover(grid);
       if (moreBtn) moreBtn.classList.toggle('hidden', webReviewsShown >= webReviewsList.length);
@@ -4969,8 +5180,9 @@
       });
 
       mv.addEventListener('error', () => {
-        mv.classList.remove('is-loaded');
-        if (fallbackBody) fallbackBody.style.display = '';
+        mv.style.setProperty('display', 'none', 'important');
+        if (fallbackBody) fallbackBody.style.display = 'block';
+        if (moodLabel) moodLabel.textContent = 'Chạm vuốt hoặc nhắn chuyện với bé';
       });
 
       let downX = 0, downY = 0;

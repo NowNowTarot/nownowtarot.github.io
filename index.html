@@ -155,7 +155,14 @@
        1. DESIGN TOKENS & RESET
     ===================================================================== */
     :root {
-      --bg: #090608;
+      --bg: #0c0a09;
+      --sumie-paper: #0c0a09;
+      --sumie-card: rgba(20, 16, 14, 0.74);
+      --sumie-card-solid: #181411;
+      --sumie-border: rgba(212, 184, 134, 0.18);
+      --sumie-crimson: #a82828;
+      --sumie-crimson-glow: rgba(168, 40, 40, 0.42);
+      --sumie-gold: #e6c280;
       --surface: rgba(16, 11, 14, 0.92);
       --surface-soft: rgba(20, 13, 17, 0.84);
       --ivory: #f5eee3;
@@ -195,6 +202,81 @@
     }
 
     /* Fixed atmospheric ink-wash backdrop continuing seamlessly into Lower Sanctuary */
+    
+    /* Tầng 0: Fixed Washi Paper Night Sky + Moving Crescent Moon */
+    .sumie-sky-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 18%, rgba(44, 34, 26, 0.42), transparent 72%),
+        radial-gradient(ellipse 70% 55% at 80% 82%, rgba(86, 26, 26, 0.16), transparent 68%),
+        var(--sumie-paper);
+    }
+    .sumie-washi-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+    .sumie-crescent-moon {
+      position: absolute;
+      top: 11vh;
+      right: 11vw;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      box-shadow: -22px 10px 0 0 rgba(230, 194, 128, 0.24), -26px 12px 42px 2px rgba(230, 194, 128, 0.16);
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      opacity: 0.85;
+    }
+    .chapter-seal-knot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #b83232, #7d1b1b);
+      color: #f7ead1;
+      font-family: var(--serif);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-right: 8px;
+      box-shadow: 0 0 12px var(--sumie-crimson-glow);
+      vertical-align: middle;
+    }
+    .cat-moon-pedestal {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 78%;
+      height: 54px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(230, 194, 128, 0.34) 0%, rgba(230, 194, 128, 0.12) 48%, transparent 75%);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes catInkFade {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .cat-ink-fade { animation: catInkFade 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes catGentleHop {
+      0% { transform: translateY(0) scale(1); }
+      38% { transform: translateY(-10px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .cat-3d-shell.cat-hop .cat-3d-viewer { animation: catGentleHop 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .m-promise-deck-wrap { display: none; }
+
     .fixed-ink-atmosphere {
       position: fixed;
       inset: 0;
@@ -367,6 +449,19 @@
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
+      transform: scale(1.09);
+      transform-origin: left top;
+      -webkit-mask-image: radial-gradient(ellipse 96% 92% at 48% 46%, #000 58%, rgba(0,0,0,0.45) 84%, transparent 100%);
+      mask-image: radial-gradient(ellipse 96% 92% at 48% 46%, #000 58%, rgba(0,0,0,0.45) 84%, transparent 100%);
+    }
+    .bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 280px at 100% 100%, rgba(12, 10, 9, 0.98) 0%, rgba(12, 10, 9, 0.72) 48%, transparent 100%),
+        linear-gradient(180deg, rgba(12, 10, 9, 0.36) 0%, rgba(12, 10, 9, 0.12) 48%, rgba(12, 10, 9, 0.88) 100%);
     }
     .bg-slide {
       position: absolute;
@@ -1271,8 +1366,8 @@
       position: relative;
       z-index: 20;
       background:
-        radial-gradient(ellipse 90% 22% at 50% 0%, rgba(122, 28, 36, 0.22) 0%, rgba(9, 6, 8, 0.72) 52%, transparent 100%),
-        linear-gradient(180deg, rgba(9, 6, 8, 0.65) 0%, rgba(12, 8, 11, 0.82) 45%, rgba(7, 4, 6, 0.94) 100%);
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(12, 10, 9, 0.0) 0%, rgba(12, 10, 9, 0.52) 34%, rgba(12, 10, 9, 0.72) 100%),
+        linear-gradient(180deg, rgba(12, 10, 9, 0.24) 0%, rgba(16, 13, 11, 0.72) 24%, rgba(12, 10, 9, 0.86) 100%);
       margin-top: -1px;
       transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
     }
@@ -1342,10 +1437,19 @@
 
     .ink-reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 22px, 0);
+      clip-path: inset(0 0 100% 0);
+      transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, clip-path;
     }
-    .ink-reveal.in-view { opacity: 1; transform: translateY(0); }
+    .ink-reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      clip-path: inset(0 0 0 0);
+    }
 
     /* Silk Panel: semi-transparent gradient (NO heavy backdrop-filter!) */
     .silk-panel {
@@ -2143,11 +2247,17 @@
       padding: 24px 18px;
       pointer-events: none;
       opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      background: radial-gradient(circle at 50% 48%, rgba(122, 28, 36, 0.16) 0%, rgba(10, 7, 9, 0.96) 62%, #080507 100%);
+      visibility: hidden;
+      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms ease;
+      background: rgba(8, 7, 6, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    body.portal-active .eclipse-portal { opacity: 1; transform: scale(1); pointer-events: auto; }
+    body.portal-active .eclipse-portal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
     .portal-ring-bg {
       position: absolute;
       width: min(88vw, 540px);
@@ -2170,11 +2280,31 @@
       position: relative;
       z-index: 2;
       width: min(92vw, 520px);
+      padding: 28px 24px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      background: linear-gradient(165deg, rgba(24, 20, 17, 0.96), rgba(14, 11, 10, 0.98));
+      border: 1px solid rgba(212, 184, 134, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 60px rgba(212, 184, 134, 0.07);
+      transform: translateY(14px) scale(0.97);
+      opacity: 0;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portal-content::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 184, 134, 0.10);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    body.portal-active .eclipse-portal .portal-content {
+      transform: translateY(0) scale(1);
+      opacity: 1;
     }
     .portal-back {
       background: none;
@@ -2240,18 +2370,21 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at 50% 48%, #21070b 0%, #0a0406 46%, #030203 100%);
+      background: rgba(8, 7, 6, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 16px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       overflow: hidden;
-      transition: opacity 0.28s ease;
+      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms ease;
     }
-    .warp-screen.firing { opacity: 1; pointer-events: auto; }
+    .warp-screen.firing { opacity: 1; visibility: visible; pointer-events: auto; }
     .warp-nebula {
       position: absolute;
       inset: -20%;
@@ -2260,7 +2393,7 @@
       pointer-events: none;
     }
     @keyframes warpSpinFast { from { transform: rotate(0deg) scale(1); } to { transform: rotate(360deg) scale(1.12); } }
-    .warp-shockwave {
+    .warp-shockwave { display: none; } .warp-shockwave-disabled {
       position: absolute;
       top: 50%; left: 50%;
       width: 160px; height: 160px;
@@ -2275,9 +2408,39 @@
     .warp-screen.firing .warp-shockwave.w2 { animation: warpRipple 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s infinite; }
     .warp-screen.firing .warp-shockwave.w3 { animation: warpRipple 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite; }
     @keyframes warpRipple { 0% { transform: scale(0.75); opacity: 0.9; } 100% { transform: scale(5.4); opacity: 0; } }
-    .warp-core { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding: 20px; }
+    .warp-core {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      padding: 34px 28px;
+      max-width: 440px;
+      width: calc(100% - 32px);
+      background: linear-gradient(165deg, rgba(24, 20, 17, 0.96), rgba(14, 11, 10, 0.98));
+      border: 1px solid rgba(212, 184, 134, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      transform: translateY(14px) scale(0.97);
+      opacity: 0;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .warp-core::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 184, 134, 0.10);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .warp-screen.firing .warp-core {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
     .warp-seal-orbit { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }
-    .warp-astrolabe-svg { position: absolute; inset: -26px; width: 200px; height: 200px; animation: warpSpinFast 4.8s linear infinite; }
+    .warp-astrolabe-svg { position: absolute; inset: -26px; width: 200px; height: 200px; animation: slowSpin 14s linear infinite; }
     .warp-crest-disc {
       position: relative;
       width: 96px; height: 96px;
@@ -2322,32 +2485,170 @@
       position: fixed;
       inset: 0;
       z-index: 940;
-      background: radial-gradient(circle at 50% 30%, rgba(122, 28, 36, 0.22), rgba(5, 3, 4, 0.94) 68%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: none;
+      background: rgba(8, 7, 6, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms ease;
     }
-    .lightbox-overlay.open, .session-modal-overlay.open { display: flex; }
+    .lightbox-overlay.open, .session-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .sumie-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 184, 134, 0.28);
+      background: rgba(16, 13, 11, 0.88);
+      color: var(--ivory);
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+    .sumie-modal-close:hover {
+      background: rgba(168, 40, 40, 0.28);
+      border-color: rgba(230, 194, 128, 0.6);
+      transform: scale(1.05);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--ivory-dim);
+      text-align: center;
+    }
     .lightbox-img { max-width: 92vw; max-height: 86vh; border-radius: 12px; border: 1px solid var(--gold-soft); }
 
     .session-card {
-      width: min(560px, 100%);
-      max-height: 92vh;
+      width: min(600px, calc(100% - 16px));
+      max-height: 90vh;
       overflow-y: auto;
       padding: 26px 24px;
-      background:
-        linear-gradient(180deg, rgba(16, 10, 13, 0.9) 0%, rgba(9, 6, 8, 0.96) 55%, rgba(7, 4, 6, 0.98) 100%),
-        url('assets/scene2.webp') center/cover no-repeat;
-      border: 1px solid rgba(219, 192, 142, 0.44);
-      border-radius: 24px;
+      background: #181411;
+      border: 1px solid rgba(212, 184, 134, 0.28);
+      border-radius: 12px;
       position: relative;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), 0 0 42px rgba(122, 28, 36, 0.24);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
       scrollbar-width: thin;
-      scrollbar-color: rgba(219, 192, 142, 0.35) transparent;
+      scrollbar-color: rgba(212, 184, 134, 0.35) transparent;
+      transform: translateY(14px) scale(0.97);
+      opacity: 0;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .session-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 184, 134, 0.10);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .session-modal-overlay.open .session-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .sess-stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1.5px solid #c94040;
+      background: linear-gradient(145deg, #a82828, #7b1a1a);
+      color: #f8ebd2;
+      font-family: var(--serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      box-shadow: 0 4px 14px rgba(168, 40, 40, 0.35);
+    }
+    .sess-step-block {
+      margin-bottom: 16px;
+      padding: 14px 15px;
+      border-radius: 10px;
+      background: rgba(255, 248, 236, 0.025);
+      border: 1px solid rgba(212, 184, 134, 0.14);
+    }
+    .sess-step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .sess-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(168, 40, 40, 0.25);
+      border: 1px solid rgba(212, 184, 134, 0.32);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sess-chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sess-choice-chip {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 184, 134, 0.22);
+      background: rgba(14, 11, 10, 0.65);
+      color: var(--ivory-dim);
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 180ms ease;
+      text-align: left;
+    }
+    .sess-choice-chip:hover { border-color: rgba(230, 194, 128, 0.5); color: var(--ivory); }
+    .sess-choice-chip.selected {
+      background: rgba(168, 40, 40, 0.24);
+      border-color: #c94040;
+      color: #fff6e6;
+      box-shadow: 0 0 12px rgba(168, 40, 40, 0.28);
+    }
+    .sess-wax-submit-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 194, 128, 0.36);
+      background: linear-gradient(135deg, #b82e2e, #851b1b);
+      color: #fff6e6;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(168, 40, 40, 0.38);
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+    .sess-wax-submit-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .sess-wax-submit-btn:disabled { opacity: 0.65; cursor: wait; }
     .session-wax-seal {
       width: 48px; height: 48px;
       border-radius: 50%;
@@ -2521,41 +2822,31 @@
       body[data-m-scene="5"] #bg2 { opacity: 0.5; }
       body[data-m-scene="6"] #bg3 { opacity: 0.45; }
 
-      /* Left-edge vertical red silk thread connecting chapters on mobile */
+      /* Left-edge 1.5px glowing crimson silk thread on mobile (no meaningless 6px dots) */
       .mobile-silk-rail {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
+        display: block;
         position: fixed;
-        left: 4px;
-        top: 84px;
-        bottom: 84px;
-        width: 10px;
-        opacity: 0.55;
+        left: 6px;
+        top: 64px;
+        bottom: 70px;
+        width: 1.5px;
+        background: rgba(212, 184, 134, 0.14);
         z-index: 32;
         pointer-events: none;
       }
-      .mobile-silk-rail::before {
-        content: '';
+      .mobile-silk-rail::after {
+        content: "";
         position: absolute;
-        top: 0; bottom: 0; left: 4px;
+        left: 0;
+        top: 0;
         width: 1.5px;
-        background: linear-gradient(180deg, rgba(219, 192, 142, 0.14), rgba(166, 39, 51, 0.55), rgba(219, 192, 142, 0.14));
+        height: var(--m-silk-pct, 12%);
+        background: linear-gradient(180deg, #a82828, #e6c280);
+        box-shadow: 0 0 8px rgba(168, 40, 40, 0.72);
       }
-      .m-silk-dot {
-        width: 6px; height: 6px;
-        border-radius: 50%;
-        background: rgba(219, 192, 142, 0.28);
-        position: relative;
-        z-index: 2;
-        transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-      }
-      .m-silk-dot.active {
-        background: #e63946;
-        transform: scale(1.6);
-        box-shadow: 0 0 10px rgba(230, 57, 70, 0.9), 0 0 0 2px rgba(219, 192, 142, 0.45);
-      }
+      .m-silk-dot { display: none; }
+      body { font-size: 15px; line-height: 1.65; padding-bottom: 72px; }
+      .sumie-crescent-moon { width: 70px; height: 70px; top: 8vh; right: 7vw; opacity: 0.52; }
 
       /* Natural vertical sumi-e scroll flow with soft mist dividers (NO harsh borders!) */
       .cinematic-wrap { height: auto; }
@@ -2599,36 +2890,115 @@
       .s1-actions { flex-direction: column; gap: 10px; margin-top: 18px; }
       .s1-actions .btn-red, .s1-actions .btn-silk { width: 100%; min-height: 46px; justify-content: center; }
 
-      .s2-pills { justify-content: flex-start; margin-top: 14px; }
+      /* Chapter II Mobile: Hide duplicate desktop story/pills/old cards; show ONLY Horizontal Snap Deck */
+      .s2-story .s2-numeral,
+      .s2-story .s2-title,
+      .s2-story .s2-body,
+      .s2-story .s2-inline-scroll,
+      .s2-pills,
       .mobile-promise-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 18px;
+        display: none;
       }
-      .m-pcard {
-        background: rgba(14, 9, 12, 0.88);
-        border: 1px solid rgba(219, 192, 142, 0.24);
-        border-radius: 14px;
-        padding: 6px;
+      .m-promise-deck-wrap {
+        display: block;
+        width: 100%;
+      }
+      .m-promise-deck {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        cursor: pointer;
-        transition: transform 0.25s, border-color 0.25s;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px 4px 16px;
+        scrollbar-width: none;
       }
-      .m-pcard img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 9px; display: block; }
-      .m-pcard span { font-size: 0.68rem; font-weight: 600; color: var(--ivory-dim); }
-      .m-pcard.active { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 22px rgba(122, 28, 36, 0.45); }
-      .m-pcard.active span { color: var(--gold); }
+      .m-promise-deck::-webkit-scrollbar { display: none; }
+      .m-promise-card {
+        flex: 0 0 82vw;
+        max-width: 320px;
+        scroll-snap-align: center;
+        background: rgba(20, 16, 14, 0.90);
+        border: 1px solid rgba(212, 184, 134, 0.24);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+        transform: perspective(700px) scale(0.95);
+        transition: transform 280ms ease, border-color 280ms ease;
+      }
+      .m-promise-card.is-center {
+        transform: perspective(700px) scale(1);
+        border-color: rgba(230, 194, 128, 0.56);
+      }
+      .m-promise-card .mpc-img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid rgba(212, 184, 134, 0.18);
+      }
+      .m-promise-card .mpc-body { padding: 16px 16px 18px; }
+      .m-promise-card .mpc-num {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .m-promise-card h3 {
+        font-family: var(--serif);
+        font-size: 1.24rem;
+        color: var(--ivory);
+        line-height: 1.28;
+        margin-bottom: 8px;
+      }
+      .m-promise-card p {
+        font-size: 0.92rem;
+        line-height: 1.62;
+        color: var(--ivory-dim);
+        margin: 0;
+      }
+      .m-promise-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .m-promise-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(212, 184, 134, 0.28);
+        transition: width 220ms ease, background 220ms ease;
+      }
+      .m-promise-dot.active {
+        width: 22px;
+        border-radius: 4px;
+        background: var(--sumie-crimson);
+      }
 
       .live-fb-stage { grid-template-columns: 1fr; gap: 14px; }
       .live-stream-panel { height: 300px; }
 
       /* Scene 3 Mobile: 3D Cat Tap Overlay (tappable while scroll-safe!) + Full Chat */
       .s4-chat-stage { grid-template-columns: 1fr; gap: 14px; }
-      .cat-3d-viewer { width: 210px; height: 210px; margin: 0 auto; pointer-events: none; }
+      .cat-3d-shell {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 60%, rgba(230, 194, 128, 0.16) 0%, rgba(16, 13, 11, 0.6) 65%, transparent 100%);
+        border: 1px solid rgba(212, 184, 134, 0.22);
+      }
+      .cat-3d-viewer { width: 280px; height: 280px; margin: 0 auto; pointer-events: none; }
+      .cat-head-bubble {
+        max-width: 90vw;
+        font-size: 0.86rem;
+        line-height: 1.46;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
       .cat-3d-viewer.mobile-unlocked { pointer-events: auto; }
       .cat-3d-tap-overlay { display: block; }
       .cat-3d-shell.mobile-3d-unlocked .cat-3d-tap-overlay { display: none; }
@@ -2680,636 +3050,67 @@
       .eclipse-portal { overflow-y: auto; align-items: flex-start; padding: 24px 14px 36px; }
       .footer-inner { justify-content: center; text-align: center; }
 
-      /* Sticky Floating Price Bar at bottom when browsing Chapter V Booking */
+      /* Always-visible Fixed Mobile Dock at bottom (<= 58px + safe-area, hides only on input focus) */
       .mobile-booking-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
         position: fixed;
-        left: 12px; right: 12px;
-        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 65;
-        padding: 10px 12px 10px 16px;
-        border-radius: 16px;
-        background: rgba(15, 9, 12, 0.96);
-        border: 1px solid rgba(219, 192, 142, 0.45);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82), 0 0 18px rgba(122, 28, 36, 0.35);
-        transform: translateY(130%);
-        opacity: 0;
-        pointer-events: none;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-      }
-      .mobile-booking-bar.visible {
-        transform: translateY(0);
+        min-height: 58px;
+        padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+        background: rgba(16, 13, 11, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(212, 184, 134, 0.22);
+        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.65);
+        transform: none;
         opacity: 1;
         pointer-events: auto;
+        transition: transform 220ms ease, opacity 220ms ease;
       }
-      .m-bar-info { font-size: 0.76rem; color: var(--ivory); line-height: 1.3; }
-      .m-bar-info strong { color: var(--gold); font-family: var(--serif); font-size: 1.05rem; margin-right: 4px; }
-      .m-bar-cta {
-        min-height: 40px;
-        padding: 8px 14px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
-        border: 1px solid rgba(219, 192, 142, 0.42);
+      .mobile-booking-bar.dock-hidden {
+        transform: translateY(120%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .m-bar-info { display: none; }
+      .m-bar-cat-btn {
+        flex: 0 0 auto;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 9px;
+        background: rgba(230, 194, 128, 0.12);
+        border: 1px solid rgba(212, 184, 134, 0.30);
         color: var(--ivory);
-        font-size: 0.76rem;
+        font-size: 0.86rem;
         font-weight: 600;
+        cursor: pointer;
+      }
+      .m-bar-cta {
+        flex: 1 1 auto;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        background: var(--sumie-crimson);
+        border: 1px solid rgba(230, 194, 128, 0.30);
+        color: #fff8ec;
+        font-size: 0.9rem;
+        font-weight: 700;
         white-space: nowrap;
         cursor: pointer;
       }
+      .scene, .sanctuary-sec { padding-block: 56px; }
+      button, .tab-btn, .j-filter-btn, .topic-chip, .tf-btn { min-height: 44px; }
     }
 
   
-    /* =========================================================================
-       V13 GRAND SUMI-E EDITION — CONTINUOUS INK SCROLL, MOBILE 60FPS & UNIFIED POPUPS
-    ========================================================================= */
-    :root {
-      --sumie-paper: #0c0a09;
-      --sumie-card: rgba(20, 16, 14, 0.74);
-      --sumie-card-solid: #181411;
-      --sumie-border: rgba(212, 184, 134, 0.18);
-      --sumie-border-strong: rgba(212, 184, 134, 0.30);
-      --sumie-crimson: #a82828;
-      --sumie-crimson-glow: rgba(168, 40, 40, 0.42);
-      --sumie-gold: #e6c280;
-    }
-
-    html, body {
-      background-color: var(--sumie-paper) !important;
-      overflow-x: clip;
-    }
-
-    /* Tầng 0: Fixed Washi Paper Night Sky + Moving Crescent Moon */
-    .sumie-sky-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 85% 65% at 50% 18%, rgba(44, 34, 26, 0.42), transparent 72%),
-        radial-gradient(ellipse 70% 55% at 80% 82%, rgba(86, 26, 26, 0.16), transparent 68%),
-        var(--sumie-paper);
-    }
-    .sumie-washi-noise {
-      position: absolute;
-      inset: 0;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
-    }
-    .sumie-crescent-moon {
-      position: absolute;
-      top: 11vh;
-      right: 11vw;
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      box-shadow: -22px 10px 0 0 rgba(230, 194, 128, 0.24), -26px 12px 42px 2px rgba(230, 194, 128, 0.16);
-      transform: translate3d(0, 0, 0);
-      will-change: transform, opacity;
-      opacity: 0.85;
-    }
-
-    /* Tầng 1: Crop Gemini watermark on bottom-right + Ink-wash soft edge mask */
-    .bg-layer {
-      transform: scale(1.09);
-      transform-origin: left top;
-      -webkit-mask-image: radial-gradient(ellipse 96% 92% at 48% 46%, #000 58%, rgba(0,0,0,0.45) 84%, transparent 100%);
-      mask-image: radial-gradient(ellipse 96% 92% at 48% 46%, #000 58%, rgba(0,0,0,0.45) 84%, transparent 100%);
-    }
-    .bg-layer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle 280px at 100% 100%, rgba(12, 10, 9, 0.98) 0%, rgba(12, 10, 9, 0.72) 48%, transparent 100%),
-        linear-gradient(180deg, rgba(12, 10, 9, 0.36) 0%, rgba(12, 10, 9, 0.12) 48%, rgba(12, 10, 9, 0.88) 100%);
-    }
-
-    /* Seamless Lower Sanctuary — NO black SaaS cutoff, continuous Washi Sumi-e canvas */
-    .lower-sanctuary {
-      position: relative;
-      z-index: 4;
-      background:
-        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(12, 10, 9, 0.0) 0%, rgba(12, 10, 9, 0.56) 32%, rgba(12, 10, 9, 0.68) 100%),
-        linear-gradient(180deg, rgba(12, 10, 9, 0.25) 0%, rgba(16, 13, 11, 0.72) 22%, rgba(12, 10, 9, 0.84) 100%) !important;
-    }
-    .lower-sanctuary::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 68% 48% at 16% 62%, rgba(212, 184, 134, 0.06), transparent 65%),
-        radial-gradient(ellipse 62% 48% at 84% 38%, rgba(168, 40, 40, 0.07), transparent 65%);
-    }
-
-    /* Translucent Washi Cards with fine brushstroke border */
-    .silk-panel,
-    .live-stream-panel,
-    .cat-chat-panel,
-    .journal-card,
-    .review-card {
-      background: var(--sumie-card) !important;
-      border: 1px solid var(--sumie-border) !important;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(230, 194, 128, 0.08) !important;
-    }
-
-    /* Tầng 3: Ink-Unroll Puzzle Piece Reveal */
-    .ink-reveal {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      clip-path: inset(0 0 100% 0);
-      transition:
-        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-        clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity, clip-path;
-    }
-    .ink-reveal.visible,
-    .ink-reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      clip-path: inset(0 0 0 0);
-    }
-
-    /* Chapter Crimson Seal Knot along Silk Thread */
-    .chapter-seal-knot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      background: linear-gradient(145deg, #b83232, #7d1b1b);
-      color: #f7ead1;
-      font-family: var(--serif);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      margin-right: 8px;
-      box-shadow: 0 0 12px var(--sumie-crimson-glow);
-      vertical-align: middle;
-    }
-
-    /* Traveler Cat 3D Moon Pedestal + Ink-Fade Bubble + Tap Reaction */
-    .cat-3d-shell {
-      position: relative;
-    }
-    .cat-moon-pedestal {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      width: 78%;
-      height: 54px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(230, 194, 128, 0.34) 0%, rgba(230, 194, 128, 0.12) 48%, transparent 75%);
-      filter: blur(8px);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .cat-3d-viewer {
-      position: relative;
-      z-index: 2;
-    }
-    @keyframes catInkFade {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .cat-ink-fade {
-      animation: catInkFade 420ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes catGentleHop {
-      0% { transform: translateY(0) scale(1); }
-      38% { transform: translateY(-10px) scale(1.03); }
-      100% { transform: translateY(0) scale(1); }
-    }
-    .cat-3d-shell.cat-hop .cat-3d-viewer {
-      animation: catGentleHop 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* =========================================================================
-       6. UNIFIED SUMI-E SCROLL OVERLAY POPUPS (4 MODALS)
-    ========================================================================= */
-    .eclipse-portal,
-    .warp-screen,
-    .session-modal-overlay,
-    .lightbox-overlay {
-      background: rgba(8, 7, 6, 0.84) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms ease !important;
-    }
-    .eclipse-portal .portal-content,
-    .session-modal-overlay .session-card,
-    .warp-screen .warp-core {
-      background: linear-gradient(165deg, rgba(24, 20, 17, 0.96), rgba(14, 11, 10, 0.98)) !important;
-      border: 1px solid rgba(212, 184, 134, 0.28) !important;
-      border-radius: 12px !important;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 60px rgba(212, 184, 134, 0.07) !important;
-      position: relative;
-      transform: translateY(14px) scale(0.97);
-      opacity: 0;
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .eclipse-portal.open .portal-content,
-    .session-modal-overlay.open .session-card,
-    .warp-screen.active .warp-core,
-    .warp-screen.open .warp-core {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-    .eclipse-portal .portal-content::before,
-    .session-modal-overlay .session-card::before,
-    .warp-screen .warp-core::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(212, 184, 134, 0.10);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-    .sumie-modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 5;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 184, 134, 0.28);
-      background: rgba(16, 13, 11, 0.85);
-      color: var(--ivory);
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
-    }
-    .sumie-modal-close:hover {
-      background: rgba(168, 40, 40, 0.28);
-      border-color: rgba(230, 194, 128, 0.6);
-      transform: scale(1.05);
-    }
-    .lightbox-overlay .lightbox-img {
-      border-radius: 12px !important;
-      border: 1px solid rgba(212, 184, 134, 0.28) !important;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
-    }
-    .lightbox-caption {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: var(--ivory-dim);
-      text-align: center;
-    }
-    /* Gentle ink ring on Warp Screen (no harsh strobe) */
-    .warp-shockwave { display: none !important; }
-    .warp-screen .warp-core {
-      padding: 34px 28px;
-      max-width: 440px;
-      width: calc(100% - 32px);
-    }
-    @keyframes sumieInkSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .warp-astrolabe-svg {
-      animation: sumieInkSpin 14s linear infinite !important;
-    }
-
-    /* =========================================================================
-       5. 4-STEP SUMI-E SESSION FEEDBACK ROOM (?session=NNT-...)
-    ========================================================================= */
-    .session-card {
-      max-width: 600px !important;
-      width: calc(100% - 24px) !important;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 26px 24px !important;
-      background: #181411 !important;
-    }
-    .sess-stamp-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1.5px solid #c94040;
-      background: linear-gradient(145deg, #a82828, #7b1a1a);
-      color: #f8ebd2;
-      font-family: var(--serif);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      box-shadow: 0 4px 14px rgba(168, 40, 40, 0.35);
-    }
-    .sess-step-block {
-      margin-bottom: 18px;
-      padding: 14px 15px;
-      border-radius: 10px;
-      background: rgba(255, 248, 236, 0.025);
-      border: 1px solid rgba(212, 184, 134, 0.14);
-    }
-    .sess-step-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--serif);
-      font-size: 0.98rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-    .sess-step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(168, 40, 40, 0.25);
-      border: 1px solid rgba(212, 184, 134, 0.32);
-      color: var(--ivory);
-      font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .sess-chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .sess-choice-chip {
-      min-height: 40px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid rgba(212, 184, 134, 0.22);
-      background: rgba(14, 11, 10, 0.65);
-      color: var(--ivory-dim);
-      font-size: 0.83rem;
-      cursor: pointer;
-      transition: all 180ms ease;
-      text-align: left;
-    }
-    .sess-choice-chip:hover {
-      border-color: rgba(230, 194, 128, 0.5);
-      color: var(--ivory);
-    }
-    .sess-choice-chip.selected {
-      background: rgba(168, 40, 40, 0.24);
-      border-color: #c94040;
-      color: #fff6e6;
-      box-shadow: 0 0 12px rgba(168, 40, 40, 0.28);
-    }
-    .sess-wax-submit-btn {
-      width: 100%;
-      min-height: 54px;
-      border-radius: 10px;
-      border: 1px solid rgba(230, 194, 128, 0.36);
-      background: linear-gradient(135deg, #b82e2e, #851b1b);
-      color: #fff6e6;
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 10px 26px rgba(168, 40, 40, 0.38);
-      transition: transform 180ms ease, filter 180ms ease;
-    }
-    .sess-wax-submit-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .sess-wax-submit-btn:disabled { opacity: 0.65; cursor: wait; }
-
-    /* Mobile Snap Deck for Chapter II (hidden on desktop) */
-    .m-promise-deck-wrap { display: none; }
-
-    /* =========================================================================
-       2. MOBILE 60FPS REVIVAL (<= 860px) — GPU-ONLY SUMI-E + SNAP DECK + DOCK
-    ========================================================================= */
-    @media (max-width: 860px) {
-      body {
-        font-size: 15px !important;
-        line-height: 1.65 !important;
-        padding-bottom: 78px !important;
-      }
-      /* Keep subtle GPU-only Sumi-e sky & drifting ink mist alive on mobile */
-      .sumie-sky-layer { display: block !important; }
-      .sumie-crescent-moon {
-        width: 72px;
-        height: 72px;
-        top: 8vh;
-        right: 8vw;
-        opacity: 0.55;
-      }
-      body[data-m-scene="0"] .sumie-sky-layer {
-        background: radial-gradient(ellipse 90% 55% at 50% 15%, rgba(62, 46, 32, 0.45), transparent 72%), #0c0a09;
-      }
-      body[data-m-scene="1"] .sumie-sky-layer {
-        background: radial-gradient(ellipse 90% 55% at 50% 25%, rgba(74, 30, 30, 0.34), transparent 72%), #0c0a09;
-      }
-      body[data-m-scene="2"] .sumie-sky-layer {
-        background: radial-gradient(ellipse 90% 55% at 50% 35%, rgba(40, 52, 62, 0.34), transparent 72%), #0c0a09;
-      }
-      body[data-m-scene="3"] .sumie-sky-layer {
-        background: radial-gradient(ellipse 90% 55% at 50% 40%, rgba(78, 58, 34, 0.34), transparent 72%), #0c0a09;
-      }
-
-      /* Left-edge 1.5px glowing crimson silk thread on Mobile */
-      #mobileSilkRail {
-        display: block !important;
-        position: fixed;
-        left: 8px;
-        top: 64px;
-        bottom: 70px;
-        width: 1.5px;
-        background: rgba(212, 184, 134, 0.14);
-        z-index: 18;
-        pointer-events: none;
-      }
-      #mobileSilkRail::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1.5px;
-        height: var(--m-silk-pct, 12%);
-        background: linear-gradient(180deg, #a82828, #e6c280);
-        box-shadow: 0 0 8px rgba(168, 40, 40, 0.7);
-      }
-
-      /* Remove meaningless 6px side dots completely */
-      .rail, .rail-dot, .m-rail-dots { display: none !important; }
-
-      /* Generous section spacing */
-      .scene, .sanctuary-sec {
-        padding-block: 56px !important;
-      }
-
-      /* Chapter II: Horizontal Snap Card Deck on Mobile */
-      .s2-tabs, .s2-story .s2-extra { display: none !important; }
-      .m-promise-deck-wrap {
-        display: block !important;
-        width: 100%;
-        margin-top: 16px;
-      }
-      .m-promise-deck {
-        display: flex;
-        gap: 14px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        padding: 8px 6px 18px;
-        scrollbar-width: none;
-      }
-      .m-promise-deck::-webkit-scrollbar { display: none; }
-      .m-promise-card {
-        flex: 0 0 84vw;
-        max-width: 340px;
-        scroll-snap-align: center;
-        background: rgba(22, 18, 15, 0.88);
-        border: 1px solid rgba(212, 184, 134, 0.26);
-        border-radius: 12px;
-        padding: 20px 18px;
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-        transform: perspective(700px) rotateY(0deg) scale(0.96);
-        transition: transform 280ms ease, border-color 280ms ease;
-      }
-      .m-promise-card.is-center {
-        transform: perspective(700px) rotateY(0deg) scale(1);
-        border-color: rgba(230, 194, 128, 0.56);
-      }
-      .m-promise-card .mpc-num {
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: var(--gold);
-        text-transform: uppercase;
-        margin-bottom: 8px;
-      }
-      .m-promise-card h3 {
-        font-family: var(--serif);
-        font-size: 1.24rem;
-        color: var(--ivory);
-        line-height: 1.3;
-        margin-bottom: 10px;
-      }
-      .m-promise-card p {
-        font-size: 0.94rem;
-        line-height: 1.65;
-        color: var(--ivory-dim);
-        margin: 0;
-      }
-      .m-promise-dots {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 4px;
-      }
-      .m-promise-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: rgba(212, 184, 134, 0.28);
-        transition: width 220ms ease, background 220ms ease;
-      }
-      .m-promise-dot.active {
-        width: 22px;
-        border-radius: 4px;
-        background: var(--sumie-crimson);
-      }
-
-      /* Chapter IV: Moon-Stage 300px + compact bubble + horizontal scroll pills */
-      .cat-3d-shell {
-        height: 300px !important;
-        max-height: 300px !important;
-        border-radius: 50% !important;
-        max-width: 300px !important;
-        margin: 0 auto 14px !important;
-        background: radial-gradient(circle at 50% 60%, rgba(230, 194, 128, 0.16) 0%, rgba(16, 13, 11, 0.6) 65%, transparent 100%) !important;
-        border: 1px solid rgba(212, 184, 134, 0.22) !important;
-        overflow: visible !important;
-      }
-      .cat-head-bubble {
-        max-width: 92vw !important;
-        font-size: 0.88rem !important;
-        line-height: 1.48 !important;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .cat-quick-prompts {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        gap: 8px !important;
-        padding-bottom: 6px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .cat-quick-prompts::-webkit-scrollbar { display: none; }
-      .cat-prompt-btn {
-        flex: 0 0 auto !important;
-        min-height: 44px !important;
-        white-space: nowrap !important;
-      }
-
-      /* Mobile Dock <= 58px, Warm Ink Glass, 1 Crimson CTA + 1 Cat 3D Button */
-      #mobileBookingBar {
-        height: 58px !important;
-        max-height: 58px !important;
-        padding: 6px 12px !important;
-        background: rgba(16, 13, 11, 0.90) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border-top: 1px solid rgba(212, 184, 134, 0.22) !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-      }
-      #mobileBookingBar .m-bar-info { display: none !important; }
-      #mobileBookingBar .m-bar-cta {
-        flex: 1 1 auto !important;
-        min-height: 44px !important;
-        background: var(--sumie-crimson) !important;
-        color: #fff8ec !important;
-        border-radius: 9px !important;
-        font-weight: 700 !important;
-        font-size: 0.92rem !important;
-        border: 1px solid rgba(230, 194, 128, 0.28) !important;
-      }
-      #mobileBookingBar .m-bar-cat-btn {
-        flex: 0 0 auto !important;
-        min-width: 44px !important;
-        min-height: 44px !important;
-        padding: 0 14px !important;
-        border-radius: 9px !important;
-        background: rgba(230, 194, 128, 0.12) !important;
-        border: 1px solid rgba(212, 184, 134, 0.30) !important;
-        color: var(--ivory) !important;
-        font-size: 0.86rem !important;
-        font-weight: 600 !important;
-        cursor: pointer;
-      }
-
-      /* Ensure 44x44px minimum touch target on interactive controls */
-      button, .tab-btn, .j-filter-btn, .topic-chip, .tf-btn, .ch-btn {
-        min-height: 44px;
-      }
-    }
-
-  </style>
+</style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body data-m-scene="0">
@@ -3425,14 +3226,14 @@
                   <circle cx="60" cy="60" r="32" stroke="#a62733" stroke-width="1.1" />
                   <path d="M60 16 L66 54 L104 60 L66 66 L60 104 L54 66 L16 60 L54 54 Z" stroke="#dbc08e" stroke-width="1" fill="rgba(219,192,142,0.12)" />
                 </svg>
-                <span class="t-back-lbl">LỜI HỨA I</span>
+                <span class="t-back-lbl" data-i18n="card1_back">LỜI HỨA I</span>
               </div>
             </div>
             <div class="t-face t-front">
               <img src="assets/tarot_moon.webp" alt="0đ Đặt Cọc - Nhẹ Lòng Mới Tính Phí" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
-                <small>LỜI HỨA I · THE MOON</small>
+                <small data-i18n="p1_num">LÁ I · THE MOON</small>
                 <strong data-vi="0đ Đặt Cọc" data-en="Zero Deposit">0đ Đặt Cọc</strong>
               </div>
             </div>
@@ -3450,14 +3251,14 @@
                   <polygon points="60,102 24,38 96,38" stroke="#a62733" stroke-width="1" fill="none" />
                   <circle cx="60" cy="60" r="5" fill="#dbc08e" />
                 </svg>
-                <span class="t-back-lbl">LỜI HỨA II</span>
+                <span class="t-back-lbl" data-i18n="card2_back">LỜI HỨA II</span>
               </div>
             </div>
             <div class="t-face t-front">
               <img src="assets/tarot_star.webp" alt="Tarot x CBT &amp; Carl Jung" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
-                <small>LỜI HỨA II · THE STAR</small>
+                <small data-i18n="p2_num">LÁ II · THE STAR</small>
                 <strong data-vi="Tarot × CBT &amp; Jung" data-en="Tarot × CBT &amp; Jung">Tarot × CBT &amp; Jung</strong>
               </div>
             </div>
@@ -3474,14 +3275,14 @@
                   <path d="M72 34 A28 28 0 1 0 72 86 A22 22 0 1 1 72 34 Z" fill="#dbc08e" opacity="0.88" />
                   <circle cx="78" cy="60" r="5" fill="#a62733" />
                 </svg>
-                <span class="t-back-lbl">LỜI HỨA III</span>
+                <span class="t-back-lbl" data-i18n="card3_back">LỜI HỨA III</span>
               </div>
             </div>
             <div class="t-face t-front">
               <img src="assets/tarot_cat.webp" alt="Bạn Tâm Sự 0đ Trọn Đời" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
-                <small>LỜI HỨA III · COMPANION</small>
+                <small data-i18n="p3_num">LÁ III · COMPANION</small>
                 <strong data-vi="Tâm Sự 0đ Trọn Đời" data-en="Lifetime 0đ Friend">Tâm Sự 0đ Trọn Đời</strong>
               </div>
             </div>
@@ -3519,16 +3320,16 @@
         <!-- SCENE 2: 3 STAGGERED PROMISE CARDS -->
         <section class="scene" id="scene1">
           <div class="s2-story" id="s2Story">
-            <div class="s2-numeral" id="s2Num">LỜI HỨA I · 0Đ ĐẶT CỌC</div>
-            <h2 class="s2-title" id="s2Title">0đ đặt cọc, <em>nhẹ lòng mới dừng</em></h2>
-            <p class="s2-body" id="s2Body">
-              Bạn không cần chuyển khoản trước bất kỳ đồng nào để giữ lịch. Đồng hồ chỉ dừng khi những rối ren trong lòng bạn thật sự dịu xuống, minh bạch từng phút theo khung Ban ngày 09h–00h hoặc Cú đêm 00h–04h.
+            <div class="s2-numeral" id="s2Num" data-i18n="p1_num">LÁ I · THE MOON</div>
+            <h2 class="s2-title" id="s2Title" data-i18n-html="p1_title_html">0đ Đặt Cọc · <em>Nhẹ Lòng Mới Tính Phí</em></h2>
+            <p class="s2-body" id="s2Body" data-i18n="p1_desc">
+              Không cần chuyển khoản trước bất kỳ đồng nào. Kết thúc buổi trò chuyện, bạn thấy thông suốt và nhẹ lòng mới gửi phí.
             </p>
-            <div class="s2-inline-scroll" id="s2Extra">✨ 15p Ban ngày 29.500đ · 30p 59.000đ · 60p 99.000đ · 60p Cú đêm 169.000đ</div>
+            <div class="s2-inline-scroll" id="s2Extra" data-i18n="p1_extra">0đ đặt cọc · Minh bạch từng phút</div>
             <div class="s2-pills">
-              <button class="s2-tab active" onclick="focusSpreadCard(0)">I · 0đ Đặt Cọc</button>
-              <button class="s2-tab" onclick="focusSpreadCard(1)">II · Tarot × CBT</button>
-              <button class="s2-tab" onclick="focusSpreadCard(2)">III · Tâm Sự 0đ</button>
+              <button class="s2-tab active" onclick="focusSpreadCard(0)" data-i18n="tab_p1">I · 0đ Đặt Cọc</button>
+              <button class="s2-tab" onclick="focusSpreadCard(1)" data-i18n="tab_p2">II · Tarot × CBT</button>
+              <button class="s2-tab" onclick="focusSpreadCard(2)" data-i18n="tab_p3">III · Tâm Sự 0đ</button>
             </div>
             <div class="mobile-promise-cards" aria-label="3 lá bài Lời Hứa NowNow Tarot">
               <button type="button" class="m-pcard active" onclick="focusSpreadCard(0)">
@@ -3549,19 +3350,28 @@
           <div class="m-promise-deck-wrap" aria-label="3 Lời Hứa NowNow Tarot">
             <div class="m-promise-deck" id="mobilePromiseDeck">
               <article class="m-promise-card is-center" data-idx="0">
-                <div class="mpc-num" data-i18n="p1_num">LÁ I · THE MOON</div>
-                <h3 data-i18n="p1_title">0đ Đặt Cọc · Nhẹ Lòng Mới Tính Phí</h3>
-                <p data-i18n="p1_desc">Không cần chuyển khoản trước bất kỳ đồng nào. Kết thúc buổi trò chuyện, bạn thấy thông suốt và nhẹ lòng mới gửi phí.</p>
+                <img src="assets/tarot_moon.webp" alt="The Moon" class="mpc-img" loading="lazy">
+                <div class="mpc-body">
+                  <div class="mpc-num" data-i18n="p1_num">LÁ I · THE MOON</div>
+                  <h3 data-i18n="p1_title">0đ Đặt Cọc · Nhẹ Lòng Mới Tính Phí</h3>
+                  <p data-i18n="p1_desc">Không cần chuyển khoản trước bất kỳ đồng nào. Kết thúc buổi trò chuyện, bạn thấy thông suốt và nhẹ lòng mới gửi phí.</p>
+                </div>
               </article>
               <article class="m-promise-card" data-idx="1">
-                <div class="mpc-num" data-i18n="p2_num">LÁ II · THE STAR</div>
-                <h3 data-i18n="p2_title">Góc Nhìn Tâm Lý · Không Phán Bừa Hù Dọa</h3>
-                <p data-i18n="p2_desc">Lá bài là tấm gương soi chiếu tiềm thức theo khung CBT và Carl Jung, giúp bạn tự nhìn ra gốc rễ vấn đề thay vì phụ thuộc vào lời phán.</p>
+                <img src="assets/tarot_star.webp" alt="The Star" class="mpc-img" loading="lazy">
+                <div class="mpc-body">
+                  <div class="mpc-num" data-i18n="p2_num">LÁ II · THE STAR</div>
+                  <h3 data-i18n="p2_title">Góc Nhìn Tâm Lý · Không Phán Bừa Hù Dọa</h3>
+                  <p data-i18n="p2_desc">Lá bài là tấm gương soi chiếu tiềm thức theo khung CBT và Carl Jung, giúp bạn tự nhìn ra gốc rễ vấn đề thay vì phụ thuộc vào lời phán.</p>
+                </div>
               </article>
               <article class="m-promise-card" data-idx="2">
-                <div class="mpc-num" data-i18n="p3_num">LÁ III · COMPANION</div>
-                <h3 data-i18n="p3_title">Tâm Sự 0đ Trọn Đời · Không Bỏ Rơi Sau Phiên</h3>
-                <p data-i18n="p3_desc">Dù một tháng hay một năm sau bất chợt chông chênh, cứ nhắn cho Now. Ghế trống và tách trà ấm ở đây luôn miễn phí cho người cũ.</p>
+                <img src="assets/tarot_cat.webp" alt="Companion" class="mpc-img" loading="lazy">
+                <div class="mpc-body">
+                  <div class="mpc-num" data-i18n="p3_num">LÁ III · COMPANION</div>
+                  <h3 data-i18n="p3_title">Tâm Sự 0đ Trọn Đời · Không Bỏ Rơi Sau Phiên</h3>
+                  <p data-i18n="p3_desc">Dù một tháng hay một năm sau bất chợt chông chênh, cứ nhắn cho Now. Ghế trống và tách trà ấm ở đây luôn miễn phí cho người cũ.</p>
+                </div>
               </article>
             </div>
             <div class="m-promise-dots" id="mobilePromiseDots" aria-hidden="true">
@@ -3580,7 +3390,7 @@
               <h2 data-i18n="s3_heading">Những Lá Thư Gửi Lại Sau Giờ Trải Bài</h2>
               <div class="live-photo-spotlight" id="livePhotoSpotlight" onclick="openLightbox(document.getElementById('liveSpotImg').src)">
                 <img id="liveSpotImg" src="fb53.webp" alt="Ảnh hồi âm thật NowNow Tarot">
-                <span class="live-photo-tag" id="liveSpotTag">Ảnh tin nhắn gốc #01 / 52 · Chạm phóng to</span>
+                <span class="live-photo-tag" id="liveSpotTag" data-i18n="s3_spot_tag">Ảnh tin nhắn gốc #01 / 52 · Chạm phóng to</span>
               </div>
               <div>
                 <button class="pill-ghost" onclick="scrollToSection('sec-feedback')"><span data-i18n="s3_cta">Xem trọn kho 52 ảnh &amp; hồi âm web ↓</span></button>
@@ -3590,7 +3400,7 @@
             <div class="live-stream-panel" id="liveStreamPanel">
               <div class="live-stream-head">
                 <span data-i18n="s3_stream_title">Luồng hồi âm trực tiếp từ khách đã trải bài</span>
-                <span style="color:var(--gold);" id="liveListenerCount">● Đang đồng bộ</span>
+                <span style="color:var(--gold);" id="liveListenerCount" data-i18n="s3_syncing">● Đang đồng bộ</span>
               </div>
               <div class="live-feed-viewport" id="liveFeedViewport"></div>
               <div class="live-stream-footer">
@@ -3648,20 +3458,20 @@
                 <div class="cat-zone cat-zone-nose" data-zone="nose" aria-label="Chạm mũi Hoàng Thượng"></div>
                 <div class="cat-zone cat-zone-bell" data-zone="bell" aria-label="Lắc chuông đồng trên cổ"></div>
               </div>
-              <div class="cat-cinema-caption" style="margin-top:-12px;">Hoàng Thượng Mèo Đen</div>
-              <div class="cat-mood-pill" id="catMoodPill">🐾 <b id="catMoodLabel">Chạm vuốt hoặc xoay 360° Hoàng Thượng 3D</b></div>
+              <div class="cat-cinema-caption" style="margin-top:-12px;" data-i18n="s4_caption">Mèo Lữ Hành Giữ Cửa</div>
+              <div class="cat-mood-pill" id="catMoodPill">🐾 <b id="catMoodLabel" data-i18n="s4_mood">Chạm vào bé mèo hoặc xoay 360°</b></div>
               <button type="button" class="mobile-3d-toggle" id="mobile3dToggleBtn" onclick="toggleMobileCat3D()">🔓 Xoay 360°</button>
             </div>
 
             <div class="cat-chat-panel">
               <div class="cat-chat-head">
                 <div>
-                  <div class="cat-chat-title">Trò Chuyện Cùng Hoàng Thượng<span class="cat-return-dot" id="catReturnDot" title="Hoàng Thượng vừa nhắn bạn"></span></div>
-                  <div class="cat-status-dot">Đang thức gác đền · 78 lá bài sẵn sàng</div>
+                  <div class="cat-chat-title"><span data-i18n="s4_heading">Gặp Bạn Mèo Lữ Hành Giữ Cửa</span><span class="cat-return-dot" id="catReturnDot" title="New message"></span></div>
+                  <div class="cat-status-dot" data-i18n="s4_sub">Đang rối bời chưa biết bắt đầu từ đâu? Chạm vào bé mèo cầm đèn để rút một lời nhắn ngắn cho hôm nay.</div>
                 </div>
                 <div class="cat-chat-head-actions">
                   <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-label="Bật hoặc tắt âm thanh">🔔</button>
-                  <button type="button" class="pill-ghost" onclick="scrollToSection('sec-booking')" style="font-size:0.7rem; padding:6px 12px;">Đặt lịch ↓</button>
+                  <button type="button" class="pill-ghost" onclick="scrollToSection('sec-booking')" style="font-size:0.7rem; padding:6px 12px;" data-i18n="s4_book_btn">Đặt lịch ↓</button>
                 </div>
               </div>
 
@@ -3727,7 +3537,7 @@
         <div class="booking-grid">
           <div>
             <div class="step-block">
-              <div class="step-title"><span class="step-badge">1</span> Chọn Khung Giờ &amp; Thời Lượng</div>
+              <div class="step-title"><span class="step-badge">1</span> <span data-i18n="b_step1">Chọn Khung Giờ &amp; Thời Lượng</span></div>
               <div class="tf-grid">
                 <button type="button" class="tf-btn active" id="tfDayBtn" onclick="setTimeframe('day')">
                   <div class="tf-btn-title" data-i18n="b_day">Ban Ngày</div>
@@ -3770,52 +3580,52 @@
               <div class="milestones-row">
                 <button type="button" class="ms-btn" data-min="15" onclick="setDurationMinutes(15)">15p</button>
                 <button type="button" class="ms-btn active" data-min="30" onclick="setDurationMinutes(30)">30p</button>
-                <button type="button" class="ms-btn" data-min="60" onclick="setDurationMinutes(60)"><span class="ms-popular-tag">Phổ biến</span>60p</button>
+                <button type="button" class="ms-btn" data-min="60" onclick="setDurationMinutes(60)"><span class="ms-popular-tag" data-i18n="b_popular">Phổ biến</span>60p</button>
                 <button type="button" class="ms-btn" data-min="90" onclick="setDurationMinutes(90)">90p</button>
                 <button type="button" class="ms-btn" data-min="120" onclick="setDurationMinutes(120)">2h</button>
                 <button type="button" class="ms-btn" data-min="180" onclick="setDurationMinutes(180)">3h</button>
               </div>
               <div style="margin-top:10px; font-size:0.76rem; color:var(--ivory-dim);">
-                0đ đặt cọc · Tính đúng theo đồng hồ thực tế, nhẹ lòng mới dừng và thanh toán sau phiên.
+                <span data-i18n="b_commit">0đ đặt cọc · Tính đúng theo đồng hồ thực tế, nhẹ lòng mới dừng và thanh toán sau phiên.</span>
               </div>
             </div>
 
             <div class="step-block" style="margin-bottom:0;">
-              <div class="step-title"><span class="step-badge">2</span> Hình Thức &amp; Chủ Đề Muốn Gỡ Rối</div>
+              <div class="step-title"><span class="step-badge">2</span> <span data-i18n="b_step2">Hình Thức &amp; Chủ Đề Muốn Gỡ Rối</span></div>
               <div class="tf-grid" style="margin-bottom:14px;">
                 <button type="button" class="tf-btn active" id="chVoiceBtn" onclick="setChannelType('Voice Note 2 chiều')">
-                  <div class="tf-btn-title">Voice Note 2 chiều</div>
-                  <div class="tf-btn-sub">Nhắn tin &amp; nghe ghi âm sâu lắng</div>
+                  <div class="tf-btn-title" data-i18n="b_voice_title">Voice Note 2 chiều</div>
+                  <div class="tf-btn-sub" data-i18n="b_voice_sub">Nhắn tin &amp; nghe ghi âm sâu lắng</div>
                 </button>
                 <button type="button" class="tf-btn" id="chMeetBtn" onclick="setChannelType('Google Meet 1:1')">
-                  <div class="tf-btn-title">Google Meet 1:1</div>
-                  <div class="tf-btn-sub">Trò chuyện trực tiếp thời gian thực</div>
+                  <div class="tf-btn-title" data-i18n="b_meet_title">Google Meet 1:1</div>
+                  <div class="tf-btn-sub" data-i18n="b_meet_sub">Trò chuyện trực tiếp thời gian thực</div>
                 </button>
               </div>
 
               <div class="chip-group">
-                <button type="button" class="topic-chip selected" onclick="toggleTopicChip(this)">Tình cảm / Mối quan hệ</button>
-                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)">Công việc / Định hướng</button>
-                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)">Gỡ rối tâm lý / Lo âu</button>
-                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)">Tổng quan thời gian tới</button>
-                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)">Chủ đề khác</button>
+                <button type="button" class="topic-chip selected" onclick="toggleTopicChip(this)" data-i18n="b_topic1">Tình cảm / Mối quan hệ</button>
+                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)" data-i18n="b_topic2">Công việc / Định hướng</button>
+                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)" data-i18n="b_topic3">Gỡ rối tâm lý / Lo âu</button>
+                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)" data-i18n="b_topic4">Tổng quan thời gian tới</button>
+                <button type="button" class="topic-chip" onclick="toggleTopicChip(this)" data-i18n="b_topic5">Chủ đề khác</button>
               </div>
 
-              <textarea id="bookingTopicInput" class="silk-textarea" placeholder="Ghi ngắn gọn câu hỏi hoặc khung giờ rảnh mong muốn (không bắt buộc)..."></textarea>
+              <textarea id="bookingTopicInput" class="silk-textarea" data-i18n-placeholder="b_note_ph" placeholder="Ghi ngắn gọn câu hỏi hoặc khung giờ rảnh mong muốn (không bắt buộc)..."></textarea>
             </div>
           </div>
 
           <div class="booking-summary-card" id="bookingSummaryCard">
             <div class="altar-emblem-row">
-              <div class="altar-status-badge">Thư Đã Niêm Phong · Sẵn Sàng</div>
+              <div class="altar-status-badge" data-i18n="b_seal_badge">Thư Đã Niêm Phong · Sẵn Sàng</div>
               <svg class="altar-mini-astrolabe" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                 <circle cx="20" cy="20" r="17" stroke="rgba(219,192,142,0.45)" stroke-width="0.9" stroke-dasharray="3 3"/>
                 <circle cx="20" cy="20" r="10" stroke="rgba(230,57,70,0.65)" stroke-width="1"/>
                 <circle cx="20" cy="3" r="2" fill="#dbc08e"/>
               </svg>
             </div>
-            <div class="step-title" style="margin-bottom:4px;"><span class="step-badge">3</span> Chuyển Kênh Xuyên Nhật Thực</div>
-            <p style="font-size:0.78rem; color:var(--ivory-dim);">Chạm một kênh bên dưới để tự động chép sẵn bức thư và mở cổng nối sợi chỉ đỏ ngay lập tức.</p>
+            <div class="step-title" style="margin-bottom:4px;"><span class="step-badge">3</span> <span data-i18n="b_step3">Chuyển Kênh Đặt Lịch</span></div>
+            <p style="font-size:0.78rem; color:var(--ivory-dim);" data-i18n="b_step3_sub">Chạm một kênh bên dưới để tự động chép sẵn bức thư và mở kênh trò chuyện ngay lập tức.</p>
             <div class="letter-scroll-wrap">
               <button type="button" id="copyBookingOnlyBtn" class="copy-letter-icon-btn" onclick="copyBookingOnly()" title="Sao chép nội dung bức thư" aria-label="Sao chép nội dung bức thư">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -3828,7 +3638,7 @@
                 <span class="portal-ch-icon">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.14 2 11.26c0 2.91 1.45 5.5 3.72 7.21V22l3.4-1.87c.9.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1 12.46l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg>
                 </span>
-                <span>Xuyên Cổng Sang Messenger</span>
+                <span data-i18n="b_cta_msg">Xuyên Cổng Sang Messenger</span>
               </span>
               <span>↗</span>
             </button>
@@ -3837,7 +3647,7 @@
                 <span class="portal-ch-icon">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 </span>
-                <span>Xuyên Cổng Sang Instagram</span>
+                <span data-i18n="b_cta_ig">Xuyên Cổng Sang Instagram</span>
               </span>
               <span>↗</span>
             </button>
@@ -3868,7 +3678,7 @@
         <div class="tab-pane active" id="paneWeb">
           <div class="reviews-grid" id="webReviewsGrid">
             <div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--ivory-dim); font-size:0.86rem;">
-              Đang đồng bộ hồi âm mới nhất từ hệ thống NowNow...
+              <span data-i18n="fb_loading">Đang đồng bộ hồi âm mới nhất từ hệ thống NowNow...</span>
             </div>
           </div>
           <div style="text-align:center; margin-top:20px;">
@@ -3890,7 +3700,7 @@
             </div>
             <div class="cf-controls-bar">
               <div style="font-size:0.74rem; color:var(--ivory-dim); letter-spacing:0.04em; text-align:center;">
-                ✨ Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to
+                <span data-i18n="fb_scrub_hint">Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to</span>
               </div>
               <div class="fb-scrubber-row">
                 <button type="button" class="fb-scrub-btn" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
@@ -3928,7 +3738,7 @@
           <img src="image_403e9a.png" alt="NowNow Tarot" class="brand-logo-sm" style="width:42px;height:42px;" onerror="this.style.display='none'">
           <div>
             <div style="font-family:var(--serif); font-size:1.5rem; font-weight:600; color:var(--ivory); line-height:1.1;">NowNow Tarot</div>
-            <div style="font-size:0.78rem; color:var(--ivory-dim); margin-top:4px;">Tarot × Tâm Lý Học Nhận Thức (CBT &amp; Carl Jung)</div>
+            <div style="font-size:0.78rem; color:var(--ivory-dim); margin-top:4px;" data-i18n="footer_tagline">Tarot × Tâm Lý Học Nhận Thức (CBT &amp; Carl Jung)</div>
           </div>
         </div>
         <div class="embossed-social-row" aria-label="Kết nối mạng xã hội NowNow Tarot">
@@ -3950,7 +3760,7 @@
           </a>
         </div>
         <div class="footer-utils">
-          <button type="button" class="pill-ghost" onclick="toggleSound()">🔔 Âm thanh</button>
+          <button type="button" class="pill-ghost" onclick="toggleSound()" data-i18n="footer_sound">🔔 Âm thanh</button>
           <button type="button" class="pill-ghost" onclick="toggleLang()">🌐 VI / EN</button>
         </div>
       </div>
@@ -3968,20 +3778,20 @@
       <h2 style="font-family:var(--serif);font-size:clamp(1.85rem,4vw,2.75rem);font-weight:500;line-height:1.1;">
         Chọn kênh <em style="color:var(--gold);font-style:italic;">chuyển thẳng</em> tới NowNow
       </h2>
-      <p id="portalContextLine" style="font-size:0.82rem;color:var(--ivory-dim);">
+      <p id="portalContextLine" style="font-size:0.82rem;color:var(--ivory-dim);" data-i18n="portal_ctx">
         0đ đặt cọc · Tự động sao chép sẵn lời chào đặt lịch để bạn dán gửi ngay
       </p>
       <div class="channel-grid">
         <button class="ch-gate primary" onclick="launchChannelPortal('messenger')">
-          <div><strong>Messenger NowNow</strong><span>Nhắn đặt lịch 1:1 · 0đ cọc</span></div>
+          <div><strong>Messenger NowNow</strong><span data-i18n="portal_msg_sub">Nhắn đặt lịch 1:1 · 0đ cọc</span></div>
           <span class="ch-arrow">↗</span>
         </button>
         <button class="ch-gate" onclick="launchChannelPortal('instagram')">
-          <div><strong>Instagram DM</strong><span>@nownowtarot · Phản hồi nhanh</span></div>
+          <div><strong>Instagram DM</strong><span data-i18n="portal_ig_sub">@nownowtarot · Phản hồi nhanh</span></div>
           <span class="ch-arrow">↗</span>
         </button>
         <button class="ch-gate" style="grid-column:1 / -1;" onclick="closeChannelPortal(); scrollToSection('sec-booking');">
-          <div><strong>Kéo Thanh Trượt Chọn Giờ</strong><span>Tùy chỉnh phút, múi giờ &amp; chủ đề</span></div>
+          <div><strong data-i18n="portal_slider_title">Kéo Thanh Trượt Chọn Giờ</strong><span data-i18n="portal_slider_sub">Tùy chỉnh phút, múi giờ &amp; chủ đề</span></div>
           <span class="ch-arrow">↓</span>
         </button>
       </div>
@@ -4007,9 +3817,9 @@
           <img src="image_403e9a.png" alt="NowNow Tarot Seal" onerror="this.style.display='none'">
         </div>
       </div>
-      <div class="warp-text" id="warpText">Đang nối sợi chỉ đỏ xuyên Nhật Thực sang Messenger...</div>
+      <div class="warp-text" id="warpText" data-i18n="warp_msg">Đang kết nối sang Messenger NowNow Tarot...</div>
       <div class="warp-progress-bar"><div class="warp-progress-fill"></div></div>
-      <div class="warp-sub" id="warpSub">✨ ĐÃ NIÊM PHONG &amp; SAO CHÉP BỨC THƯ · CHỈ CẦN DÁN VÀ GỬI ✨</div>
+      <div class="warp-sub" id="warpSub" data-i18n="warp_sub">ĐÃ SAO CHÉP BỨC THƯ ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI</div>
     </div>
   </div>
 
@@ -4306,9 +4116,11 @@
       const warp = document.getElementById('warpScreen');
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       document.getElementById('warpText').textContent = platform === 'messenger'
-        ? 'Đang nối sợi chỉ đỏ sang Messenger NowNow Tarot...'
-        : 'Đang nối sợi chỉ đỏ sang Instagram @nownowtarot...';
-      document.getElementById('warpSub').textContent = '✨ ĐÃ SAO CHÉP TIN NHẮN ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI ✨';
+        ? (lang === 'en' ? 'Connecting to NowNow Tarot Messenger...' : 'Đang kết nối sang Messenger NowNow Tarot...')
+        : (lang === 'en' ? 'Connecting to @nownowtarot Instagram DM...' : 'Đang kết nối sang Instagram @nownowtarot...');
+      document.getElementById('warpSub').textContent = lang === 'en'
+        ? 'BOOKING MESSAGE COPIED · JUST PASTE AND SEND'
+        : 'ĐÃ SAO CHÉP TIN NHẮN ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI';
       warp.classList.add('firing');
       setTimeout(() => {
         if (platform === 'messenger') {
@@ -4327,7 +4139,7 @@
         setTimeout(() => {
           warp.classList.remove('firing');
           closeChannelPortal();
-          showToast('Đã chép sẵn tin nhắn đặt lịch · Dán (Paste) và gửi cho NowNow nhé!');
+          showToast(lang === 'en' ? 'Booking message copied · Just paste and send to NowNow!' : 'Đã chép sẵn tin nhắn đặt lịch · Dán (Paste) và gửi cho NowNow nhé!');
         }, 450);
       }, 760);
     }
@@ -4959,14 +4771,24 @@
       const lbl = document.getElementById('tzConvertedHours');
       const dSub = document.getElementById('tfDaySub');
       const nSub = document.getElementById('tfNightSub');
-      if (meta.isVN) {
-        if (lbl) lbl.textContent = 'Ban Ngày 9h00 – 00:00 • Cú Đêm 00:00 – 4h00 (VN)';
-        if (dSub) dSub.textContent = '9h00 – 00:00 (VN) · từ 29.5K';
-        if (nSub) nSub.textContent = '00:00 – 4h00 sáng · từ 60K';
+      if (lang === 'en') {
+        if (meta.isVN) {
+          if (lbl) lbl.textContent = 'Daytime 9:00 AM to 12:00 AM · Night Owl 12:00 AM to 4:00 AM (VN)';
+          if (dSub) dSub.textContent = '9:00 AM to 12:00 AM (VN) · from 29.5K';
+          if (nSub) nSub.textContent = '12:00 AM to 4:00 AM · from 60K';
+        } else {
+          if (lbl) lbl.textContent = `Daytime ${meta.dayStartLocal} to ${meta.dayEndLocal} · Night Owl ${meta.nightStartLocal} to ${meta.nightEndLocal} (your time)`;
+          if (dSub) dSub.textContent = `${meta.dayStartLocal} to ${meta.dayEndLocal} (local)`;
+          if (nSub) nSub.textContent = `${meta.nightStartLocal} to ${meta.nightEndLocal} (local)`;
+        }
+      } else if (meta.isVN) {
+        if (lbl) lbl.textContent = 'Ban Ngày 9h00 đến 00:00 · Cú Đêm 00:00 đến 4h00 (VN)';
+        if (dSub) dSub.textContent = '9h00 đến 00:00 (VN) · từ 29.5K';
+        if (nSub) nSub.textContent = '00:00 đến 4h00 sáng · từ 60K';
       } else {
-        if (lbl) lbl.textContent = `Ban Ngày ${meta.dayStartLocal} – ${meta.dayEndLocal} • Cú Đêm ${meta.nightStartLocal} – ${meta.nightEndLocal} (giờ bạn)`;
-        if (dSub) dSub.textContent = `${meta.dayStartLocal} – ${meta.dayEndLocal} (giờ bạn)`;
-        if (nSub) nSub.textContent = `${meta.nightStartLocal} – ${meta.nightEndLocal} (giờ bạn)`;
+        if (lbl) lbl.textContent = `Ban Ngày ${meta.dayStartLocal} đến ${meta.dayEndLocal} · Cú Đêm ${meta.nightStartLocal} đến ${meta.nightEndLocal} (giờ bạn)`;
+        if (dSub) dSub.textContent = `${meta.dayStartLocal} đến ${meta.dayEndLocal} (giờ bạn)`;
+        if (nSub) nSub.textContent = `${meta.nightStartLocal} đến ${meta.nightEndLocal} (giờ bạn)`;
       }
     }
     function setTimeframe(tf) {
@@ -4989,7 +4811,7 @@
     }
     function updateSliderUI() {
       const priceK = calculatePriceK(currentMinutes, currentTimeframe);
-      const minText = currentMinutes >= 120 && currentMinutes % 60 === 0 ? `${currentMinutes / 60} giờ (${currentMinutes}p)` : `${currentMinutes} phút`;
+      const minText = lang === 'en' ? (currentMinutes >= 120 && currentMinutes % 60 === 0 ? `${currentMinutes / 60} hrs (${currentMinutes}m)` : `${currentMinutes} mins`) : (currentMinutes >= 120 && currentMinutes % 60 === 0 ? `${currentMinutes / 60} giờ (${currentMinutes}p)` : `${currentMinutes} phút`);
       const displayPrice = (currentTimeframe === 'day' && currentMinutes === 15) ? '29.5K' : `${priceK}K`;
       document.getElementById('sliderMinText').textContent = minText;
       document.getElementById('sliderPriceText').textContent = `~${displayPrice}`;
@@ -5212,7 +5034,7 @@
       if (liveMapped.length) {
         LIVE_FEEDBACK_POOL = liveMapped;
         const cnt = document.getElementById('liveListenerCount');
-        if (cnt) cnt.textContent = `● ${liveMapped.length + 52} hồi âm thật`;
+        if (cnt) cnt.textContent = lang === 'en' ? `● ${liveMapped.length + 52} verified letters` : `● ${liveMapped.length + 52} hồi âm thật`;
       }
     }
 
@@ -5309,8 +5131,8 @@
           </div>
           <div class="journal-cat-note"></div>
           <div class="journal-foot">
-            <a href="${p.link}" target="_blank" rel="noopener" class="journal-link">Đọc bài gốc ↗</a>
-            <button type="button" class="journal-cat-btn" onclick="showThreadsCatComment(${p.num}, this.closest('.journal-card'), true)">🐾 Mèo bình</button>
+            <a href="${p.link}" target="_blank" rel="noopener" class="journal-link" data-i18n="j_read_orig">${lang === 'en' ? 'Read original ↗' : 'Đọc bài gốc ↗'}</a>
+            <button type="button" class="journal-cat-btn" data-i18n="j_cat_note" onclick="showThreadsCatComment(${p.num}, this.closest('.journal-card'), true)">${lang === 'en' ? '🐾 Cat note' : '🐾 Mèo bình'}</button>
           </div>
         </article>`).join('');
       bindSpotlightHover(grid);
@@ -5326,7 +5148,7 @@
     function toggleAllJournalPosts() {
       journalExpanded = !journalExpanded;
       renderJournalPosts();
-      document.getElementById('toggleJournalBtn').textContent = journalExpanded ? 'Thu gọn danh sách ↑' : 'Mở rộng xem đủ 19 bài viết Threads ↓';
+      document.getElementById('toggleJournalBtn').textContent = journalExpanded ? (lang === 'en' ? 'Collapse list ↑' : 'Thu gọn danh sách ↑') : (lang === 'en' ? 'Expand all 19 Threads essays ↓' : 'Mở rộng xem đủ 19 bài viết Threads ↓');
     }
 
     /* =========================================================================
@@ -6019,7 +5841,7 @@
         img.classList.add('fading');
         setTimeout(() => {
           img.src = FEEDBACK_LIST[livePhotoCursor] + '.webp';
-          if (tag) tag.textContent = `Ảnh tin nhắn gốc #${String(livePhotoCursor + 1).padStart(2, '0')} / ${FEEDBACK_LIST.length} · Chạm phóng to`;
+          if (tag) tag.textContent = lang === 'en' ? `Original screenshot #${String(livePhotoCursor + 1).padStart(2, '0')} / ${FEEDBACK_LIST.length} · Tap to zoom` : `Ảnh tin nhắn gốc #${String(livePhotoCursor + 1).padStart(2, '0')} / ${FEEDBACK_LIST.length} · Chạm phóng to`;
           img.classList.remove('fading');
         }, 320);
       }, 3600);
@@ -6059,7 +5881,7 @@
         } catch (e) {}
         if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
         if (fallbackBody) fallbackBody.style.display = 'none';
-        if (moodLabel) moodLabel.textContent = 'Chạm vuốt hoặc xoay 360° Hoàng Thượng 3D';
+        if (moodLabel) moodLabel.textContent = lang === 'en' ? 'Tap or rotate 360° Traveler Cat' : 'Chạm vào bé mèo hoặc xoay 360°';
       });
 
       mv.addEventListener('error', activate2DFallback);
@@ -6282,20 +6104,21 @@
         }, { rootMargin: '-30% 0px -50% 0px', threshold: 0.01 });
         deskLowerSecs.forEach(([id]) => { const el = document.getElementById(id); if (el) lowerNavObs.observe(el); });
 
-        // 4. Mobile Sticky Floating Booking Bar (hides when Step 3 visible OR bookingTopicInput focused on iOS!)
-        const bkSec = document.getElementById('sec-booking');
-        const bkSum = document.getElementById('bookingSummaryCard');
+        // 4. Always-visible Mobile Dock: hides ONLY when user focuses an input/textarea on mobile
         const mBar = document.getElementById('mobileBookingBar');
-        const bkInput = document.getElementById('bookingTopicInput');
-        if (bkSec && mBar) {
-          let inBooking = false, sumVisible = false, inputFocused = false;
-          const syncBar = () => mBar.classList.toggle('visible', window.innerWidth <= 860 && inBooking && !sumVisible && !inputFocused);
-          new IntersectionObserver(es => { inBooking = es.some(e => e.isIntersecting); syncBar(); }, { threshold: 0.08 }).observe(bkSec);
-          if (bkSum) new IntersectionObserver(es => { sumVisible = es.some(e => e.isIntersecting); syncBar(); }, { threshold: 0.25 }).observe(bkSum);
-          if (bkInput) {
-            bkInput.addEventListener('focus', () => { inputFocused = true; syncBar(); });
-            bkInput.addEventListener('blur', () => { inputFocused = false; syncBar(); });
-          }
+        if (mBar) {
+          document.addEventListener('focusin', (e) => {
+            if (window.innerWidth <= 860 && e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+              mBar.classList.add('dock-hidden');
+            }
+          });
+          document.addEventListener('focusout', () => {
+            setTimeout(() => {
+              const ae = document.activeElement;
+              const stillTyping = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+              if (!stillTyping) mBar.classList.remove('dock-hidden');
+            }, 80);
+          });
         }
       }
     }
@@ -6671,7 +6494,7 @@
     }
   
     /* =========================================================================
-       V13 GRAND SUMI-E EDITION: 100% VI/EN I18N + CONTINUOUS MOON SCROLL + MOBILE DECK
+       V13 GRAND SUMI-E EDITION: 100% VI/EN I18N + MOON SCROLL + MOBILE SNAP DECK
     ========================================================================= */
     const I18N = {
       vi: {
@@ -6682,38 +6505,72 @@
         hero_cta_primary: 'Đặt Lịch · 0đ Đặt Cọc',
         hero_cta_secondary: 'Đọc Thư Khách Đã Trải Bài',
         hero_scroll_hint: 'Cuộn nhẹ theo sợi chỉ đỏ để mở 3 lời hứa',
+        card1_back: 'LỜI HỨA I',
+        card2_back: 'LỜI HỨA II',
+        card3_back: 'LỜI HỨA III',
         p1_num: 'LÁ I · THE MOON',
         p1_title: '0đ Đặt Cọc · Nhẹ Lòng Mới Tính Phí',
+        p1_title_html: '0đ Đặt Cọc · <em>Nhẹ Lòng Mới Tính Phí</em>',
         p1_desc: 'Không cần chuyển khoản trước bất kỳ đồng nào. Kết thúc buổi trò chuyện, bạn thấy thông suốt và nhẹ lòng mới gửi phí.',
+        p1_extra: '0đ đặt cọc · Minh bạch từng phút',
         p2_num: 'LÁ II · THE STAR',
         p2_title: 'Góc Nhìn Tâm Lý · Không Phán Bừa Hù Dọa',
         p2_desc: 'Lá bài là tấm gương soi chiếu tiềm thức theo khung CBT và Carl Jung, giúp bạn tự nhìn ra gốc rễ vấn đề thay vì phụ thuộc vào lời phán.',
         p3_num: 'LÁ III · COMPANION',
         p3_title: 'Tâm Sự 0đ Trọn Đời · Không Bỏ Rơi Sau Phiên',
         p3_desc: 'Dù một tháng hay một năm sau bất chợt chông chênh, cứ nhắn cho Now. Ghế trống và tách trà ấm ở đây luôn miễn phí cho người cũ.',
+        tab_p1: 'I · 0đ Đặt Cọc',
+        tab_p2: 'II · Tarot × CBT',
+        tab_p3: 'III · Tâm Sự 0đ',
         s3_badge: 'LIVE · Hồi Âm Thật',
         s3_heading: 'Những Lá Thư Gửi Lại Sau Giờ Trải Bài',
+        s3_spot_tag: 'Ảnh tin nhắn gốc #01 / 52 · Chạm phóng to',
         s3_cta: 'Xem trọn kho 52 ảnh & hồi âm web ↓',
         s3_stream_title: 'Luồng hồi âm trực tiếp từ khách đã trải bài',
+        s3_syncing: '● Đang đồng bộ',
         s3_stream_note: '100% hồi âm ẩn danh từ Google Sheets & tin nhắn gốc',
         s3_heart: 'Thả tim ♥',
+        s4_caption: 'Mèo Lữ Hành Giữ Cửa',
+        s4_mood: 'Chạm vào bé mèo hoặc xoay 360°',
         s4_heading: 'Gặp Bạn Mèo Lữ Hành Giữ Cửa',
         s4_sub: 'Đang rối bời chưa biết bắt đầu từ đâu? Chạm vào bé mèo cầm đèn để rút một lời nhắn ngắn cho hôm nay.',
+        s4_book_btn: 'Đặt lịch ↓',
         cat_send: 'Gửi',
         b_eyebrow: 'Chương V · Đặt Lịch Trải Bài',
         b_heading: 'Chọn Khung Giờ Của Bạn',
         b_sub: 'Chọn thời lượng và kênh trò chuyện thuận tiện nhất. Tin nhắn mẫu sẽ được soạn sẵn, bạn chỉ cần bấm gửi.',
         b_tz_label: 'Múi giờ của bạn:',
+        b_step1: 'Chọn Khung Giờ & Thời Lượng',
         b_day: 'Ban Ngày',
         b_night: 'Cú Đêm',
         b_dur_label: 'Thời lượng dự kiến',
         b_price_label: 'Chi phí ước tính',
+        b_popular: 'Phổ biến',
+        b_commit: '0đ đặt cọc · Tính đúng theo đồng hồ thực tế, nhẹ lòng mới dừng và thanh toán sau phiên.',
+        b_step2: 'Hình Thức & Chủ Đề Muốn Gỡ Rối',
+        b_voice_title: 'Voice Note 2 chiều',
+        b_voice_sub: 'Nhắn tin & nghe ghi âm sâu lắng',
+        b_meet_title: 'Google Meet 1:1',
+        b_meet_sub: 'Trò chuyện trực tiếp thời gian thực',
+        b_topic1: 'Tình cảm / Mối quan hệ',
+        b_topic2: 'Công việc / Định hướng',
+        b_topic3: 'Gỡ rối tâm lý / Lo âu',
+        b_topic4: 'Tổng quan thời gian tới',
+        b_topic5: 'Chủ đề khác',
+        b_note_ph: 'Ghi ngắn gọn câu hỏi hoặc khung giờ rảnh mong muốn (không bắt buộc)...',
+        b_seal_badge: 'Thư Đã Niêm Phong · Sẵn Sàng',
+        b_step3: 'Chuyển Kênh Đặt Lịch',
+        b_step3_sub: 'Chạm một kênh bên dưới để tự động chép sẵn bức thư và mở kênh trò chuyện ngay lập tức.',
+        b_cta_msg: 'Xuyên Cổng Sang Messenger',
+        b_cta_ig: 'Xuyên Cổng Sang Instagram',
         fb_eyebrow: 'Chương VI · Kho Hồi Âm Thật',
         fb_heading: 'Hồi Âm Trên Web & 52 Ảnh Tin Nhắn Gốc',
         fb_sub: '100% hồi âm thật đồng bộ trực tiếp từ khách hàng đã trải bài cùng NowNow Tarot.',
         fb_tab_web: 'Hồi âm trên Web',
         fb_tab_photos: 'Ảnh tin nhắn gốc (52)',
+        fb_loading: 'Đang đồng bộ hồi âm mới nhất từ hệ thống NowNow...',
         fb_load_more: 'Xem thêm hồi âm ↓',
+        fb_scrub_hint: 'Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to',
         j_eyebrow: 'Chương VII · Tạp Chí Tâm Lý',
         j_heading: '19 Góc Nhìn Tâm Lý Trên Threads',
         j_sub: 'Những bài viết thẳng thắn về tình yêu, ranh giới cảm xúc và tâm lý nhận thức từ @nownowtarot.',
@@ -6721,9 +6578,20 @@
         j_filter_love: 'Tình yêu & Mâu thuẫn',
         j_filter_mind: 'Tâm lý & Ranh giới',
         j_expand: 'Mở rộng xem đủ 19 bài viết Threads ↓',
+        j_read_orig: 'Đọc bài gốc ↗',
+        j_cat_note: '🐾 Mèo bình',
+        footer_tagline: 'Tarot × Tâm Lý Học Nhận Thức (CBT & Carl Jung)',
+        footer_sound: '🔔 Âm thanh',
         dock_cat: '🐾 Mèo 3D',
         dock_cta: 'Đặt Lịch 0đ Cọc',
         portal_back: '← Quay lại',
+        portal_ctx: '0đ đặt cọc · Tự động sao chép sẵn lời chào đặt lịch để bạn dán gửi ngay',
+        portal_msg_sub: 'Nhắn đặt lịch 1:1 · 0đ cọc',
+        portal_ig_sub: '@nownowtarot · Phản hồi nhanh',
+        portal_slider_title: 'Kéo Thanh Trượt Chọn Giờ',
+        portal_slider_sub: 'Tùy chỉnh phút, múi giờ & chủ đề',
+        warp_msg: 'Đang kết nối sang Messenger NowNow Tarot...',
+        warp_sub: 'ĐÃ SAO CHÉP BỨC THƯ ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI',
         lightbox_hint: 'Chạm nền ngoài hoặc nhấn ESC để đóng',
         sess_title: 'Phong Thư Khép Lại Phiên Trải Bài',
         sess_sub: 'NowNow Tarot Sanctuary',
@@ -6765,38 +6633,72 @@
         hero_cta_primary: 'Book a Session · $0 Deposit',
         hero_cta_secondary: 'Read Real Client Letters',
         hero_scroll_hint: 'Scroll along the red thread to reveal 3 promises',
+        card1_back: 'PROMISE I',
+        card2_back: 'PROMISE II',
+        card3_back: 'PROMISE III',
         p1_num: 'CARD I · THE MOON',
         p1_title: 'Zero Deposit · Pay Only When You Feel Lighter',
+        p1_title_html: 'Zero Deposit · <em>Pay Only When You Feel Lighter</em>',
         p1_desc: 'No upfront transfer required. At the end of our session, you only pay when you truly feel clear and relieved.',
+        p1_extra: '$0 deposit · Transparent by the minute',
         p2_num: 'CARD II · THE STAR',
         p2_title: 'Psychology-Led · Zero Fear-Mongering',
         p2_desc: 'Cards act as a mirror to your subconscious through CBT and Jungian frameworks, helping you see the root cause instead of chasing fatalistic predictions.',
         p3_num: 'CARD III · COMPANION',
         p3_title: 'Free Lifelong Check-Ins · Always Here After',
         p3_desc: 'Whether a month or a year later, if life feels heavy again, just message Now. A quiet seat and a warm ear are always free for returning friends.',
+        tab_p1: 'I · $0 Deposit',
+        tab_p2: 'II · Tarot × CBT',
+        tab_p3: 'III · Lifelong Check-Ins',
         s3_badge: 'LIVE · Verified Letters',
         s3_heading: 'Letters Left Behind After Our Sessions',
+        s3_spot_tag: 'Original screenshot #01 / 52 · Tap to zoom',
         s3_cta: 'Explore all 52 screenshots & web letters ↓',
         s3_stream_title: 'Live stream of reflections from recent clients',
+        s3_syncing: '● Live synced',
         s3_stream_note: '100% anonymous reflections synced from Google Sheets & messages',
         s3_heart: 'Send love ♥',
+        s4_caption: 'Lantern-Bearing Traveler Cat',
+        s4_mood: 'Tap or rotate 360° Traveler Cat',
         s4_heading: 'Meet the Lantern-Bearing Traveler Cat',
         s4_sub: 'Not sure where to begin? Tap our little traveler to draw a quiet note for your day.',
+        s4_book_btn: 'Book ↓',
         cat_send: 'Send',
         b_eyebrow: 'Chapter V · Book Your Session',
         b_heading: 'Choose Your Session Time',
         b_sub: 'Pick a duration and your preferred channel. Your booking message will be drafted automatically, ready to send.',
         b_tz_label: 'Your timezone:',
+        b_step1: 'Choose Timeframe & Duration',
         b_day: 'Daytime',
         b_night: 'Night Owl',
         b_dur_label: 'Estimated duration',
         b_price_label: 'Estimated fee',
+        b_popular: 'Popular',
+        b_commit: '$0 deposit · Billed strictly by actual session time, pay only after you feel lighter.',
+        b_step2: 'Session Format & Topics',
+        b_voice_title: '2-Way Voice Notes',
+        b_voice_sub: 'Text & thoughtful voice recordings',
+        b_meet_title: '1-on-1 Google Meet',
+        b_meet_sub: 'Live real-time conversation',
+        b_topic1: 'Love & Relationships',
+        b_topic2: 'Career & Direction',
+        b_topic3: 'Mental Clarity & Anxiety',
+        b_topic4: 'Upcoming Period Overview',
+        b_topic5: 'Other Topics',
+        b_note_ph: 'Briefly share your question or preferred time (optional)...',
+        b_seal_badge: 'Booking Letter Sealed · Ready',
+        b_step3: 'Choose Your Channel',
+        b_step3_sub: 'Tap a channel below to copy your drafted message automatically and open chat right away.',
+        b_cta_msg: 'Open Messenger Now',
+        b_cta_ig: 'Open Instagram DM',
         fb_eyebrow: 'Chapter VI · Love Wall',
         fb_heading: 'Web Letters & 52 Original Client Screenshots',
         fb_sub: '100% verified client reflections synced directly from NowNow Tarot sessions.',
         fb_tab_web: 'Web Letters',
         fb_tab_photos: 'Original Screenshots (52)',
+        fb_loading: 'Syncing latest verified reflections from NowNow...',
         fb_load_more: 'Load more letters ↓',
+        fb_scrub_hint: 'Swipe, tap arrows, or drag the slider to browse 52 original screenshots · Tap center image to zoom',
         j_eyebrow: 'Chapter VII · Psychology Journal',
         j_heading: '19 Psychology Reflections on Threads',
         j_sub: 'Honest reflections on relationships, emotional boundaries, and cognitive psychology from @nownowtarot.',
@@ -6804,9 +6706,20 @@
         j_filter_love: 'Love & Conflict',
         j_filter_mind: 'Mind & Boundaries',
         j_expand: 'Expand all 19 Threads essays ↓',
+        j_read_orig: 'Read original ↗',
+        j_cat_note: '🐾 Cat note',
+        footer_tagline: 'Tarot × Cognitive Psychology (CBT & Carl Jung)',
+        footer_sound: '🔔 Sound',
         dock_cat: '🐾 3D Cat',
         dock_cta: 'Book · $0 Deposit',
         portal_back: '← Go back',
+        portal_ctx: '$0 deposit · Your booking message is copied automatically, ready to paste and send',
+        portal_msg_sub: '1-on-1 booking · $0 deposit',
+        portal_ig_sub: '@nownowtarot · Fast reply',
+        portal_slider_title: 'Customize Time & Topics',
+        portal_slider_sub: 'Adjust duration, timezone & focus',
+        warp_msg: 'Connecting to NowNow Tarot Messenger...',
+        warp_sub: 'BOOKING MESSAGE COPIED · JUST PASTE AND SEND',
         lightbox_hint: 'Tap outside or press ESC to close',
         sess_title: 'Post-Session Reflection Letter',
         sess_sub: 'NowNow Tarot Sanctuary',
@@ -6842,25 +6755,6 @@
       }
     };
 
-    const EXTRA_TEXT_MAP_EN = [
-      ['Chọn Khung Giờ & Thời Lượng', 'Choose Timeframe & Duration'],
-      ['Chọn Hình Thức Trò Chuyện', 'Choose Session Format'],
-      ['Chủ Đề Bạn Đang Quan Tâm', 'Topics on Your Mind'],
-      ['Tình yêu / Mối quan hệ', 'Love & Relationships'],
-      ['Sự nghiệp / Định hướng', 'Career & Direction'],
-      ['Tâm lý / Chữa lành', 'Mental Clarity & Healing'],
-      ['Tài chính / Quyết định', 'Finances & Decisions'],
-      ['Tổng quan tháng tới', 'Month Ahead Overview'],
-      ['Ghi chú thêm (không bắt buộc)', 'Additional note (optional)'],
-      ['Thư Đặt Lịch Soạn Sẵn', 'Auto-Drafted Booking Message'],
-      ['Gửi qua Messenger', 'Send via Messenger'],
-      ['Gửi qua Instagram DM', 'Send via Instagram DM'],
-      ['Đang đồng bộ', 'Syncing'],
-      ['Đọc trên Threads', 'Read on Threads'],
-      ['Tâm lý học Nhận thức (CBT & Carl Jung)', 'Cognitive Psychology (CBT & Carl Jung)'],
-      ['Tarot × Tâm Lý Học Nhận Thức (CBT & Carl Jung)', 'Tarot × Cognitive Psychology (CBT & Carl Jung)']
-    ];
-
     function applyFullI18N(targetLang) {
       const dict = I18N[targetLang] || I18N.vi;
       document.documentElement.lang = targetLang;
@@ -6869,6 +6763,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
         if (dict[k] !== undefined) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const k = el.getAttribute('data-i18n-placeholder');
@@ -6879,52 +6777,24 @@
         if (v) { if (v.includes('<em>')) el.innerHTML = v; else el.textContent = v; }
       });
 
-      // Translate remaining static Booking/Portal/Footer labels cleanly when toggling
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-      let node;
-      while ((node = walker.nextNode())) {
-        const txt = (node.nodeValue || '').trim();
-        if (!txt) continue;
-        for (const [viTxt, enTxt] of EXTRA_TEXT_MAP_EN) {
-          if (targetLang === 'en' && txt === viTxt) { node.nodeValue = node.nodeValue.replace(viTxt, enTxt); break; }
-          if (targetLang === 'vi' && txt === enTxt) { node.nodeValue = node.nodeValue.replace(enTxt, viTxt); break; }
-        }
-      }
-
-      const topicInput = document.getElementById('bookingTopicInput');
-      if (topicInput) {
-        topicInput.placeholder = targetLang === 'en'
-          ? 'Briefly share what is on your mind (optional)...'
-          : 'Chia sẻ ngắn điều bạn đang băn khoăn (không bắt buộc)...';
-      }
       const portalH2 = document.querySelector('#eclipsePortal h2');
       if (portalH2) {
         portalH2.innerHTML = targetLang === 'en'
           ? 'Choose your <em style="color:var(--gold);font-style:italic;">direct channel</em> to NowNow'
           : 'Chọn kênh <em style="color:var(--gold);font-style:italic;">chuyển thẳng</em> tới NowNow';
       }
-      const portalCtx = document.getElementById('portalContextLine');
-      if (portalCtx) {
-        portalCtx.textContent = targetLang === 'en'
-          ? '$0 deposit · Your booking message is copied automatically, ready to paste and send'
-          : '0đ đặt cọc · Tự động sao chép sẵn lời chào đặt lịch để bạn dán gửi ngay';
-      }
-      const liveCount = document.getElementById('liveListenerCount');
-      if (liveCount && (liveCount.textContent.includes('Đang đồng bộ') || liveCount.textContent.includes('Live') || liveCount.textContent.includes('Sync'))) {
-        liveCount.textContent = targetLang === 'en' ? '● Live synced' : '● Đã đồng bộ';
-      }
+      if (typeof updateTimezoneDisplay === 'function') updateTimezoneDisplay();
+      if (typeof updateSliderUI === 'function') updateSliderUI();
+      if (typeof renderJournalPosts === 'function') renderJournalPosts();
     }
 
-    // Wrap toggleLang to invoke applyFullI18N + persist localStorage
     const _origToggleLang = toggleLang;
     toggleLang = function () {
       _origToggleLang();
       applyFullI18N(lang);
     };
 
-    // Restore persisted language on load
     (function initGrandSumieEdition() {
-      // 1. Saved language
       try {
         const savedLang = localStorage.getItem('nn_lang');
         if (savedLang === 'en' && lang !== 'en') {
@@ -6934,7 +6804,7 @@
         }
       } catch (e) {}
 
-      // 2. Continuous Moon Parallax & Mobile Silk Thread Progress (scrollProgress 0 -> 1)
+      // Continuous Moon Parallax & Mobile Silk Thread Progress (scrollProgress 0 -> 1)
       const moonEl = document.getElementById('sumieCrescentMoon');
       const mobileRail = document.getElementById('mobileSilkRail');
       let sumieRaf = null;
@@ -6943,9 +6813,7 @@
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
         if (moonEl) {
-          const dx = -pct * 16;
-          const dy = pct * 14;
-          moonEl.style.transform = `translate3d(${dx.toFixed(2)}vw, ${dy.toFixed(2)}vh, 0)`;
+          moonEl.style.transform = `translate3d(${(-pct * 16).toFixed(2)}vw, ${(pct * 14).toFixed(2)}vh, 0)`;
         }
         if (mobileRail) {
           mobileRail.style.setProperty('--m-silk-pct', (10 + pct * 90).toFixed(1) + '%');
@@ -6956,37 +6824,7 @@
       }, { passive: true });
       updateGrandSumieScroll();
 
-      // 3. Ink-Unroll Puzzle Reveal Observer
-      if ('IntersectionObserver' in window) {
-        const revObs = new IntersectionObserver((entries) => {
-          entries.forEach(en => {
-            if (en.isIntersecting) {
-              en.target.classList.add('visible', 'is-visible');
-              revObs.unobserve(en.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-        document.querySelectorAll('.ink-reveal').forEach(el => revObs.observe(el));
-
-        // Mobile chapter atmosphere shift (data-m-scene)
-        const secObs = new IntersectionObserver((entries) => {
-          entries.forEach(en => {
-            if (en.isIntersecting) {
-              const id = en.target.id;
-              const idx = id === 'scene0' ? '0' : id === 'scene1' ? '1' : id === 'scene2' ? '2' : '3';
-              document.body.setAttribute('data-m-scene', idx);
-            }
-          });
-        }, { threshold: 0.35 });
-        ['scene0', 'scene1', 'scene2', 'scene3', 'sec-booking'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) secObs.observe(el);
-        });
-      } else {
-        document.querySelectorAll('.ink-reveal').forEach(el => el.classList.add('visible', 'is-visible'));
-      }
-
-      // 4. Mobile Horizontal Snap Promise Deck Active Card & Dots
+      // Mobile Horizontal Snap Promise Deck Active Card & Dots
       const deck = document.getElementById('mobilePromiseDeck');
       const dots = document.querySelectorAll('#mobilePromiseDots .m-promise-dot');
       if (deck) {
@@ -7004,7 +6842,7 @@
         }, { passive: true });
       }
 
-      // 5. Traveler Cat gentle hop + ink-fade on tap
+      // Traveler Cat gentle hop + ink-fade on tap
       const catShell = document.getElementById('cat3dShell');
       const catTap = document.getElementById('cat3dTapOverlay');
       if (catTap && catShell) {
@@ -7016,14 +6854,6 @@
           if (b) { b.classList.remove('cat-ink-fade'); void b.offsetWidth; b.classList.add('cat-ink-fade'); }
         });
       }
-
-      // 6. ESC key closes any active Sumi-e popup cleanly
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        if (typeof closeLightbox === 'function') closeLightbox();
-        if (typeof closeChannelPortal === 'function') closeChannelPortal();
-        if (typeof closeSessionModal === 'function') closeSessionModal();
-      });
     })();
 
   </script>

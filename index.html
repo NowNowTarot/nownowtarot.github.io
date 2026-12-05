@@ -1671,7 +1671,7 @@
 
     .session-card {
       width: min(540px, 100%); max-height: 90vh; overflow-y: auto;
-      background: linear-gradient(180deg, rgba(16, 11, 14, 0.92) 0%, rgba(10, 7, 9, 0.96) 100%), url('assets/scene2.webp') center/cover no-repeat;
+      background: linear-gradient(180deg, rgba(16, 11, 14, 0.92) 0%, rgba(10, 7, 9, 0.96) 100%), url('scene2.webp') center/cover no-repeat;
       border: 1.5px solid rgba(219, 192, 142, 0.42); border-radius: 22px; padding: 28px; position: relative;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), inset 0 0 0 6px rgba(10, 7, 9, 0.65), inset 0 0 0 7px rgba(219, 192, 142, 0.16);
     }
@@ -2875,6 +2875,229 @@
       .cat-3d-viewer { width: 175px; height: 175px; }
     }
 
+  
+    /* =====================================================================
+       V8: FULL SUMI-E INK WASH SESSION FEEDBACK SANCTUARY (?session=NNT-...)
+    ===================================================================== */
+    .session-modal-overlay {
+      background: radial-gradient(circle at 50% 30%, rgba(122, 28, 36, 0.22), rgba(5, 3, 4, 0.94) 68%) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      padding: 16px !important;
+    }
+    .session-card {
+      width: min(560px, 100%) !important;
+      max-height: 92vh !important;
+      padding: 26px 24px !important;
+      background:
+        linear-gradient(180deg, rgba(16, 10, 13, 0.88) 0%, rgba(9, 6, 8, 0.96) 55%, rgba(7, 4, 6, 0.98) 100%),
+        url('scene2.webp') center/cover no-repeat !important;
+      border: 1px solid rgba(219, 192, 142, 0.44) !important;
+      border-radius: 24px !important;
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.88),
+        0 0 42px rgba(122, 28, 36, 0.24),
+        inset 0 1px 0 rgba(255, 240, 215, 0.14) !important;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(219, 192, 142, 0.35) transparent;
+    }
+    .session-card::-webkit-scrollbar { width: 4px; }
+    .session-card::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--crimson-bright), var(--gold)); border-radius: 99px; }
+
+    .sess-hero-intro {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .sess-for-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .sess-hero-intro h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 4vw, 1.95rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.15;
+    }
+    .sess-hero-intro p {
+      font-size: 0.78rem;
+      color: var(--ivory-dim);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    .sess-whisper-box {
+      background: rgba(10, 6, 8, 0.72);
+      border: 1px solid rgba(219, 192, 142, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .sess-whisper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sess-whisper-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .sess-prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sess-prompt-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: rgba(219, 192, 142, 0.08);
+      border: 1px solid rgba(219, 192, 142, 0.28);
+      color: var(--ivory-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sess-prompt-chip:hover {
+      background: rgba(166, 39, 51, 0.36);
+      border-color: var(--gold);
+      color: var(--ivory);
+    }
+
+    .sess-upload-card {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(245, 238, 227, 0.03);
+      border: 1px dashed rgba(219, 192, 142, 0.36);
+      cursor: pointer;
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+    .sess-upload-card:hover {
+      border-color: var(--gold);
+      background: rgba(219, 192, 142, 0.07);
+    }
+    .sess-upload-orb {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(122, 28, 36, 0.38);
+      border: 1px solid rgba(219, 192, 142, 0.4);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sess-upload-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(219, 192, 142, 0.14);
+      border: 1px solid rgba(219, 192, 142, 0.45);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Tactile iOS-Style Switch Card (NO ugly default checkbox!) */
+    .sess-share-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(12, 8, 10, 0.78);
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .sess-switch {
+      position: relative;
+      width: 44px; height: 24px;
+      flex-shrink: 0;
+    }
+    .sess-switch input { opacity: 0; width: 0; height: 0; }
+    .sess-switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(219, 192, 142, 0.3);
+      transition: background 0.25s ease;
+    }
+    .sess-switch-slider::before {
+      content: '';
+      position: absolute;
+      left: 3px; top: 3px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--ivory);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sess-switch input:checked + .sess-switch-slider {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+      border-color: var(--gold);
+    }
+    .sess-switch input:checked + .sess-switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Rich Sumi-e Submit CTA */
+    .sess-submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(219, 192, 142, 0.45);
+      background: linear-gradient(135deg, #6e151d 0%, #a62733 55%, #7a1c24 100%);
+      box-shadow: 0 12px 28px rgba(122, 28, 36, 0.48);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .sess-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(166, 39, 51, 0.62); }
+    .sess-submit-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 7, 9, 0.38);
+      border: 1px solid rgba(219, 192, 142, 0.4);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Post-Submit Bonus Tarot Card Gift Box */
+    .sess-bonus-tarot {
+      margin: 16px auto 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(42, 16, 29, 0.85), rgba(14, 8, 12, 0.94));
+      border: 1px solid rgba(219, 192, 142, 0.45);
+      text-align: left;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: var(--ivory);
+    }
+    .sess-bonus-tarot b { color: var(--gold); }
+
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
@@ -2920,11 +3143,11 @@
   <div class="cinematic-wrap" id="cinematicWrap">
     <main class="stage" id="stage">
       <div class="bg-layer">
-        <div class="bg-slide" id="bg0" style="background-image:url('assets/scene1.webp')"></div>
-        <div class="bg-slide" id="bg1" style="background-image:url('assets/scene2.webp')"></div>
-        <div class="bg-slide" id="bg2" style="background-image:url('assets/scene3.webp')"></div>
-        <div class="bg-slide" id="bg3" style="background-image:url('assets/scene3.webp')"></div>
-        <div class="bg-slide" id="bg4" style="background-image:url('assets/scene5.webp')"></div>
+        <div class="bg-slide" id="bg0" style="background-image:url('scene1.webp')"></div>
+        <div class="bg-slide" id="bg1" style="background-image:url('scene2.webp')"></div>
+        <div class="bg-slide" id="bg2" style="background-image:url('scene3.webp')"></div>
+        <div class="bg-slide" id="bg3" style="background-image:url('scene3.webp')"></div>
+        <div class="bg-slide" id="bg4" style="background-image:url('scene5.webp')"></div>
       </div>
       <div class="eclipse-mask" id="eclipseMask" aria-hidden="true"></div>
       <div class="bg-vignette"></div>
@@ -2989,7 +3212,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="assets/tarot_moon.webp" alt="0đ Đặt Cọc - Nhẹ Lòng Mới Tính Phí" />
+              <img src="tarot_moon.webp" alt="0đ Đặt Cọc - Nhẹ Lòng Mới Tính Phí" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA I · THE MOON</small>
@@ -3014,7 +3237,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="assets/tarot_star.webp" alt="Tarot x CBT &amp; Carl Jung" />
+              <img src="tarot_star.webp" alt="Tarot x CBT &amp; Carl Jung" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA II · THE STAR</small>
@@ -3038,7 +3261,7 @@
               </div>
             </div>
             <div class="t-face t-front">
-              <img src="assets/tarot_cat.webp" alt="Bạn Tâm Sự 0đ Trọn Đời" />
+              <img src="tarot_cat.webp" alt="Bạn Tâm Sự 0đ Trọn Đời" />
               <div class="t-front-shade"></div>
               <div class="t-front-cap">
                 <small>LỜI HỨA III · COMPANION</small>
@@ -3132,7 +3355,7 @@
               <model-viewer
                 id="realCat3D"
                 class="cat-3d-viewer"
-                src="assets/cat.glb"
+                src="cat.glb"
                 alt="Hoàng Thượng Mèo Đen 3D"
                 camera-controls
                 camera-orbit="25deg 78deg 105%"
@@ -3146,9 +3369,9 @@
                 ar="false">
               </model-viewer>
               <div class="cat-real-body" id="catLivingBody" title="Vuốt đầu, chạm mũi hoặc lắc chuông cổ Hoàng Thượng">
-                <img src="assets/cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle">
-                <img src="assets/cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy">
-                <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play">
+                <img src="cat-real-idle.webp" alt="Hoàng Thượng Mèo Đen" class="cat-pose-img pose-idle">
+                <img src="cat-real-happy.webp" alt="Hoàng Thượng Mèo Đen đang nheo mắt gừ gừ" class="cat-pose-img pose-happy">
+                <img src="cat-real-play.webp" alt="Hoàng Thượng Mèo Đen nghiêng đầu giơ chân" class="cat-pose-img pose-play">
                 <!-- Clean Invisible Interactive Touch Zones (NO visual overlay!) -->
                 <div class="cat-zone cat-zone-head" data-zone="head" aria-label="Vuốt đầu Hoàng Thượng"></div>
                 <div class="cat-zone cat-zone-nose" data-zone="nose" aria-label="Chạm mũi Hoàng Thượng"></div>
@@ -3243,7 +3466,7 @@
                   <div class="cat-slider-fill" id="catSliderFill"></div>
                 </div>
                 <div class="cat-slider-runner" id="catSliderRunner" aria-hidden="true">
-                  <img src="assets/cat-real-play.webp" alt="Hoàng Thượng Mèo Đen" class="cat-runner-real-img">
+                  <img src="cat-real-play.webp" alt="Hoàng Thượng Mèo Đen" class="cat-runner-real-img">
                 </div>
                 <input type="range" id="durationSlider" class="cat-range-native" min="15" max="180" step="5" value="30" aria-label="Thanh trượt mèo đen chọn số phút trải bài">
               </div>
@@ -3433,7 +3656,7 @@
   <section class="eclipse-portal" id="eclipsePortal" aria-hidden="true">
     <div class="portal-ring-bg"></div>
     <div class="portal-content" style="position:relative;">
-      <img src="assets/cat-real-bite.png" alt="Mèo Đen Bám Cạnh Cổng Nhật Thực" class="portal-bite-cat">
+      <img src="cat-real-bite.png" alt="Mèo Đen Bám Cạnh Cổng Nhật Thực" class="portal-bite-cat">
       <button class="portal-back" onclick="closeChannelPortal()">← Quay lại dòng chảy Đền Trăng</button>
       <div class="hub-seal" style="width:62px;height:62px;font-size:1.15rem;">NN</div>
       <h2 style="font-family:var(--serif);font-size:clamp(1.85rem,4vw,2.75rem);font-weight:500;line-height:1.1;">
@@ -3495,44 +3718,90 @@
   </div>
   <div class="session-modal-overlay" id="sessionFeedbackModal" role="dialog" aria-modal="true">
     <div class="session-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--gold-line); padding-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <span class="session-wax-seal">NN</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--gold-line); padding-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:11px;">
+          <span class="session-wax-seal" style="width:42px;height:42px;font-size:0.95rem;">NN</span>
           <div>
-            <div style="font-family:var(--serif); font-size:1.55rem; color:var(--gold); line-height:1.1;">Phong Thư Hồi Âm Thủy Mặc</div>
-            <div style="font-size:0.72rem; color:var(--ivory-dim); letter-spacing:0.08em; text-transform:uppercase;">NowNow Tarot Sanctuary</div>
+            <div style="font-family:var(--serif); font-size:1.35rem; color:var(--gold); line-height:1.1;">Phong Thư Hồi Âm Thủy Mặc</div>
+            <div style="font-size:0.68rem; color:var(--ivory-dim); letter-spacing:0.12em; text-transform:uppercase;">NowNow Tarot Sanctuary</div>
           </div>
         </div>
-        <button type="button" onclick="closeSessionModal()" style="font-size:1.2rem; color:var(--ivory-dim); background:none; border:none; cursor:pointer; padding:4px 8px;">✕</button>
+        <button type="button" onclick="closeSessionModal()" aria-label="Đóng hộp thư" style="font-size:1.15rem; color:var(--ivory-dim); background:none; border:none; cursor:pointer; padding:4px 8px;">✕</button>
       </div>
-      <div id="fbLoadingState" style="padding:26px 0; text-align:center; color:var(--ivory-dim); font-size:0.88rem;">
+
+      <div id="fbLoadingState" style="padding:32px 0; text-align:center; color:var(--ivory-dim); font-size:0.86rem;">
         Đang mở dấu triện phong thư phiên trải bài của <span id="fbClientNameSpan" style="color:var(--gold); font-weight:600;">bạn</span>...
       </div>
+
       <div id="fbFormState" class="hidden">
-        <p style="font-size:0.86rem; color:var(--ivory-dim); margin-bottom:14px; line-height:1.68;">
-          Cảm ơn <strong id="fbFormClientName" style="color:var(--ivory);">bạn</strong> đã ngồi lại cùng NowNow. Hãy để lại vài dòng cảm nhận chân thật nhất sau khi lòng bạn dịu xuống nhé.
-        </p>
-        <textarea id="fbMessageText" class="silk-textarea" style="min-height:132px;" placeholder="Bạn cảm thấy thế nào sau buổi trải bài? Điều gì khiến bạn thấy rõ ràng và nhẹ lòng hơn?"></textarea>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 14px; font-size:0.76rem; color:var(--ivory-dim);">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-            <input type="checkbox" id="fbAllowShare" checked> Cho phép NowNow chia sẻ ẩn danh lên Vách Đá Hồi Âm
-          </label>
-          <span id="fbCharCounter">0 ký tự</span>
+        <div class="sess-hero-intro">
+          <div class="sess-for-tag">Dành riêng cho <span id="fbFormClientName" style="color:var(--ivory);">bạn</span></div>
+          <h3>Cùng Now Nhìn Lại Sự Chuyển Hóa</h3>
+          <p>Gửi chút thủ thỉ tự nhiên như nhắn cho bạn thân để tụi mình khép lại phiên đối thoại hôm nay nhé 🐾</p>
         </div>
-        <div style="margin-bottom:16px;">
-          <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--gold); cursor:pointer;">
-            <span>+ Đính kèm ảnh kỷ niệm (tùy chọn, tối đa 3 ảnh)</span>
+
+        <div class="sess-whisper-box">
+          <div class="sess-whisper-head">
+            <span class="sess-whisper-title">✨ Vài dòng thủ thỉ gửi Now</span>
+            <span id="fbCharCounter" style="font-size:0.72rem; color:var(--ivory-dim); font-style:italic;">0 ký tự</span>
+          </div>
+
+          <div class="sess-prompt-row">
+            <button type="button" class="sess-prompt-chip" onclick="insertSessionPrompt('Điều làm mình nhẹ lòng nhất sau buổi xem là ')">+ Điều làm mình nhẹ lòng...</button>
+            <button type="button" class="sess-prompt-chip" onclick="insertSessionPrompt('Mình thấy Now nói rất đúng chỗ ')">+ Chỗ nói trúng tim đen...</button>
+            <button type="button" class="sess-prompt-chip" onclick="insertSessionPrompt('Cảm ơn Now rất nhiều vì ')">+ Cảm ơn Now vì...</button>
+          </div>
+
+          <textarea id="fbMessageText" class="silk-textarea" style="min-height:122px;" placeholder="Kể cho Now nghe cảm giác của bạn sau buổi trải bài hôm nay nhé..."></textarea>
+
+          <label class="sess-upload-card">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="sess-upload-orb" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--gold);">Đính kèm ảnh kỷ niệm cùng Now</div>
+                <div style="font-size:0.68rem; color:var(--ivory-dim);">Ảnh trải bài hoặc khoảnh khắc chữa lành · tối đa 3 ảnh</div>
+              </div>
+            </div>
+            <span class="sess-upload-pill" id="fbPhotoCountBadge">+ Chọn ảnh</span>
             <input type="file" id="fbImageInput" accept="image/*" multiple style="display:none;">
           </label>
           <div id="fbImagePreviewRow" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
         </div>
-        <button type="button" id="fbSubmitBtn" class="portal-cta-btn portal-messenger" style="justify-content:center;" onclick="submitClientFeedback()">Đóng Dấu Triện &amp; Gửi Thư</button>
+
+        <label class="sess-share-card">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ivory);">🕊️ Chia sẻ ẩn danh lan tỏa năng lượng</div>
+            <div style="font-size:0.68rem; color:var(--ivory-dim); margin-top:2px;">Cho phép Now trích đăng ẩn danh lời nhắn này lên Kho Hồi Âm</div>
+          </div>
+          <div class="sess-switch">
+            <input type="checkbox" id="fbAllowShare" checked>
+            <span class="sess-switch-slider"></span>
+          </div>
+        </label>
+
+        <button type="button" id="fbSubmitBtn" class="sess-submit-btn" onclick="submitClientFeedback()">
+          <div style="text-align:left;">
+            <div style="font-size:0.9rem; font-weight:700; color:var(--ivory);">Đóng Dấu Triện &amp; Gửi Hồi Âm</div>
+            <div style="font-size:0.7rem; color:var(--gold); margin-top:2px;">✨ Mở khóa đặc quyền Tâm sự 0đ trọn đời</div>
+          </div>
+          <span class="sess-submit-pill">Gửi ngay →</span>
+        </button>
       </div>
-      <div id="fbNoticeState" class="hidden" style="padding:20px 0; text-align:center;">
-        <div class="session-wax-seal" style="width:62px;height:62px;font-size:1.3rem;margin-bottom:14px;">✦</div>
+
+      <div id="fbNoticeState" class="hidden" style="padding:18px 0 8px; text-align:center;">
+        <div class="session-wax-seal" style="width:58px;height:58px;font-size:1.25rem;margin-bottom:12px;">✦</div>
         <div id="fbNoticeTitle" style="font-family:var(--serif); font-size:1.55rem; color:var(--gold); margin-bottom:8px;"></div>
-        <p id="fbNoticeBody" style="font-size:0.86rem; color:var(--ivory-dim); line-height:1.68;"></p>
-        <button type="button" id="fbRetryEditBtn" class="pill-ghost hidden" style="margin-top:16px;" onclick="retrySessionForm()">Quay lại chỉnh sửa</button>
+        <p id="fbNoticeBody" style="font-size:0.84rem; color:var(--ivory-dim); line-height:1.68;"></p>
+        <div id="fbBonusTarotBox" class="sess-bonus-tarot hidden">
+          <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;">🎴 Quà Tri Ân · Thông Điệp Vũ Trụ Tặng Riêng Bạn</div>
+          <div id="fbBonusTarotText"></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <button type="button" id="fbRetryEditBtn" class="pill-ghost hidden" onclick="retrySessionForm()">Quay lại chỉnh sửa</button>
+          <button type="button" class="pill-ghost" onclick="closeSessionModal()">✨ Dạo chơi Đền Trăng nha</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4429,6 +4698,28 @@
       document.getElementById('fbNoticeState').classList.remove('hidden');
     }
     function retrySessionForm() { document.getElementById('fbNoticeState').classList.add('hidden'); document.getElementById('fbFormState').classList.remove('hidden'); }
+    function insertSessionPrompt(snippet) {
+      const ta = document.getElementById('fbMessageText');
+      if (!ta) return;
+      const cur = ta.value;
+      ta.value = cur ? (cur.trimEnd() + ' ' + snippet) : snippet;
+      ta.focus();
+      document.getElementById('fbCharCounter').textContent = `${ta.value.length} ký tự`;
+      playChime(780, 0.14);
+    }
+    function showBonusTarotGift() {
+      const box = document.getElementById('fbBonusTarotBox');
+      const txt = document.getElementById('fbBonusTarotText');
+      if (!box || !txt) return;
+      const deck = (typeof catTarotMiniCards !== 'undefined' && Array.isArray(catTarotMiniCards) && catTarotMiniCards.length) ? catTarotMiniCards : [];
+      if (deck.length) {
+        const raw = deck[Math.floor(Math.random() * deck.length)];
+        txt.innerHTML = typeof raw === 'string' ? raw : `🎴 <b>${raw.name || 'The Star'}:</b> ${raw.msg || ''}`;
+      } else {
+        txt.innerHTML = '🎴 <b>Ngôi Sao (The Star):</b> Mọi nút thắt rồi sẽ giãn ra đúng lúc, hãy dịu dàng với chính mình tối nay nhé ✨';
+      }
+      box.classList.remove('hidden');
+    }
     function closeSessionModal() { document.getElementById('sessionFeedbackModal').classList.remove('open'); }
     function submitClientFeedback() {
       const msgText = (document.getElementById('fbMessageText')?.value || '').trim();
@@ -4443,7 +4734,7 @@
       };
       fetch(NOWNOW_FEEDBACK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
         .then(r => r.json())
-        .then(() => { playChime(880, 0.35); showSessionNotice('Thư Đã Được Niêm Phong ✦', 'NowNow đã nhận được lời nhắn ấm áp của bạn. Cảm ơn bạn thật nhiều!'); })
+        .then(() => { playChime(880, 0.35); showSessionNotice('Thư Đã Được Niêm Phong ✦', 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'); showBonusTarotGift(); })
         .catch(() => { if (btn) { btn.disabled = false; btn.textContent = 'Đóng Dấu Triện & Gửi Thư'; } showSessionNotice('Kết nối hơi chập chờn', 'Thư chưa kịp gửi đi, bạn thử gửi lại nhé!', true); });
     }
     document.getElementById('fbImageInput')?.addEventListener('change', e => {

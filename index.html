@@ -3239,6 +3239,56 @@
       line-height: 1.62;
     }
 
+  
+    /* =====================================================================
+       V10: REMOTE-BROWSER AUDIT FIXES (SOLID FROSTED NAVBAR, BALANCED MASONRY,
+       CRISP TOAST, ZERO TAB FLICKER, SCENE 3 TOP CLEARANCE)
+    ===================================================================== */
+    .topbar {
+      background: rgba(8, 5, 7, 0.94) !important;
+      backdrop-filter: blur(22px) !important;
+      -webkit-backdrop-filter: blur(22px) !important;
+      border-bottom: 1px solid rgba(219, 192, 142, 0.2) !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72) !important;
+    }
+
+    /* Scene 3 clearance so chat header NEVER tucks under topbar */
+    .s4-chat-stage {
+      padding-top: 96px !important;
+    }
+    .cat-chat-panel {
+      max-height: min(396px, calc(100vh - 120px)) !important;
+    }
+
+    /* Balanced 2-Column Masonry Grid */
+    .reviews-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+      column-count: unset !important;
+      align-items: start !important;
+    }
+    @media (max-width: 760px) {
+      .reviews-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    }
+    .rv-masonry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .review-card { margin-bottom: 0 !important; }
+
+    /* Instant Tab Switch (Zero blank flicker!) */
+    .tab-pane.active { animation: none !important; opacity: 1 !important; }
+
+    /* High-visibility Toast */
+    .silk-toast {
+      z-index: 99999 !important;
+      background: rgba(24, 12, 16, 0.97) !important;
+      border: 1.5px solid var(--gold) !important;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85), 0 0 20px rgba(166, 39, 51, 0.45) !important;
+    }
+
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
@@ -3434,7 +3484,7 @@
             </p>
             <div class="s1-actions">
               <button class="btn-red" onclick="scrollToSection('sec-booking')" data-vi="Chọn thời lượng &amp; Đặt lịch" data-en="Slide Duration &amp; Book">Chọn thời lượng &amp; Đặt lịch</button>
-              <button class="btn-silk" onclick="goScene(1)" data-vi="Theo sợi chỉ đỏ ✦" data-en="Follow the red thread ✦">Theo sợi chỉ đỏ ✦</button>
+              <button class="btn-silk" onclick="goScene(1)" data-vi="Theo sợi chỉ đỏ ↓" data-en="Follow the red thread ✨">Theo sợi chỉ đỏ ↓</button>
             </div>
           </div>
           <div class="scroll-hint" id="scrollHint">
@@ -3451,7 +3501,7 @@
             <p class="s2-body" id="s2Body">
               Bạn không cần chuyển khoản trước bất kỳ đồng nào để giữ lịch. Đồng hồ chỉ dừng khi những rối ren trong lòng bạn thật sự dịu xuống, minh bạch từng phút theo khung Ban ngày 09h–00h hoặc Cú đêm 00h–04h.
             </p>
-            <div class="s2-inline-scroll" id="s2Extra">✦ 15p Ban ngày 29.500đ · 30p 59.000đ · 60p 99.000đ · 60p Cú đêm 169.000đ</div>
+            <div class="s2-inline-scroll" id="s2Extra">✨ 15p Ban ngày 29.500đ · 30p 59.000đ · 60p 99.000đ · 60p Cú đêm 169.000đ</div>
             <div class="s2-pills">
               <button class="s2-tab active" onclick="focusSpreadCard(0)">I · 0đ Đặt Cọc</button>
               <button class="s2-tab" onclick="focusSpreadCard(1)">II · Tarot × CBT</button>
@@ -3477,13 +3527,13 @@
 
             <div class="live-stream-panel" id="liveStreamPanel">
               <div class="live-stream-head">
-                <span>✦ Luồng hồi âm trực tiếp từ khách đã trải bài</span>
+                <span>✨ Luồng hồi âm trực tiếp từ khách đã trải bài</span>
                 <span style="color:var(--gold);" id="liveListenerCount">● Đang đồng bộ</span>
               </div>
               <div class="live-feed-viewport" id="liveFeedViewport"></div>
               <div class="live-stream-footer">
                 <span style="font-size:0.72rem; color:var(--ivory-dim);">100% hồi âm ẩn danh từ Google Sheets &amp; tin nhắn gốc</span>
-                <button type="button" class="live-heart-btn" onclick="burstLiveHeart(true)">Thả tim ✦</button>
+                <button type="button" class="live-heart-btn" onclick="burstLiveHeart(true)">Thả tim ♥</button>
               </div>
             </div>
           </div>
@@ -3501,7 +3551,9 @@
                 loading="eager"
                 reveal="auto"
                 camera-controls
-                camera-orbit="15deg 78deg 105%"
+                camera-orbit="20deg 76deg 112%"
+                bounds="tight"
+                field-of-view="32deg"
                 min-camera-orbit="auto 45deg auto"
                 max-camera-orbit="auto 105deg auto"
                 auto-rotate
@@ -3689,8 +3741,8 @@
               </span>
               <span>↗</span>
             </button>
-            <button type="button" onclick="copyBookingOnly()" style="width:100%; padding:8px; background:none; border:none; color:var(--gold); font-size:0.76rem; cursor:pointer; letter-spacing:0.03em;">
-              ✦ Chỉ sao chép nội dung bức thư
+            <button type="button" id="copyBookingOnlyBtn" onclick="copyBookingOnly()" style="width:100%; padding:8px; background:none; border:none; color:var(--gold); font-size:0.76rem; cursor:pointer; letter-spacing:0.03em;">
+              ✨ Chỉ sao chép nội dung bức thư
             </button>
           </div>
         </div>
@@ -3740,7 +3792,7 @@
             </div>
             <div class="cf-controls-bar">
               <div style="font-size:0.74rem; color:var(--ivory-dim); letter-spacing:0.06em;">
-                ✦ Chạm vào thẻ nổi hoặc lướt trên dải sóng tinh tú 52 hồi âm bên dưới · Chạm ảnh giữa để phóng to
+                ✨ Chạm vào thẻ nổi hoặc lướt trên dải sóng tinh tú 52 hồi âm bên dưới · Chạm ảnh giữa để phóng to
               </div>
               <div class="ember-wave-strip" id="fbThumbStrip" aria-label="Dải sóng 52 ảnh hồi âm"></div>
             </div>
@@ -3854,7 +3906,7 @@
       </div>
       <div class="warp-text" id="warpText">Đang nối sợi chỉ đỏ xuyên Nhật Thực sang Messenger...</div>
       <div class="warp-progress-bar"><div class="warp-progress-fill"></div></div>
-      <div class="warp-sub" id="warpSub">✦ ĐÃ NIÊM PHONG &amp; SAO CHÉP BỨC THƯ · CHỈ CẦN DÁN VÀ GỬI ✦</div>
+      <div class="warp-sub" id="warpSub">✨ ĐÃ NIÊM PHONG &amp; SAO CHÉP BỨC THƯ · CHỈ CẦN DÁN VÀ GỬI ✨</div>
     </div>
   </div>
 
@@ -3938,7 +3990,7 @@
       </div>
 
       <div id="fbNoticeState" class="hidden" style="padding:18px 0 8px; text-align:center;">
-        <div class="session-wax-seal" style="width:58px;height:58px;font-size:1.25rem;margin-bottom:12px;">✦</div>
+        <div class="session-wax-seal" style="width:58px;height:58px;font-size:1.25rem;margin-bottom:12px;">✨</div>
         <div id="fbNoticeTitle" style="font-family:var(--serif); font-size:1.55rem; color:var(--gold); margin-bottom:8px;"></div>
         <p id="fbNoticeBody" style="font-size:0.84rem; color:var(--ivory-dim); line-height:1.68;"></p>
         <div id="fbBonusTarotBox" class="sess-bonus-tarot hidden">
@@ -4122,7 +4174,7 @@
       document.getElementById('warpText').textContent = platform === 'messenger'
         ? 'Đang nối sợi chỉ đỏ sang Messenger NowNow Tarot...'
         : 'Đang nối sợi chỉ đỏ sang Instagram @nownowtarot...';
-      document.getElementById('warpSub').textContent = '✦ ĐÃ SAO CHÉP TIN NHẮN ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI ✦';
+      document.getElementById('warpSub').textContent = '✨ ĐÃ SAO CHÉP TIN NHẮN ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI ✨';
       warp.classList.add('firing');
       setTimeout(() => {
         if (platform === 'messenger') {
@@ -4238,7 +4290,7 @@
         titleEn: 'Zero deposit, <em>heart-first pacing</em>',
         bodyVi: 'Bạn không cần chuyển khoản trước bất kỳ đồng nào để giữ lịch. Đồng hồ chỉ dừng khi những rối ren trong lòng bạn thật sự dịu xuống, minh bạch từng phút theo khung Ban ngày 09h–00h hoặc Cú đêm 00h–04h.',
         bodyEn: 'Never pay upfront to hold a slot. We only wrap up when your mind truly feels lighter, with transparent daytime and night-owl rates.',
-        extra: '✦ 15p Ban ngày 29.500đ · 30p 59.000đ · 60p 99.000đ · 60p Cú đêm 169.000đ'
+        extra: '✨ 15p Ban ngày 29.500đ · 30p 59.000đ · 60p 99.000đ · 60p Cú đêm 169.000đ'
       },
       {
         num: 'LỜI HỨA II · TAROT × CBT & CARL JUNG',
@@ -4246,7 +4298,7 @@
         titleEn: 'Rational empathy, <em>zero fear</em>',
         bodyVi: 'Lá bài Tarot kết hợp Tâm lý học Nhận thức Hành vi CBT và nguyên mẫu Carl Jung giúp bạn nhìn rõ mô thức cảm xúc đang lặp lại. Không hù dọa, không phán xét, chỉ soi đèn để bạn tự nắm lại tay lái.',
         bodyEn: 'Tarot archetypes paired with Cognitive Behavioral Therapy and Carl Jung clarify emotional patterns without superstition.',
-        extra: '✦ Phiên 1:1 riêng tư tuyệt đối qua Voice Note 2 chiều hoặc Google Meet'
+        extra: '✨ Phiên 1:1 riêng tư tuyệt đối qua Voice Note 2 chiều hoặc Google Meet'
       },
       {
         num: 'LỜI HỨA III · BẠN TÂM SỰ 0Đ TRỌN ĐỜI',
@@ -4254,7 +4306,7 @@
         titleEn: 'Lifelong <em>midnight confidant</em>',
         bodyVi: 'Sau mỗi buổi trải bài, cánh cửa Đền Trăng vẫn luôn mở. Khi nào bạn cần một người nghe chuyện lúc nửa đêm hay muốn xin Hoàng Thượng một lá bài định tâm, NowNow vẫn ở đây hoàn toàn 0đ.',
         bodyEn: 'Even after your session, the sanctuary stays open whenever you need a calm check-in or a whisper from the Black Cat.',
-        extra: '✦ Hoàng Thượng Mèo Đen gác đền mỗi đêm, luôn sẵn sàng lắng nghe'
+        extra: '✨ Hoàng Thượng Mèo Đen gác đền mỗi đêm, luôn sẵn sàng lắng nghe'
       }
     ];
 
@@ -4636,7 +4688,17 @@
       return lines.join('\n');
     }
     function updateBookingPreview() { const box = document.getElementById('bookingPreviewBox'); if (box) box.textContent = buildBookingMessage(); }
-    function copyBookingOnly() { copyTextSilently(buildBookingMessage()); showToast('Đã sao chép tin nhắn đặt lịch vào bộ nhớ tạm!'); }
+    function copyBookingOnly() {
+      copyTextSilently(buildBookingMessage());
+      playChime(860, 0.18);
+      showToast('✓ Đã sao chép nội dung bức thư đặt lịch!');
+      const btn = document.getElementById('copyBookingOnlyBtn');
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Đã sao chép nội dung bức thư!';
+        setTimeout(() => { btn.textContent = orig; }, 2600);
+      }
+    }
 
     /* =========================================================================
        7. CHAPTER VI & VII: SPOTLIGHT CARDS, DUAL FEEDBACK, 19 THREADS FILTER
@@ -4719,7 +4781,7 @@
       });
 
       const slice = sorted.slice(0, webReviewsShown);
-      grid.innerHTML = slice.map(rv => {
+      const cardsHtml = slice.map(rv => {
         const rawName = rv.clientName || rv.name || 'Khách NowNow';
         const author = maskCustomerName(rawName);
         const initChar = String(rawName).trim().charAt(0).toUpperCase() || 'K';
@@ -4736,13 +4798,14 @@
 
         const replyHtml = reply ? `<div class="rv-reply-box"><div class="rv-reply-head"><img src="image_403e9a.png" alt="NowNow" onerror="this.style.display='none'"><span>NowNow Tarot phản hồi</span></div><div class="rv-reply-text">${reply}</div></div>` : '';
 
-        return `<article class="review-card spot-card">
+        const weight = msg.length + reply.length * 0.8 + imgs.length * 260 + 120;
+        const cardMarkup = `<article class="review-card spot-card">
           <div class="rv-header-row">
             <div class="rv-user-left">
               <span class="rv-avatar-seal">${initChar}</span>
               <div>
                 <div class="review-author" style="line-height:1.15;">${author}</div>
-                <div class="rv-verified-tag">✦ Đã trải bài 1:1</div>
+                <div class="rv-verified-tag">✨ Đã trải bài 1:1</div>
               </div>
             </div>
             <span class="rv-date-pill">${dateStr}</span>
@@ -4753,7 +4816,16 @@
           </div>
           ${replyHtml}
         </article>`;
-      }).join('');
+        return { weight, cardMarkup };
+      });
+
+      const colL = [], colR = [];
+      let hL = 0, hR = 0;
+      cardsHtml.forEach(item => {
+        if (hL <= hR) { colL.push(item.cardMarkup); hL += item.weight; }
+        else { colR.push(item.cardMarkup); hR += item.weight; }
+      });
+      grid.innerHTML = `<div class="rv-masonry-col">${colL.join('')}</div><div class="rv-masonry-col">${colR.join('')}</div>`;
       bindSpotlightHover(grid);
       if (moreBtn) moreBtn.classList.toggle('hidden', webReviewsShown >= webReviewsList.length);
     }
@@ -4945,7 +5017,7 @@
       };
       fetch(NOWNOW_FEEDBACK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
         .then(r => r.json())
-        .then(() => { playChime(880, 0.35); showSessionNotice('Thư Đã Được Niêm Phong ✦', 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'); showBonusTarotGift(); })
+        .then(() => { playChime(880, 0.35); showSessionNotice('Thư Đã Được Niêm Phong ✨', 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'); showBonusTarotGift(); })
         .catch(() => { if (btn) { btn.disabled = false; btn.textContent = 'Đóng Dấu Triện & Gửi Thư'; } showSessionNotice('Kết nối hơi chập chờn', 'Thư chưa kịp gửi đi, bạn thử gửi lại nhé!', true); });
     }
     document.getElementById('fbImageInput')?.addEventListener('change', e => {
@@ -5052,7 +5124,7 @@
           window._catPettingActive = true;
           setRealCatState('happy', 1100);
           if (moodLabel) moodLabel.textContent = 'Đang nhắm mắt gừ gừ thích thú';
-          spawnCatParticle(e.clientX - rect.left, e.clientY - rect.top, ['✦', '🐾', '✨'][Math.floor(Math.random() * 3)]);
+          spawnCatParticle(e.clientX - rect.left, e.clientY - rect.top, ['✨', '🐾', '✨'][Math.floor(Math.random() * 3)]);
           clearTimeout(window._petEndTimer);
           window._petEndTimer = setTimeout(() => {
             window._catPettingActive = false;
@@ -5126,7 +5198,7 @@
         setTimeout(() => {
           const el = document.createElement('span');
           el.className = 'live-float-heart';
-          el.textContent = ['✦', '❤', '✨', '🐾'][Math.floor(Math.random() * 4)];
+          el.textContent = ['✨', '❤', '✨', '🐾'][Math.floor(Math.random() * 4)];
           el.style.color = Math.random() < 0.55 ? '#ff4d5e' : '#f3d299';
           el.style.setProperty('--hx', ((Math.random() - 0.5) * 44).toFixed(0) + 'px');
           panel.appendChild(el);
@@ -5173,17 +5245,31 @@
       const moodLabel = document.getElementById('catMoodLabel');
       if (!mv) return;
 
+      let cat3dReady = false;
+      function activate2DFallback() {
+        if (cat3dReady) return;
+        mv.style.setProperty('display', 'none', 'important');
+        if (fallbackBody) fallbackBody.style.display = 'block';
+        if (moodLabel) moodLabel.textContent = 'Chạm vuốt hoặc nhắn chuyện với bé';
+      }
+
+      // Check WebGL support first; if unavailable, show real 3-state kitten immediately
+      try {
+        const testCvs = document.createElement('canvas');
+        const gl = testCvs.getContext('webgl2') || testCvs.getContext('webgl');
+        if (!gl) { activate2DFallback(); return; }
+      } catch (e) { activate2DFallback(); return; }
+
       mv.addEventListener('load', () => {
+        cat3dReady = true;
         mv.classList.add('is-loaded');
+        if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
         if (fallbackBody) fallbackBody.style.display = 'none';
         if (moodLabel) moodLabel.textContent = 'Xoay 360° hoặc chạm vào Hoàng Thượng 3D';
       });
 
-      mv.addEventListener('error', () => {
-        mv.style.setProperty('display', 'none', 'important');
-        if (fallbackBody) fallbackBody.style.display = 'block';
-        if (moodLabel) moodLabel.textContent = 'Chạm vuốt hoặc nhắn chuyện với bé';
-      });
+      mv.addEventListener('error', activate2DFallback);
+      setTimeout(() => { if (!cat3dReady && !mv.loaded) activate2DFallback(); }, 2800);
 
       let downX = 0, downY = 0;
       mv.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });

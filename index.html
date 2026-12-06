@@ -5755,9 +5755,9 @@
         return { x: tr.ox + ix * tr.drawW, y: tr.oy + iy * tr.drawH };
       }
 
-      // Rising warm hearth embers (normalized in image space around fireplace 0.197, 0.621)
+      // Rising warm hearth embers (normalized in 16:9 image space around fireplace 0.216, 0.645)
       const embers = Array.from({ length: 20 }, () => ({
-        ix: 0.172 + Math.random() * 0.056,
+        ix: 0.190 + Math.random() * 0.052,
         iy: 0.56 + Math.random() * 0.08,
         vy: 0.045 + Math.random() * 0.065,
         vx: (Math.random() - 0.5) * 0.02,
@@ -5765,10 +5765,10 @@
         life: Math.random()
       }));
 
-      // Twinkling stars inside arched window (image space 0.37..0.63, 0.10..0.52)
+      // Twinkling stars inside arched window (image space 0.380..0.632, 0.103..0.507)
       const stars = Array.from({ length: 22 }, () => ({
-        ix: 0.375 + Math.random() * 0.255,
-        iy: 0.10 + Math.random() * 0.41,
+        ix: 0.385 + Math.random() * 0.242,
+        iy: 0.11 + Math.random() * 0.39,
         phase: Math.random() * Math.PI * 2,
         speed: 1.4 + Math.random() * 2.0,
         r: 0.8 + Math.random() * 1.25
@@ -5818,9 +5818,9 @@
       }));
 
       const ROOM_HOTSPOTS = window.__NN_ROOM_HOTSPOTS || {
-        fireplace: { rx: 0.20, ry: 0.60, discovered: false },
-        window: { rx: 0.52, ry: 0.34, discovered: false },
-        tarot: { rx: 0.78, ry: 0.54, discovered: false }
+        fireplace: { rx: 0.216, ry: 0.60, discovered: false },
+        window: { rx: 0.51, ry: 0.32, discovered: false },
+        tarot: { rx: 0.76, ry: 0.52, discovered: false }
       };
       window.__NN_ROOM_HOTSPOTS = ROOM_HOTSPOTS;
 
@@ -5938,11 +5938,11 @@
         const tr = getCoverTransform();
 
         // === A. ARCHED WINDOW SKY: CLOUDS, MOON HALO, TWINKLING STARS & SHOOTING STAR ===
-        const winL = imgPt(0.37, 0.54, tr);
-        const winR = imgPt(0.635, 0.54, tr);
-        const winArchY = imgPt(0.502, 0.25, tr).y;
+        const winL = imgPt(0.380, 0.507, tr);
+        const winR = imgPt(0.632, 0.507, tr);
+        const winArchY = imgPt(0.506, 0.255, tr).y;
         const winRadX = (winR.x - winL.x) * 0.5;
-        const winRadY = winArchY - imgPt(0.502, 0.075, tr).y;
+        const winRadY = winArchY - imgPt(0.506, 0.098, tr).y;
         const winCx = (winL.x + winR.x) * 0.5;
 
         ctx.save();
@@ -5975,8 +5975,8 @@
           ctx.restore();
         }
 
-        // 2. Breathing crescent moon aura (0.581, 0.225)
-        const mp = imgPt(0.581, 0.225, tr);
+        // 2. Breathing crescent moon aura (0.571, 0.219)
+        const mp = imgPt(0.571, 0.219, tr);
         const moonPulse = 0.88 + Math.sin(sec * 1.45) * 0.12;
         const mRad = tr.drawW * 0.11 * moonPulse;
         ctx.save();
@@ -6073,8 +6073,8 @@
         }
         ctx.restore();
 
-        // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (0.197, 0.621) ===
-        const fp = imgPt(0.197, 0.635, tr);
+        // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (0.216, 0.645) ===
+        const fp = imgPt(0.216, 0.645, tr);
         const flare = 1 + hearthFlareBoost * 0.48;
         const fUnit = tr.drawW * 0.044 * flare;
         const flicker = 0.88 + Math.sin(sec * 7.4) * 0.08 + Math.cos(sec * 13.8) * 0.05 + hearthFlareBoost * 0.32;
@@ -6109,8 +6109,8 @@
           em.ix += (em.vx + Math.sin(sec * 3.4 + i) * 0.008) * dt;
           em.life -= dt * 0.52;
           if (em.life <= 0 || em.iy < 0.38) {
-            em.ix = 0.172 + Math.random() * 0.052;
-            em.iy = 0.59 + Math.random() * 0.05;
+            em.ix = 0.190 + Math.random() * 0.052;
+            em.iy = 0.60 + Math.random() * 0.05;
             em.life = 0.72 + Math.random() * 0.28;
           }
           const ep = imgPt(em.ix, em.iy, tr);
@@ -6124,8 +6124,8 @@
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         const candles = [
-          { ix: 0.801, iy: 0.446, ph: 0.0, size: 1.0 },
-          { ix: 0.828, iy: 0.408, ph: 1.9, size: 1.12 }
+          { ix: 0.770, iy: 0.436, ph: 0.0, size: 0.96 },
+          { ix: 0.796, iy: 0.400, ph: 1.9, size: 1.08 }
         ];
         candles.forEach(cd => {
           const cp = imgPt(cd.ix, cd.iy, tr);
@@ -6147,8 +6147,8 @@
         });
         ctx.restore();
 
-        // Delicate rising teacup steam wisps (0.742, 0.495)
-        const tp = imgPt(0.742, 0.492, tr);
+        // Delicate rising teacup steam wisps (0.712, 0.476)
+        const tp = imgPt(0.712, 0.476, tr);
         ctx.save();
         ctx.lineCap = 'round';
         for (let i = 0; i < steamWisps.length; i++) {

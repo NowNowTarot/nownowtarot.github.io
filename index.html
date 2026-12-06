@@ -3473,7 +3473,6 @@
           <div class="promise-media">
             <img src="assets/tarot_moon.webp" alt="Lá I The Moon: 0đ Đặt Cọc" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
-            <span class="promise-num" data-i18n="p1_num">LÁ I · THE MOON</span>
           </div>
           <div class="promise-body">
             <h3 class="promise-title" data-i18n="p1_title">0đ Đặt Cọc · Nhẹ Lòng Mới Tính Phí</h3>
@@ -3486,7 +3485,6 @@
           <div class="promise-media">
             <img src="assets/tarot_star.webp" alt="Lá II The Star: Tarot kết hợp góc nhìn tâm lý nhận thức và biểu tượng học Carl Jung" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
-            <span class="promise-num" data-i18n="p2_num">LÁ II · THE STAR</span>
           </div>
           <div class="promise-body">
             <h3 class="promise-title" data-i18n="p2_title">Góc Nhìn Tâm Lý · Không Hù Dọa</h3>
@@ -3499,7 +3497,6 @@
           <div class="promise-media">
             <img src="assets/tarot_cat.webp" alt="Lá III Companion: Tâm Sự 0đ Trọn Đời" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
-            <span class="promise-num" data-i18n="p3_num">LÁ III · COMPANION</span>
           </div>
           <div class="promise-body">
             <h3 class="promise-title" data-i18n="p3_title">Tâm Sự 0đ Trọn Đời</h3>
@@ -4129,7 +4126,12 @@
     const CAT_MOVE_AUDIO_NEAR = 'meo-di-chuyen-sau.mp3';
     const CAT_PURR_AUDIO_FILE = 'meo-gu-gu.mp3';
     const INTERACTION_CAT_COOLDOWN_MS = 1200;
-    const CAT_MOVE_COOLDOWN_MS = 22000;
+    const CAT_MOVE_COOLDOWN_MIN_MS = 60000;
+    const CAT_MOVE_COOLDOWN_MAX_MS = 90000;
+    function pickNextCatMoveCooldownMs() {
+      return CAT_MOVE_COOLDOWN_MIN_MS + Math.floor(Math.random() * (CAT_MOVE_COOLDOWN_MAX_MS - CAT_MOVE_COOLDOWN_MIN_MS + 1));
+    }
+    let nextCatMoveCooldownMs = pickNextCatMoveCooldownMs();
     const WELCOME_CAT_SESSION_KEY = 'nn_welcome_cat_played_v1';
 
     let lang = 'vi';
@@ -4529,10 +4531,23 @@
     let catPurrFadeTimer = null;
     let catPurrIdleTimer = null;
     let isCatPurring = false;
+    let catPurrVirtualVol = 0;
+    let catPurrPlaySeq = 0;
     let lastPurrHeartAt = 0;
     let lastPurrLineAt = 0;
 
+    function hardPauseCatPurr(player) {
+      const p = player || catPurrAudioPlayer;
+      catPurrVirtualVol = 0;
+      if (!p) return;
+      try {
+        p.pause();
+        p.currentTime = 0;
+      } catch (e) {}
+    }
+
     function stopCatPurrAudio(immediate = false) {
+      catPurrPlaySeq++;
       clearTimeout(catPurrIdleTimer);
       catPurrIdleTimer = null;
       isCatPurring = false;
@@ -4540,42 +4555,47 @@
         clearInterval(catPurrFadeTimer);
         catPurrFadeTimer = null;
       }
-      if (!catPurrAudioPlayer) return;
+      if (!catPurrAudioPlayer) {
+        catPurrVirtualVol = 0;
+        return;
+      }
       if (immediate) {
-        try {
-          catPurrAudioPlayer.pause();
-          catPurrAudioPlayer.currentTime = 0;
-        } catch (e) {}
+        hardPauseCatPurr(catPurrAudioPlayer);
         return;
       }
       const p = catPurrAudioPlayer;
+      const stopSeq = catPurrPlaySeq;
+      let stepsLeft = 7;
+      if (catPurrVirtualVol <= 0.02) catPurrVirtualVol = 0.28;
       catPurrFadeTimer = setInterval(() => {
-        try {
-          const nextVol = Math.max(0, (p.volume || 0) - 0.055);
-          p.volume = nextVol;
-          if (nextVol <= 0.01) {
-            clearInterval(catPurrFadeTimer);
-            catPurrFadeTimer = null;
-            p.pause();
-          }
-        } catch (e) {
+        if (stopSeq !== catPurrPlaySeq || isCatPurring) {
           clearInterval(catPurrFadeTimer);
           catPurrFadeTimer = null;
+          return;
         }
-      }, 45);
+        stepsLeft--;
+        catPurrVirtualVol = Math.max(0, catPurrVirtualVol - 0.065);
+        try { p.volume = catPurrVirtualVol; } catch (e) {}
+        if (stepsLeft <= 0 || catPurrVirtualVol <= 0.015) {
+          clearInterval(catPurrFadeTimer);
+          catPurrFadeTimer = null;
+          hardPauseCatPurr(p);
+        }
+      }, 42);
     }
 
     function startCatPurrAudio() {
-      if (!soundOn || document.hidden) return false;
+      if (!soundOn || document.hidden || !isCatPurring) return false;
       stopCatMoveAudio(true);
       if (catPurrFadeTimer) {
         clearInterval(catPurrFadeTimer);
         catPurrFadeTimer = null;
       }
+      const playSeq = ++catPurrPlaySeq;
       try {
         let p = catPurrAudioPlayer;
         if (!p) {
-          p = getCachedAudio(CAT_PURR_AUDIO_FILE, 0.04);
+          p = getCachedAudio(CAT_PURR_AUDIO_FILE, 0.05);
           p.loop = true;
           p.addEventListener('error', () => {
             if (p.dataset.fallbackUsed !== '1') {
@@ -4586,30 +4606,34 @@
           catPurrAudioPlayer = p;
         }
         if (p.paused) {
-          p.volume = 0.05;
+          catPurrVirtualVol = 0.05;
+          try { p.volume = catPurrVirtualVol; } catch (e) {}
           const res = p.play();
           if (res && typeof res.then === 'function') {
-            res.then(() => { audioUnlocked = true; }).catch(() => {});
+            res.then(() => {
+              audioUnlocked = true;
+              if (!isCatPurring || playSeq !== catPurrPlaySeq || !soundOn || document.hidden) {
+                hardPauseCatPurr(p);
+              }
+            }).catch(() => {});
           }
         }
+        let fadeStepsLeft = 9;
         catPurrFadeTimer = setInterval(() => {
-          try {
-            if (!isCatPurring) {
-              clearInterval(catPurrFadeTimer);
-              catPurrFadeTimer = null;
-              return;
-            }
-            const nextVol = Math.min(0.42, (p.volume || 0.05) + 0.045);
-            p.volume = nextVol;
-            if (nextVol >= 0.415) {
-              clearInterval(catPurrFadeTimer);
-              catPurrFadeTimer = null;
-            }
-          } catch (e) {
+          if (!isCatPurring || playSeq !== catPurrPlaySeq || !soundOn || document.hidden) {
+            clearInterval(catPurrFadeTimer);
+            catPurrFadeTimer = null;
+            if (!isCatPurring || !soundOn || document.hidden) hardPauseCatPurr(p);
+            return;
+          }
+          fadeStepsLeft--;
+          catPurrVirtualVol = Math.min(0.42, (catPurrVirtualVol || 0.05) + 0.045);
+          try { p.volume = catPurrVirtualVol; } catch (e) {}
+          if (fadeStepsLeft <= 0 || catPurrVirtualVol >= 0.415) {
             clearInterval(catPurrFadeTimer);
             catPurrFadeTimer = null;
           }
-        }, 45);
+        }, 42);
         return true;
       } catch (e) {
         return false;
@@ -4708,7 +4732,7 @@
       const minDist = source === 'roam' ? 90 : 0.14;
       if (distance < minDist) return;
       const now = Date.now();
-      if ((now - lastCatMoveAudioAt) < CAT_MOVE_COOLDOWN_MS) return;
+      if (lastCatMoveAudioAt > 0 && (now - lastCatMoveAudioAt) < nextCatMoveCooldownMs) return;
 
       const started = playCatMoveAudioFile(CAT_MOVE_AUDIO_START, () => {
         if (catMoveSoundState.active && catMoveSoundState.nearPlayed && catMoveSoundState.source === source) {
@@ -4720,6 +4744,7 @@
       });
       if (started) {
         lastCatMoveAudioAt = now;
+        nextCatMoveCooldownMs = pickNextCatMoveCooldownMs();
         catMoveSoundState.active = true;
         catMoveSoundState.nearPlayed = false;
         catMoveSoundState.startedAt = now;
@@ -7488,6 +7513,7 @@
 
       function beginCatScruffGrab(clientX, clientY) {
         if (roamCat.isDragging || catHomeMode !== 'ROAMING') return;
+        if (isCatPurring) stopCatPurrAudio(true);
         roamCat.isDragging = true;
         roamCat.state = 'grabbed';
         roamCat.tx = null;
@@ -7569,6 +7595,11 @@
       };
 
       let roamRubLastX = null, roamRubAccum = 0, roamRubLastAt = 0;
+      hit.addEventListener('pointerleave', () => {
+        roamRubAccum = 0;
+        roamRubLastX = null;
+        if (isCatPurring) stopCatPurrAudio(false);
+      });
 
       hit.addEventListener('pointermove', e => {
         // Desktop hover-rub over roaming cat -> gentle purring without breaking click or scruff-grab!
@@ -7994,8 +8025,18 @@
         }
       }, { passive: true });
 
-      arena.addEventListener('pointerup', () => { roomTouchRubbing = false; }, { passive: true });
-      arena.addEventListener('pointercancel', () => { roomTouchRubbing = false; }, { passive: true });
+      arena.addEventListener('pointerup', () => {
+        roomTouchRubbing = false;
+        roomRubAccum = 0;
+        roomRubLastX = null;
+        if (isCatPurring) stopCatPurrAudio(false);
+      }, { passive: true });
+      arena.addEventListener('pointercancel', () => {
+        roomTouchRubbing = false;
+        roomRubAccum = 0;
+        roomRubLastX = null;
+        if (isCatPurring) stopCatPurrAudio(true);
+      }, { passive: true });
 
       arena.addEventListener('pointermove', e => {
         const rect = arena.getBoundingClientRect();
@@ -8031,12 +8072,17 @@
           } else {
             roomRubAccum = 0;
             roomRubLastX = null;
+            if (isCatPurring) stopCatPurrAudio(false);
           }
         }
       }, { passive: true });
 
       arena.addEventListener('pointerleave', () => {
         catRig.hasMouse = false;
+        roomTouchRubbing = false;
+        roomRubAccum = 0;
+        roomRubLastX = null;
+        if (isCatPurring) stopCatPurrAudio(false);
         roomBgShiftX = 0;
         roomBgShiftY = 0;
         if (bgImg) bgImg.style.transform = 'translate3d(0, 0, 0)';
@@ -8061,6 +8107,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           hiddenSince = Date.now();
+          stopCatPurrAudio(true);
         } else if (hiddenSince > 0 && (Date.now() - hiddenSince) > 15000 && catArenaInView) {
           hiddenSince = 0;
           catChatReply('return', '', { silentAudio: true, skipCenterRun: true });

@@ -3922,13 +3922,32 @@
       'cat-baby.mp3','cat-chirp.mp3','cat-curious.mp3','cat-greet.mp3','cat-pout.mp3',
       'cat-purr-chirp.mp3','cat-purr-cozy.mp3','cat-soft.mp3','cat-sweet.mp3','cat-tiny.mp3','cat-trill.mp3'
     ];
+    const CAT_MOVE_AUDIO_START = 'meo-di-chuyen_truoc.mp3';
+    const CAT_MOVE_AUDIO_NEAR = 'meo-di-chuyen-sau.mp3';
+    const INTERACTION_CAT_COOLDOWN_MS = 1200;
+    const CAT_MOVE_COOLDOWN_MS = 22000;
+    const WELCOME_CAT_SESSION_KEY = 'nn_welcome_cat_played_v1';
 
     let lang = 'vi';
     let soundOn = true;
     let lastPickedCardTitle = '';
     let catAudioPlayer = null;
+    let catMoveAudioPlayer = null;
     let catUsedMap = {};
     let audioCtx = null;
+    let audioUnlocked = false;
+    let welcomeCatPlayed = false;
+    let lastInteractionCatAt = 0;
+    let lastPickedCatAudioIdx = -1;
+    let lastCatMoveAudioAt = 0;
+    const catMoveSoundState = {
+      active: false,
+      nearPlayed: false,
+      startedAt: 0,
+      source: '',
+      initialDist: 0,
+      pendingNearTimer: null
+    };
 
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
@@ -4245,28 +4264,222 @@
     const catAudioCache = new Map();
     let lastFocusedEl = null;
 
-    function playRandomCatAudio() {
-      if (!soundOn) return;
+    function getCachedAudio(filename, volume) {
+      let audio = catAudioCache.get(filename);
+      if (!audio) {
+        audio = new Audio(filename);
+        audio.preload = 'none';
+        catAudioCache.set(filename, audio);
+      }
+      audio.volume = volume;
+      return audio;
+    }
+
+    function stopCatMoveAudio(cancelCycle = true) {
+      clearTimeout(catMoveSoundState.pendingNearTimer);
+      catMoveSoundState.pendingNearTimer = null;
+      if (catMoveAudioPlayer) {
+        try {
+          catMoveAudioPlayer.onended = null;
+          catMoveAudioPlayer.pause();
+          catMoveAudioPlayer.currentTime = 0;
+        } catch (e) {}
+      }
+      if (cancelCycle) {
+        catMoveSoundState.active = false;
+        catMoveSoundState.nearPlayed = false;
+        catMoveSoundState.source = '';
+        catMoveSoundState.initialDist = 0;
+      }
+    }
+
+    function stopAllCatAudio() {
+      stopCatMoveAudio(true);
+      if (catAudioPlayer) {
+        try {
+          catAudioPlayer.pause();
+          catAudioPlayer.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    function playRandomCatAudio(opts = {}) {
+      if (!soundOn || document.hidden) return Promise.resolve(false);
+      const now = Date.now();
+      const cooldownMs = typeof opts.cooldownMs === 'number' ? opts.cooldownMs : 0;
+      if (!opts.force && cooldownMs > 0 && (now - lastInteractionCatAt) < cooldownMs) {
+        return Promise.resolve(false);
+      }
       try {
-        const pick = CAT_AUDIO_FILES[Math.floor(Math.random() * CAT_AUDIO_FILES.length)];
-        if (catAudioPlayer) { catAudioPlayer.pause(); catAudioPlayer.currentTime = 0; }
-        let audio = catAudioCache.get(pick);
-        if (!audio) {
-          audio = new Audio(pick);
-          audio.preload = 'none';
-          audio.volume = 0.46;
-          catAudioCache.set(pick, audio);
+        stopCatMoveAudio(true);
+        let idx = Math.floor(Math.random() * CAT_AUDIO_FILES.length);
+        if (CAT_AUDIO_FILES.length > 1 && idx === lastPickedCatAudioIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (CAT_AUDIO_FILES.length - 1))) % CAT_AUDIO_FILES.length;
         }
+        lastPickedCatAudioIdx = idx;
+        const pick = CAT_AUDIO_FILES[idx];
+        if (catAudioPlayer) {
+          catAudioPlayer.pause();
+          catAudioPlayer.currentTime = 0;
+        }
+        const audio = getCachedAudio(pick, 0.46);
         audio.currentTime = 0;
         catAudioPlayer = audio;
-        audio.play().catch(() => {});
+        const prevInteractionAt = lastInteractionCatAt;
+        if (!opts.isAutoplayAttempt) lastInteractionCatAt = now;
+        const playRes = audio.play();
+        if (playRes && typeof playRes.then === 'function') {
+          return playRes.then(() => {
+            audioUnlocked = true;
+            lastInteractionCatAt = Date.now();
+            if (opts.markWelcome) {
+              welcomeCatPlayed = true;
+              try { sessionStorage.setItem(WELCOME_CAT_SESSION_KEY, '1'); } catch (e) {}
+            }
+            return true;
+          }).catch(() => {
+            if (opts.isAutoplayAttempt) lastInteractionCatAt = prevInteractionAt;
+            return false;
+          });
+        }
+        audioUnlocked = true;
+        if (opts.markWelcome) {
+          welcomeCatPlayed = true;
+          try { sessionStorage.setItem(WELCOME_CAT_SESSION_KEY, '1'); } catch (e) {}
+        }
+        return Promise.resolve(true);
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+    }
+
+    function playCatMoveAudioFile(filename, onEndCb) {
+      if (!soundOn || document.hidden || !audioUnlocked) return false;
+      if (catAudioPlayer && !catAudioPlayer.paused && !catAudioPlayer.ended) return false;
+      try {
+        if (catMoveAudioPlayer) {
+          catMoveAudioPlayer.onended = null;
+          catMoveAudioPlayer.pause();
+          catMoveAudioPlayer.currentTime = 0;
+        }
+        const audio = getCachedAudio(filename, 0.30);
+        audio.currentTime = 0;
+        audio.onended = typeof onEndCb === 'function' ? onEndCb : null;
+        catMoveAudioPlayer = audio;
+        const playRes = audio.play();
+        if (playRes && typeof playRes.catch === 'function') {
+          playRes.catch(() => { stopCatMoveAudio(true); });
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function triggerCatMoveStartAudio(source, distance) {
+      if (!soundOn || document.hidden || !audioUnlocked) return;
+      if (source === 'roam' && (catHomeMode === 'AT_HOME' || isAnyOverlayOrInputActive())) return;
+      if (source === 'room' && (catHomeMode !== 'AT_HOME' || !catArenaInView)) return;
+      if (catMoveSoundState.active) return;
+      const minDist = source === 'roam' ? 90 : 0.14;
+      if (distance < minDist) return;
+      const now = Date.now();
+      if ((now - lastCatMoveAudioAt) < CAT_MOVE_COOLDOWN_MS) return;
+
+      const started = playCatMoveAudioFile(CAT_MOVE_AUDIO_START, () => {
+        if (catMoveSoundState.active && catMoveSoundState.nearPlayed && catMoveSoundState.source === source) {
+          playCatMoveAudioFile(CAT_MOVE_AUDIO_NEAR, () => {
+            catMoveSoundState.active = false;
+            catMoveSoundState.source = '';
+          });
+        }
+      });
+      if (started) {
+        lastCatMoveAudioAt = now;
+        catMoveSoundState.active = true;
+        catMoveSoundState.nearPlayed = false;
+        catMoveSoundState.startedAt = now;
+        catMoveSoundState.source = source;
+        catMoveSoundState.initialDist = distance;
+      }
+    }
+
+    function checkCatMoveNearAudio(source, remainingDist) {
+      if (!catMoveSoundState.active || catMoveSoundState.nearPlayed || catMoveSoundState.source !== source) return;
+      if (!soundOn || document.hidden) {
+        stopCatMoveAudio(true);
+        return;
+      }
+      const nearThreshold = Math.max(source === 'roam' ? 75 : 0.09, catMoveSoundState.initialDist * 0.28);
+      if (remainingDist > nearThreshold) return;
+
+      catMoveSoundState.nearPlayed = true;
+      const startStillPlaying = !!(catMoveAudioPlayer && !catMoveAudioPlayer.paused && !catMoveAudioPlayer.ended);
+      const elapsed = Date.now() - catMoveSoundState.startedAt;
+      if (startStillPlaying && elapsed < 2600) {
+        // Let meo-di-chuyen_truoc.mp3 finish naturally, then onended immediately fires meo-di-chuyen-sau.mp3
+        return;
+      }
+      const playedNear = playCatMoveAudioFile(CAT_MOVE_AUDIO_NEAR, () => {
+        catMoveSoundState.active = false;
+        catMoveSoundState.source = '';
+      });
+      if (!playedNear) {
+        catMoveSoundState.active = false;
+        catMoveSoundState.source = '';
+      }
+    }
+
+    function initWelcomeAndInteractionCatAudio() {
+      if (isLikelyBotClient()) return;
+      try {
+        if (sessionStorage.getItem(WELCOME_CAT_SESSION_KEY) === '1') {
+          welcomeCatPlayed = true;
+        }
       } catch (e) {}
+
+      // Tier 1: Try autoplay welcome meow immediately on entry
+      if (!welcomeCatPlayed && soundOn) {
+        playRandomCatAudio({ force: true, markWelcome: true, isAutoplayAttempt: true });
+      }
+
+      // Tier 2: Unlock audio on first user gesture and play welcome meow once if autoplay was blocked
+      const unlockEvents = ['pointerdown', 'keydown', 'click'];
+      const onFirstGesture = (e) => {
+        audioUnlocked = true;
+        unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
+        if (!welcomeCatPlayed && soundOn) {
+          const target = e && e.target && e.target.closest ? e.target.closest('#soundBtn, #catSoundMiniBtn, #footerSoundBtn') : null;
+          if (!target) {
+            playRandomCatAudio({ force: true, markWelcome: true });
+          }
+        }
+      };
+      unlockEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+
+      // Global interaction meow for links, popups & interactive buttons with anti-spam cooldown
+      document.addEventListener('click', (e) => {
+        if (!soundOn || !e.target || !e.target.closest) return;
+        const el = e.target.closest('a, button, summary, [role="button"], [role="tab"], .rv-photo-frame, .cf-card');
+        if (!el) return;
+        if (el.closest('#soundBtn, #catSoundMiniBtn, #footerSoundBtn, #roamingCatHitbox')) return;
+        playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAllCatAudio();
+      });
     }
 
     function toggleSound() {
       soundOn = !soundOn;
       syncSoundButtonsUI();
-      if (soundOn) playChime(880, 0.2);
+      if (soundOn) {
+        audioUnlocked = true;
+        playRandomCatAudio({ force: true });
+      } else {
+        stopAllCatAudio();
+      }
     }
 
     function syncBodyModalLock() {
@@ -4309,7 +4522,7 @@
 
     function openChannelPortal(contextText) {
       lastFocusedEl = document.activeElement;
-      playChime(820, 0.25);
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
       if (contextText) {
         const el = document.getElementById('portalContextLine');
         if (el) {
@@ -4335,6 +4548,7 @@
 
     function openLightbox(src) {
       lastFocusedEl = document.activeElement;
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
       const img = document.getElementById('lightboxImg');
       const box = document.getElementById('photoLightbox');
       if (img) img.src = src;
@@ -4491,7 +4705,7 @@
       if (typeof window.__nnTrackPortalBooking === 'function') window.__nnTrackPortalBooking(platform);
       const msg = buildBookingMessage();
       copyTextSilently(msg);
-      playChime(960, 0.35);
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
       closeChannelPortal();
 
       const env = detectBrowserEnv();
@@ -4583,7 +4797,32 @@
     /* =========================================================================
        4. BOOKING ENGINE & TIMEZONE CONVERTER
     ========================================================================= */
-    let currentTimeframe = 'day';
+    function getVietnamHourNow(dateObj = new Date()) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour: '2-digit',
+          hour12: false
+        }).formatToParts(dateObj);
+        const hPart = parts.find(p => p.type === 'hour');
+        const h = hPart ? parseInt(hPart.value, 10) : NaN;
+        if (!Number.isNaN(h)) return h === 24 ? 0 : h;
+      } catch (e) {}
+      return (dateObj.getUTCHours() + 7) % 24;
+    }
+
+    function getDefaultTimeframeByVnTime(dateObj = new Date()) {
+      const vnHour = getVietnamHourNow(dateObj);
+      return (vnHour >= 0 && vnHour < 4) ? 'night' : 'day';
+    }
+
+    function applyDefaultTimeframeUI() {
+      currentTimeframe = getDefaultTimeframeByVnTime();
+      document.getElementById('tfDayBtn')?.classList.toggle('active', currentTimeframe === 'day');
+      document.getElementById('tfNightBtn')?.classList.toggle('active', currentTimeframe === 'night');
+    }
+
+    let currentTimeframe = getDefaultTimeframeByVnTime();
     let currentMinutes = 30;
     let currentChannelType = 'Voice Note 2 chiều';
     window.currentClientTimezone = (!isLikelyBotClient() && Intl && Intl.DateTimeFormat)
@@ -4815,7 +5054,7 @@
 
     function copyBookingOnly() {
       copyTextSilently(buildBookingMessage());
-      playChime(860, 0.18);
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
       showToast(lang === 'en' ? '✓ Booking letter copied!' : '✓ Đã sao chép nội dung bức thư đặt lịch!');
       const btn = document.getElementById('copyBookingOnlyBtn');
       if (btn) {
@@ -4844,7 +5083,7 @@
         fbPhotosInitialized = true;
         initFeedbackPhotos();
       }
-      playChime(680, 0.16);
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
     }
 
     function maskCustomerName(name) {
@@ -5168,6 +5407,7 @@
       catRig.onArrive = opts.onArrive || null;
       const fast = opts.run || dist > 0.28;
       setCatState(fast ? 'run' : 'walk', 10);
+      if (!opts.silentMoveAudio) triggerCatMoveStartAudio('room', dist);
     }
 
     function getHourlyCatGreeting() {
@@ -5940,6 +6180,7 @@
             catRig.pawPrints.push({ x: catRig.rx * w, y: catRig.ry * h, life: 1.0 });
           }
           if (dist <= speed * dt + 0.006) {
+            checkCatMoveNearAudio('room', 0);
             catRig.rx = catRig.targetRx;
             catRig.ry = catRig.targetRy;
             catRig.targetRx = null;
@@ -5949,6 +6190,7 @@
             if (typeof cb === 'function') cb();
             else setCatState('idle', 3.5);
           } else {
+            checkCatMoveNearAudio('room', dist);
             catRig.rx += (dx / dist) * speed * dt;
             catRig.ry += (dy / dist) * speed * dt;
           }
@@ -6519,6 +6761,8 @@
         roamCat.firefly.y = roamCat.ty - 24;
       }
       roamCat.stateTimer = 8;
+      const roamDist = Math.hypot((roamCat.tx ?? roamCat.x) - roamCat.x, (roamCat.ty ?? roamCat.y) - roamCat.y);
+      triggerCatMoveStartAudio('roam', roamDist);
     }
 
     function initRoamingCatSystem() {
@@ -6602,6 +6846,8 @@
           roamCat.firefly.active = false;
           setCatRoomStatus('cat_state_returning');
           showRoamingCatBubble(t('cat_home_call'), 2200);
+          const homeDist = Math.hypot((rect.left + rect.width * 0.50) - roamCat.x, (rect.top + rect.height * 0.85) - roamCat.y);
+          triggerCatMoveStartAudio('roam', homeDist);
           wakeRoamingLoop();
         } else if (catHomeMode === 'AT_HOME' && (rect.bottom < 30 || rect.top > vh - 16)) {
           catHomeMode = 'ROAMING';
@@ -6839,6 +7085,7 @@
         const suppressed = reducedMotion || !catRoamEnabled || isAnyOverlayOrInputActive();
 
         if (document.hidden || catHomeMode === 'AT_HOME' || suppressed) {
+          if (catMoveSoundState.source === 'roam') stopCatMoveAudio(true);
           clearDirtyRegion();
           cvs.classList.add('is-hidden');
           hit.classList.add('is-hidden');
@@ -6908,6 +7155,7 @@
             roamCat.pawPrints.push({ x: roamCat.x, y: roamCat.y, life: 1.0 });
           }
           if (dist <= speed * dt + 14) {
+            checkCatMoveNearAudio('roam', 0);
             catRig.rx = clamp((homeTargetX - rect.left) / Math.max(1, rect.width), 0.16, 0.84);
             catRig.ry = clamp((homeTargetY - rect.top) / Math.max(1, rect.height), 0.72, 0.91);
             catRig.facing = roamCat.facing;
@@ -6928,6 +7176,7 @@
             }, 650);
             return; // Stop roaming rAF immediately on docking
           } else {
+            checkCatMoveNearAudio('roam', dist);
             roamCat.x += (dx / dist) * speed * dt;
             roamCat.y += (dy / dist) * speed * dt;
           }
@@ -6946,6 +7195,7 @@
               roamCat.pawPrints.push({ x: roamCat.x, y: roamCat.y, life: 1.0 });
             }
             if (dist <= speed * dt + 6) {
+              checkCatMoveNearAudio('roam', 0);
               roamCat.x = roamCat.tx;
               roamCat.y = roamCat.ty;
               roamCat.tx = null;
@@ -6970,6 +7220,7 @@
                 }
               }
             } else {
+              checkCatMoveNearAudio('roam', dist);
               roamCat.x += (dx / dist) * speed * dt;
               roamCat.y += (dy / dist) * speed * dt;
             }
@@ -7241,7 +7492,7 @@
     function filterJournal(cat, btn) {
       activeJournalFilter = cat;
       document.querySelectorAll('.j-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-      playChime(700, 0.14);
+      playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
       renderJournalPosts();
     }
 
@@ -8254,7 +8505,9 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) sendFeedbackDraftToSheets(true); });
       window.addEventListener('pagehide', () => sendFeedbackDraftToSheets(true));
 
-      // 7. Init Language, Booking, Feedback, Cat Playground, Journal, Session Modal, Clarity/Footprint
+      // 7. Init Default Timeframe (VN real time), Welcome/Interaction Audio, Language, Booking, Feedback, Cat Playground, Journal, Session Modal, Clarity/Footprint
+      applyDefaultTimeframeUI();
+      initWelcomeAndInteractionCatAudio();
       let initialLang = 'vi';
       try { if (localStorage.getItem('nn_lang') === 'en') initialLang = 'en'; } catch (e) {}
       setLanguage(initialLang);

@@ -43,7 +43,7 @@
   <!-- Fonts & LCP Preload -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/hero-sanctuary.webp" fetchpriority="high" type="image/webp">
+  <link rel="preload" as="image" href="assets/cat-room-bg.webp" fetchpriority="high" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
   <!-- Unified JSON-LD @graph -->
@@ -607,9 +607,25 @@
     .hero-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: 36px;
       align-items: center;
+    }
+    .hero-cat-stage {
+      width: 100%;
+      min-width: 0;
+    }
+    .hero-cat-stage .cat-arena {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(219, 192, 142, 0.14);
+    }
+    .hero-cat-stage .cat-playground-dock {
+      margin-top: 12px;
+      padding: 8px 10px 8px 16px;
+      gap: 10px;
+    }
+    .hero-cat-stage .cat-dock-guide {
+      font-size: 0.74rem;
+      line-height: 1.48;
     }
     .hero-brand-row {
       display: inline-flex;
@@ -2650,18 +2666,14 @@
         flex: none;
       }
       .cat-dock-actions {
-        width: 100%;
+        width: auto;
         justify-content: center;
-        gap: 10px;
+        gap: 8px;
       }
       .cat-dock-btn {
         padding: 7px 14px;
         min-height: 44px;
         font-size: 0.8rem;
-      }
-      .cat-dock-actions .cat-dock-btn.book {
-        flex: 1 1 auto;
-        max-width: 240px;
       }
       .cat-sound-mini-btn { width: 44px; height: 44px; min-height: 44px; }
 
@@ -3234,9 +3246,10 @@
       <li><button type="button" data-sec="sec-booking" onclick="scrollToSection('sec-booking')" data-i18n="nav_booking">Đặt Lịch</button></li>
       <li><button type="button" data-sec="sec-feedback" onclick="scrollToSection('sec-feedback')" data-i18n="nav_feedback">Kho Hồi Âm</button></li>
       <li><button type="button" data-sec="sec-journal" onclick="scrollToSection('sec-journal')" data-i18n="nav_journal">Tạp Chí</button></li>
+      <li><button type="button" data-sec="sec-faq" onclick="scrollToSection('sec-faq')" data-i18n="nav_faq">Q&amp;A</button></li>
     </ul>
     <div class="top-actions">
-      <button type="button" class="pill-ghost top-cat-btn" id="catNavBtn" onclick="jumpToCatSection()" title="Góc Mèo Đen" data-i18n-aria="aria_top_cat" aria-label="Đi xuống Góc Mèo Đen">
+      <button type="button" class="pill-ghost top-cat-btn" id="catNavBtn" onclick="jumpToCatSection()" title="Về Đền Trăng &amp; Mèo Đen" data-i18n-aria="aria_top_cat" aria-label="Quay lên Đền Trăng và Mèo Đen">
         <svg width="21" height="21" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M7 13 L5 4 L13 9 Q16 8 19 9 L27 4 L25 13 C27 15.5 27.5 19.2 25.8 22.4 C23.8 26 20.2 27.5 16 27.5 C11.8 27.5 8.2 26 6.2 22.4 C4.5 19.2 5 15.5 7 13 Z" fill="#120f14" stroke="#dbc08e" stroke-width="1.6" stroke-linejoin="round"/>
           <path d="M7.8 11.4 L6.9 6.6 L11.4 9.5 Z" fill="#9b2a37"/>
@@ -3284,10 +3297,29 @@
           </div>
         </div>
 
-        <div class="hero-art-frame">
-          <img src="assets/hero-sanctuary.webp" alt="Phòng trà Tarot ấm cúng cùng Hoàng Thượng Mèo Đen NowNow Tarot" width="800" height="1000" fetchpriority="high" decoding="sync">
-          <div class="hero-art-shade" aria-hidden="true"></div>
-          <div class="hero-art-seal" aria-hidden="true"><img src="image_403e9a.png" alt="" width="42" height="42" decoding="async"></div>
+        <div class="hero-cat-stage">
+          <div class="cat-arena" id="catArena" data-i18n-aria="aria_cat_arena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
+            <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Hoàng Thượng Mèo Đen" class="room-bg-img" id="roomBgImg" width="1280" height="720" fetchpriority="high" decoding="sync">
+            <div class="room-vignette" aria-hidden="true"></div>
+            <canvas id="roomFxCanvas" class="room-fx-canvas" aria-hidden="true"></canvas>
+
+            <div class="cat-room-badge" id="catRoomStateBadge">
+              <span class="cat-room-dot" aria-hidden="true"></span>
+              <span id="catRoomStateText">Đang cuộn tròn ngủ gật...</span>
+            </div>
+            <button type="button" class="cat-roam-toggle-btn is-active" id="catRoamToggleBtn" onclick="toggleCatRoaming(event)" data-i18n="cat_roam_on">🐾 Tự do dạo web</button>
+
+            <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
+              <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
+            </div>
+          </div>
+
+          <div class="cat-playground-dock" role="toolbar" data-i18n-aria="aria_cat_toolbar" aria-label="Tương tác với Hoàng Thượng Mèo Đen">
+            <p class="cat-dock-guide" data-i18n="cat_dock_guide">🐾 Chạm nựng bé mèo · Giữ tay để xách gáy dạo web · Chạm bàn Tarot để rút 1 lá · Bấm góc trên phải để cho bé ở yên trong chuồng</p>
+            <div class="cat-dock-actions">
+              <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -3496,7 +3528,7 @@
               Chưa rõ cần mấy phút? Nhắn thẳng Now tư vấn trước ↗
             </button>
             <p class="booking-legal-note" data-i18n="b_legal_note">
-              Dành cho người từ 18+ · Nội dung mang tính tham khảo tinh thần và góc nhìn cá nhân, không mê tín dị đoan và không thay thế y khoa, tâm lý lâm sàng hay pháp lý. Khi đặt lịch, bạn đồng ý tự chịu trách nhiệm với quyết định cá nhân và quy định bảo mật dữ liệu tại Mục VII.
+              Dành cho người từ 18+ · Nội dung mang tính tham khảo tinh thần và góc nhìn cá nhân, không mê tín dị đoan và không thay thế y khoa, tâm lý lâm sàng hay pháp lý. Khi đặt lịch, bạn đồng ý tự chịu trách nhiệm với quyết định cá nhân và quy định bảo mật dữ liệu tại Mục VI.
             </p>
           </div>
         </div>
@@ -3566,51 +3598,11 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         CHƯƠNG V · GÓC MÈO LỮ HÀNH 3D (#sec-companion)
-    =================================================================== -->
-    <section class="chapter-sec" id="sec-companion">
-      <div class="chapter-header ink-reveal">
-        <div class="chapter-kicker">
-          <span class="chapter-seal">V</span>
-          <span data-i18n="cat_eyebrow">Chương V · Thư Giãn &amp; Giải Đáp</span>
-        </div>
-        <h2 class="sec-title" data-i18n-html="cat_heading_html">Góc Nhỏ <em>Đền Trăng</em> &amp; Hoàng Thượng Mèo Đen</h2>
-        <p class="sec-lead" data-i18n="cat_sub">Chạm lên sàn gỗ gọi bé mèo chạy tới, chạm lò sưởi cho bé ngủ ấm, chạm bàn Tarot hoặc nựng trực tiếp bé mèo.</p>
-      </div>
-
-      <div class="silk-panel ink-reveal">
-        <div class="cat-arena" id="catArena" data-i18n-aria="aria_cat_arena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
-          <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Now" class="room-bg-img" id="roomBgImg" width="1280" height="720" loading="lazy" decoding="async">
-          <div class="room-vignette" aria-hidden="true"></div>
-          <canvas id="roomFxCanvas" class="room-fx-canvas" aria-hidden="true"></canvas>
-
-          <div class="cat-room-badge" id="catRoomStateBadge">
-            <span class="cat-room-dot" aria-hidden="true"></span>
-            <span id="catRoomStateText">Đang dạo quanh phòng trà...</span>
-          </div>
-          <button type="button" class="cat-roam-toggle-btn is-active" id="catRoamToggleBtn" onclick="toggleCatRoaming(event)" data-i18n="cat_roam_on">🐾 Tự do dạo web</button>
-
-          <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
-            <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
-          </div>
-        </div>
-
-        <div class="cat-playground-dock" role="toolbar" data-i18n-aria="aria_cat_toolbar" aria-label="Tương tác với Hoàng Thượng Mèo Đen">
-          <p class="cat-dock-guide" data-i18n="cat_dock_guide">🐾 Chạm nựng bé mèo · Giữ tay để xách gáy dạo web · Chạm bàn Tarot để rút 1 lá · Bấm góc trên phải để cho bé ở yên trong chuồng</p>
-          <div class="cat-dock-actions">
-            <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
-            <button type="button" class="cat-dock-btn book" onclick="scrollToSection('sec-booking')" data-i18n="cat_btn_book">Đặt lịch 0đ ↑</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- TẠP CHÍ TÂM LÝ THREADS (#sec-journal) -->
     <section class="chapter-sec" id="sec-journal">
       <div class="chapter-header ink-reveal">
         <div class="chapter-kicker">
-          <span class="chapter-seal">VI</span>
+          <span class="chapter-seal">V</span>
           <span data-i18n="j_eyebrow">Tạp Chí · Threads</span>
         </div>
         <h2 class="sec-title" data-i18n-html="j_heading_html">Góc Nhìn Tâm Lý <em>Trên Threads</em></h2>
@@ -3631,7 +3623,7 @@
     <section class="chapter-sec" id="sec-faq">
       <div class="chapter-header ink-reveal">
         <div class="chapter-kicker">
-          <span class="chapter-seal">VII</span>
+          <span class="chapter-seal">VI</span>
           <span data-i18n="faq_eyebrow">Giải Đáp · FAQ</span>
         </div>
         <h2 class="sec-title" data-i18n-html="faq_heading_html">Câu Hỏi <em>Thường Gặp</em></h2>
@@ -4046,6 +4038,7 @@
         nav_feedback: 'Kho Hồi Âm',
         nav_companion: 'Mèo & Tạp Chí',
         nav_journal: 'Tạp Chí',
+        nav_faq: 'Q&A',
         aria_top_cat: 'Đi xuống Góc Mèo Đen',
         nav_cta: 'Đặt lịch 0đ',
         hero_eyebrow: 'NOWNOW TAROT · TÂM LÝ HỌC & CHIÊM NGHIỆM',
@@ -4206,7 +4199,7 @@
         doc_title: 'NowNow Tarot | Thấu Cảm Lý Trí (@nownowtarot)',
         p_swipe_hint: '← Vuốt xem 3 lời hứa →',
         b_quick_consult: 'Chưa rõ cần mấy phút? Nhắn thẳng Now tư vấn trước ↗',
-        b_legal_note: 'Dành cho người từ 18+ · Nội dung mang tính tham khảo tinh thần và góc nhìn cá nhân, không mê tín dị đoan và không thay thế y khoa, tâm lý lâm sàng hay pháp lý. Khi đặt lịch, bạn đồng ý tự chịu trách nhiệm với quyết định cá nhân và quy định bảo mật dữ liệu tại Mục VII.',
+        b_legal_note: 'Dành cho người từ 18+ · Nội dung mang tính tham khảo tinh thần và góc nhìn cá nhân, không mê tín dị đoan và không thay thế y khoa, tâm lý lâm sàng hay pháp lý. Khi đặt lịch, bạn đồng ý tự chịu trách nhiệm với quyết định cá nhân và quy định bảo mật dữ liệu tại Mục VI.',
         fb_retry_btn: 'Thử tải lại hồi âm mới nhất',
         fb_zoom_badge: 'Chạm phóng to ⤢',
         soft_cta_text: 'Thấy đủ an tâm rồi? Chọn khung giờ hợp với bạn — luôn 0đ đặt cọc.',
@@ -4241,12 +4234,13 @@
       },
       en: {
         nav_journal: 'Journal',
-        aria_top_cat: 'Jump to Black Cat Sanctuary',
+        nav_faq: 'Q&A',
+        aria_top_cat: 'Back to Moon Temple & Black Cat',
         cat_dock_guide: '🐾 Tap to pet · Hold to scruff-carry · Tap the Tarot table to draw 1 card · Toggle top-right to keep indoors',
         hero_subtitle: '1-on-1 Tarot reading paired with everyday cognitive reflection and Jungian symbolism. No fear-mongering, no rigid fate claims. 0 VND deposit, pay only when your mind feels lighter.',
         p2_desc: 'Each card acts as a mirror for emotional reflection through everyday cognitive perspective and Jungian symbolism, helping you see the root clearly instead of relying on rigid predictions.',
         p2_badge: 'Tarot × Cognitive Reflection & Carl Jung',
-        b_legal_note: 'For adults 18+ only · Sessions are for personal spiritual reflection and emotional perspective, never superstition, medical care, clinical psychotherapy, or legal advice. By booking, you accept full responsibility for your personal choices and our data privacy notice in Section VII.',
+        b_legal_note: 'For adults 18+ only · Sessions are for personal spiritual reflection and emotional perspective, never superstition, medical care, clinical psychotherapy, or legal advice. By booking, you accept full responsibility for your personal choices and our data privacy notice in Section VI.',
         faq_sub: 'Key things first-time clients often ask before starting a 1-on-1 session with NowNow Tarot.',
         faq_a2: 'No. NowNow Tarot protects your anonymity completely, never requires your real name, birth date, or face photo, and offers 100% direct human conversation pairing intuition with everyday cognitive reflection and Jungian symbolism — never AI.',
         faq_q6: 'What are the service boundaries and legal disclaimer at NowNow Tarot?',
@@ -4608,7 +4602,7 @@
     }
 
     function jumpToCatSection() {
-      scrollToSection('sec-companion');
+      scrollToSection('sec-hero');
     }
 
     function scrollToPromiseCard(idx) {
@@ -7405,7 +7399,7 @@
     function initCatPlayground() {
       const arena = document.getElementById('catArena');
       const bgImg = document.getElementById('roomBgImg');
-      const sec = document.getElementById('sec-companion');
+      const sec = arena;
       if (!arena) return;
 
       arena.addEventListener('click', e => {
@@ -8451,11 +8445,10 @@
       }, { passive: true });
 
       const secMap = [
-        ['sec-hero', 'Trang chính'],
+        ['sec-hero', 'Đền Trăng & Mèo Đen'],
         ['sec-promises', '3 Lời Hứa'],
         ['sec-booking', 'Bảng giá & Đặt lịch'],
         ['sec-feedback', 'Hộp thư Feedback'],
-        ['sec-companion', 'Mèo Đen AI'],
         ['sec-journal', 'Nhật ký Threads'],
         ['sec-faq', 'Câu hỏi thường gặp']
       ];
@@ -8722,9 +8715,8 @@
           ['sec-promises', 'sec-promises'],
           ['sec-booking', 'sec-booking'],
           ['sec-feedback', 'sec-feedback'],
-          ['sec-companion', 'sec-journal'],
           ['sec-journal', 'sec-journal'],
-          ['sec-faq', 'sec-journal']
+          ['sec-faq', 'sec-faq']
         ];
         const navObs = new IntersectionObserver(entries => {
           entries.forEach(en => {

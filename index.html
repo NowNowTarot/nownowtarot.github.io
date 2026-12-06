@@ -7963,6 +7963,7 @@
         })
         .then(({ ok, data }) => {
           if (ok && data && data.status === 'success') {
+            if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_submit');
             markSessionSubmittedLocal(activeClientSessionId);
             playChime(880, 0.32);
             showSessionNotice(
@@ -8035,8 +8036,26 @@
         })(window, document, 'clarity', 'script', NOWNOW_CLARITY_ID);
       }
 
+      // Umami Cloud Real-Time Analytics (dán Website ID miễn phí từ cloud.umami.is vào đây để kích hoạt tức thì)
+      const NOWNOW_UMAMI_WEBSITE_ID = '';
+      if (NOWNOW_UMAMI_WEBSITE_ID && !document.querySelector('script[data-website-id="' + NOWNOW_UMAMI_WEBSITE_ID + '"]')) {
+        const uScript = document.createElement('script');
+        uScript.defer = true;
+        uScript.src = 'https://cloud.umami.is/script.js';
+        uScript.setAttribute('data-website-id', NOWNOW_UMAMI_WEBSITE_ID);
+        document.head.appendChild(uScript);
+      }
+      window.__nnTrackUmami = function(evName, evData) {
+        try {
+          if (window.umami && typeof window.umami.track === 'function') {
+            evData ? window.umami.track(evName, evData) : window.umami.track(evName);
+          }
+        } catch (e) {}
+      };
+
       const FP_VID_KEY = 'nownow_fp_visitor_id_v1';
       const FP_SES_KEY = 'nownow_fp_session_id_v1';
+      const FP_LAST_TS_KEY = 'nownow_fp_last_ts_v1';
       let visitorId = '';
       let sessionId = '';
       let isFirstSyncOfSession = true;
@@ -8048,13 +8067,20 @@
           visitorId = '#NNT-' + genId6();
           localStorage.setItem(FP_VID_KEY, visitorId);
         }
-        sessionId = sessionStorage.getItem(FP_SES_KEY) || '';
-        if (!sessionId) {
+        const nowTs = Date.now();
+        const prevTs = Number(localStorage.getItem(FP_LAST_TS_KEY) || '0');
+        const within30Min = prevTs > 0 && (nowTs - prevTs) < (30 * 60 * 1000);
+        sessionId = sessionStorage.getItem(FP_SES_KEY) || localStorage.getItem(FP_SES_KEY) || '';
+        if (!sessionId || !within30Min) {
           sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
           sessionStorage.setItem(FP_SES_KEY, sessionId);
+          localStorage.setItem(FP_SES_KEY, sessionId);
+          isFirstSyncOfSession = true;
         } else {
+          sessionStorage.setItem(FP_SES_KEY, sessionId);
           isFirstSyncOfSession = false;
         }
+        localStorage.setItem(FP_LAST_TS_KEY, String(nowTs));
       } catch (e) {
         visitorId = '#NNT-' + genId6();
         sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
@@ -8223,15 +8249,21 @@
           sliderStopDebounce = setTimeout(() => {
             fpState.sliderChanges++;
             commitStop();
+            scheduleHighIntentSync();
           }, 300);
         } else {
           fpState.bookingSwitchedUI = true;
           commitStop();
+          scheduleHighIntentSync();
         }
       };
 
       window.__nnTrackPortalBooking = function(ch) {
-        fpState.finalAction = /insta|ig/i.test(String(ch || '')) ? '🔥 Bấm Đặt lịch Instagram' : '🔥 Bấm Đặt lịch Messenger';
+        const isIg = /insta|ig/i.test(String(ch || ''));
+        fpState.finalAction = isIg ? '🔥 Bấm Đặt lịch Instagram' : '🔥 Bấm Đặt lịch Messenger';
+        if (typeof window.__nnTrackUmami === 'function') {
+          window.__nnTrackUmami(isIg ? 'booking_instagram' : 'booking_messenger', { minutes: currentMinutes, timeframe: currentTimeframe });
+        }
         syncFootprint(true);
       };
 
@@ -8399,8 +8431,22 @@
         }).catch(() => {});
       }
 
-      setTimeout(() => { if (!document.hidden) syncFootprint(false); }, 4500);
-      setInterval(() => { if (!document.hidden) { flushVisibleDwell(); if (fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false); } }, 25000);
+      let highIntentSyncTimer = null;
+      function scheduleHighIntentSync() {
+        clearTimeout(highIntentSyncTimer);
+        highIntentSyncTimer = setTimeout(() => {
+          if (!document.hidden) syncFootprint(false);
+        }, 1500);
+      }
+
+      setTimeout(() => { if (!document.hidden) syncFootprint(false); }, 2500);
+      setInterval(() => {
+        if (!document.hidden) {
+          try { localStorage.setItem(FP_LAST_TS_KEY, String(Date.now())); } catch (e) {}
+          flushVisibleDwell();
+          if (fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false);
+        }
+      }, 15000);
       document.addEventListener('visibilitychange', () => { if (document.hidden) syncFootprint(true); });
       window.addEventListener('pagehide', () => syncFootprint(true));
     }

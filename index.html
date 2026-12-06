@@ -2171,80 +2171,344 @@
     .silk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* =====================================================================
+       4.5 ROAMING WEB CAT OVERLAY & COLLAPSIBLE UI HELPERS
+    ===================================================================== */
+    .roaming-cat-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 55;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .roaming-cat-canvas.is-hidden { opacity: 0; }
+    .roaming-cat-hitbox {
+      position: fixed;
+      left: -120px;
+      top: -120px;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -82%);
+      z-index: 56;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .roaming-cat-hitbox.is-hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .roaming-cat-bubble {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: max-content;
+      max-width: min(290px, 78vw);
+      padding: 8px 13px;
+      border-radius: var(--r-md);
+      background: rgba(23, 18, 16, 0.94);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 57;
+      transform: translate3d(-50%, -100%, 0) scale(0.94);
+      transition: opacity 220ms ease, transform 220ms var(--ease-silk);
+    }
+    .roaming-cat-bubble.show {
+      opacity: 1;
+      transform: translate3d(-50%, calc(-100% - 8px), 0) scale(1);
+    }
+    .roaming-cat-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      background: rgba(23, 18, 16, 0.94);
+      border-right: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .roaming-cat-bubble b { color: var(--gold); }
+
+    .cat-roam-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      min-height: 32px;
+      border-radius: var(--r-pill);
+      background: rgba(12, 10, 9, 0.82);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .cat-roam-toggle-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .cat-roam-toggle-btn.is-active {
+      border-color: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .tz-bar-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .tz-toggle-btn {
+      display: none;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      border-radius: var(--r-pill);
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-expand-inline {
+      display: none;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
        5. RESPONSIVE MOBILE (SINGLE BREAKPOINT @media max-width: 860px)
     ===================================================================== */
     @media (max-width: 860px) {
-      body { padding-bottom: 76px; }
-      .sumie-crescent-moon { width: 66px; height: 66px; top: 8vh; right: 7vw; opacity: 0.52; }
+      :root {
+        --section-py: 40px;
+      }
+      body { padding-bottom: 84px; }
+      .sumie-crescent-moon { width: 58px; height: 58px; top: 8vh; right: 6vw; opacity: 0.45; }
 
-      .top-bar { padding: 0 14px; }
-      .top-nav, #soundBtn { display: none; }
-      .brand { font-size: 1.12rem; }
-      #langBtn { min-width: 44px; min-height: 44px; padding: 0 12px; }
-      .top-actions .pill-crimson { min-height: 44px; padding: 0 16px; }
+      /* Top Bar: Eliminate duplicate CTA spam, keep Sound + Lang accessible */
+      .top-bar { padding: 0 14px; height: 56px; }
+      .top-nav { display: none; }
+      .top-actions .pill-crimson { display: none; }
+      .brand { font-size: 1.15rem; gap: 8px; }
+      .top-actions { gap: 8px; }
+      #soundBtn, #langBtn {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 11px;
+        font-size: 0.8rem;
+      }
 
-      /* Hero Mobile: Content first, CTA above the fold */
-      .hero-sec { min-height: auto; padding-top: 24px; padding-bottom: 36px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .hero-brand-row { margin-bottom: 12px; }
-      .hero-logo-img { width: 40px; height: 40px; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn-primary,
-      .hero-actions .btn-secondary { width: 100%; }
-      .hero-art-frame { aspect-ratio: 16 / 9; max-height: 220px; }
+      .page-main { padding-top: 56px; }
+      .chapter-sec { padding: var(--section-py) 16px; }
+      .chapter-header { margin-bottom: 20px; }
+      .sec-title { font-size: clamp(1.62rem, 6.6vw, 2.15rem); }
+      .sec-lead { font-size: 0.875rem; line-height: 1.6; }
 
-      /* Chapter II Mobile: Single-DOM Scroll-Snap Cards */
+      /* Hero Mobile: Clean single-line brand + price pill + balanced 4:3 art */
+      .hero-sec { min-height: auto; padding-top: 20px; padding-bottom: 28px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .hero-logo-img { width: 36px; height: 36px; }
+      .hero-brand-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        padding-left: 10px;
+        line-height: 1.35;
+      }
+      .hero-h1 { font-size: clamp(1.92rem, 7.6vw, 2.45rem); line-height: 1.14; }
+      .hero-sub { margin-top: 12px; font-size: 0.88rem; line-height: 1.62; }
+      .hero-price-pill {
+        margin-top: 14px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: 0.73rem;
+        line-height: 1.4;
+        max-width: 100%;
+      }
+      .hero-actions {
+        margin-top: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-actions .btn-primary { width: 100%; min-height: 48px; }
+      .hero-actions .btn-secondary {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 16px;
+        background: transparent;
+        border-color: var(--border-subtle);
+        color: var(--gold);
+        font-size: 0.84rem;
+      }
+      .hero-art-frame {
+        aspect-ratio: 4 / 3;
+        max-height: 290px;
+        border-radius: var(--r-md);
+      }
+      .hero-art-frame img { object-position: center 35%; }
+      .hero-art-seal { width: 36px; height: 36px; font-size: 0.78rem; right: 12px; bottom: 12px; }
+
+      /* Chapter II Mobile: Edge-to-Edge Scroll-Snap Cards */
       .promises-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        gap: 14px;
-        padding-bottom: 4px;
+        scroll-padding-inline: 16px;
+        margin: 0 -16px;
+        padding: 4px 16px 8px;
+        gap: 12px;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
       .promises-grid::-webkit-scrollbar { display: none; }
       .promise-card {
-        flex: 0 0 82vw;
-        max-width: 320px;
-        scroll-snap-align: center;
+        flex: 0 0 84vw;
+        max-width: 326px;
+        scroll-snap-align: start;
       }
-      .mobile-promise-dots { display: flex; }
+      .promise-body { padding: 16px; gap: 8px; }
+      .mobile-promise-dots { display: flex; margin-top: 12px; }
 
-      /* Booking Mobile */
-      .booking-grid { grid-template-columns: 1fr; }
-      .tf-grid { grid-template-columns: 1fr; }
-      .milestones-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .ms-btn, .tf-btn, .topic-chip, .tab-btn, .j-filter-btn, .cat-dock-btn, .cat-sound-mini-btn {
-        min-height: 44px;
+      /* Flatten nested card-in-card on Mobile for Booking, Feedback, Companion */
+      #sec-booking .silk-panel,
+      #sec-feedback .silk-panel,
+      #sec-companion .silk-panel {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
       }
-      .booking-summary-card { position: static; top: auto; }
-      .summary-preview-box { max-height: 210px; }
 
-      /* Feedback Mobile */
-      .tab-bar { display: flex; width: 100%; }
+      /* Booking Mobile: Compact, 2-column selectors, collapsible TZ */
+      .tz-bar {
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .tz-toggle-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .tz-bar.tz-collapsed .tz-select { display: none; }
+      .tz-bar .tz-select { width: 100%; min-height: 40px; }
+
+      .booking-grid { grid-template-columns: 1fr; gap: 14px; }
+      .step-block { padding: 14px; margin-bottom: 12px; }
+      .step-title { font-size: 1.15rem; margin-bottom: 10px; }
+
+      /* Keep Daytime/Night & Voice/Meet cleanly side-by-side 2-col */
+      .tf-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+      .tf-btn { padding: 10px 10px; min-height: 54px; }
+      .tf-btn-title { font-size: 0.82rem; line-height: 1.25; }
+      .tf-btn-sub { font-size: 0.7rem; line-height: 1.35; margin-top: 3px; }
+
+      .slider-min-display { font-size: 1.5rem; }
+      .slider-price-display { font-size: 1.62rem; }
+      .cat-slider-wrap { margin: 4px 0 18px; }
+      .milestones-row { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+      .ms-btn, .topic-chip, .tab-btn, .j-filter-btn, .cat-dock-btn, .cat-sound-mini-btn {
+        min-height: 42px;
+      }
+      .ms-popular-tag { top: -11px; font-size: 0.56rem; padding: 1px 6px; }
+      .topic-chip { padding: 7px 12px; font-size: 0.78rem; }
+      .booking-summary-card { position: static; top: auto; padding: 16px; }
+      .summary-preview-box { max-height: 190px; font-size: 0.8rem; }
+
+      /* Feedback Mobile: Chronological 1-col + clean swipe Coverflow */
+      .tab-bar { display: flex; width: 100%; margin-bottom: 14px; }
       .tab-btn { flex: 1; padding: 8px 10px; font-size: 0.78rem; }
-      .reviews-grid { grid-template-columns: 1fr; }
-      .coverflow-viewport { height: 356px; }
-      .cf-card { width: min(255px, 74vw); height: 306px; }
+      .reviews-grid { grid-template-columns: 1fr; gap: 12px; }
+      .review-card { padding: 16px; gap: 10px; }
+      .rv-header-row { flex-wrap: wrap; gap: 8px; }
+      .rv-date-pill { font-size: 0.7rem; }
+      .coverflow-viewport { height: 350px; }
+      .cf-card { width: min(270px, 78vw); height: 302px; }
+      .coverflow-viewport .fb-nav-btn { display: none; }
 
-      /* Companion Mobile */
-      .cat-arena { aspect-ratio: 4 / 3; min-height: 290px; max-height: 360px; }
-      .cat-playground-dock {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
+      /* Companion Mobile: Full-width room + 2-row visible toolbar */
+      .cat-arena {
+        aspect-ratio: 4 / 3;
+        min-height: 296px;
+        max-height: 368px;
         border-radius: var(--r-md);
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
       }
-      .cat-playground-dock::-webkit-scrollbar { display: none; }
+      .cat-room-badge { left: 10px; top: 10px; font-size: 0.68rem; padding: 4px 10px; }
+      .cat-roam-toggle-btn { right: 10px; top: 10px; font-size: 0.68rem; padding: 4px 9px; min-height: 30px; }
+      .cat-head-bubble {
+        max-width: min(270px, 84vw);
+        padding: 7px 11px;
+        font-size: 0.77rem;
+      }
+      .cat-head-bubble-text { -webkit-line-clamp: 3; }
+      .cat-playground-dock {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px;
+        border-radius: var(--r-md);
+        overflow-x: visible;
+      }
+      .cat-dock-btn {
+        padding: 7px 11px;
+        min-height: 38px;
+        font-size: 0.75rem;
+      }
+      .cat-dock-btn.tarot { flex: 1 1 100%; justify-content: center; min-height: 42px; font-size: 0.82rem; }
+      .cat-sound-mini-btn { width: 38px; height: 38px; min-height: 38px; }
 
-      /* Journal, Overlays & Footer Mobile */
-      .journal-grid { grid-template-columns: 1fr; }
+      /* Journal Mobile: Compact 3-card default + 4-line clamp */
+      .journal-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+      .journal-card { padding: 16px; gap: 10px; }
+      .journal-quote.is-clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .journal-expand-inline.is-visible { display: inline-block; }
+
+      /* FAQ, Overlays & Footer Mobile */
+      .faq-item summary { padding: 14px 16px; font-size: 1.06rem; }
+      .faq-answer { padding: 0 16px 14px; font-size: 0.86rem; }
       .channel-grid { grid-template-columns: 1fr; }
-      .footer-inner { justify-content: center; text-align: center; }
-      .footer-brand { flex-direction: column; }
+      .site-footer { padding: 32px 16px calc(88px + env(safe-area-inset-bottom)); }
+      .footer-inner { justify-content: center; text-align: center; gap: 18px; }
+      .footer-brand { flex-direction: column; gap: 8px; }
 
       /* Mobile Bottom Dock (Blur Zone #2) */
       .mobile-booking-bar {
@@ -2330,6 +2594,11 @@
     <div class="sumie-washi-noise"></div>
     <div class="sumie-crescent-moon"></div>
   </div>
+
+  <!-- Global Roaming Black Cat Overlay (Runs freely across page, docks into #catArena) -->
+  <canvas id="roamingCatCanvas" class="roaming-cat-canvas" aria-hidden="true"></canvas>
+  <button type="button" id="roamingCatHitbox" class="roaming-cat-hitbox" aria-label="Chạm nựng Hoàng Thượng Mèo Đen"></button>
+  <div id="roamingCatBubble" class="roaming-cat-bubble" aria-live="polite"></div>
 
   <!-- 2px Red Silk Scroll Progress -->
   <div class="silk-progress-top" aria-hidden="true">
@@ -2467,10 +2736,13 @@
       </div>
 
       <div class="silk-panel ink-reveal">
-        <div class="tz-bar" id="tzStealthBar">
-          <div>
-            <span style="color:var(--gold); font-weight:600;" data-i18n="b_tz_label">Múi giờ của bạn:</span>
-            <span id="tzConvertedHours" style="color:var(--text-primary); margin-left:6px;">Ban Ngày 9h00 đến 00:00 · Cú Đêm 00:00 đến 4h00 (VN)</span>
+        <div class="tz-bar tz-collapsed" id="tzStealthBar">
+          <div class="tz-bar-main">
+            <div style="min-width:0;">
+              <span style="color:var(--gold); font-weight:600;" data-i18n="b_tz_label">Múi giờ của bạn:</span>
+              <span id="tzConvertedHours" style="color:var(--text-primary); margin-left:6px;">Ban Ngày 9h00 đến 00:00 · Cú Đêm 00:00 đến 4h00 (VN)</span>
+            </div>
+            <button type="button" class="tz-toggle-btn" id="tzToggleBtn" onclick="toggleMobileTimezone()" data-i18n="tz_change">Đổi</button>
           </div>
           <select id="tzSelector" class="tz-select" aria-label="Chọn múi giờ"></select>
         </div>
@@ -2601,7 +2873,7 @@
           <span class="chapter-seal">IV</span>
           <span data-i18n="fb_eyebrow">Chương IV · Kho Hồi Âm Thật</span>
         </div>
-        <h2 class="sec-title" data-i18n-html="fb_heading_html">Hồi Âm Web &amp; <em>52 Ảnh Tin Nhắn Gốc</em></h2>
+        <h2 class="sec-title" data-i18n-html="fb_heading_html">Hồi Âm Web &amp; <em>Ảnh Tin Nhắn Gốc</em></h2>
         <p class="sec-lead" data-i18n="fb_sub">100% hồi âm thật đồng bộ trực tiếp từ khách hàng đã trải bài cùng NowNow Tarot.</p>
       </div>
 
@@ -2674,6 +2946,7 @@
             <span class="cat-room-dot" aria-hidden="true"></span>
             <span id="catRoomStateText" data-i18n="cat_state_idle">Đang dạo quanh thảm đỏ...</span>
           </div>
+          <button type="button" class="cat-roam-toggle-btn is-active" id="catRoamToggleBtn" onclick="toggleCatRoaming(event)" data-i18n="cat_roam_on">🐾 Tự do dạo web</button>
 
           <div class="cat-head-bubble" id="catHeadBubble" aria-live="polite">
             <div class="cat-head-bubble-text" id="catHeadBubbleText"></div>
@@ -2695,7 +2968,7 @@
     <!-- TẠP CHÍ TÂM LÝ THREADS (#sec-journal) -->
     <section class="chapter-sec" id="sec-journal">
       <div class="chapter-header ink-reveal">
-        <h2 class="sec-title" data-i18n-html="j_heading_html">19 Góc Nhìn Tâm Lý <em>Trên Threads</em></h2>
+        <h2 class="sec-title" data-i18n-html="j_heading_html">Góc Nhìn Tâm Lý <em>Trên Threads</em></h2>
         <p class="sec-lead" data-i18n="j_sub">Những bài viết thẳng thắn về tình yêu, ranh giới cảm xúc và tâm lý nhận thức từ @nownowtarot.</p>
         <div class="journal-filter-row" id="journalFilterRow">
           <button type="button" class="j-filter-btn active" onclick="filterJournal('all', this)" data-i18n="j_filter_all">Tất cả 19 bài</button>
@@ -2774,7 +3047,7 @@
 
   <!-- Mobile Bottom Dock -->
   <div class="mobile-booking-bar" id="mobileBookingBar" aria-live="polite">
-    <button type="button" class="m-bar-cat-btn" onclick="jumpToCatSection()" data-i18n="dock_cat">🐾 Mèo 3D</button>
+    <button type="button" class="m-bar-cat-btn" onclick="jumpToCatSection()" data-i18n="dock_cat">🐾 Góc Mèo</button>
     <button type="button" class="m-bar-cta" onclick="scrollToSection('sec-booking')" data-i18n="dock_cta">Đặt Lịch · 0đ Đặt Cọc</button>
   </div>
 
@@ -3085,6 +3358,7 @@
         b_heading_html: 'Chọn Khung Giờ <em>Của Bạn</em>',
         b_sub: 'Chọn thời lượng và kênh trò chuyện thuận tiện nhất. Tin nhắn mẫu sẽ được soạn sẵn, bạn chỉ cần bấm gửi.',
         b_tz_label: 'Múi giờ của bạn:',
+        tz_change: 'Đổi',
         b_step1: 'Chọn Khung Giờ & Thời Lượng',
         b_day: 'Ban Ngày',
         b_night: 'Cú Đêm',
@@ -3109,7 +3383,7 @@
         b_cta_msg: 'Xuyên Cổng Sang Messenger',
         b_cta_ig: 'Xuyên Cổng Sang Instagram',
         fb_eyebrow: 'Chương IV · Kho Hồi Âm Thật',
-        fb_heading_html: 'Hồi Âm Web &amp; <em>52 Ảnh Tin Nhắn Gốc</em>',
+        fb_heading_html: 'Hồi Âm Web &amp; <em>Ảnh Tin Nhắn Gốc</em>',
         fb_sub: '100% hồi âm thật đồng bộ trực tiếp từ khách hàng đã trải bài cùng NowNow Tarot.',
         fb_tab_web: 'Hồi âm trên Web',
         fb_tab_photos: 'Ảnh tin nhắn gốc (52)',
@@ -3128,13 +3402,20 @@
         cat_state_sit: 'Đang ngồi ngắm ánh nến...',
         cat_state_sleep: 'Đang cuộn tròn ngủ gật...',
         cat_state_play: 'Vừa nhảy lên thích thú ✨',
+        cat_state_roaming: 'Đang chạy tung tăng ngoài web...',
+        cat_state_returning: 'Đang chạy lon ton về nhà!',
+        cat_roam_on: '🐾 Tự do dạo web',
+        cat_roam_off: '🏠 Ngủ trong chuồng',
+        cat_home_call: 'A về nhà sưởi lửa thôi~ 🐾',
+        j_read_more: 'Đọc tiếp',
+        j_read_less: 'Thu gọn',
         cat_btn_tarot: '🎴 Rút 1 lá Tarot',
         cat_btn_love: '💘 Tình yêu',
         cat_btn_cbt: '🧠 Góc nhìn CBT',
         cat_btn_career: '💼 Công việc',
         cat_btn_gossip: '🤭 Chuyện phiếm',
         cat_btn_book: 'Đặt lịch 0đ ↑',
-        j_heading_html: '19 Góc Nhìn Tâm Lý <em>Trên Threads</em>',
+        j_heading_html: 'Góc Nhìn Tâm Lý <em>Trên Threads</em>',
         j_sub: 'Những bài viết thẳng thắn về tình yêu, ranh giới cảm xúc và tâm lý nhận thức từ @nownowtarot.',
         j_filter_all: 'Tất cả 19 bài',
         j_filter_love: 'Tình yêu & Mâu thuẫn',
@@ -3239,6 +3520,7 @@
         b_heading_html: 'Choose <em>Your Session Time</em>',
         b_sub: 'Pick a duration and your preferred channel. Your booking message will be drafted automatically, ready to send.',
         b_tz_label: 'Your timezone:',
+        tz_change: 'Change',
         b_step1: 'Choose Timeframe & Duration',
         b_day: 'Daytime',
         b_night: 'Night Owl',
@@ -3263,7 +3545,7 @@
         b_cta_msg: 'Open Messenger Now',
         b_cta_ig: 'Open Instagram DM',
         fb_eyebrow: 'Chapter IV · Love Wall',
-        fb_heading_html: 'Web Letters &amp; <em>52 Original Screenshots</em>',
+        fb_heading_html: 'Web Letters &amp; <em>Original Screenshots</em>',
         fb_sub: '100% verified client reflections synced directly from NowNow Tarot sessions.',
         fb_tab_web: 'Web Letters',
         fb_tab_photos: 'Original Screenshots (52)',
@@ -3282,13 +3564,20 @@
         cat_state_sit: 'Sitting peacefully by the candle...',
         cat_state_sleep: 'Curled up for a cozy nap...',
         cat_state_play: 'Happy little hop ✨',
+        cat_state_roaming: 'Exploring the page right now...',
+        cat_state_returning: 'Trotting right back home!',
+        cat_roam_on: '🐾 Roaming ON',
+        cat_roam_off: '🏠 Stay in room',
+        cat_home_call: 'Home sweet home~ 🐾',
+        j_read_more: 'Read more',
+        j_read_less: 'Show less',
         cat_btn_tarot: '🎴 Draw 1 Tarot',
         cat_btn_love: '💘 Love',
         cat_btn_cbt: '🧠 CBT View',
         cat_btn_career: '💼 Career',
         cat_btn_gossip: '🤭 Gossip',
         cat_btn_book: 'Book · $0 ↑',
-        j_heading_html: '19 Psychology Reflections <em>on Threads</em>',
+        j_heading_html: 'Psychology Reflections <em>on Threads</em>',
         j_sub: 'Honest reflections on relationships, emotional boundaries, and cognitive psychology from @nownowtarot.',
         j_filter_all: 'All 19 essays',
         j_filter_love: 'Love & Conflict',
@@ -3397,6 +3686,7 @@
       renderWebReviews();
       renderJournalPosts();
       updateJournalToggleLabel();
+      if (typeof syncCatRoamToggleUI === 'function') syncCatRoamToggleUI();
       renderFbPhotoPreviews();
       updateSessionNoticeLang();
       onFbCharCountUpdate();
@@ -3617,6 +3907,12 @@
         nightStartLocal: formatVnHourInTz(0, safeTz),
         nightEndLocal: formatVnHourInTz(4, safeTz)
       };
+    }
+
+    function toggleMobileTimezone() {
+      const bar = document.getElementById('tzStealthBar');
+      if (!bar) return;
+      bar.classList.toggle('tz-collapsed');
     }
 
     function populateTimezoneSelect() {
@@ -3886,13 +4182,17 @@
         return { weight, cardMarkup };
       });
 
-      const colL = [], colR = [];
-      let hL = 0, hR = 0;
-      cardsHtml.forEach(item => {
-        if (hL <= hR) { colL.push(item.cardMarkup); hL += item.weight; }
-        else { colR.push(item.cardMarkup); hR += item.weight; }
-      });
-      grid.innerHTML = `<div class="rv-masonry-col">${colL.join('')}</div><div class="rv-masonry-col">${colR.join('')}</div>`;
+      if (window.innerWidth <= 860) {
+        grid.innerHTML = cardsHtml.map(item => item.cardMarkup).join('');
+      } else {
+        const colL = [], colR = [];
+        let hL = 0, hR = 0;
+        cardsHtml.forEach(item => {
+          if (hL <= hR) { colL.push(item.cardMarkup); hL += item.weight; }
+          else { colR.push(item.cardMarkup); hR += item.weight; }
+        });
+        grid.innerHTML = `<div class="rv-masonry-col">${colL.join('')}</div><div class="rv-masonry-col">${colR.join('')}</div>`;
+      }
       if (moreBtn) moreBtn.classList.toggle('hidden', webReviewsShown >= activeList.length);
     }
 
@@ -4111,13 +4411,9 @@
             setCatState(next, 4 + Math.random() * 3.5);
             catAutoChatterCount++;
             const bub = document.getElementById('catHeadBubble');
-            if (catAutoChatterCount % 2 === 0 && bub && !bub.classList.contains('show')) {
-              const d = window.NOWNOW_CAT_V3_DATA || {};
-              const pool = lang === 'en'
-                ? [...(d.EN_CAT_INDOOR_HOME || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
-                : [...(d.CAT_POOL_INDOOR_HOME || []), ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : [])];
-              const line = pickNonRepeat('auto_' + lang, pool);
-              if (line) showCatHeadBubble(line, 5200);
+            if (bub && !bub.classList.contains('show')) {
+              const line = pickRoamingArrivalDialogue(true);
+              if (line) showCatHeadBubble(line, 5400);
             }
           }
         });
@@ -4224,8 +4520,9 @@
     }
 
     // Painterly Ghibli-Sumi-e Articulated Black Cat Renderer (60fps procedural gait & tail physics)
-    function drawArticulatedBlackCat(ctx, x, y, scale, sec) {
-      const st = catRig.state;
+    function drawArticulatedBlackCat(ctx, x, y, scale, sec, rig) {
+      const r = rig || catRig;
+      const st = r.state;
       const isMoving = st === 'walk' || st === 'run';
       const isSleep = st === 'sleep';
       const isGroom = st === 'groom';
@@ -4234,8 +4531,8 @@
 
       // Jump arc physics
       let jumpY = 0, sqX = 1, sqY = 1;
-      if (st === 'jump' && catRig.jumpTime > 0) {
-        const p = clamp(catRig.jumpTime / 0.62, 0, 1);
+      if (st === 'jump' && r.jumpTime > 0) {
+        const p = clamp(r.jumpTime / 0.62, 0, 1);
         if (p < 0.18) {
           const t0 = p / 0.18;
           sqX = 1 + 0.12 * t0; sqY = 1 - 0.14 * t0;
@@ -4274,7 +4571,7 @@
       ctx.restore();
 
       ctx.translate(0, jumpY);
-      ctx.scale(catRig.facing * sqX, sqY);
+      ctx.scale(r.facing * sqX, sqY);
 
       if (isSleep) {
         // --- CURLED UP SLEEPING POSE ---
@@ -4338,7 +4635,7 @@
 
       if (isMoving) {
         // --- REAL 4-LEGGED WALK / RUN GAIT ---
-        const ph = catRig.gaitPhase;
+        const ph = r.gaitPhase;
         const stride = st === 'run' ? 12.5 : 8.5;
         const lift = st === 'run' ? 7.5 : 4.2;
         const bodyBob = Math.abs(Math.sin(ph)) * (st === 'run' ? -4.2 : -2.1);
@@ -4411,7 +4708,7 @@
         // Head looking forward with natural bob
         ctx.save();
         ctx.translate(20, -31 + bodyBob * 0.85);
-        drawCatHead(ctx, sec, furDark, rimGold, earPink, false, false);
+        drawCatHead(ctx, sec, furDark, rimGold, earPink, false, false, r);
         ctx.restore();
       } else {
         // --- GRACEFUL SITTING / GROOM / LOVE / CURIOUS POSE ---
@@ -4467,7 +4764,7 @@
         const headTilt = isCurious ? 0.18 : (isGroom ? -0.14 + Math.sin(sec * 6.5) * 0.08 : Math.sin(sec * 1.1) * 0.03);
         ctx.translate(3, -44 + breath * 0.5);
         ctx.rotate(headTilt);
-        drawCatHead(ctx, sec, furDark, rimGold, earPink, isLove || isGroom, isCurious);
+        drawCatHead(ctx, sec, furDark, rimGold, earPink, isLove || isGroom, isCurious, r);
 
         // Grooming raised paw rubbing cheek!
         if (isGroom) {
@@ -4487,8 +4784,9 @@
       ctx.restore();
     }
 
-    function drawCatHead(ctx, sec, furDark, rimGold, earPink, happyClosedEyes, wideCurious) {
-      const twitch = catRig.earTwitch;
+    function drawCatHead(ctx, sec, furDark, rimGold, earPink, happyClosedEyes, wideCurious, rig) {
+      const r = rig || catRig;
+      const twitch = r.earTwitch;
       // Left & Right pointed ears (tall expressive Ghibli ears)
       const ears = [
         { bx: -9, by: -6, tx: -13 - twitch * 3, ty: -23 + twitch * 2, ix: -2, iy: -11 },
@@ -4528,9 +4826,9 @@
       ctx.stroke();
 
       // Expressive Amber-Gold Eyes (blink + subtle mouse tracking!)
-      const blinkScale = Math.max(0.08, 1 - catRig.blinkProgress);
-      const lookX = catRig.hasMouse ? clamp((catRig.mouseRx - catRig.rx) * catRig.facing * 3.5, -1.6, 1.6) : 0;
-      const lookY = catRig.hasMouse ? clamp((catRig.mouseRy - catRig.ry) * 2.5, -1.0, 1.0) : 0;
+      const blinkScale = Math.max(0.08, 1 - r.blinkProgress);
+      const lookX = r.hasMouse ? clamp((r.mouseRx - r.rx) * r.facing * 3.5, -1.6, 1.6) : 0;
+      const lookY = r.hasMouse ? clamp((r.mouseRy - r.ry) * 2.5, -1.0, 1.0) : 0;
 
       if (happyClosedEyes) {
         ctx.strokeStyle = '#f2ce85';
@@ -4669,7 +4967,7 @@
           if (catRig.stateTimer <= 0) pickAutonomousBehavior();
         }
 
-        if (catRig.state === 'sleep') {
+        if (catHomeMode === 'AT_HOME' && catRig.state === 'sleep') {
           zzzAcc += dt;
           if (zzzAcc > 1.35) {
             zzzAcc = 0;
@@ -4743,12 +5041,14 @@
           ctx.beginPath(); ctx.ellipse(rg.x, rg.y, r, r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
         }
 
-        // 6. Draw Articulated 60fps Black Cat with depth perspective scaling
-        const depthScale = clamp(w / 720, 0.78, 1.24) * (0.88 + (catRig.ry - 0.72) * 0.9);
-        const savedBlink = catRig.blinkProgress;
-        catRig.blinkProgress = effBlink;
-        drawArticulatedBlackCat(ctx, catRig.rx * w, catRig.ry * h, depthScale, sec);
-        catRig.blinkProgress = savedBlink;
+        // 6. Draw Articulated 60fps Black Cat inside room ONLY when docked AT_HOME
+        if (catHomeMode === 'AT_HOME') {
+          const depthScale = clamp(w / 720, 0.78, 1.24) * (0.88 + (catRig.ry - 0.72) * 0.9);
+          const savedBlink = catRig.blinkProgress;
+          catRig.blinkProgress = effBlink;
+          drawArticulatedBlackCat(ctx, catRig.rx * w, catRig.ry * h, depthScale, sec, catRig);
+          catRig.blinkProgress = savedBlink;
+        }
 
         // 7. Floating golden zZz when sleeping
         for (let i = catRig.zzzList.length - 1; i >= 0; i--) {
@@ -4767,6 +5067,447 @@
       requestAnimationFrame(frame);
     }
 
+    /* =========================================================================
+       6.5 ROAMING WEB CAT -> SEAMLESS HOME DOCKING ENGINE
+       - Cat roams playfully across the web (desktop & mobile)
+       - Automatically sprints into #catArena when user scrolls near its home
+       - Pixel-perfect coordinate handoff into #roomFxCanvas (AT_HOME)
+       - Ducks cleanly during modals or keyboard typing
+    ========================================================================= */
+    let catHomeMode = 'ROAMING'; // 'ROAMING' | 'ENTERING_HOME' | 'AT_HOME'
+    let catRoamEnabled = true;
+    try {
+      if (localStorage.getItem('nn_cat_roam') === '0') catRoamEnabled = false;
+    } catch (e) {}
+
+    const roamCat = {
+      x: 110,
+      y: 360,
+      tx: 260,
+      ty: 360,
+      facing: 1,
+      state: 'walk', // walk, run, idle, groom, curious, jump, love
+      stateTimer: 2.2,
+      gaitPhase: 0,
+      jumpTime: 0,
+      blinkTimer: 3.1,
+      blinkProgress: 0,
+      earTwitch: 0,
+      earTimer: 4.2,
+      hasMouse: false,
+      mouseRx: 0.5,
+      mouseRy: 0.5,
+      rx: 0.5,
+      ry: 0.5,
+      pawPrints: [],
+      firefly: { active: false, x: 180, y: 320, phase: 0 }
+    };
+    let roamingBubbleTimer = null;
+
+    function syncCatRoamToggleUI() {
+      const btn = document.getElementById('catRoamToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-active', catRoamEnabled);
+      btn.textContent = catRoamEnabled ? t('cat_roam_on') : t('cat_roam_off');
+    }
+
+    function toggleCatRoaming(e) {
+      if (e) e.stopPropagation();
+      catRoamEnabled = !catRoamEnabled;
+      try { localStorage.setItem('nn_cat_roam', catRoamEnabled ? '1' : '0'); } catch (err) {}
+      syncCatRoamToggleUI();
+      if (!catRoamEnabled) {
+        catHomeMode = 'AT_HOME';
+        setCatState('idle', 4);
+        hideRoamingCatBubble();
+        showToast(lang === 'en' ? 'Cat will stay cozy inside the Moon Sanctuary 🏠' : 'Hoàng Thượng sẽ ngoan ngoãn ở yên trong chuồng 🏠');
+      } else {
+        showToast(lang === 'en' ? 'Cat is free to roam the page with you 🐾' : 'Hoàng Thượng lại được tung tăng dạo quanh web rồi 🐾');
+      }
+    }
+
+    function getCurrentHourlyPool() {
+      const hr = new Date().getHours();
+      let bucket = 'evening';
+      if (hr >= 5 && hr < 8) bucket = 'dawn';
+      else if (hr >= 8 && hr < 11) bucket = 'morning';
+      else if (hr >= 11 && hr < 14) bucket = 'noon';
+      else if (hr >= 14 && hr < 18) bucket = 'afternoon';
+      else if (hr >= 18 && hr < 22) bucket = 'evening';
+      else if (hr >= 22) bucket = 'latenight';
+      else bucket = 'witching';
+      return (typeof CAT_HOURLY_DIAGNOSTICS !== 'undefined' && CAT_HOURLY_DIAGNOSTICS[bucket]) ? CAT_HOURLY_DIAGNOSTICS[bucket] : [];
+    }
+
+    function pickRoamingArrivalDialogue(isIndoor = false) {
+      const d = window.NOWNOW_CAT_V3_DATA || {};
+      if (lang === 'en') {
+        const enPool = isIndoor
+          ? [...(d.EN_CAT_INDOOR_HOME || []), ...(d.EN_GOSSIP || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
+          : [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_GOSSIP || []), ...(d.EN_CAT_INDOOR_HOME || []), ...(d.EN_TAROT_MINI || [])];
+        return pickNonRepeat(isIndoor ? 'indoor_en_mega' : 'roam_en_mega', enPool) || 'Meow~ Just checking in on you! 🐾';
+      }
+
+      const threadsFlat = (typeof THREADS_POST_COMMENTARY !== 'undefined')
+        ? Object.values(THREADS_POST_COMMENTARY).flat()
+        : [];
+      const allVi = [
+        ...(isIndoor ? (d.CAT_POOL_INDOOR_HOME || []) : []),
+        ...getCurrentHourlyPool(),
+        ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : []),
+        ...(typeof CAT_POOL_CBT_JUNG !== 'undefined' ? CAT_POOL_CBT_JUNG : []),
+        ...(typeof CAT_POOL_LOVE_DECODE !== 'undefined' ? CAT_POOL_LOVE_DECODE : []),
+        ...(typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : []),
+        ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []),
+        ...(typeof CAT_GOSSIP_STORIES !== 'undefined' ? CAT_GOSSIP_STORIES : []),
+        ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : []),
+        ...(typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' ? CAT_DRAG_LAND_REACTIONS : []),
+        ...(!isIndoor ? (d.CAT_POOL_INDOOR_HOME || []) : []),
+        ...threadsFlat
+      ].filter(Boolean);
+
+      // Context boost: 55% chance to pick from the section user is currently reading
+      if (!isIndoor && Math.random() < 0.55) {
+        const y = window.scrollY + window.innerHeight * 0.45;
+        const bookEl = document.getElementById('sec-booking');
+        const fbEl = document.getElementById('sec-feedback');
+        const jEl = document.getElementById('sec-journal');
+        let ctxPool = [];
+        if (bookEl && y >= bookEl.offsetTop && y < bookEl.offsetTop + bookEl.offsetHeight) {
+          ctxPool = [...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : [])];
+        } else if (fbEl && y >= fbEl.offsetTop && y < fbEl.offsetTop + fbEl.offsetHeight) {
+          ctxPool = [...(typeof CAT_GOSSIP_STORIES !== 'undefined' ? CAT_GOSSIP_STORIES : []), ...(typeof CAT_POOL_LOVE_DECODE !== 'undefined' ? CAT_POOL_LOVE_DECODE : [])];
+        } else if (jEl && y >= jEl.offsetTop) {
+          ctxPool = [...(typeof CAT_POOL_CBT_JUNG !== 'undefined' ? CAT_POOL_CBT_JUNG : []), ...threadsFlat];
+        } else {
+          ctxPool = [...getCurrentHourlyPool(), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : []), ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : [])];
+        }
+        if (ctxPool.length) {
+          return pickNonRepeat('roam_ctx_vi', ctxPool);
+        }
+      }
+
+      if (isIndoor && (d.CAT_POOL_INDOOR_HOME || []).length && Math.random() < 0.6) {
+        return pickNonRepeat('indoor_home_vi', d.CAT_POOL_INDOOR_HOME);
+      }
+      return pickNonRepeat('roam_all_vi', allVi) || 'Meo~ Lướt web mỏi tay nhớ thở chậm một nhịp nha bà 🐾';
+    }
+
+    function showRoamingCatBubble(htmlText, durationMs = 3600) {
+      const bub = document.getElementById('roamingCatBubble');
+      if (!bub || !htmlText) return;
+      bub.innerHTML = htmlText;
+      bub.classList.add('show');
+      clearTimeout(roamingBubbleTimer);
+      roamingBubbleTimer = setTimeout(() => bub.classList.remove('show'), durationMs);
+    }
+
+    function hideRoamingCatBubble() {
+      const bub = document.getElementById('roamingCatBubble');
+      if (bub) bub.classList.remove('show');
+      clearTimeout(roamingBubbleTimer);
+    }
+
+    function isAnyOverlayOrInputActive() {
+      if (document.body.classList.contains('portal-active')) return true;
+      if (document.querySelector('.sumie-overlay.open, #warpScreen.firing')) return true;
+      const ae = document.activeElement;
+      if (window.innerWidth <= 860 && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return true;
+      return false;
+    }
+
+    function pickNextRoamingWaypoint(vw, vh) {
+      const isMobile = vw <= 860;
+      const bottomSafe = isMobile ? vh - 78 : vh - 24;
+      const topSafe = isMobile ? Math.max(130, vh * 0.42) : Math.max(140, vh * 0.34);
+      const r = Math.random();
+
+      if (isMobile) {
+        // Mobile anti-clutter choreography: playfully dart across mid-screen, then rest neatly at left/right margin
+        const currentlyMiddle = roamCat.x > vw * 0.22 && roamCat.x < vw * 0.78;
+        if (currentlyMiddle || r < 0.45) {
+          const goRight = roamCat.x < vw * 0.5;
+          roamCat.tx = goRight ? (vw - 38) : 38;
+          roamCat.ty = clamp(topSafe + Math.random() * (bottomSafe - topSafe), topSafe, bottomSafe);
+          roamCat.state = 'run';
+          roamCat.firefly.active = false;
+        } else {
+          // Run playfully across the middle chasing a tiny golden firefly!
+          const goRight = roamCat.x < vw * 0.5;
+          roamCat.tx = goRight ? (vw * (0.62 + Math.random() * 0.24)) : (vw * (0.14 + Math.random() * 0.24));
+          roamCat.ty = clamp(vh * (0.48 + Math.random() * 0.28), topSafe, bottomSafe);
+          roamCat.state = 'run';
+          roamCat.firefly.active = true;
+          roamCat.firefly.x = roamCat.tx;
+          roamCat.firefly.y = roamCat.ty - 24;
+        }
+      } else {
+        // Desktop/laptop: free playful roaming across lower & mid screen
+        roamCat.tx = clamp(64 + Math.random() * (vw - 128), 64, vw - 64);
+        roamCat.ty = clamp(topSafe + Math.random() * (bottomSafe - topSafe), topSafe, bottomSafe);
+        const dist = Math.hypot(roamCat.tx - roamCat.x, roamCat.ty - roamCat.y);
+        roamCat.state = dist > 260 ? 'run' : 'walk';
+        roamCat.firefly.active = dist > 260 && Math.random() < 0.6;
+        roamCat.firefly.x = roamCat.tx;
+        roamCat.firefly.y = roamCat.ty - 26;
+      }
+      roamCat.stateTimer = 8;
+    }
+
+    function initRoamingCatSystem() {
+      const cvs = document.getElementById('roamingCatCanvas');
+      const hit = document.getElementById('roamingCatHitbox');
+      const bub = document.getElementById('roamingCatBubble');
+      const arena = document.getElementById('catArena');
+      if (!cvs || !hit || !arena) return;
+      const ctx = cvs.getContext('2d');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        cvs.width = Math.round(vw * dpr);
+        cvs.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        roamCat.x = clamp(roamCat.x, 34, vw - 34);
+        roamCat.y = clamp(roamCat.y, 110, vh - (vw <= 860 ? 74 : 20));
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      // Initial spawn position
+      roamCat.x = vw <= 860 ? 44 : Math.min(180, vw * 0.18);
+      roamCat.y = vw <= 860 ? (vh - 82) : (vh - 26);
+      if (!catRoamEnabled) {
+        catHomeMode = 'AT_HOME';
+      } else {
+        pickNextRoamingWaypoint(vw, vh);
+      }
+      syncCatRoamToggleUI();
+
+      // Tap / Click roaming cat
+      hit.addEventListener('click', e => {
+        e.stopPropagation();
+        if (catHomeMode !== 'ROAMING') return;
+        playRandomCatAudio();
+        if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
+        roamCat.state = Math.random() < 0.5 ? 'jump' : 'love';
+        roamCat.jumpTime = roamCat.state === 'jump' ? 0.001 : 0;
+        roamCat.stateTimer = 2.6;
+        roamCat.tx = null;
+        roamCat.ty = null;
+        const line = pickRoamingArrivalDialogue(false);
+        showRoamingCatBubble(line, 4500);
+      });
+
+      let lastT = performance.now();
+      let pawAcc = 0;
+
+      function tick(now) {
+        requestAnimationFrame(tick);
+        if (document.hidden) { lastT = now; return; }
+        const dt = Math.min((now - lastT) / 1000, 0.05);
+        lastT = now;
+        const sec = now * 0.001;
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const suppressed = reducedMotion || !catRoamEnabled || isAnyOverlayOrInputActive();
+
+        // Check #catArena visibility for seamless home docking
+        const rect = arena.getBoundingClientRect();
+        const visibleTop = Math.max(0, rect.top);
+        const visibleBot = Math.min(vh, rect.bottom);
+        const visibleH = Math.max(0, visibleBot - visibleTop);
+        const visibleRatio = rect.height > 0 ? visibleH / rect.height : 0;
+        const homeTargetX = rect.left + rect.width * 0.50;
+        const homeTargetY = rect.top + rect.height * 0.85;
+
+        if (!catRoamEnabled || reducedMotion) {
+          catHomeMode = 'AT_HOME';
+        } else if (catHomeMode === 'ROAMING' && visibleRatio >= 0.22 && rect.top < vh * 0.88 && rect.bottom > 80) {
+          // User scrolled down to the cat's house -> sprint straight inside!
+          catHomeMode = 'ENTERING_HOME';
+          roamCat.state = 'run';
+          roamCat.firefly.active = false;
+          setCatRoomStatus('cat_state_returning');
+          showRoamingCatBubble(t('cat_home_call'), 2200);
+        } else if (catHomeMode === 'AT_HOME' && (rect.bottom < 30 || rect.top > vh - 16)) {
+          // User scrolled away from the cat's house -> cat trots back out to roam!
+          catHomeMode = 'ROAMING';
+          const exitFromTop = rect.bottom < 30;
+          roamCat.x = clamp(rect.left + rect.width * catRig.rx, 42, vw - 42);
+          roamCat.y = exitFromTop ? Math.min(vh * 0.34, 170) : (vh - (vw <= 860 ? 84 : 30));
+          roamCat.facing = catRig.facing;
+          roamCat.gaitPhase = catRig.gaitPhase;
+          setCatRoomStatus('cat_state_roaming');
+          pickNextRoamingWaypoint(vw, vh);
+        } else if (catHomeMode === 'ENTERING_HOME' && (rect.bottom < 20 || rect.top > vh + 20)) {
+          // User scrolled past the room before cat finished entering -> back to roaming
+          catHomeMode = 'ROAMING';
+          setCatRoomStatus('cat_state_roaming');
+          pickNextRoamingWaypoint(vw, vh);
+        }
+
+        // Clear overlay when AT_HOME or suppressed
+        ctx.clearRect(0, 0, vw, vh);
+        if (catHomeMode === 'AT_HOME' || suppressed) {
+          cvs.classList.add('is-hidden');
+          hit.classList.add('is-hidden');
+          if (suppressed && catHomeMode !== 'AT_HOME') hideRoamingCatBubble();
+          return;
+        }
+        cvs.classList.remove('is-hidden');
+        hit.classList.toggle('is-hidden', catHomeMode !== 'ROAMING');
+
+        // Update blink & ear twitch
+        roamCat.blinkTimer -= dt;
+        if (roamCat.blinkTimer <= 0) {
+          roamCat.blinkProgress += dt * 11;
+          if (roamCat.blinkProgress >= 2) {
+            roamCat.blinkProgress = 0;
+            roamCat.blinkTimer = 2.4 + Math.random() * 3.2;
+          }
+        }
+        const effBlink = roamCat.blinkProgress > 1 ? (2 - roamCat.blinkProgress) : roamCat.blinkProgress;
+        roamCat.earTimer -= dt;
+        if (roamCat.earTimer <= 0) {
+          roamCat.earTwitch = Math.sin(sec * 28) * 0.9;
+          if (roamCat.earTimer < -0.25) { roamCat.earTwitch = 0; roamCat.earTimer = 3.6 + Math.random() * 4; }
+        }
+
+        if (roamCat.state === 'jump') {
+          roamCat.jumpTime += dt;
+          if (roamCat.jumpTime >= 0.62) {
+            roamCat.jumpTime = 0;
+            roamCat.state = 'idle';
+            roamCat.stateTimer = 2.0;
+          }
+        }
+
+        if (catHomeMode === 'ENTERING_HOME') {
+          // Sprint straight into the live rug coordinates inside #catArena
+          const dx = homeTargetX - roamCat.x;
+          const dy = homeTargetY - roamCat.y;
+          const dist = Math.hypot(dx, dy);
+          const speed = Math.max(320, dist * 2.4);
+          if (Math.abs(dx) > 2) roamCat.facing = dx >= 0 ? 1 : -1;
+          roamCat.state = 'run';
+          roamCat.gaitPhase += dt * 18;
+          pawAcc += dt;
+          if (pawAcc > 0.14) {
+            pawAcc = 0;
+            roamCat.pawPrints.push({ x: roamCat.x, y: roamCat.y, life: 1.0 });
+          }
+          if (dist <= speed * dt + 14) {
+            // SEAMLESS 1:1 HANDOFF INTO #catArena!
+            catRig.rx = clamp((homeTargetX - rect.left) / Math.max(1, rect.width), 0.16, 0.84);
+            catRig.ry = clamp((homeTargetY - rect.top) / Math.max(1, rect.height), 0.72, 0.91);
+            catRig.facing = roamCat.facing;
+            catRig.gaitPhase = roamCat.gaitPhase;
+            catRig.targetRx = null;
+            catRig.targetRy = null;
+            catHomeMode = 'AT_HOME';
+            hideRoamingCatBubble();
+            setCatState('jump', 2.4);
+            spawnCatParticles(homeTargetX, homeTargetY - 24, ['🐾', '✨', '♥']);
+            setTimeout(() => {
+              if (catHomeMode === 'AT_HOME') {
+                const indoorLine = pickRoamingArrivalDialogue(true);
+                if (indoorLine) showCatHeadBubble(indoorLine, 5400);
+              }
+            }, 650);
+            return;
+          } else {
+            roamCat.x += (dx / dist) * speed * dt;
+            roamCat.y += (dy / dist) * speed * dt;
+          }
+        } else {
+          // Normal ROAMING movement
+          if (roamCat.tx !== null && roamCat.ty !== null) {
+            const dx = roamCat.tx - roamCat.x;
+            const dy = roamCat.ty - roamCat.y;
+            const dist = Math.hypot(dx, dy);
+            const isMobile = vw <= 860;
+            const speed = roamCat.state === 'run' ? (isMobile ? 165 : 210) : (isMobile ? 92 : 115);
+            if (Math.abs(dx) > 2) roamCat.facing = dx >= 0 ? 1 : -1;
+            roamCat.gaitPhase += dt * (roamCat.state === 'run' ? 15 : 10);
+            pawAcc += dt;
+            if (pawAcc > (roamCat.state === 'run' ? 0.22 : 0.34)) {
+              pawAcc = 0;
+              roamCat.pawPrints.push({ x: roamCat.x, y: roamCat.y, life: 1.0 });
+            }
+            if (dist <= speed * dt + 6) {
+              roamCat.x = roamCat.tx;
+              roamCat.y = roamCat.ty;
+              roamCat.tx = null;
+              roamCat.ty = null;
+              roamCat.firefly.active = false;
+              const isMidMobile = isMobile && roamCat.x > vw * 0.22 && roamCat.x < vw * 0.78;
+              const line = pickRoamingArrivalDialogue(false);
+              if (isMidMobile) {
+                roamCat.state = 'jump';
+                roamCat.jumpTime = 0.001;
+                roamCat.stateTimer = 2.6;
+                if (line) showRoamingCatBubble(line, 3600);
+              } else {
+                const restPool = ['idle', 'groom', 'curious', 'idle'];
+                roamCat.state = restPool[Math.floor(Math.random() * restPool.length)];
+                roamCat.stateTimer = 4.8 + Math.random() * 2.0;
+                if (line) showRoamingCatBubble(line, 4500);
+              }
+            } else {
+              roamCat.x += (dx / dist) * speed * dt;
+              roamCat.y += (dy / dist) * speed * dt;
+            }
+          } else {
+            roamCat.stateTimer -= dt;
+            if (roamCat.stateTimer <= 0) pickNextRoamingWaypoint(vw, vh);
+          }
+        }
+
+        // Draw golden pawprints
+        for (let i = roamCat.pawPrints.length - 1; i >= 0; i--) {
+          const pp = roamCat.pawPrints[i];
+          pp.life -= dt * 0.75;
+          if (pp.life <= 0) { roamCat.pawPrints.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(219, 192, 142, ${(pp.life * 0.36).toFixed(2)})`;
+          ctx.beginPath(); ctx.ellipse(pp.x, pp.y, 3.6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Draw golden firefly lure when chasing
+        if (roamCat.firefly.active && catHomeMode === 'ROAMING') {
+          const fx = roamCat.firefly.x + Math.sin(sec * 5.2) * 8;
+          const fy = roamCat.firefly.y + Math.cos(sec * 4.4) * 6;
+          const g = ctx.createRadialGradient(fx, fy, 1, fx, fy, 12);
+          g.addColorStop(0, 'rgba(255, 238, 178, 0.95)');
+          g.addColorStop(0.5, 'rgba(219, 192, 142, 0.35)');
+          g.addColorStop(1, 'rgba(219, 192, 142, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(fx, fy, 12, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Draw Articulated Black Cat on roaming layer
+        const scale = vw <= 860 ? 0.84 : 1.02;
+        const savedBlink = roamCat.blinkProgress;
+        roamCat.blinkProgress = effBlink;
+        drawArticulatedBlackCat(ctx, roamCat.x, roamCat.y, scale, sec, roamCat);
+        roamCat.blinkProgress = savedBlink;
+
+        // Sync hitbox & bubble position
+        hit.style.left = roamCat.x.toFixed(1) + 'px';
+        hit.style.top = roamCat.y.toFixed(1) + 'px';
+        if (bub && bub.classList.contains('show')) {
+          const bx = clamp(roamCat.x, Math.min(130, vw * 0.42), Math.max(vw - 130, vw * 0.58));
+          const by = clamp(roamCat.y - 68 * scale, 74, vh - 96);
+          bub.style.left = bx.toFixed(1) + 'px';
+          bub.style.top = by.toFixed(1) + 'px';
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
     function initCatPlayground() {
       const arena = document.getElementById('catArena');
       const bgImg = document.getElementById('roomBgImg');
@@ -4774,6 +5515,11 @@
       if (!arena) return;
 
       arena.addEventListener('click', e => {
+        if (e.target.closest('#catRoamToggleBtn')) return;
+        if (catHomeMode !== 'AT_HOME') {
+          catHomeMode = 'AT_HOME';
+          hideRoamingCatBubble();
+        }
         const rect = arena.getBoundingClientRect();
         const clickX = e.clientX - rect.left;
         const clickY = e.clientY - rect.top;
@@ -4908,28 +5654,42 @@
       tBtn.textContent = journalExpanded ? t('j_collapse') : t('j_expand');
     }
 
+    function toggleJournalQuote(btn) {
+      const card = btn ? btn.closest('.journal-card') : null;
+      const q = card ? card.querySelector('.journal-quote') : null;
+      if (!q) return;
+      const isNowClamped = q.classList.toggle('is-clamped');
+      btn.textContent = isNowClamped ? t('j_read_more') : t('j_read_less');
+    }
+
     function renderJournalPosts() {
       const grid = document.getElementById('journalGrid');
       if (!grid) return;
       const filtered = THREADS_POSTS.filter(p => activeJournalFilter === 'all' || classifyPost(p.body) === activeJournalFilter);
       const readOrig = escapeHtml(t('j_read_orig'));
       const catNote = escapeHtml(t('j_cat_note'));
+      const readMoreTxt = escapeHtml(t('j_read_more'));
+      const initialLimit = window.innerWidth <= 860 ? 3 : 6;
 
-      grid.innerHTML = filtered.map((p, i) => `
-        <article class="journal-card ${(activeJournalFilter === 'all' && !journalExpanded && i >= 6) ? 'hidden-post' : ''}" data-post-num="${p.num}">
+      grid.innerHTML = filtered.map((p, i) => {
+        const longQuote = (p.body || '').length > 175;
+        return `
+        <article class="journal-card ${(activeJournalFilter === 'all' && !journalExpanded && i >= initialLimit) ? 'hidden-post' : ''}" data-post-num="${p.num}">
           <div>
             <div class="journal-meta">
               <span class="journal-num">#${String(p.num).padStart(2, '0')}</span>
               <span class="journal-stat">${escapeHtml(p.stat)}</span>
             </div>
-            <p class="journal-quote">${escapeHtml(p.body)}</p>
+            <p class="journal-quote ${longQuote ? 'is-clamped' : ''}">${escapeHtml(p.body)}</p>
+            ${longQuote ? `<button type="button" class="journal-expand-inline is-visible" onclick="toggleJournalQuote(this)">${readMoreTxt}</button>` : ''}
           </div>
           <div class="journal-cat-note"></div>
           <div class="journal-foot">
             <a href="${p.link}" target="_blank" rel="noopener" class="journal-link">${readOrig}</a>
             <button type="button" class="journal-cat-btn" onclick="showThreadsCatComment(${p.num}, this.closest('.journal-card'), true)">${catNote}</button>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
 
       updateJournalToggleLabel();
     }
@@ -5837,20 +6597,54 @@
         }, { passive: true });
       }
 
-      // 5. Mobile Bottom Dock hides only while typing in input/textarea/select
+      // 5. Smart Mobile Bottom Dock: auto-hide in Hero, in Booking, or while typing
       const mBar = document.getElementById('mobileBookingBar');
       if (mBar) {
+        let dockInputFocused = false;
+        let dockInHero = true;
+        let dockInBooking = false;
+        const syncMobileDock = () => {
+          const hide = dockInputFocused || dockInHero || dockInBooking;
+          mBar.classList.toggle('dock-hidden', hide);
+        };
         document.addEventListener('focusin', e => {
           if (window.innerWidth <= 860 && e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
-            mBar.classList.add('dock-hidden');
+            dockInputFocused = true;
+            syncMobileDock();
           }
         });
         document.addEventListener('focusout', () => {
           setTimeout(() => {
             const ae = document.activeElement;
-            if (!ae || !/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) mBar.classList.remove('dock-hidden');
+            dockInputFocused = !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));
+            syncMobileDock();
           }, 80);
         });
+        if ('IntersectionObserver' in window) {
+          const dockObs = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+              if (en.target.id === 'sec-hero') dockInHero = en.isIntersecting;
+              if (en.target.id === 'sec-booking') dockInBooking = en.isIntersecting;
+            });
+            syncMobileDock();
+          }, { threshold: 0.22 });
+          const heroEl = document.getElementById('sec-hero');
+          const bookEl = document.getElementById('sec-booking');
+          if (heroEl) dockObs.observe(heroEl);
+          if (bookEl) dockObs.observe(bookEl);
+        }
+        syncMobileDock();
+      }
+
+      // Sync responsive JS layouts cleanly when crossing 860px breakpoint
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(max-width: 860px)');
+        const onBpChange = () => {
+          renderWebReviews();
+          renderJournalPosts();
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onBpChange);
+        else if (mq.addListener) mq.addListener(onBpChange);
       }
 
       // 6. Bind Booking & Session Feedback inputs
@@ -5876,6 +6670,7 @@
 
       initFeedbackPhotos();
       initCatPlayground();
+      initRoamingCatSystem();
       fetchLiveWebReviews();
       checkUrlForSessionParam();
       initClarityAndDigitalFootprint();

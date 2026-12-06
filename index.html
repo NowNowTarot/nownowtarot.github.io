@@ -7002,7 +7002,6 @@
         if (roamCat.isDragging) {
           roamCat.isDragging = false;
           roamCat.dragVx = 0;
-          if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
 
           // If dropped directly inside the visible Moon Sanctuary room (#catArena), dock home smoothly!
           updateCachedArenaRect();
@@ -7010,6 +7009,7 @@
           const droppedInHome = arenaVisibleRatio > 0.15 &&
             e.clientX >= rect.left + 12 && e.clientX <= rect.right - 12 &&
             e.clientY >= rect.top + 12 && e.clientY <= rect.bottom - 12;
+          if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction(droppedInHome ? 'house' : 'drag');
 
           if (droppedInHome) {
             catRig.rx = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0.16, 0.84);
@@ -7546,18 +7546,22 @@
 
     function armHumanSessionTrack(sessionId) {
       if (fbTrackSent || !sessionId || isAdminTrackingBypass() || isLikelyBotClient()) return;
-      const fireTrack = () => {
+      const fireTrack = (ev) => {
         if (fbTrackSent || document.hidden) return;
+        if (ev && ev.isTrusted === false) return;
         fbTrackSent = true;
         clearTimeout(fbTrackTimer);
         window.removeEventListener('pointerdown', fireTrack);
+        window.removeEventListener('touchstart', fireTrack);
         window.removeEventListener('keydown', fireTrack);
+        window.removeEventListener('wheel', fireTrack);
         const tz = window.currentClientTimezone || 'Asia/Ho_Chi_Minh';
-        fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(sessionId)}&tz=${encodeURIComponent(tz)}&track=1`, { keepalive: true }).catch(() => {});
+        fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(sessionId)}&tz=${encodeURIComponent(tz)}&track=1&human=1`, { keepalive: true }).catch(() => {});
       };
       window.addEventListener('pointerdown', fireTrack, { once: true, passive: true });
+      window.addEventListener('touchstart', fireTrack, { once: true, passive: true });
       window.addEventListener('keydown', fireTrack, { once: true, passive: true });
-      fbTrackTimer = setTimeout(fireTrack, 3000);
+      window.addEventListener('wheel', fireTrack, { once: true, passive: true });
     }
 
     function showSessionNotice(title, body, allowRetry = false, keyPair = null) {
@@ -7719,11 +7723,12 @@
       if (draftText.length >= fbPeakDraftInThisOpen.length && draftText.length > 0) {
         fbPeakDraftInThisOpen = draftText;
       }
+      const draftTags = [fbStateBeforeVal, fbStateAfterVal, ...Array.from(fbTouchpointsSet)].filter(Boolean).join(' | ');
       const isCleared = !draftText && fbPeakDraftInThisOpen.length > 0;
-      if (!draftText && !isCleared) return;
+      if (!draftText && !draftTags && !isCleared) return;
 
       const payloadDraftText = isCleared ? fbPeakDraftInThisOpen : draftText;
-      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText;
+      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText + '||' + draftTags;
       if (sig === fbLastSentDraftSig) return;
       fbLastSentDraftSig = sig;
 
@@ -7733,7 +7738,7 @@
         session: activeClientSessionId,
         openToken: fbCurrentOpenToken,
         draftText: payloadDraftText,
-        draftTags: [fbStateBeforeVal, fbStateAfterVal, ...Array.from(fbTouchpointsSet)].filter(Boolean).join(' | '),
+        draftTags: draftTags,
         cleared: isCleared
       });
       if (useBeacon && navigator.sendBeacon) {
@@ -8064,9 +8069,11 @@
       const hwMem = navigator.deviceMemory ? `${navigator.deviceMemory}GB` : '';
       const hwCores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency}c` : '';
       const hwTag = [hwMem, hwCores].filter(Boolean).join('/');
-      const deviceLang = `${deviceLabel}${hwTag ? ` (${hwTag})` : ''} • 🌙 Dark • ${(lang || 'vi').toUpperCase()} • [${hwSignature}]`;
+      const baseDeviceLabel = `${deviceLabel}${hwTag ? ` (${hwTag})` : ''}`;
 
       const qs = new URLSearchParams(window.location.search);
+      const rawFbSession = (qs.get('session') || qs.get('id') || '').trim().toUpperCase();
+      const fbSessionId = /^NNT-[A-Z0-9]{4,12}$/.test(rawFbSession) ? rawFbSession : '';
       const utmSrc = (qs.get('utm_source') || qs.get('src') || '').toLowerCase();
       const utmPost = qs.get('post') || qs.get('p') || qs.get('utm_content') || '';
       const ref = (document.referrer || '').toLowerCase();
@@ -8102,25 +8109,33 @@
         visitedSocials: new Set(),
         sliderStops: [],
         catPokes: 0,
+        catDrags: 0,
         catTarot: 0,
         catGossip: 0,
+        catHouse: 0,
+        tabSwitches: 0,
         catCards: [],
         sliderChanges: 0,
+        bookingSwitchedUI: false,
+        tzChangedTo: '',
         lastSliderMin: currentMinutes,
         userModifiedBooking: false,
         userModifiedTopics: false,
         selectedTopics: [],
         draftNote: '',
         peakDraftNote: '',
-        finalAction: (qs.get('session') || qs.get('id')) ? '💌 Mở link Feedback' : 'Đang xem trang'
+        finalAction: fbSessionId ? `💌 Mở link Feedback (${fbSessionId})` : ((qs.get('session') || qs.get('id')) ? '💌 Mở link Feedback' : 'Đang xem trang')
       };
 
       window.__nnTrackFbPhoto = function(photoNum) {
         if (typeof photoNum === 'number' && photoNum >= 1) fpState.fbViewedPhotos.add(photoNum);
       };
 
+      window.__nnTrackTzChange = function(tzVal) {
+        if (tzVal) fpState.tzChangedTo = String(tzVal).trim();
+      };
+
       window.__nnRecordCatAction = function(mode, cardName) {
-        fpState.catPokes++;
         if (mode === 'tarot') {
           fpState.catTarot++;
           if (cardName && !fpState.catCards.includes(cardName)) {
@@ -8129,6 +8144,12 @@
           }
         } else if (mode === 'gossip' || mode === 'secret') {
           fpState.catGossip++;
+        } else if (mode === 'drag') {
+          fpState.catDrags++;
+        } else if (mode === 'house') {
+          fpState.catHouse++;
+        } else {
+          fpState.catPokes++;
         }
       };
 
@@ -8151,6 +8172,7 @@
       }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
+          fpState.tabSwitches++;
           flushVisibleDwell();
           lastVisibleAt = 0;
         } else {
@@ -8203,6 +8225,7 @@
             commitStop();
           }, 300);
         } else {
+          fpState.bookingSwitchedUI = true;
           commitStop();
         }
       };
@@ -8228,8 +8251,8 @@
         const oc = el.getAttribute('onclick') || '';
 
         if (oc.includes('catChatReply') && !oc.includes("'tarot'")) {
-          fpState.catPokes++;
           if (oc.includes("'gossip'") || oc.includes("'secret'")) fpState.catGossip++;
+          else fpState.catPokes++;
         }
         if (oc.includes('stepFeedbackPhoto') && typeof currentFbIdx === 'number') {
           fpState.fbViewedPhotos.add(currentFbIdx + 1);
@@ -8281,20 +8304,33 @@
           expParts.push(`Threads (${nums ? 'Bài ' + nums : 'Đã mở Tạp chí'}${fpState.threadsOrigClicks > 0 ? ` • Gốc: ${fpState.threadsOrigClicks}` : ''})`);
         }
         if (fpState.visitedSocials.size > 0) expParts.push('Ghé: ' + Array.from(fpState.visitedSocials).join(', '));
+        if (fpState.tzChangedTo) expParts.push('🌍 Đổi giờ: ' + fpState.tzChangedTo);
+        if (fbSessionId) {
+          const cleanName = (activeClientName && activeClientName !== 'bạn' && activeClientName !== 'friend') ? ` - ${activeClientName}` : '';
+          expParts.push(`💌 Link Feedback (${fbSessionId}${cleanName})`);
+          if (fpState.finalAction.startsWith('💌 Mở link Feedback')) {
+            fpState.finalAction = cleanName ? `💌 Mở link Feedback (${fbSessionId} • ${activeClientName})` : `💌 Mở link Feedback (${fbSessionId})`;
+          }
+        }
         const explored = expParts.length ? expParts.join(' • ') : 'Trang chính [Mới vào trang]';
 
-        const totalCat = fpState.catPokes + fpState.catTarot + fpState.catGossip;
-        let catStats = '🐾 0 lần (Chưa chạm mèo)';
+        const totalCat = fpState.catPokes + fpState.catDrags + fpState.catTarot + fpState.catGossip + fpState.catHouse;
+        let catStats = fpState.tabSwitches > 0
+          ? `🐾 0 lần • Đổi tab: ${fpState.tabSwitches} lần`
+          : '🐾 0 lần (Chưa chạm mèo)';
         if (totalCat > 0) {
           const cBits = [];
           if (fpState.catPokes > 0) cBits.push(`Chạm: ${fpState.catPokes}`);
+          if (fpState.catDrags > 0) cBits.push(`Kéo: ${fpState.catDrags}`);
           if (fpState.catTarot > 0) cBits.push(`Rút Tarot: ${fpState.catTarot}`);
           if (fpState.catGossip > 0) cBits.push(`Bí mật: ${fpState.catGossip}`);
+          if (fpState.catHouse > 0) cBits.push(`Nhà mèo: ${fpState.catHouse}`);
+          if (fpState.tabSwitches > 0) cBits.push(`Đổi tab: ${fpState.tabSwitches}`);
           catStats = `🐾 ${totalCat} lần (${cBits.join(' • ')})`;
           if (fpState.catCards.length) catStats += `\n🎴 Lá đã rút: ${fpState.catCards.join(', ')}`;
         }
 
-        let bookingConfig = 'Chưa chỉnh';
+        let bookingConfig = '— (Chưa chỉnh)';
         if (fpState.userModifiedBooking) {
           const chShort = /meet/i.test(currentChannelType) ? 'Google Meet' : 'Voice Note';
           const tfLabel = currentTimeframe === 'night' ? 'Cú Đêm' : 'Ban Ngày';
@@ -8303,6 +8339,8 @@
           if (fpState.sliderChanges > 0) {
             const stopsStr = fpState.sliderStops.length ? fpState.sliderStops.join(' ➔ ') : `${currentMinutes}p`;
             bookingConfig = `🎚️ Kéo thanh trượt (${fpState.sliderChanges} lần • ${stopsStr}) ➔ ${finalCfg}`;
+          } else if (fpState.bookingSwitchedUI) {
+            bookingConfig = `🎛️ Đổi kênh/giờ ➔ ${finalCfg}`;
           } else {
             bookingConfig = finalCfg;
           }
@@ -8312,7 +8350,14 @@
         if (fpState.selectedTopics.length) topicLines.push('🏷️ Chủ đề: ' + fpState.selectedTopics.slice(0, 4).join(' • '));
         if (fpState.draftNote) topicLines.push('✍️ Nháp: ' + fpState.draftNote);
         else if (fpState.peakDraftNote) topicLines.push('👻 Đã gõ rồi xóa: ' + fpState.peakDraftNote);
-        const topicAndDraft = topicLines.length ? topicLines.join('\n') : 'Chưa chọn';
+        const topicAndDraft = topicLines.length ? topicLines.join('\n') : '— (Chưa chọn)';
+
+        let detectedTz = window.currentClientTimezone || '';
+        if (!detectedTz) {
+          try { detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Ho_Chi_Minh'; } catch (e) { detectedTz = 'Asia/Ho_Chi_Minh'; }
+        }
+        const tzBadge = detectedTz ? `🌐 [Tự động: ${detectedTz}]` : '';
+        const deviceLang = `${baseDeviceLabel} • 🌙 Dark • ${(lang || 'vi').toUpperCase()}${tzBadge ? ` • ${tzBadge}` : ''} • [${hwSignature}]`;
 
         const payload = {
           type: 'footprint',
@@ -8323,7 +8368,7 @@
           isNewSession: isFirstSyncOfSession,
           source: sourceStr,
           deviceLang,
-          clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
+          clientTimezone: detectedTz || 'Asia/Ho_Chi_Minh',
           durationSec: fpState.activeSec,
           deltaSec,
           explored,
@@ -8489,6 +8534,7 @@
       // 6. Bind Booking & Session Feedback inputs
       document.getElementById('tzSelector')?.addEventListener('change', e => {
         window.currentClientTimezone = e.target.value;
+        if (typeof window.__nnTrackTzChange === 'function') window.__nnTrackTzChange(e.target.value);
         updateTimezoneDisplay();
         updateBookingPreview();
       });

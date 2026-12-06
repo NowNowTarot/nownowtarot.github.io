@@ -649,7 +649,7 @@
       aspect-ratio: 4 / 5;
       box-shadow: var(--shadow-card);
     }
-    .hero-art-frame img {
+    .hero-art-frame > img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -2435,7 +2435,7 @@
         max-height: 290px;
         border-radius: var(--r-md);
       }
-      .hero-art-frame img { object-position: center 35%; }
+      .hero-art-frame > img { object-position: center 35%; }
       .hero-art-seal { width: 36px; height: 36px; font-size: 0.78rem; right: 12px; bottom: 12px; }
 
       /* Chapter II Mobile: Edge-to-Edge Scroll-Snap Cards */
@@ -2975,10 +2975,11 @@
       .hero-price-pill { margin-top: 12px; }
       .hero-actions { margin-top: 14px; gap: 8px; }
       .hero-art-frame {
+        order: -1;
         aspect-ratio: 16 / 10;
         max-height: 220px;
       }
-      .hero-art-frame img { object-position: center 34%; }
+      .hero-art-frame > img { object-position: center 34%; }
 
       /* P2-2: Chapter II peek next card + swipe hint */
       .promise-card { flex: 0 0 80vw; }
@@ -3090,6 +3091,24 @@
       }
     }
 
+
+    /* Logo page NowNow thay thế toàn bộ con dấu NN */
+    .hero-art-seal,
+    .letter-wax-seal,
+    .hub-seal {
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero-art-seal img,
+    .letter-wax-seal img,
+    .hub-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 50%;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -3160,7 +3179,7 @@
         <div class="hero-art-frame">
           <img src="assets/hero-sanctuary.webp" alt="Phòng trà Tarot ấm cúng cùng Hoàng Thượng Mèo Đen NowNow Tarot" width="800" height="1000" fetchpriority="high" decoding="sync">
           <div class="hero-art-shade" aria-hidden="true"></div>
-          <div class="hero-art-seal" aria-hidden="true">NN</div>
+          <div class="hero-art-seal" aria-hidden="true"><img src="image_403e9a.png" alt="" width="42" height="42" decoding="async"></div>
         </div>
       </div>
     </section>
@@ -3344,7 +3363,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
               <div class="summary-preview-box" id="bookingPreviewBox"></div>
-              <div class="letter-wax-seal" aria-hidden="true">NN</div>
+              <div class="letter-wax-seal" aria-hidden="true"><img src="image_403e9a.png" alt="" width="34" height="34" decoding="async"></div>
             </div>
 
             <button type="button" class="portal-cta-btn portal-messenger" onclick="launchChannelPortal('messenger')">
@@ -3599,7 +3618,7 @@
   <section class="sumie-overlay" id="eclipsePortal" aria-hidden="true" onclick="if(event.target===this) closeChannelPortal()">
     <div class="portal-content">
       <button type="button" class="sumie-modal-close" onclick="closeChannelPortal()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
-      <div class="hub-seal">NN</div>
+      <div class="hub-seal"><img src="image_403e9a.png" alt="NowNow Tarot" width="56" height="56" decoding="async"></div>
       <div role="heading" aria-level="2" style="font-family:var(--font-serif); font-size:clamp(1.7rem,3.6vw,2.4rem); font-weight:600; line-height:1.15;" data-i18n-html="portal_title_html">
         Chọn kênh <em style="color:var(--gold); font-style:italic;">chuyển thẳng</em> tới NowNow
       </div>

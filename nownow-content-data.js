@@ -114,7 +114,7 @@ window.I18N_EN = {
   j_eyebrow: 'Journal · Threads',
   j_heading_html: 'Psychology Reflections <em>on Threads</em>',
   j_sub: 'Selected Vietnamese essays from @nownowtarot on Threads about relationships, boundaries, and cognitive psychology.',
-  j_filter_all: 'All 19 essays',
+  j_filter_all: 'All',
   j_filter_love: 'Love & Conflict',
   j_filter_mind: 'Mind & Boundaries',
   j_expand: 'Expand all 19 Threads essays ↓',

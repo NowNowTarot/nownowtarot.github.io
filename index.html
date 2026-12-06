@@ -1618,14 +1618,31 @@
       margin-top: 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 8px 12px;
+      padding: 10px 14px 10px 18px;
       border-radius: var(--r-pill);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+    .cat-dock-guide {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      flex: 1 1 260px;
+      min-width: 0;
+      text-align: left;
+    }
+    .cat-dock-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .cat-dock-btn {
       padding: 8px 14px;
@@ -2587,20 +2604,35 @@
       .cat-playground-dock {
         margin-top: 12px;
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
         justify-content: center;
-        gap: 7px;
-        padding: 10px;
+        gap: 10px;
+        padding: 12px 14px;
         border-radius: var(--r-md);
         overflow-x: visible;
       }
-      .cat-dock-btn {
-        padding: 7px 11px;
-        min-height: 38px;
-        font-size: 0.75rem;
+      .cat-dock-guide {
+        font-size: 0.77rem;
+        line-height: 1.55;
+        text-align: center;
+        flex: none;
       }
-      .cat-dock-btn.tarot { flex: 1 1 100%; justify-content: center; min-height: 42px; font-size: 0.82rem; }
-      .cat-sound-mini-btn { width: 38px; height: 38px; min-height: 38px; }
+      .cat-dock-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+      }
+      .cat-dock-btn {
+        padding: 7px 14px;
+        min-height: 44px;
+        font-size: 0.8rem;
+      }
+      .cat-dock-actions .cat-dock-btn.book {
+        flex: 1 1 auto;
+        max-width: 240px;
+      }
+      .cat-sound-mini-btn { width: 44px; height: 44px; min-height: 44px; }
 
       /* Journal Mobile: Compact 3-card default + 4-line clamp */
       .journal-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
@@ -3531,13 +3563,11 @@
         </div>
 
         <div class="cat-playground-dock" role="toolbar" data-i18n-aria="aria_cat_toolbar" aria-label="Tương tác với Hoàng Thượng Mèo Đen">
-          <button type="button" class="cat-dock-btn tarot" onclick="catChatReply('tarot')" data-i18n="cat_btn_tarot">🎴 Rút 1 lá Tarot</button>
-          <button type="button" class="cat-dock-btn" onclick="catChatReply('love')" data-i18n="cat_btn_love">💘 Tình yêu</button>
-          <button type="button" class="cat-dock-btn" onclick="catChatReply('cbt')" data-i18n="cat_btn_cbt">🧠 Góc nhìn CBT</button>
-          <button type="button" class="cat-dock-btn" onclick="catChatReply('career')" data-i18n="cat_btn_career">💼 Công việc</button>
-          <button type="button" class="cat-dock-btn" onclick="catChatReply('gossip')" data-i18n="cat_btn_gossip">🤭 Chuyện phiếm</button>
-          <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
-          <button type="button" class="cat-dock-btn book" onclick="scrollToSection('sec-booking')" data-i18n="cat_btn_book">Đặt lịch 0đ ↑</button>
+          <p class="cat-dock-guide" data-i18n="cat_dock_guide">🐾 Chạm nựng bé mèo · Giữ tay để xách gáy dạo web · Chạm bàn Tarot để rút 1 lá · Bấm góc trên phải để cho bé ở yên trong chuồng</p>
+          <div class="cat-dock-actions">
+            <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
+            <button type="button" class="cat-dock-btn book" onclick="scrollToSection('sec-booking')" data-i18n="cat_btn_book">Đặt lịch 0đ ↑</button>
+          </div>
         </div>
       </div>
     </section>
@@ -4056,6 +4086,7 @@
         cat_btn_cbt: '🧠 Góc nhìn CBT',
         cat_btn_career: '💼 Công việc',
         cat_btn_gossip: '🤭 Chuyện phiếm',
+        cat_dock_guide: '🐾 Chạm nựng bé mèo · Giữ tay để xách gáy dạo web · Chạm bàn Tarot để rút 1 lá · Bấm góc trên phải để cho bé ở yên trong chuồng',
         cat_btn_book: 'Đặt lịch 0đ ↑',
         j_heading_html: 'Góc Nhìn Tâm Lý <em>Trên Threads</em>',
         j_sub: 'Những bài viết thẳng thắn về tình yêu, ranh giới cảm xúc và tâm lý nhận thức từ @nownowtarot.',
@@ -4163,6 +4194,7 @@
       en: {
         nav_journal: 'Journal',
         aria_top_cat: 'Jump to Black Cat Sanctuary',
+        cat_dock_guide: '🐾 Tap to pet · Hold to scruff-carry · Tap the Tarot table to draw 1 card · Toggle top-right to keep indoors',
         faq_sub: 'Key things first-time clients often ask before starting a 1-on-1 session with NowNow Tarot.',
         faq_q6: 'Does a reading at NowNow Tarot replace medical, clinical mental health, or legal advice?',
         faq_a6: 'No. Tarot and cognitive reflection sessions at NowNow Tarot offer a grounded space for emotional clarity and personal perspective. They do not replace medical diagnosis or treatment, clinical psychotherapy, legal counsel, or financial advice. If you are facing physical health concerns, a severe mental health crisis, or legal matters, please consult a licensed doctor, therapist, or qualified professional.'
@@ -4170,7 +4202,11 @@
     };
 
     function getI18nDict(l) {
-      if (l === 'en') return (window.I18N_EN && Object.keys(window.I18N_EN).length) ? window.I18N_EN : I18N.en;
+      if (l === 'en') {
+        return (window.I18N_EN && Object.keys(window.I18N_EN).length)
+          ? Object.assign({}, window.I18N_EN, I18N.en)
+          : I18N.en;
+      }
       return I18N.vi;
     }
 

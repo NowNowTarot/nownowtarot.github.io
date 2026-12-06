@@ -2244,16 +2244,22 @@
       position: fixed;
       left: -120px;
       top: -120px;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       transform: translate(-50%, -82%);
       z-index: 56;
       background: transparent;
       border: none;
       border-radius: 50%;
-      cursor: pointer;
+      cursor: grab;
       padding: 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
+    }
+    .roaming-cat-hitbox.is-dragging {
+      cursor: grabbing !important;
     }
     .roaming-cat-hitbox.is-hidden {
       pointer-events: none;
@@ -2617,11 +2623,44 @@
     }
 
 
-    /* Desktop / Laptop Custom Cat Paw Cursor (Sumi-e Gold & Crimson) */
+    /* Desktop / Laptop Custom Cursor: Whole-site Cat Paw -> Clickable Black Cat Face */
     @media (hover: hover) and (pointer: fine) {
-      #catArena, #roamingCatHitbox, .cat-slider-wrap, .cat-dock-btn {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(143,31,39,0.88)' stroke='%23dbc08e' stroke-width='1.3'/%3E%3Cg fill='%23f5eee3'%3E%3Ccircle cx='9.6' cy='11.2' r='1.8'/%3E%3Ccircle cx='14' cy='8.8' r='2'/%3E%3Ccircle cx='18.4' cy='11.2' r='1.8'/%3E%3Cpath d='M14 12.6c-2.6 0-4.5 1.75-4.5 3.7 0 1.3 1 2.15 2.35 2.15.95 0 1.55-.32 2.15-.32s1.2.32 2.15.32c1.35 0 2.35-.85 2.35-2.15 0-1.95-1.9-3.7-4.5-3.7z'/%3E%3C/g%3E%3C/svg%3E") 11 6, pointer !important;
+      html, body {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(143,31,39,0.92)' stroke='%23dbc08e' stroke-width='1.4'/%3E%3Cg fill='%23f5eee3'%3E%3Ccircle cx='9.4' cy='11.2' r='1.85'/%3E%3Ccircle cx='14' cy='8.6' r='2.05'/%3E%3Ccircle cx='18.6' cy='11.2' r='1.85'/%3E%3Cpath d='M14 12.6c-2.65 0-4.55 1.75-4.55 3.7 0 1.3 1 2.15 2.35 2.15.95 0 1.55-.32 2.2-.32s1.25.32 2.2.32c1.35 0 2.35-.85 2.35-2.15 0-1.95-1.9-3.7-4.55-3.7z'/%3E%3C/g%3E%3C/svg%3E") 13 6, auto;
       }
+      input[type="text"], input[type="search"], input[type="email"], textarea, [contenteditable] {
+        cursor: text !important;
+      }
+      a, button, summary, select, label, [role="button"], [role="tab"],
+      .promise-card, .rv-photo-frame, .cf-card, .cat-slider-wrap, .cat-range-native,
+      #catArena, #roamingCatHitbox, .cat-dock-btn {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'%3E%3Cpath d='M7 13 L5 4 L13 9 Q16 8 19 9 L27 4 L25 13 C27 15.5 27.5 19.2 25.8 22.4 C23.8 26 20.2 27.5 16 27.5 C11.8 27.5 8.2 26 6.2 22.4 C4.5 19.2 5 15.5 7 13 Z' fill='%23120f14' stroke='%23dbc08e' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M7.8 11.4 L6.9 6.6 L11.4 9.5 Z' fill='%239b2a37'/%3E%3Cpath d='M24.2 11.4 L25.1 6.6 L20.6 9.5 Z' fill='%239b2a37'/%3E%3Cellipse cx='11.8' cy='17.2' rx='2.4' ry='2.6' fill='%23f2cc78'/%3E%3Cellipse cx='20.2' cy='17.2' rx='2.4' ry='2.6' fill='%23f2cc78'/%3E%3Cellipse cx='11.9' cy='17.2' rx='0.95' ry='2.0' fill='%230c090e'/%3E%3Cellipse cx='20.1' cy='17.2' rx='0.95' ry='2.0' fill='%230c090e'/%3E%3Ccircle cx='11.2' cy='16.3' r='0.65' fill='%23fff9ee'/%3E%3Ccircle cx='19.5' cy='16.3' r='0.65' fill='%23fff9ee'/%3E%3Cpath d='M14.7 20.6 L17.3 20.6 L16 22.1 Z' fill='%23e895a8'/%3E%3Cpath d='M13.8 23 Q16 24.4 18.2 23' fill='none' stroke='%23dbc08e' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 14 9, pointer !important;
+      }
+      .roaming-cat-hitbox.is-dragging {
+        cursor: grabbing !important;
+      }
+    }
+
+    /* Mobile Touch Tap Cat Paw Ripple (Pooled GPU-only animation) */
+    .mobile-tap-paw {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 2px 6px rgba(143, 31, 39, 0.55));
+    }
+    .mobile-tap-paw.is-pop {
+      animation: mobilePawPop 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes mobilePawPop {
+      0% { opacity: 0.95; transform: translate3d(var(--px), var(--py), 0) translate(-50%, -50%) rotate(var(--pr)) scale(0.58); }
+      32% { opacity: 0.92; transform: translate3d(var(--px), calc(var(--py) - 6px), 0) translate(-50%, -50%) rotate(var(--pr)) scale(1.08); }
+      100% { opacity: 0; transform: translate3d(var(--px), calc(var(--py) - 18px), 0) translate(-50%, -50%) rotate(var(--pr)) scale(1.2); }
     }
 
     /* =====================================================================
@@ -2930,17 +2969,14 @@
     }
     @media (max-height: 600px) and (min-width: 861px) {
       .booking-summary-card { padding: 12px 14px; }
-      .summary-head { margin-bottom: 6px; padding-bottom: 6px; }
       .letter-scroll-wrap { margin: 6px 0 8px; }
       .summary-preview-box {
         max-height: 104px;
         padding: 8px 42px 8px 12px;
         font-size: 0.78rem;
       }
-      .portal-cta-stack { gap: 6px; }
       .portal-cta-btn { min-height: 40px; padding: 8px 12px; }
       .quick-consult-link { margin-top: 4px; min-height: 36px; padding: 4px 8px; }
-      .zero-deposit-note { margin-top: 6px; }
     }
 
     /* Mobile Overrides (<= 860px) */
@@ -3037,7 +3073,6 @@
         background: var(--gold);
       }
       .fb-thumb-remove {
-        position: relative;
         width: 26px;
         height: 26px;
       }
@@ -3047,7 +3082,6 @@
         inset: -9px;
       }
       .cat-roam-toggle-btn {
-        position: relative;
         min-height: 32px;
       }
       .cat-roam-toggle-btn::after {
@@ -3665,7 +3699,7 @@
   <div class="sumie-overlay" id="photoLightbox" onclick="closeLightbox()">
     <button type="button" class="sumie-modal-close" onclick="closeLightbox()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
     <div onclick="event.stopPropagation()" style="display:flex; flex-direction:column; align-items:center; max-width:92vw;">
-      <img id="lightboxImg" src="" alt="Ảnh hồi âm" class="lightbox-img">
+      <img id="lightboxImg" alt="Ảnh hồi âm" class="lightbox-img">
       <div class="lightbox-caption" data-i18n="lightbox_hint">Chạm nền ngoài hoặc nhấn ESC để đóng</div>
     </div>
   </div>
@@ -4078,7 +4112,7 @@
         footer_sound_off: '🔕 Âm thanh',
         warp_copy_btn: '📋 Sao chép lại bức thư',
         warp_iab_tip: 'Nếu trình duyệt trong app chưa tự chuyển, chạm nút đỏ ở trên hoặc bấm ··· → Mở bằng Safari/Chrome.',
-        aria_roaming_cat: 'Chạm nựng Hoàng Thượng Mèo Đen',
+        aria_roaming_cat: 'Chạm nựng hoặc kéo xách Hoàng Thượng Mèo Đen',
         aria_sound: 'Bật hoặc tắt âm thanh',
         aria_lang: 'Đổi ngôn ngữ',
         aria_tz: 'Chọn múi giờ',
@@ -5011,6 +5045,9 @@
     let catHeadBubbleTimer = null;
     let catArenaInView = false;
     let hearthFlareBoost = 0;
+    let roomBgShiftX = 0;
+    let roomBgShiftY = 0;
+    let triggerWindowShootingStar = null;
 
     function setCatRoomStatus(key) {
       currentCatStatusKey = key || 'cat_state_idle';
@@ -5226,7 +5263,7 @@
       } else {
         const merged = isEn
           ? [...(d.EN_CAT_INDOOR_HOME || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
-          : [...(d.CAT_POOL_INDOOR_HOME || []), ...(typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' ? CAT_DRAG_LAND_REACTIONS : []), ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(d.POOL_ROYAL_COMEDY || [])];
+          : [...(d.CAT_POOL_INDOOR_HOME || []), ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(d.POOL_ROYAL_COMEDY || [])];
         replyHtml = pickNonRepeat(isEn ? 'en_any' : 'any', merged) || (isEn ? 'Meow~ I am right here by the rug! Tap Draw 1 Tarot for a message 🐾' : 'Meo~ Tui chạy tới rồi nè! Bấm Rút 1 lá Tarot xem thông điệp hôm nay nhé 🐾');
       }
 
@@ -5268,6 +5305,7 @@
       const isGroom = st === 'groom';
       const isLove = st === 'love';
       const isCurious = st === 'curious';
+      const isGrabbed = st === 'grabbed';
 
       // Jump arc physics
       let jumpY = 0, sqX = 1, sqY = 1;
@@ -5297,21 +5335,105 @@
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Soft warm ground contact shadow (shrinks on jump, widens on sleep)
-      const shScale = isSleep ? 1.24 : (1 + jumpY * 0.01);
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(0, 2, 28 * shScale, 7.5 * shScale, 0, 0, Math.PI * 2);
-      const shGrad = ctx.createRadialGradient(0, 2, 2, 0, 2, 30 * shScale);
-      shGrad.addColorStop(0, 'rgba(6, 4, 3, 0.76)');
-      shGrad.addColorStop(0.65, 'rgba(6, 4, 3, 0.32)');
-      shGrad.addColorStop(1, 'rgba(6, 4, 3, 0)');
-      ctx.fillStyle = shGrad;
-      ctx.fill();
-      ctx.restore();
+      // Soft warm ground contact shadow (hidden while lifted in mid-air)
+      if (!isGrabbed) {
+        const shScale = isSleep ? 1.24 : (1 + jumpY * 0.01);
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 28 * shScale, 7.5 * shScale, 0, 0, Math.PI * 2);
+        const shGrad = ctx.createRadialGradient(0, 2, 2, 0, 2, 30 * shScale);
+        shGrad.addColorStop(0, 'rgba(6, 4, 3, 0.76)');
+        shGrad.addColorStop(0.65, 'rgba(6, 4, 3, 0.32)');
+        shGrad.addColorStop(1, 'rgba(6, 4, 3, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.fill();
+        ctx.restore();
+      }
 
       ctx.translate(0, jumpY);
       ctx.scale(r.facing * sqX, sqY);
+
+      if (isGrabbed) {
+        // --- SCRUFF-GRABBED / XÁCH GÁY DANGLING POSE ---
+        const swing = clamp(-(r.dragVx || 0) * 0.022, -0.52, 0.52) + Math.sin(sec * 7.2) * 0.06;
+        const kick = Math.sin(sec * 18) * 4.5;
+        ctx.save();
+        // Pivot around the scruff of the neck right beneath the user's cursor/finger
+        ctx.translate(0, -44);
+        ctx.rotate(swing * r.facing);
+
+        // Indignant swishing tail hanging below
+        const tWave = Math.sin(sec * 12) * 8;
+        ctx.beginPath();
+        ctx.moveTo(-4, 34);
+        ctx.bezierCurveTo(-18, 44 + tWave * 0.3, -16, 62 - tWave * 0.4, -4 + tWave * 0.6, 66);
+        ctx.lineWidth = 5.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = furDark;
+        ctx.stroke();
+        ctx.lineWidth = 1.05;
+        ctx.strokeStyle = rimGold;
+        ctx.stroke();
+
+        // Dangling hind legs kicking slightly
+        const drawDangleLeg = (lx, ly, kx, ky, col) => {
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.quadraticCurveTo(lx + kx * 0.4, ly + 10, lx + kx, ly + 18 + ky);
+          ctx.lineWidth = 5.0;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = col;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(lx + kx, ly + 19 + ky, 3.2, 2.4, 0, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          // Tiny pink toe bean
+          ctx.beginPath();
+          ctx.arc(lx + kx, ly + 19.5 + ky, 1.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#e890a4';
+          ctx.fill();
+        };
+        drawDangleLeg(-6, 30, -3 + kick * 0.6, 0, '#0c090e');
+        drawDangleLeg(6, 30, 3 - kick * 0.6, 1, furMid);
+
+        // Stretched elongated dangling torso (classic long-cat physics)
+        ctx.beginPath();
+        ctx.ellipse(0, 21, 11.5, 19.5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = furDark;
+        ctx.fill();
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = rimGold;
+        ctx.stroke();
+
+        // Dangling front paws flailing cutely
+        drawDangleLeg(-8, 10, -5 - kick * 0.5, -2, furMid);
+        drawDangleLeg(8, 10, 5 + kick * 0.5, -2, furMid);
+
+        // Crimson collar + swinging gold bell
+        ctx.beginPath();
+        ctx.moveTo(-9, 3);
+        ctx.quadraticCurveTo(0, 8, 9, 3);
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = collarRed;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(swing * 6, 8.5, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#f2ce85';
+        ctx.fill();
+
+        // Slightly tilted startled/pouting head with wide round eyes
+        ctx.save();
+        ctx.translate(0, -6);
+        ctx.rotate(-swing * 0.35 * r.facing);
+        drawCatHead(ctx, sec, furDark, rimGold, earPink, false, true, r);
+        ctx.restore();
+
+        ctx.restore();
+        ctx.restore();
+        return;
+      }
 
       if (isSleep) {
         // --- CURLED UP SLEEPING POSE ---
@@ -5610,30 +5732,95 @@
     function initRoomAtmosphereCanvas() {
       const cvs = document.getElementById('roomFxCanvas');
       const arena = document.getElementById('catArena');
+      const bgImg = document.getElementById('roomBgImg');
       if (!cvs || !arena) return;
       const ctx = cvs.getContext('2d');
       let w = 0, h = 0;
 
-      const embers = Array.from({ length: 16 }, () => ({
-        x: 0.17 + Math.random() * 0.14,
-        y: 0.56 + Math.random() * 0.16,
-        vy: 0.04 + Math.random() * 0.06,
-        vx: (Math.random() - 0.5) * 0.025,
-        r: 1.2 + Math.random() * 1.8,
+      // Exact image-to-canvas coordinate mapper accounting for .room-bg-img (inset: -3%, 106% cover, center 48%) + parallax
+      function getCoverTransform() {
+        const natW = (bgImg && bgImg.naturalWidth) ? bgImg.naturalWidth : 1280;
+        const natH = (bgImg && bgImg.naturalHeight) ? bgImg.naturalHeight : 720;
+        const boxW = w * 1.06;
+        const boxH = h * 1.06;
+        const scale = Math.max(boxW / natW, boxH / natH);
+        const drawW = natW * scale;
+        const drawH = natH * scale;
+        const ox = -w * 0.03 + (boxW - drawW) * 0.5 + roomBgShiftX;
+        const oy = -h * 0.03 + (boxH - drawH) * 0.48 + roomBgShiftY;
+        return { ox, oy, drawW, drawH, scale };
+      }
+
+      function imgPt(ix, iy, tr) {
+        return { x: tr.ox + ix * tr.drawW, y: tr.oy + iy * tr.drawH };
+      }
+
+      // Rising warm hearth embers (normalized in image space around fireplace 0.197, 0.621)
+      const embers = Array.from({ length: 20 }, () => ({
+        ix: 0.172 + Math.random() * 0.056,
+        iy: 0.56 + Math.random() * 0.08,
+        vy: 0.045 + Math.random() * 0.065,
+        vx: (Math.random() - 0.5) * 0.02,
+        r: 1.1 + Math.random() * 1.7,
         life: Math.random()
       }));
 
-      const stars = Array.from({ length: 14 }, () => ({
-        x: 0.45 + Math.random() * 0.28,
-        y: 0.12 + Math.random() * 0.34,
+      // Twinkling stars inside arched window (image space 0.37..0.63, 0.10..0.52)
+      const stars = Array.from({ length: 22 }, () => ({
+        ix: 0.375 + Math.random() * 0.255,
+        iy: 0.10 + Math.random() * 0.41,
         phase: Math.random() * Math.PI * 2,
-        r: 0.9 + Math.random() * 1.1
+        speed: 1.4 + Math.random() * 2.0,
+        r: 0.8 + Math.random() * 1.25
+      }));
+
+      // Drifting golden dust motes inside the diagonal moonbeam
+      const dustMotes = Array.from({ length: 14 }, () => ({
+        ix: 0.40 + Math.random() * 0.28,
+        iy: 0.26 + Math.random() * 0.52,
+        vx: 0.005 + Math.random() * 0.008,
+        vy: 0.004 + Math.random() * 0.009,
+        phase: Math.random() * Math.PI * 2,
+        r: 0.9 + Math.random() * 1.3
+      }));
+
+      // Soft night clouds drifting behind the arched window glass
+      const clouds = [
+        { ix: 0.40, iy: 0.30, rx: 0.085, ry: 0.026, speed: 0.0045, alpha: 0.075 },
+        { ix: 0.55, iy: 0.21, rx: 0.075, ry: 0.022, speed: 0.0032, alpha: 0.065 },
+        { ix: 0.46, iy: 0.44, rx: 0.095, ry: 0.028, speed: 0.0055, alpha: 0.06 }
+      ];
+
+      // Occasional shooting star inside arched window
+      const shootingStar = {
+        active: false,
+        x: 0.59, y: 0.14,
+        vx: -0.18, vy: 0.11,
+        life: 0,
+        cooldown: 3.8 + Math.random() * 4.5
+      };
+
+      function spawnShootingStar() {
+        shootingStar.active = true;
+        shootingStar.x = 0.53 + Math.random() * 0.09;
+        shootingStar.y = 0.11 + Math.random() * 0.09;
+        shootingStar.vx = -(0.16 + Math.random() * 0.08);
+        shootingStar.vy = 0.09 + Math.random() * 0.06;
+        shootingStar.life = 1.0;
+        shootingStar.cooldown = 7.5 + Math.random() * 5.0;
+      }
+      triggerWindowShootingStar = spawnShootingStar;
+
+      // Delicate teacup steam wisps rising from (0.742, 0.495)
+      const steamWisps = Array.from({ length: 5 }, (_, i) => ({
+        age: i * 0.2,
+        phase: i * 1.35
       }));
 
       const ROOM_HOTSPOTS = window.__NN_ROOM_HOTSPOTS || {
-        fireplace: { rx: 0.22, ry: 0.58, discovered: false },
-        window: { rx: 0.54, ry: 0.42, discovered: false },
-        tarot: { rx: 0.78, ry: 0.56, discovered: false }
+        fireplace: { rx: 0.20, ry: 0.60, discovered: false },
+        window: { rx: 0.52, ry: 0.34, discovered: false },
+        tarot: { rx: 0.78, ry: 0.54, discovered: false }
       };
       window.__NN_ROOM_HOTSPOTS = ROOM_HOTSPOTS;
 
@@ -5650,6 +5837,28 @@
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
+      function drawFlameTongue(cx, cy, baseW, height, sway, colorInner, colorOuter) {
+        const g = ctx.createRadialGradient(cx + sway * 0.25, cy - height * 0.28, baseW * 0.08, cx, cy - height * 0.42, height * 0.95);
+        g.addColorStop(0, colorInner);
+        g.addColorStop(0.55, colorOuter);
+        g.addColorStop(1, 'rgba(255, 90, 20, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(cx - baseW * 0.5, cy);
+        ctx.bezierCurveTo(
+          cx - baseW * 0.65, cy - height * 0.42,
+          cx - baseW * 0.18 + sway * 0.6, cy - height * 0.78,
+          cx + sway, cy - height
+        );
+        ctx.bezierCurveTo(
+          cx + baseW * 0.22 + sway * 0.5, cy - height * 0.72,
+          cx + baseW * 0.68, cy - height * 0.38,
+          cx + baseW * 0.5, cy
+        );
+        ctx.closePath();
+        ctx.fill();
+      }
+
       let lastT = performance.now();
       let pawDropAcc = 0;
       let zzzAcc = 0;
@@ -5657,10 +5866,10 @@
 
       function renderRoomFrame(now, singleStaticFrame = false) {
         if (!singleStaticFrame && (document.hidden || !catArenaInView)) { lastT = now; return; }
-        const dt = Math.min((now - lastT) / 1000, 0.05);
+        const dt = singleStaticFrame ? 0.016 : Math.min((now - lastT) / 1000, 0.05);
         lastT = now;
         const sec = now * 0.001;
-        if (hearthFlareBoost > 0) hearthFlareBoost = Math.max(0, hearthFlareBoost - dt * 1.4);
+        if (hearthFlareBoost > 0) hearthFlareBoost = Math.max(0, hearthFlareBoost - dt * 1.25);
 
         // --- UPDATE CAT RIG PHYSICS & AUTONOMOUS AI ---
         catRig.blinkTimer -= dt;
@@ -5724,55 +5933,240 @@
           }
         }
 
-        // --- RENDER ROOM FX + ARTICULATED CAT ---
+        // --- RENDER LIVING ROOM FX + ARTICULATED CAT ---
         ctx.clearRect(0, 0, w, h);
+        const tr = getCoverTransform();
 
-        // 1. Warm flickering fireplace glow
-        const flicker = 0.85 + Math.sin(sec * 6.8) * 0.09 + Math.cos(sec * 12.4) * 0.06 + hearthFlareBoost * 0.35;
-        const fx = w * 0.23, fy = h * 0.64;
-        const gradFire = ctx.createRadialGradient(fx, fy, 4, fx, fy, w * 0.32);
-        gradFire.addColorStop(0, `rgba(255, 178, 84, ${(0.22 * flicker).toFixed(3)})`);
-        gradFire.addColorStop(0.5, `rgba(219, 120, 48, ${(0.09 * flicker).toFixed(3)})`);
-        gradFire.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = gradFire;
-        ctx.fillRect(0, 0, w, h);
+        // === A. ARCHED WINDOW SKY: CLOUDS, MOON HALO, TWINKLING STARS & SHOOTING STAR ===
+        const winL = imgPt(0.37, 0.54, tr);
+        const winR = imgPt(0.635, 0.54, tr);
+        const winArchY = imgPt(0.502, 0.25, tr).y;
+        const winRadX = (winR.x - winL.x) * 0.5;
+        const winRadY = winArchY - imgPt(0.502, 0.075, tr).y;
+        const winCx = (winL.x + winR.x) * 0.5;
 
-        // 2. Tarot table candlelight halo
-        const cx = w * 0.82, cy = h * 0.44;
-        const gradCandle = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.14);
-        gradCandle.addColorStop(0, `rgba(255, 224, 150, ${(0.18 * (0.9 + Math.sin(sec * 9.2) * 0.1)).toFixed(3)})`);
-        gradCandle.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = gradCandle;
-        ctx.fillRect(cx - w * 0.15, cy - w * 0.15, w * 0.3, w * 0.3);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(winL.x, winL.y);
+        ctx.lineTo(winL.x, winArchY);
+        ctx.ellipse(winCx, winArchY, Math.max(1, winRadX), Math.max(1, winRadY), 0, Math.PI, 0, false);
+        ctx.lineTo(winR.x, winR.y);
+        ctx.closePath();
+        ctx.clip();
+
+        // 1. Soft drifting night clouds
+        for (let i = 0; i < clouds.length; i++) {
+          const cl = clouds[i];
+          cl.ix += cl.speed * dt;
+          if (cl.ix > 0.72) cl.ix = 0.30;
+          const cp = imgPt(cl.ix, cl.iy, tr);
+          const crx = cl.rx * tr.drawW;
+          const cry = cl.ry * tr.drawH;
+          const cg = ctx.createRadialGradient(cp.x, cp.y, 2, cp.x, cp.y, crx);
+          cg.addColorStop(0, `rgba(176, 198, 238, ${cl.alpha.toFixed(3)})`);
+          cg.addColorStop(1, 'rgba(120, 148, 200, 0)');
+          ctx.fillStyle = cg;
+          ctx.save();
+          ctx.translate(cp.x, cp.y);
+          ctx.scale(1, cry / Math.max(1, crx));
+          ctx.beginPath();
+          ctx.arc(0, 0, crx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Breathing crescent moon aura (0.581, 0.225)
+        const mp = imgPt(0.581, 0.225, tr);
+        const moonPulse = 0.88 + Math.sin(sec * 1.45) * 0.12;
+        const mRad = tr.drawW * 0.11 * moonPulse;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const mGrad = ctx.createRadialGradient(mp.x, mp.y, 2, mp.x, mp.y, mRad);
+        mGrad.addColorStop(0, `rgba(255, 242, 198, ${(0.28 * moonPulse).toFixed(3)})`);
+        mGrad.addColorStop(0.42, `rgba(210, 224, 255, ${(0.11 * moonPulse).toFixed(3)})`);
+        mGrad.addColorStop(1, 'rgba(180, 205, 255, 0)');
+        ctx.fillStyle = mGrad;
+        ctx.beginPath();
+        ctx.arc(mp.x, mp.y, mRad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
 
         // 3. Twinkling window stars
         for (let i = 0; i < stars.length; i++) {
           const st = stars[i];
-          const al = 0.25 + (Math.sin(sec * 1.8 + st.phase) * 0.5 + 0.5) * 0.65;
+          const sp = imgPt(st.ix, st.iy, tr);
+          const al = 0.22 + (Math.sin(sec * st.speed + st.phase) * 0.5 + 0.5) * 0.72;
           ctx.beginPath();
-          ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 232, 198, ${al.toFixed(2)})`;
+          ctx.arc(sp.x, sp.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 238, 210, ${al.toFixed(2)})`;
           ctx.fill();
         }
 
-        // 4. Rising warm hearth embers
+        // 4. Occasional shooting star across the night sky
+        if (!singleStaticFrame) {
+          if (shootingStar.active) {
+            shootingStar.x += shootingStar.vx * dt;
+            shootingStar.y += shootingStar.vy * dt;
+            shootingStar.life -= dt * 1.35;
+            if (shootingStar.life <= 0) {
+              shootingStar.active = false;
+            } else {
+              const head = imgPt(shootingStar.x, shootingStar.y, tr);
+              const tail = imgPt(shootingStar.x - shootingStar.vx * 0.18, shootingStar.y - shootingStar.vy * 0.18, tr);
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const sg = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+              sg.addColorStop(0, `rgba(255, 250, 226, ${(shootingStar.life * 0.95).toFixed(2)})`);
+              sg.addColorStop(0.4, `rgba(219, 192, 142, ${(shootingStar.life * 0.5).toFixed(2)})`);
+              sg.addColorStop(1, 'rgba(219, 192, 142, 0)');
+              ctx.strokeStyle = sg;
+              ctx.lineWidth = 2.1;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(head.x, head.y);
+              ctx.lineTo(tail.x, tail.y);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 252, 235, ${shootingStar.life.toFixed(2)})`;
+              ctx.fill();
+              ctx.restore();
+            }
+          } else {
+            shootingStar.cooldown -= dt;
+            if (shootingStar.cooldown <= 0) spawnShootingStar();
+          }
+        }
+        ctx.restore(); // End arched window clip
+
+        // === B. SOFT DIAGONAL MOONBEAM & DRIFTING GOLDEN DUST MOTES ===
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const beamTop1 = imgPt(0.46, 0.16, tr);
+        const beamTop2 = imgPt(0.62, 0.24, tr);
+        const beamBot1 = imgPt(0.28, 0.80, tr);
+        const beamBot2 = imgPt(0.56, 0.86, tr);
+        const bGrad = ctx.createLinearGradient(beamTop2.x, beamTop1.y, beamBot1.x, beamBot2.y);
+        bGrad.addColorStop(0, `rgba(215, 226, 255, ${(0.075 * moonPulse).toFixed(3)})`);
+        bGrad.addColorStop(0.5, `rgba(219, 210, 188, ${(0.042 * moonPulse).toFixed(3)})`);
+        bGrad.addColorStop(1, 'rgba(219, 192, 142, 0)');
+        ctx.fillStyle = bGrad;
+        ctx.beginPath();
+        ctx.moveTo(beamTop1.x, beamTop1.y);
+        ctx.lineTo(beamTop2.x, beamTop2.y);
+        ctx.lineTo(beamBot2.x, beamBot2.y);
+        ctx.lineTo(beamBot1.x, beamBot1.y);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let i = 0; i < dustMotes.length; i++) {
+          const dm = dustMotes[i];
+          dm.ix += Math.sin(sec * 0.7 + dm.phase) * dm.vx * dt;
+          dm.iy -= dm.vy * dt;
+          if (dm.iy < 0.22) { dm.iy = 0.76; dm.ix = 0.36 + Math.random() * 0.26; }
+          const dp = imgPt(dm.ix, dm.iy, tr);
+          const al = 0.16 + (Math.sin(sec * 1.5 + dm.phase) * 0.5 + 0.5) * 0.34;
+          ctx.beginPath();
+          ctx.arc(dp.x, dp.y, dm.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 226, 178, ${al.toFixed(2)})`;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (0.197, 0.621) ===
+        const fp = imgPt(0.197, 0.635, tr);
+        const flare = 1 + hearthFlareBoost * 0.48;
+        const fUnit = tr.drawW * 0.044 * flare;
+        const flicker = 0.88 + Math.sin(sec * 7.4) * 0.08 + Math.cos(sec * 13.8) * 0.05 + hearthFlareBoost * 0.32;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        // Warm firelight spill dancing on hearth stones & crimson rug
+        const gradFire = ctx.createRadialGradient(fp.x, fp.y - fUnit * 0.3, 4, fp.x + fUnit * 0.6, fp.y + fUnit * 0.4, tr.drawW * 0.28);
+        gradFire.addColorStop(0, `rgba(255, 168, 68, ${(0.24 * flicker).toFixed(3)})`);
+        gradFire.addColorStop(0.45, `rgba(224, 108, 38, ${(0.11 * flicker).toFixed(3)})`);
+        gradFire.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = gradFire;
+        ctx.fillRect(0, 0, w, h);
+
+        // 3 animated Bezier flame tongues
+        const s1 = Math.sin(sec * 6.4) * fUnit * 0.28;
+        const s2 = Math.cos(sec * 9.8 + 1.1) * fUnit * 0.22;
+        const s3 = Math.sin(sec * 14.2 + 2.3) * fUnit * 0.14;
+        // Left & right side licks
+        drawFlameTongue(fp.x - fUnit * 0.32, fp.y, fUnit * 0.68, fUnit * (1.05 + Math.sin(sec * 8.1) * 0.14), s2 - fUnit * 0.08, 'rgba(255, 190, 75, 0.52)', 'rgba(230, 82, 24, 0.38)');
+        drawFlameTongue(fp.x + fUnit * 0.30, fp.y + fUnit * 0.04, fUnit * 0.64, fUnit * (0.98 + Math.cos(sec * 7.6) * 0.14), -s1 + fUnit * 0.06, 'rgba(255, 185, 70, 0.48)', 'rgba(225, 76, 22, 0.35)');
+        // Center main outer tongue
+        drawFlameTongue(fp.x, fp.y, fUnit * 0.96, fUnit * (1.52 + Math.sin(sec * 9.2) * 0.16), s1, 'rgba(255, 206, 98, 0.62)', 'rgba(235, 92, 28, 0.44)');
+        // Bright dancing inner core
+        drawFlameTongue(fp.x + s2 * 0.2, fp.y + fUnit * 0.04, fUnit * 0.56, fUnit * (0.96 + Math.cos(sec * 13.4) * 0.12), s3, 'rgba(255, 250, 212, 0.78)', 'rgba(255, 198, 86, 0.45)');
+        ctx.restore();
+
+        // Rising warm hearth embers
         for (let i = 0; i < embers.length; i++) {
           const em = embers[i];
-          em.y -= em.vy * dt * (1 + hearthFlareBoost);
-          em.x += (em.vx + Math.sin(sec * 3 + i) * 0.008) * dt;
-          em.life -= dt * 0.42;
-          if (em.life <= 0 || em.y < 0.36) {
-            em.x = 0.17 + Math.random() * 0.13;
-            em.y = 0.62 + Math.random() * 0.10;
-            em.life = 0.7 + Math.random() * 0.3;
+          em.iy -= em.vy * dt * flare;
+          em.ix += (em.vx + Math.sin(sec * 3.4 + i) * 0.008) * dt;
+          em.life -= dt * 0.52;
+          if (em.life <= 0 || em.iy < 0.38) {
+            em.ix = 0.172 + Math.random() * 0.052;
+            em.iy = 0.59 + Math.random() * 0.05;
+            em.life = 0.72 + Math.random() * 0.28;
           }
+          const ep = imgPt(em.ix, em.iy, tr);
           ctx.beginPath();
-          ctx.arc(em.x * w, em.y * h, em.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 198, 112, ${(em.life * 0.78).toFixed(2)})`;
+          ctx.arc(ep.x, ep.y, em.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 206, 118, ${(em.life * 0.85).toFixed(2)})`;
           ctx.fill();
         }
 
-        // 5. Fading golden pawprints & click firefly rings on floor
+        // === D. DUAL TAROT CANDLE FLAMES & WARM TEACUP STEAM ===
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const candles = [
+          { ix: 0.801, iy: 0.446, ph: 0.0, size: 1.0 },
+          { ix: 0.828, iy: 0.408, ph: 1.9, size: 1.12 }
+        ];
+        candles.forEach(cd => {
+          const cp = imgPt(cd.ix, cd.iy, tr);
+          const cFlick = 0.9 + Math.sin(sec * 9.5 + cd.ph) * 0.07 + Math.cos(sec * 15.2 + cd.ph) * 0.04;
+          const cw = tr.drawW * 0.011 * cd.size;
+          const ch = tr.drawW * 0.025 * cd.size * cFlick;
+          const cSway = Math.sin(sec * 5.8 + cd.ph) * cw * 0.35;
+          // Halo
+          const cg = ctx.createRadialGradient(cp.x, cp.y - ch * 0.4, 1, cp.x, cp.y - ch * 0.4, tr.drawW * 0.095);
+          cg.addColorStop(0, `rgba(255, 224, 146, ${(0.22 * cFlick).toFixed(3)})`);
+          cg.addColorStop(0.5, `rgba(245, 168, 72, ${(0.08 * cFlick).toFixed(3)})`);
+          cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y - ch * 0.4, tr.drawW * 0.095, 0, Math.PI * 2);
+          ctx.fill();
+          // Dancing teardrop flame
+          drawFlameTongue(cp.x, cp.y, cw, ch, cSway, 'rgba(255, 252, 224, 0.92)', 'rgba(255, 184, 68, 0.65)');
+        });
+        ctx.restore();
+
+        // Delicate rising teacup steam wisps (0.742, 0.495)
+        const tp = imgPt(0.742, 0.492, tr);
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < steamWisps.length; i++) {
+          const sw = steamWisps[i];
+          sw.age = (sw.age + dt * 0.28) % 1;
+          const al = Math.sin(sw.age * Math.PI) * 0.24;
+          const rise = sw.age * tr.drawH * 0.095;
+          const drift = Math.sin(sec * 1.9 + sw.phase) * tr.drawW * 0.008;
+          ctx.strokeStyle = `rgba(242, 232, 214, ${al.toFixed(3)})`;
+          ctx.lineWidth = 1.3 + sw.age * 1.2;
+          ctx.beginPath();
+          ctx.moveTo(tp.x + drift * 0.3, tp.y - rise * 0.25);
+          ctx.quadraticCurveTo(tp.x - drift, tp.y - rise * 0.65, tp.x + drift * 1.1, tp.y - rise);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // === E. FADING GOLDEN PAWPRINTS & FLOOR RINGS ===
         for (let i = catRig.pawPrints.length - 1; i >= 0; i--) {
           const pp = catRig.pawPrints[i];
           pp.life -= dt * 0.48;
@@ -5790,7 +6184,7 @@
           ctx.beginPath(); ctx.ellipse(rg.x, rg.y, r, r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
         }
 
-        // 6. Draw Articulated 60fps Black Cat inside room ONLY when docked AT_HOME
+        // === F. ARTICULATED 60FPS BLACK CAT WHEN DOCKED AT_HOME ===
         if (catHomeMode === 'AT_HOME') {
           const depthScale = clamp(w / 720, 0.78, 1.24) * (0.88 + (catRig.ry - 0.72) * 0.9);
           const savedBlink = catRig.blinkProgress;
@@ -5799,24 +6193,23 @@
           catRig.blinkProgress = savedBlink;
         }
 
-        // 6.5 Breathing golden firefly hints on 3 undiscovered room hotspots (P2-2)
+        // === G. BREATHING GOLDEN FIREFLY HINTS ON 3 UNDISCOVERED HOTSPOTS ===
         Object.values(ROOM_HOTSPOTS).forEach((hs, idx) => {
           if (hs.discovered) return;
           const pulse = 0.5 + 0.5 * Math.sin((sec * Math.PI * 2) / 3.2 + idx * 1.9);
-          const hx = hs.rx * w;
-          const hy = hs.ry * h;
+          const hp = imgPt(hs.rx, hs.ry, tr);
           const rad = 4 + pulse * 3;
-          const gHs = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, rad * 2.2);
+          const gHs = ctx.createRadialGradient(hp.x, hp.y, 0.5, hp.x, hp.y, rad * 2.2);
           gHs.addColorStop(0, `rgba(255, 236, 178, ${(0.35 + pulse * 0.35).toFixed(2)})`);
           gHs.addColorStop(0.55, `rgba(219, 192, 142, ${(0.18 + pulse * 0.25).toFixed(2)})`);
           gHs.addColorStop(1, 'rgba(219, 192, 142, 0)');
           ctx.fillStyle = gHs;
           ctx.beginPath();
-          ctx.arc(hx, hy, rad * 2.2, 0, Math.PI * 2);
+          ctx.arc(hp.x, hp.y, rad * 2.2, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // 7. Floating golden zZz when sleeping
+        // === H. FLOATING GOLDEN zZz WHEN SLEEPING ===
         for (let i = catRig.zzzList.length - 1; i >= 0; i--) {
           const z = catRig.zzzList[i];
           z.life -= dt * 0.52;
@@ -5882,6 +6275,8 @@
       rx: 0.5,
       ry: 0.5,
       pawPrints: [],
+      isDragging: false,
+      dragVx: 0,
       firefly: { active: false, x: 180, y: 320, phase: 0 }
     };
     let roamingBubbleTimer = null;
@@ -6138,7 +6533,7 @@
         const rect = cachedArenaRect;
         if (!catRoamEnabled || reducedMotion) {
           catHomeMode = 'AT_HOME';
-        } else if (catHomeMode === 'ROAMING' && arenaVisibleRatio >= 0.22 && rect.top < vh * 0.88 && rect.bottom > 80) {
+        } else if (catHomeMode === 'ROAMING' && !roamCat.isDragging && arenaVisibleRatio >= 0.22 && rect.top < vh * 0.88 && rect.bottom > 80) {
           catHomeMode = 'ENTERING_HOME';
           roamCat.state = 'run';
           roamCat.firefly.active = false;
@@ -6203,21 +6598,157 @@
       }
       syncCatRoamToggleUI();
 
-      // Tap / Click roaming cat -> always responds 100%
-      hit.addEventListener('click', e => {
-        e.stopPropagation();
-        if (catHomeMode !== 'ROAMING') return;
-        playRandomCatAudio();
-        if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
-        roamCat.state = Math.random() < 0.5 ? 'jump' : 'love';
-        roamCat.jumpTime = roamCat.state === 'jump' ? 0.001 : 0;
-        roamCat.stateTimer = 2.6;
+      // Tap OR Scruff-Grab & Drag roaming cat anywhere across the screen
+      const GRAB_LINES_VI = [
+        'Á á thả tui xuống sen ơi! Xách gáy vầy quê chết mất 😾🐾',
+        'Ủa alo?! Bắt cóc Hoàng Thượng giữa thanh thiên bạch nhật hả?! 🚨🐈‍⬛',
+        'Meooo~ Đang đi tuần mà bị xách đầu lên trời luôn rồi nè 😵‍💫🔔',
+        'Từ từ thôi sen ơi, chóng mặt quá lắc rớt cái chuông vàng giờ! 🔔😹',
+        'Định tha tui đi đâu đó? Mang tới gần bảng đặt lịch hả sen 😼✨'
+      ];
+      const GRAB_LINES_EN = [
+        'Hey! Put me down, scruff-grabbing royalty is illegal! 😾🐾',
+        'Meowww~ Kidnapped mid-patrol! My gold bell is ringing! 🔔😹',
+        'Easy there! Swing me any faster and I will get dizzy! 😵‍💫🐈‍⬛',
+        'Where are we flying to, human? Better be near the salmon treats! 🐟✨'
+      ];
+      const LAND_LINES_EN = [
+        'Safe landing! Nice view from over here 🐾✨',
+        'Phew~ My gold bell is still intact! Cozy spot right here 😻🔔',
+        'Alright, I approve this new perch. Carry on! 😼🌟'
+      ];
+
+      let dragPointerId = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragLastX = 0;
+      let dragHoldTimer = null;
+      let dragMoved = false;
+
+      function beginCatScruffGrab(clientX, clientY) {
+        if (roamCat.isDragging || catHomeMode !== 'ROAMING') return;
+        roamCat.isDragging = true;
+        roamCat.state = 'grabbed';
         roamCat.tx = null;
         roamCat.ty = null;
-        const line = pickRoamingArrivalDialogue(false);
-        showRoamingCatBubble(line, 4500);
+        roamCat.firefly.active = false;
+        roamCat.dragVx = 0;
+        hit.classList.add('is-dragging');
+        const scale = vw <= 860 ? 0.72 : 1.0;
+        roamCat.x = clamp(clientX, 26, vw - 26);
+        roamCat.y = clamp(clientY + 44 * scale, 56, vh - 24);
+        playRandomCatAudio();
+        const gLine = pickNonRepeat(lang === 'en' ? 'grab_en' : 'grab_vi', lang === 'en' ? GRAB_LINES_EN : GRAB_LINES_VI);
+        showRoamingCatBubble(gLine, 4000);
         wakeRoamingLoop();
+      }
+
+      hit.addEventListener('pointerdown', e => {
+        if (catHomeMode !== 'ROAMING') return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.stopPropagation();
+        dragPointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragLastX = e.clientX;
+        dragMoved = false;
+        try { hit.setPointerCapture(e.pointerId); } catch (err) {}
+        clearTimeout(dragHoldTimer);
+        dragHoldTimer = setTimeout(() => {
+          if (dragPointerId === e.pointerId && !roamCat.isDragging) {
+            beginCatScruffGrab(dragLastX, dragStartY);
+          }
+        }, 170);
       });
+
+      hit.addEventListener('pointermove', e => {
+        if (dragPointerId !== e.pointerId) return;
+        const dx0 = e.clientX - dragStartX;
+        const dy0 = e.clientY - dragStartY;
+        if (!roamCat.isDragging && Math.hypot(dx0, dy0) > 8) {
+          dragMoved = true;
+          clearTimeout(dragHoldTimer);
+          beginCatScruffGrab(e.clientX, e.clientY);
+        }
+        if (roamCat.isDragging) {
+          e.preventDefault();
+          const scale = vw <= 860 ? 0.72 : 1.0;
+          const stepDx = e.clientX - dragLastX;
+          dragLastX = e.clientX;
+          roamCat.dragVx = roamCat.dragVx * 0.62 + stepDx * 0.38;
+          if (Math.abs(stepDx) > 2.5) roamCat.facing = stepDx >= 0 ? 1 : -1;
+          roamCat.x = clamp(e.clientX, 26, vw - 26);
+          roamCat.y = clamp(e.clientY + 44 * scale, 56, vh - 24);
+          wakeRoamingLoop();
+        }
+      });
+
+      function finishCatPointer(e) {
+        if (dragPointerId !== e.pointerId) return;
+        clearTimeout(dragHoldTimer);
+        dragPointerId = null;
+        try { hit.releasePointerCapture(e.pointerId); } catch (err) {}
+        hit.classList.remove('is-dragging');
+
+        if (roamCat.isDragging) {
+          roamCat.isDragging = false;
+          roamCat.dragVx = 0;
+          if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
+
+          // If dropped directly inside the visible Moon Sanctuary room (#catArena), dock home smoothly!
+          updateCachedArenaRect();
+          const rect = cachedArenaRect;
+          const droppedInHome = arenaVisibleRatio > 0.15 &&
+            e.clientX >= rect.left + 12 && e.clientX <= rect.right - 12 &&
+            e.clientY >= rect.top + 12 && e.clientY <= rect.bottom - 12;
+
+          if (droppedInHome) {
+            catRig.rx = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0.16, 0.84);
+            catRig.ry = clamp((e.clientY - rect.top) / Math.max(1, rect.height), 0.72, 0.91);
+            catRig.facing = roamCat.facing;
+            catRig.targetRx = null;
+            catRig.targetRy = null;
+            catHomeMode = 'AT_HOME';
+            hideRoamingCatBubble();
+            setCatState('jump', 2.4);
+            spawnCatParticles(e.clientX, e.clientY, ['🐾', '✨', '♥']);
+            cvs.classList.add('is-hidden');
+            hit.classList.add('is-hidden');
+            const homeLine = pickRoamingArrivalDialogue(true);
+            if (homeLine) showCatHeadBubble(homeLine, 5200);
+            return;
+          }
+
+          // Land right where the user dropped the cat anywhere on the screen
+          roamCat.state = 'jump';
+          roamCat.jumpTime = 0.001;
+          roamCat.stateTimer = 4.2;
+          roamCat.tx = null;
+          roamCat.ty = null;
+          playChime(780, 0.16);
+          const landPool = lang === 'en'
+            ? LAND_LINES_EN
+            : ((typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' && CAT_DRAG_LAND_REACTIONS.length) ? CAT_DRAG_LAND_REACTIONS : ['Hạ cánh an toàn! Ngồi góc này cũng êm nè sen 🐾✨']);
+          const landLine = pickNonRepeat(lang === 'en' ? 'land_en' : 'land_vi', landPool);
+          showRoamingCatBubble(landLine, 4200);
+          wakeRoamingLoop();
+        } else if (!dragMoved && catHomeMode === 'ROAMING') {
+          // Normal quick tap / click to pet
+          playRandomCatAudio();
+          if (typeof window.__nnRecordCatAction === 'function') window.__nnRecordCatAction('poke');
+          roamCat.state = Math.random() < 0.5 ? 'jump' : 'love';
+          roamCat.jumpTime = roamCat.state === 'jump' ? 0.001 : 0;
+          roamCat.stateTimer = 2.6;
+          roamCat.tx = null;
+          roamCat.ty = null;
+          const line = pickRoamingArrivalDialogue(false);
+          showRoamingCatBubble(line, 4500);
+          wakeRoamingLoop();
+        }
+      }
+
+      hit.addEventListener('pointerup', finishCatPointer);
+      hit.addEventListener('pointercancel', finishCatPointer);
 
       let lastT = performance.now();
       let pawAcc = 0;
@@ -6295,7 +6826,9 @@
           }
         }
 
-        if (catHomeMode === 'ENTERING_HOME') {
+        if (roamCat.isDragging) {
+          roamCat.dragVx *= 0.88;
+        } else if (catHomeMode === 'ENTERING_HOME') {
           const rect = cachedArenaRect;
           const homeTargetX = rect.left + rect.width * 0.50;
           const homeTargetY = rect.top + rect.height * 0.85;
@@ -6383,9 +6916,10 @@
           }
         }
 
-        // Compute dirty rect bounds for this frame (±95px safe margin)
-        let minX = roamCat.x - 95, maxX = roamCat.x + 95;
-        let minY = roamCat.y - 95, maxY = roamCat.y + 95;
+        // Compute dirty rect bounds for this frame (±112px safe margin covers scruff-grab swing)
+        const margin = roamCat.state === 'grabbed' ? 118 : 95;
+        let minX = roamCat.x - margin, maxX = roamCat.x + margin;
+        let minY = roamCat.y - margin, maxY = roamCat.y + margin;
 
         for (let i = roamCat.pawPrints.length - 1; i >= 0; i--) {
           const pp = roamCat.pawPrints[i];
@@ -6481,9 +7015,10 @@
           return;
         }
 
-        // Window / Now hotspot -> cat trots near Now & shares indoor-home story
-        if (rx >= 0.42 && rx <= 0.65 && ry >= 0.14 && ry <= 0.68) {
+        // Window / Now hotspot -> summon shooting star + cat trots near Now
+        if (rx >= 0.37 && rx <= 0.65 && ry >= 0.10 && ry <= 0.68) {
           if (window.__NN_ROOM_HOTSPOTS) window.__NN_ROOM_HOTSPOTS.window.discovered = true;
+          if (typeof triggerWindowShootingStar === 'function') triggerWindowShootingStar();
           playChime(760, 0.16);
           if (typeof window.__nnRedrawRoomOnce === 'function') window.__nnRedrawRoomOnce();
           commandCatWalkTo(0.56, 0.78, {
@@ -6518,14 +7053,16 @@
         catRig.mouseRy = (e.clientY - rect.top) / rect.height;
         catRig.hasMouse = true;
         if (bgImg && window.innerWidth > 860) {
-          const px = (catRig.mouseRx - 0.5) * -10;
-          const py = (catRig.mouseRy - 0.5) * -6;
-          bgImg.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+          roomBgShiftX = (catRig.mouseRx - 0.5) * -10;
+          roomBgShiftY = (catRig.mouseRy - 0.5) * -6;
+          bgImg.style.transform = `translate3d(${roomBgShiftX.toFixed(1)}px, ${roomBgShiftY.toFixed(1)}px, 0)`;
         }
       }, { passive: true });
 
       arena.addEventListener('pointerleave', () => {
         catRig.hasMouse = false;
+        roomBgShiftX = 0;
+        roomBgShiftY = 0;
         if (bgImg) bgImg.style.transform = 'translate3d(0, 0, 0)';
       }, { passive: true });
 
@@ -7658,6 +8195,34 @@
       let initialLang = 'vi';
       try { if (localStorage.getItem('nn_lang') === 'en') initialLang = 'en'; } catch (e) {}
       setLanguage(initialLang);
+
+      // 8. Mobile Touch Tap Cat Paw Ripple (Pooled 6 SVG nodes, 0 layout thrash)
+      (function initMobileTapPaw() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        const pawSvg = `<svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><g fill="#dbc08e" stroke="#8f1f27" stroke-width="1.15"><circle cx="8.6" cy="10.4" r="2.3"/><circle cx="14" cy="7.4" r="2.55"/><circle cx="19.4" cy="10.4" r="2.3"/><path d="M14 12.2c-3.1 0-5.4 2.15-5.4 4.55 0 1.6 1.2 2.6 2.85 2.6 1.1 0 1.85-.4 2.55-.4s1.45.4 2.55.4c1.65 0 2.85-1 2.85-2.6 0-2.4-2.3-4.55-5.4-4.55z"/></g></svg>`;
+        const pool = Array.from({ length: 6 }, () => {
+          const el = document.createElement('span');
+          el.className = 'mobile-tap-paw';
+          el.setAttribute('aria-hidden', 'true');
+          el.innerHTML = pawSvg;
+          document.body.appendChild(el);
+          return el;
+        });
+        let poolIdx = 0;
+        document.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'touch') return;
+          const el = pool[poolIdx];
+          poolIdx = (poolIdx + 1) % pool.length;
+          const rot = ((Math.random() * 40) - 20).toFixed(1) + 'deg';
+          el.style.setProperty('--px', e.clientX.toFixed(1) + 'px');
+          el.style.setProperty('--py', e.clientY.toFixed(1) + 'px');
+          el.style.setProperty('--pr', rot);
+          el.classList.remove('is-pop');
+          void el.offsetWidth;
+          el.classList.add('is-pop');
+        }, { passive: true });
+      })();
 
       initCatPlayground();
       initRoamingCatSystem();

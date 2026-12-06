@@ -1462,6 +1462,8 @@
       inset: -3%;
       width: 106%;
       height: 106%;
+      max-width: none;
+      max-height: none;
       object-fit: cover;
       object-position: center 48%;
       pointer-events: none;
@@ -5737,17 +5739,19 @@
       const ctx = cvs.getContext('2d');
       let w = 0, h = 0;
 
-      // Exact image-to-canvas coordinate mapper accounting for .room-bg-img (inset: -3%, 106% cover, center 48%) + parallax
+      // Exact image-to-canvas coordinate mapper reading real DOM box of .room-bg-img (1280x720 cover, center 48%) + parallax
       function getCoverTransform() {
         const natW = (bgImg && bgImg.naturalWidth) ? bgImg.naturalWidth : 1280;
         const natH = (bgImg && bgImg.naturalHeight) ? bgImg.naturalHeight : 720;
-        const boxW = w * 1.06;
-        const boxH = h * 1.06;
+        const boxW = (bgImg && bgImg.offsetWidth) ? bgImg.offsetWidth : w * 1.06;
+        const boxH = (bgImg && bgImg.offsetHeight) ? bgImg.offsetHeight : h * 1.06;
+        const boxL = (bgImg && typeof bgImg.offsetLeft === 'number') ? bgImg.offsetLeft : -w * 0.03;
+        const boxT = (bgImg && typeof bgImg.offsetTop === 'number') ? bgImg.offsetTop : -h * 0.03;
         const scale = Math.max(boxW / natW, boxH / natH);
         const drawW = natW * scale;
         const drawH = natH * scale;
-        const ox = -w * 0.03 + (boxW - drawW) * 0.5 + roomBgShiftX;
-        const oy = -h * 0.03 + (boxH - drawH) * 0.48 + roomBgShiftY;
+        const ox = boxL + (boxW - drawW) * 0.5 + roomBgShiftX;
+        const oy = boxT + (boxH - drawH) * 0.48 + roomBgShiftY;
         return { ox, oy, drawW, drawH, scale };
       }
 
@@ -5755,61 +5759,72 @@
         return { x: tr.ox + ix * tr.drawW, y: tr.oy + iy * tr.drawH };
       }
 
-      // Rising warm hearth embers (normalized in 16:9 image space around fireplace 0.216, 0.645)
-      const embers = Array.from({ length: 20 }, () => ({
-        ix: 0.190 + Math.random() * 0.052,
+      // Rising warm hearth embers (raw 1280x720 cat-room-bg.webp fireplace: 0.2282, 0.648)
+      const embers = Array.from({ length: 22 }, () => ({
+        ix: 0.200 + Math.random() * 0.056,
         iy: 0.56 + Math.random() * 0.08,
-        vy: 0.045 + Math.random() * 0.065,
+        vy: 0.045 + Math.random() * 0.068,
         vx: (Math.random() - 0.5) * 0.02,
         r: 1.1 + Math.random() * 1.7,
         life: Math.random()
       }));
 
-      // Twinkling stars inside arched window (image space 0.380..0.632, 0.103..0.507)
-      const stars = Array.from({ length: 22 }, () => ({
-        ix: 0.385 + Math.random() * 0.242,
-        iy: 0.11 + Math.random() * 0.39,
+      // Twinkling stars inside arched window (raw cat-room-bg.webp sky: 0.403..0.670, 0.079..0.506)
+      const stars = Array.from({ length: 28 }, () => ({
+        ix: 0.410 + Math.random() * 0.254,
+        iy: 0.088 + Math.random() * 0.405,
         phase: Math.random() * Math.PI * 2,
-        speed: 1.4 + Math.random() * 2.0,
-        r: 0.8 + Math.random() * 1.25
+        speed: 1.5 + Math.random() * 2.2,
+        r: 0.85 + Math.random() * 1.35,
+        cross: Math.random() < 0.28
       }));
 
       // Drifting golden dust motes inside the diagonal moonbeam
-      const dustMotes = Array.from({ length: 14 }, () => ({
-        ix: 0.40 + Math.random() * 0.28,
-        iy: 0.26 + Math.random() * 0.52,
+      const dustMotes = Array.from({ length: 16 }, () => ({
+        ix: 0.42 + Math.random() * 0.28,
+        iy: 0.22 + Math.random() * 0.56,
         vx: 0.005 + Math.random() * 0.008,
         vy: 0.004 + Math.random() * 0.009,
         phase: Math.random() * Math.PI * 2,
-        r: 0.9 + Math.random() * 1.3
+        r: 0.9 + Math.random() * 1.35
       }));
 
       // Soft night clouds drifting behind the arched window glass
       const clouds = [
-        { ix: 0.40, iy: 0.30, rx: 0.085, ry: 0.026, speed: 0.0045, alpha: 0.075 },
-        { ix: 0.55, iy: 0.21, rx: 0.075, ry: 0.022, speed: 0.0032, alpha: 0.065 },
-        { ix: 0.46, iy: 0.44, rx: 0.095, ry: 0.028, speed: 0.0055, alpha: 0.06 }
+        { ix: 0.43, iy: 0.30, rx: 0.085, ry: 0.026, speed: 0.0045, alpha: 0.08 },
+        { ix: 0.58, iy: 0.21, rx: 0.075, ry: 0.022, speed: 0.0034, alpha: 0.07 },
+        { ix: 0.49, iy: 0.43, rx: 0.095, ry: 0.028, speed: 0.0055, alpha: 0.065 }
       ];
 
-      // Occasional shooting star inside arched window
-      const shootingStar = {
-        active: false,
-        x: 0.59, y: 0.14,
-        vx: -0.18, vy: 0.11,
-        life: 0,
-        cooldown: 3.8 + Math.random() * 4.5
-      };
+      // Lively multi-meteor shooting stars pool (3 concurrent slots) inside arched window
+      const shootingStars = [
+        { active: false, x: 0.62, y: 0.13, vx: -0.20, vy: 0.11, life: 0, cooldown: 0.9, tailLen: 0.20 },
+        { active: false, x: 0.56, y: 0.18, vx: -0.17, vy: 0.13, life: 0, cooldown: 2.3, tailLen: 0.18 },
+        { active: false, x: 0.64, y: 0.24, vx: -0.22, vy: 0.09, life: 0, cooldown: 3.9, tailLen: 0.22 }
+      ];
 
-      function spawnShootingStar() {
-        shootingStar.active = true;
-        shootingStar.x = 0.53 + Math.random() * 0.09;
-        shootingStar.y = 0.11 + Math.random() * 0.09;
-        shootingStar.vx = -(0.16 + Math.random() * 0.08);
-        shootingStar.vy = 0.09 + Math.random() * 0.06;
-        shootingStar.life = 1.0;
-        shootingStar.cooldown = 7.5 + Math.random() * 5.0;
+      function activateMeteor(m) {
+        m.active = true;
+        m.x = 0.52 + Math.random() * 0.14;
+        m.y = 0.09 + Math.random() * 0.18;
+        m.vx = -(0.16 + Math.random() * 0.11);
+        m.vy = 0.07 + Math.random() * 0.09;
+        m.tailLen = 0.16 + Math.random() * 0.10;
+        m.life = 1.0;
+        m.cooldown = 1.6 + Math.random() * 2.8;
       }
-      triggerWindowShootingStar = spawnShootingStar;
+
+      function spawnShootingStar(burstCount = 1) {
+        let spawned = 0;
+        for (let i = 0; i < shootingStars.length && spawned < burstCount; i++) {
+          if (!shootingStars[i].active) {
+            activateMeteor(shootingStars[i]);
+            spawned++;
+          }
+        }
+        if (spawned === 0) activateMeteor(shootingStars[0]);
+      }
+      triggerWindowShootingStar = () => spawnShootingStar(2);
 
       // Delicate teacup steam wisps rising from (0.742, 0.495)
       const steamWisps = Array.from({ length: 5 }, (_, i) => ({
@@ -5818,9 +5833,9 @@
       }));
 
       const ROOM_HOTSPOTS = window.__NN_ROOM_HOTSPOTS || {
-        fireplace: { rx: 0.216, ry: 0.60, discovered: false },
-        window: { rx: 0.51, ry: 0.32, discovered: false },
-        tarot: { rx: 0.76, ry: 0.52, discovered: false }
+        fireplace: { rx: 0.228, ry: 0.60, discovered: false },
+        window: { rx: 0.536, ry: 0.30, discovered: false },
+        tarot: { rx: 0.79, ry: 0.52, discovered: false }
       };
       window.__NN_ROOM_HOTSPOTS = ROOM_HOTSPOTS;
 
@@ -5937,12 +5952,12 @@
         ctx.clearRect(0, 0, w, h);
         const tr = getCoverTransform();
 
-        // === A. ARCHED WINDOW SKY: CLOUDS, MOON HALO, TWINKLING STARS & SHOOTING STAR ===
-        const winL = imgPt(0.380, 0.507, tr);
-        const winR = imgPt(0.632, 0.507, tr);
-        const winArchY = imgPt(0.506, 0.255, tr).y;
+        // === A. ARCHED WINDOW SKY: CLOUDS, RADIANT MOON, TWINKLING STARS & SHOOTING STARS ===
+        const winL = imgPt(0.403, 0.506, tr);
+        const winR = imgPt(0.670, 0.506, tr);
+        const winArchY = imgPt(0.536, 0.252, tr).y;
         const winRadX = (winR.x - winL.x) * 0.5;
-        const winRadY = winArchY - imgPt(0.506, 0.098, tr).y;
+        const winRadY = winArchY - imgPt(0.536, 0.075, tr).y;
         const winCx = (winL.x + winR.x) * 0.5;
 
         ctx.save();
@@ -5958,7 +5973,7 @@
         for (let i = 0; i < clouds.length; i++) {
           const cl = clouds[i];
           cl.ix += cl.speed * dt;
-          if (cl.ix > 0.72) cl.ix = 0.30;
+          if (cl.ix > 0.74) cl.ix = 0.34;
           const cp = imgPt(cl.ix, cl.iy, tr);
           const crx = cl.rx * tr.drawW;
           const cry = cl.ry * tr.drawH;
@@ -5975,80 +5990,111 @@
           ctx.restore();
         }
 
-        // 2. Breathing crescent moon aura (0.571, 0.219)
-        const mp = imgPt(0.571, 0.219, tr);
-        const moonPulse = 0.88 + Math.sin(sec * 1.45) * 0.12;
-        const mRad = tr.drawW * 0.11 * moonPulse;
+        // 2. Radiant 3-layer breathing crescent moon glow (exact raw 0.6035, 0.200)
+        const mp = imgPt(0.6035, 0.200, tr);
+        const moonPulse = 0.90 + Math.sin(sec * 1.55) * 0.10;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const mGrad = ctx.createRadialGradient(mp.x, mp.y, 2, mp.x, mp.y, mRad);
-        mGrad.addColorStop(0, `rgba(255, 242, 198, ${(0.28 * moonPulse).toFixed(3)})`);
-        mGrad.addColorStop(0.42, `rgba(210, 224, 255, ${(0.11 * moonPulse).toFixed(3)})`);
-        mGrad.addColorStop(1, 'rgba(180, 205, 255, 0)');
-        ctx.fillStyle = mGrad;
+        // Wide luminous silver-blue moonlight corona
+        const mOuter = tr.drawW * 0.175 * moonPulse;
+        const mOuterG = ctx.createRadialGradient(mp.x, mp.y, 2, mp.x, mp.y, mOuter);
+        mOuterG.addColorStop(0, `rgba(255, 246, 208, ${(0.36 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(0.32, `rgba(222, 234, 255, ${(0.22 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(0.68, `rgba(175, 206, 255, ${(0.08 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(1, 'rgba(160, 195, 255, 0)');
+        ctx.fillStyle = mOuterG;
         ctx.beginPath();
-        ctx.arc(mp.x, mp.y, mRad, 0, Math.PI * 2);
+        ctx.arc(mp.x, mp.y, mOuter, 0, Math.PI * 2);
+        ctx.fill();
+        // Crisp bright ivory-gold inner halo hugging the crescent
+        const mInner = tr.drawW * 0.058 * moonPulse;
+        const mInnerG = ctx.createRadialGradient(mp.x, mp.y, 1, mp.x, mp.y, mInner);
+        mInnerG.addColorStop(0, `rgba(255, 252, 232, ${(0.56 * moonPulse).toFixed(3)})`);
+        mInnerG.addColorStop(0.55, `rgba(255, 236, 178, ${(0.26 * moonPulse).toFixed(3)})`);
+        mInnerG.addColorStop(1, 'rgba(255, 236, 178, 0)');
+        ctx.fillStyle = mInnerG;
+        ctx.beginPath();
+        ctx.arc(mp.x, mp.y, mInner, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // 3. Twinkling window stars
+        // 3. Twinkling window stars (with occasional 4-point star sparkles)
         for (let i = 0; i < stars.length; i++) {
           const st = stars[i];
           const sp = imgPt(st.ix, st.iy, tr);
-          const al = 0.22 + (Math.sin(sec * st.speed + st.phase) * 0.5 + 0.5) * 0.72;
+          const tw = Math.sin(sec * st.speed + st.phase) * 0.5 + 0.5;
+          const al = 0.25 + tw * 0.75;
           ctx.beginPath();
           ctx.arc(sp.x, sp.y, st.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(248, 238, 210, ${al.toFixed(2)})`;
+          ctx.fillStyle = `rgba(252, 244, 220, ${al.toFixed(2)})`;
           ctx.fill();
+          if (st.cross && tw > 0.62) {
+            const arm = st.r * (2.6 + tw * 2.0);
+            ctx.strokeStyle = `rgba(255, 248, 224, ${(al * 0.65).toFixed(2)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(sp.x - arm, sp.y); ctx.lineTo(sp.x + arm, sp.y);
+            ctx.moveTo(sp.x, sp.y - arm); ctx.lineTo(sp.x, sp.y + arm);
+            ctx.stroke();
+          }
         }
 
-        // 4. Occasional shooting star across the night sky
+        // 4. Lively multi-meteor shooting stars across the night sky
         if (!singleStaticFrame) {
-          if (shootingStar.active) {
-            shootingStar.x += shootingStar.vx * dt;
-            shootingStar.y += shootingStar.vy * dt;
-            shootingStar.life -= dt * 1.35;
-            if (shootingStar.life <= 0) {
-              shootingStar.active = false;
+          for (let i = 0; i < shootingStars.length; i++) {
+            const m = shootingStars[i];
+            if (m.active) {
+              m.x += m.vx * dt;
+              m.y += m.vy * dt;
+              m.life -= dt * 1.15;
+              if (m.life <= 0) {
+                m.active = false;
+              } else {
+                const head = imgPt(m.x, m.y, tr);
+                const tail = imgPt(m.x - m.vx * m.tailLen, m.y - m.vy * m.tailLen, tr);
+                const alpha = Math.sin(Math.min(1, m.life) * Math.PI * 0.5);
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                const sg = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+                sg.addColorStop(0, `rgba(255, 253, 238, ${(alpha * 0.98).toFixed(2)})`);
+                sg.addColorStop(0.35, `rgba(236, 222, 186, ${(alpha * 0.68).toFixed(2)})`);
+                sg.addColorStop(1, 'rgba(219, 192, 142, 0)');
+                ctx.strokeStyle = sg;
+                ctx.lineWidth = 2.3;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(head.x, head.y);
+                ctx.lineTo(tail.x, tail.y);
+                ctx.stroke();
+                // Luminous star head + soft flare
+                const hg = ctx.createRadialGradient(head.x, head.y, 0.5, head.x, head.y, 6.5);
+                hg.addColorStop(0, `rgba(255, 255, 245, ${alpha.toFixed(2)})`);
+                hg.addColorStop(0.5, `rgba(240, 226, 186, ${(alpha * 0.5).toFixed(2)})`);
+                hg.addColorStop(1, 'rgba(240, 226, 186, 0)');
+                ctx.fillStyle = hg;
+                ctx.beginPath();
+                ctx.arc(head.x, head.y, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
             } else {
-              const head = imgPt(shootingStar.x, shootingStar.y, tr);
-              const tail = imgPt(shootingStar.x - shootingStar.vx * 0.18, shootingStar.y - shootingStar.vy * 0.18, tr);
-              ctx.save();
-              ctx.globalCompositeOperation = 'lighter';
-              const sg = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
-              sg.addColorStop(0, `rgba(255, 250, 226, ${(shootingStar.life * 0.95).toFixed(2)})`);
-              sg.addColorStop(0.4, `rgba(219, 192, 142, ${(shootingStar.life * 0.5).toFixed(2)})`);
-              sg.addColorStop(1, 'rgba(219, 192, 142, 0)');
-              ctx.strokeStyle = sg;
-              ctx.lineWidth = 2.1;
-              ctx.lineCap = 'round';
-              ctx.beginPath();
-              ctx.moveTo(head.x, head.y);
-              ctx.lineTo(tail.x, tail.y);
-              ctx.stroke();
-              ctx.beginPath();
-              ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(255, 252, 235, ${shootingStar.life.toFixed(2)})`;
-              ctx.fill();
-              ctx.restore();
+              m.cooldown -= dt;
+              if (m.cooldown <= 0) activateMeteor(m);
             }
-          } else {
-            shootingStar.cooldown -= dt;
-            if (shootingStar.cooldown <= 0) spawnShootingStar();
           }
         }
         ctx.restore(); // End arched window clip
 
-        // === B. SOFT DIAGONAL MOONBEAM & DRIFTING GOLDEN DUST MOTES ===
+        // === B. LUMINOUS DIAGONAL MOONBEAM & DRIFTING GOLDEN DUST MOTES ===
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const beamTop1 = imgPt(0.46, 0.16, tr);
-        const beamTop2 = imgPt(0.62, 0.24, tr);
-        const beamBot1 = imgPt(0.28, 0.80, tr);
-        const beamBot2 = imgPt(0.56, 0.86, tr);
+        const beamTop1 = imgPt(0.51, 0.14, tr);
+        const beamTop2 = imgPt(0.66, 0.22, tr);
+        const beamBot1 = imgPt(0.30, 0.80, tr);
+        const beamBot2 = imgPt(0.58, 0.86, tr);
         const bGrad = ctx.createLinearGradient(beamTop2.x, beamTop1.y, beamBot1.x, beamBot2.y);
-        bGrad.addColorStop(0, `rgba(215, 226, 255, ${(0.075 * moonPulse).toFixed(3)})`);
-        bGrad.addColorStop(0.5, `rgba(219, 210, 188, ${(0.042 * moonPulse).toFixed(3)})`);
+        bGrad.addColorStop(0, `rgba(226, 236, 255, ${(0.125 * moonPulse).toFixed(3)})`);
+        bGrad.addColorStop(0.48, `rgba(228, 220, 198, ${(0.062 * moonPulse).toFixed(3)})`);
         bGrad.addColorStop(1, 'rgba(219, 192, 142, 0)');
         ctx.fillStyle = bGrad;
         ctx.beginPath();
@@ -6063,18 +6109,18 @@
           const dm = dustMotes[i];
           dm.ix += Math.sin(sec * 0.7 + dm.phase) * dm.vx * dt;
           dm.iy -= dm.vy * dt;
-          if (dm.iy < 0.22) { dm.iy = 0.76; dm.ix = 0.36 + Math.random() * 0.26; }
+          if (dm.iy < 0.18) { dm.iy = 0.76; dm.ix = 0.40 + Math.random() * 0.26; }
           const dp = imgPt(dm.ix, dm.iy, tr);
-          const al = 0.16 + (Math.sin(sec * 1.5 + dm.phase) * 0.5 + 0.5) * 0.34;
+          const al = 0.20 + (Math.sin(sec * 1.5 + dm.phase) * 0.5 + 0.5) * 0.38;
           ctx.beginPath();
           ctx.arc(dp.x, dp.y, dm.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 226, 178, ${al.toFixed(2)})`;
+          ctx.fillStyle = `rgba(248, 232, 186, ${al.toFixed(2)})`;
           ctx.fill();
         }
         ctx.restore();
 
-        // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (0.216, 0.645) ===
-        const fp = imgPt(0.216, 0.645, tr);
+        // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (exact raw 0.2282, 0.648) ===
+        const fp = imgPt(0.2282, 0.648, tr);
         const flare = 1 + hearthFlareBoost * 0.48;
         const fUnit = tr.drawW * 0.044 * flare;
         const flicker = 0.88 + Math.sin(sec * 7.4) * 0.08 + Math.cos(sec * 13.8) * 0.05 + hearthFlareBoost * 0.32;
@@ -6109,7 +6155,7 @@
           em.ix += (em.vx + Math.sin(sec * 3.4 + i) * 0.008) * dt;
           em.life -= dt * 0.52;
           if (em.life <= 0 || em.iy < 0.38) {
-            em.ix = 0.190 + Math.random() * 0.052;
+            em.ix = 0.200 + Math.random() * 0.056;
             em.iy = 0.60 + Math.random() * 0.05;
             em.life = 0.72 + Math.random() * 0.28;
           }
@@ -6120,35 +6166,35 @@
           ctx.fill();
         }
 
-        // === D. DUAL TAROT CANDLE FLAMES & WARM TEACUP STEAM ===
+        // === D. DUAL TAROT CANDLE FLAMES & WARM TEACUP STEAM (exact raw cat-room-bg.webp) ===
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         const candles = [
-          { ix: 0.770, iy: 0.436, ph: 0.0, size: 0.96 },
-          { ix: 0.796, iy: 0.400, ph: 1.9, size: 1.08 }
+          { ix: 0.8127, iy: 0.436, ph: 0.0, size: 0.94 },
+          { ix: 0.8379, iy: 0.404, ph: 1.9, size: 1.06 }
         ];
         candles.forEach(cd => {
           const cp = imgPt(cd.ix, cd.iy, tr);
           const cFlick = 0.9 + Math.sin(sec * 9.5 + cd.ph) * 0.07 + Math.cos(sec * 15.2 + cd.ph) * 0.04;
-          const cw = tr.drawW * 0.011 * cd.size;
-          const ch = tr.drawW * 0.025 * cd.size * cFlick;
-          const cSway = Math.sin(sec * 5.8 + cd.ph) * cw * 0.35;
+          const cw = tr.drawW * 0.0105 * cd.size;
+          const ch = tr.drawW * 0.024 * cd.size * cFlick;
+          const cSway = Math.sin(sec * 5.8 + cd.ph) * cw * 0.32;
           // Halo
-          const cg = ctx.createRadialGradient(cp.x, cp.y - ch * 0.4, 1, cp.x, cp.y - ch * 0.4, tr.drawW * 0.095);
+          const cg = ctx.createRadialGradient(cp.x, cp.y - ch * 0.4, 1, cp.x, cp.y - ch * 0.4, tr.drawW * 0.09);
           cg.addColorStop(0, `rgba(255, 224, 146, ${(0.22 * cFlick).toFixed(3)})`);
           cg.addColorStop(0.5, `rgba(245, 168, 72, ${(0.08 * cFlick).toFixed(3)})`);
           cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
           ctx.fillStyle = cg;
           ctx.beginPath();
-          ctx.arc(cp.x, cp.y - ch * 0.4, tr.drawW * 0.095, 0, Math.PI * 2);
+          ctx.arc(cp.x, cp.y - ch * 0.4, tr.drawW * 0.09, 0, Math.PI * 2);
           ctx.fill();
           // Dancing teardrop flame
           drawFlameTongue(cp.x, cp.y, cw, ch, cSway, 'rgba(255, 252, 224, 0.92)', 'rgba(255, 184, 68, 0.65)');
         });
         ctx.restore();
 
-        // Delicate rising teacup steam wisps (0.712, 0.476)
-        const tp = imgPt(0.712, 0.476, tr);
+        // Delicate rising teacup steam wisps (exact raw 0.7606, 0.470)
+        const tp = imgPt(0.7606, 0.470, tr);
         ctx.save();
         ctx.lineCap = 'round';
         for (let i = 0; i < steamWisps.length; i++) {

@@ -615,8 +615,51 @@
       width: 100%;
       min-width: 0;
     }
+    .hero-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+    }
+    .hero-cat-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 2.1vw, 1.42rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .hero-social-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .hero-social-row .embossed-logo-btn {
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 50%;
+    }
+    .hero-social-row .embossed-logo-btn:hover {
+      background: rgba(219, 192, 142, 0.1);
+      border: none;
+      box-shadow: none;
+      transform: translateY(-2px);
+    }
+    .hero-social-row .embossed-logo-btn svg {
+      width: 19px;
+      height: 19px;
+    }
     .hero-cat-stage .cat-arena {
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(219, 192, 142, 0.14);
+      border: none;
+      box-shadow: none;
     }
     .hero-cat-stage .cat-playground-dock {
       margin-top: 12px;
@@ -1516,23 +1559,23 @@
       min-height: 360px;
       max-height: 520px;
       border-radius: var(--r-lg);
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      border: none;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
-      box-shadow: var(--shadow-card);
+      box-shadow: none;
     }
     .room-bg-img {
       position: absolute;
-      inset: -3%;
-      width: 106%;
-      height: 106%;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
       max-width: none;
       max-height: none;
       object-fit: cover;
-      object-position: center 48%;
+      object-position: center 45%;
       pointer-events: none;
       z-index: 1;
       transition: transform 0.35s var(--ease-silk);
@@ -1540,12 +1583,13 @@
     }
     .room-vignette {
       position: absolute;
-      inset: 0;
-      z-index: 2;
+      inset: -1px;
+      z-index: 5;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 88% 82% at 50% 48%, transparent 56%, rgba(12, 10, 9, 0.72) 100%),
-        linear-gradient(180deg, rgba(12, 10, 9, 0.22) 0%, transparent 25%, transparent 78%, rgba(12, 10, 9, 0.52) 100%);
+        radial-gradient(ellipse 80% 76% at 50% 48%, transparent 54%, rgba(12, 10, 9, 0.72) 86%, #0c0a09 100%),
+        linear-gradient(180deg, #0c0a09 0%, rgba(12, 10, 9, 0.45) 5%, transparent 16%, transparent 82%, rgba(12, 10, 9, 0.72) 94%, #0c0a09 100%),
+        linear-gradient(90deg, #0c0a09 0%, rgba(12, 10, 9, 0.42) 4%, transparent 12%, transparent 88%, rgba(12, 10, 9, 0.42) 96%, #0c0a09 100%);
     }
     .room-fx-canvas {
       position: absolute;
@@ -2135,17 +2179,88 @@
     }
     @keyframes warpFillRun { from { width: 0%; } to { width: 100%; } }
 
-    .lightbox-img {
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       max-width: 92vw;
-      max-height: 82vh;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .lightbox-img {
+      max-width: min(86vw, 960px);
+      max-height: 80vh;
       border-radius: var(--r-md);
       border: 1px solid var(--gold-soft);
+      transition: transform 0.22s var(--ease-silk), opacity 0.22s var(--ease-silk);
+      cursor: grab;
+      -webkit-user-drag: none;
     }
-    .lightbox-caption {
+    .lightbox-img:active { cursor: grabbing; }
+    .lightbox-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      background: rgba(15, 11, 10, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-size: 1.55rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 105;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .lightbox-nav-btn:hover {
+      background: rgba(143, 31, 39, 0.78);
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .lightbox-nav-btn.prev { left: max(14px, 3vw); }
+    .lightbox-nav-btn.next { right: max(14px, 3vw); }
+    .lightbox-nav-btn.is-hidden { display: none; }
+    .lightbox-meta-row {
       margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .lightbox-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(219, 192, 142, 0.28);
+      background: rgba(18, 14, 13, 0.76);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .lightbox-counter.is-hidden { display: none; }
+    .lightbox-caption {
       font-size: 0.82rem;
       color: var(--text-secondary);
       text-align: center;
+      padding: 0 12px;
+    }
+    @media (max-width: 760px) {
+      .lightbox-img { max-width: 92vw; max-height: 76vh; }
+      .lightbox-nav-btn { width: 40px; height: 40px; font-size: 1.35rem; }
+      .lightbox-nav-btn.prev { left: 8px; }
+      .lightbox-nav-btn.next { right: 8px; }
     }
 
     /* Session Feedback Modal */
@@ -2519,7 +2634,12 @@
 
       /* Hero Mobile: Clean single-line brand + price pill + balanced 4:3 art */
       .hero-sec { min-height: auto; padding-top: 20px; padding-bottom: 28px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero-cat-stage { order: -1; }
+      .hero-cat-header { margin-bottom: 8px; gap: 8px; }
+      .hero-cat-title { font-size: 1.18rem; }
+      .hero-social-row { gap: 7px; }
+      .hero-social-row .embossed-logo-btn { width: 38px; height: 38px; }
       .hero-brand-row {
         display: flex;
         align-items: center;
@@ -3298,6 +3418,23 @@
         </div>
 
         <div class="hero-cat-stage">
+          <div class="hero-cat-header">
+            <span class="hero-cat-title" data-i18n="hero_cat_title">Nhà nhỏ của NowNow</span>
+            <div class="embossed-social-row hero-social-row" aria-label="Kết nối mạng xã hội NowNow Tarot">
+              <a href="https://www.tiktok.com/@nownowtarot" target="_blank" rel="noopener" class="embossed-logo-btn" title="TikTok @nownowtarot" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+              <a href="https://www.threads.com/@nownowtarot?hl=vi" target="_blank" rel="noopener" class="embossed-logo-btn" title="Threads @nownowtarot" aria-label="Threads">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.65 11.17c-.1-.05-.21-.1-.31-.14-.19-3.44-2.08-5.41-5.25-5.43h-.05c-1.89 0-3.47.8-4.44 2.26l1.73 1.19c.72-1.08 1.84-1.31 2.71-1.31h.04c1.05.01 1.84.31 2.36.91.38.43.63 1.03.76 1.79-.94-.16-1.95-.21-3.04-.15-3.05.18-5.01 1.95-4.88 4.42.07 1.25.69 2.33 1.75 3.04.9.6 2.05.89 3.25.82 1.59-.09 2.83-.7 3.7-1.81.66-.84 1.07-1.93 1.26-3.32.75.45 1.31 1.05 1.62 1.77.52 1.22.55 3.23-1.08 4.86-1.43 1.43-3.15 2.05-5.75 2.07-2.88-.02-5.06-.95-6.48-2.75-1.33-1.69-2.02-4.13-2.05-7.24.03-3.11.72-5.55 2.05-7.24 1.42-1.8 3.6-2.73 6.48-2.75 2.9.02 5.12.96 6.59 2.78.72.89 1.26 2.01 1.61 3.32l2.03-.54c-.43-1.62-1.1-3-2.02-4.13C17.48 1.25 14.74.03 11.24 0h-.03C7.72.03 5.01 1.26 3.16 3.63 1.5 5.75.64 8.69.61 12.14v.03c.03 3.45.89 6.39 2.55 8.51 1.85 2.37 4.56 3.6 8.05 3.63h.03c3.15-.02 5.38-.85 7.23-2.7 2.4-2.4 2.33-5.42 1.54-7.26-.56-1.31-1.63-2.37-3.36-3.18zm-4.57 5.26c-1.32.07-2.7-.52-2.77-1.79-.05-.94.67-1.99 2.84-2.12.25-.01.49-.02.73-.02.78 0 1.52.08 2.19.22-.25 3.12-1.72 3.64-2.99 3.71z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/nownowtarot/" target="_blank" rel="noopener" class="embossed-logo-btn" title="Instagram @nownowtarot" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.facebook.com/NowNowTarot" target="_blank" rel="noopener" class="embossed-logo-btn" title="Facebook NowNow Tarot" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+              </a>
+            </div>
+          </div>
           <div class="cat-arena" id="catArena" data-i18n-aria="aria_cat_arena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
             <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Hoàng Thượng Mèo Đen" class="room-bg-img" id="roomBgImg" width="1280" height="720" fetchpriority="high" decoding="sync">
             <div class="room-vignette" aria-hidden="true"></div>
@@ -3314,12 +3451,6 @@
             </div>
           </div>
 
-          <div class="cat-playground-dock" role="toolbar" data-i18n-aria="aria_cat_toolbar" aria-label="Tương tác với Hoàng Thượng Mèo Đen">
-            <p class="cat-dock-guide" data-i18n="cat_dock_guide">🐾 Chạm nựng bé mèo · Giữ tay để xách gáy dạo web · Chạm bàn Tarot để rút 1 lá · Bấm góc trên phải để cho bé ở yên trong chuồng</p>
-            <div class="cat-dock-actions">
-              <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -3776,9 +3907,14 @@
   <!-- 3. Photo Lightbox -->
   <div class="sumie-overlay" id="photoLightbox" onclick="closeLightbox()">
     <button type="button" class="sumie-modal-close" onclick="closeLightbox()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
-    <div onclick="event.stopPropagation()" style="display:flex; flex-direction:column; align-items:center; max-width:92vw;">
-      <img id="lightboxImg" alt="Ảnh hồi âm" class="lightbox-img">
-      <div class="lightbox-caption" data-i18n="lightbox_hint">Chạm nền ngoài hoặc nhấn ESC để đóng</div>
+    <button type="button" class="lightbox-nav-btn prev is-hidden" id="lightboxPrevBtn" onclick="event.stopPropagation(); stepLightboxPhoto(-1)" aria-label="Ảnh trước">‹</button>
+    <button type="button" class="lightbox-nav-btn next is-hidden" id="lightboxNextBtn" onclick="event.stopPropagation(); stepLightboxPhoto(1)" aria-label="Ảnh tiếp theo">›</button>
+    <div id="lightboxStage" class="lightbox-stage" onclick="event.stopPropagation()">
+      <img id="lightboxImg" alt="Ảnh hồi âm" class="lightbox-img" draggable="false">
+      <div class="lightbox-meta-row">
+        <div id="lightboxCounter" class="lightbox-counter is-hidden">01 / 52</div>
+        <div class="lightbox-caption" data-i18n="lightbox_hint">Vuốt trái/phải hoặc bấm mũi tên để đổi ảnh · Chạm nền ngoài hoặc nhấn ESC để đóng</div>
+      </div>
     </div>
   </div>
 
@@ -3991,6 +4127,7 @@
     ];
     const CAT_MOVE_AUDIO_START = 'meo-di-chuyen_truoc.mp3';
     const CAT_MOVE_AUDIO_NEAR = 'meo-di-chuyen-sau.mp3';
+    const CAT_PURR_AUDIO_FILE = 'meo-gu-gu.mp3';
     const INTERACTION_CAT_COOLDOWN_MS = 1200;
     const CAT_MOVE_COOLDOWN_MS = 22000;
     const WELCOME_CAT_SESSION_KEY = 'nn_welcome_cat_played_v1';
@@ -4039,6 +4176,7 @@
         nav_companion: 'Mèo & Tạp Chí',
         nav_journal: 'Tạp Chí',
         nav_faq: 'Q&A',
+        hero_cat_title: 'Nhà nhỏ của NowNow',
         aria_top_cat: 'Đi xuống Góc Mèo Đen',
         nav_cta: 'Đặt lịch 0đ',
         hero_eyebrow: 'NOWNOW TAROT · TÂM LÝ HỌC & CHIÊM NGHIỆM',
@@ -4154,7 +4292,7 @@
         portal_slider_sub: 'Tùy chỉnh phút, múi giờ & chủ đề',
         warp_msg: 'Đang kết nối sang Messenger NowNow Tarot...',
         warp_sub: 'ĐÃ SAO CHÉP BỨC THƯ ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI',
-        lightbox_hint: 'Chạm nền ngoài hoặc nhấn ESC để đóng',
+        lightbox_hint: 'Vuốt trái/phải hoặc bấm mũi tên để đổi ảnh · Chạm nền ngoài hoặc nhấn ESC để đóng',
         sess_title: 'Phong Thư Khép Lại Phiên Trải Bài',
         sess_sub: 'NowNow Tarot Sanctuary',
         sess_loading: 'Đang mở dấu triện phong thư của',
@@ -4235,6 +4373,8 @@
       en: {
         nav_journal: 'Journal',
         nav_faq: 'Q&A',
+        hero_cat_title: 'NowNow\'s Little Sanctuary',
+        lightbox_hint: 'Swipe left/right or use arrows to browse · Tap outside or press ESC to close',
         aria_top_cat: 'Back to Moon Temple & Black Cat',
         cat_dock_guide: '🐾 Tap to pet · Hold to scruff-carry · Tap the Tarot table to draw 1 card · Toggle top-right to keep indoors',
         hero_subtitle: '1-on-1 Tarot reading paired with everyday cognitive reflection and Jungian symbolism. No fear-mongering, no rigid fate claims. 0 VND deposit, pay only when your mind feels lighter.',
@@ -4385,8 +4525,100 @@
       }
     }
 
+    let catPurrAudioPlayer = null;
+    let catPurrFadeTimer = null;
+    let catPurrIdleTimer = null;
+    let isCatPurring = false;
+    let lastPurrHeartAt = 0;
+    let lastPurrLineAt = 0;
+
+    function stopCatPurrAudio(immediate = false) {
+      clearTimeout(catPurrIdleTimer);
+      catPurrIdleTimer = null;
+      isCatPurring = false;
+      if (catPurrFadeTimer) {
+        clearInterval(catPurrFadeTimer);
+        catPurrFadeTimer = null;
+      }
+      if (!catPurrAudioPlayer) return;
+      if (immediate) {
+        try {
+          catPurrAudioPlayer.pause();
+          catPurrAudioPlayer.currentTime = 0;
+        } catch (e) {}
+        return;
+      }
+      const p = catPurrAudioPlayer;
+      catPurrFadeTimer = setInterval(() => {
+        try {
+          const nextVol = Math.max(0, (p.volume || 0) - 0.055);
+          p.volume = nextVol;
+          if (nextVol <= 0.01) {
+            clearInterval(catPurrFadeTimer);
+            catPurrFadeTimer = null;
+            p.pause();
+          }
+        } catch (e) {
+          clearInterval(catPurrFadeTimer);
+          catPurrFadeTimer = null;
+        }
+      }, 45);
+    }
+
+    function startCatPurrAudio() {
+      if (!soundOn || document.hidden) return false;
+      stopCatMoveAudio(true);
+      if (catPurrFadeTimer) {
+        clearInterval(catPurrFadeTimer);
+        catPurrFadeTimer = null;
+      }
+      try {
+        let p = catPurrAudioPlayer;
+        if (!p) {
+          p = getCachedAudio(CAT_PURR_AUDIO_FILE, 0.04);
+          p.loop = true;
+          p.addEventListener('error', () => {
+            if (p.dataset.fallbackUsed !== '1') {
+              p.dataset.fallbackUsed = '1';
+              p.src = 'cat-purr-cozy.mp3';
+            }
+          });
+          catPurrAudioPlayer = p;
+        }
+        if (p.paused) {
+          p.volume = 0.05;
+          const res = p.play();
+          if (res && typeof res.then === 'function') {
+            res.then(() => { audioUnlocked = true; }).catch(() => {});
+          }
+        }
+        catPurrFadeTimer = setInterval(() => {
+          try {
+            if (!isCatPurring) {
+              clearInterval(catPurrFadeTimer);
+              catPurrFadeTimer = null;
+              return;
+            }
+            const nextVol = Math.min(0.42, (p.volume || 0.05) + 0.045);
+            p.volume = nextVol;
+            if (nextVol >= 0.415) {
+              clearInterval(catPurrFadeTimer);
+              catPurrFadeTimer = null;
+            }
+          } catch (e) {
+            clearInterval(catPurrFadeTimer);
+            catPurrFadeTimer = null;
+          }
+        }, 45);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function stopAllCatAudio() {
       stopCatMoveAudio(true);
+      stopCatPurrAudio(true);
       if (catAudioPlayer) {
         try {
           catAudioPlayer.pause();
@@ -4638,12 +4870,88 @@
       }
     }
 
-    function openLightbox(src) {
+    const lightboxState = {
+      items: [],
+      index: 0,
+      gallery: null
+    };
+
+    function updateLightboxUI(slideDir = 0) {
+      const img = document.getElementById('lightboxImg');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+      const counterEl = document.getElementById('lightboxCounter');
+      const total = lightboxState.items.length;
+      const hasMulti = total > 1;
+      if (prevBtn) prevBtn.classList.toggle('is-hidden', !hasMulti);
+      if (nextBtn) nextBtn.classList.toggle('is-hidden', !hasMulti);
+      if (counterEl) {
+        counterEl.classList.toggle('is-hidden', !hasMulti);
+        if (hasMulti) {
+          const curStr = String(lightboxState.index + 1).padStart(2, '0');
+          const totStr = String(total).padStart(2, '0');
+          counterEl.textContent = `${curStr} / ${totStr}`;
+        }
+      }
+      if (img && total > 0) {
+        const nextSrc = lightboxState.items[lightboxState.index];
+        if (slideDir !== 0) {
+          img.style.opacity = '0.35';
+          img.style.transform = `translateX(${slideDir > 0 ? 28 : -28}px)`;
+          setTimeout(() => {
+            img.src = nextSrc;
+            img.style.transform = 'translateX(0)';
+            img.style.opacity = '1';
+          }, 90);
+        } else {
+          img.src = nextSrc;
+          img.style.transform = 'translateX(0)';
+          img.style.opacity = '1';
+        }
+        // Preload immediate neighbors for zero-lag swiping
+        if (hasMulti) {
+          const n1 = new Image(); n1.src = lightboxState.items[(lightboxState.index + 1) % total];
+          const n2 = new Image(); n2.src = lightboxState.items[(lightboxState.index - 1 + total) % total];
+        }
+      }
+    }
+
+    function stepLightboxPhoto(delta) {
+      const total = lightboxState.items.length;
+      if (total <= 1) return;
+      lightboxState.index = (lightboxState.index + delta + total) % total;
+      if (lightboxState.gallery === 'feedback') {
+        currentFbIdx = lightboxState.index;
+        if (typeof renderCoverflow === 'function') renderCoverflow();
+      }
+      updateLightboxUI(delta);
+    }
+
+    function openLightbox(src, opts = {}) {
       lastFocusedEl = document.activeElement;
       playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
-      const img = document.getElementById('lightboxImg');
       const box = document.getElementById('photoLightbox');
-      if (img) img.src = src;
+      let items = Array.isArray(opts.items) && opts.items.length ? opts.items.slice() : null;
+      let index = typeof opts.index === 'number' ? opts.index : 0;
+      let gallery = opts.gallery || null;
+
+      if (!items && typeof FEEDBACK_LIST !== 'undefined' && Array.isArray(FEEDBACK_LIST)) {
+        const fbMatch = FEEDBACK_LIST.findIndex(id => (id + '.webp') === src);
+        if (fbMatch !== -1) {
+          items = FEEDBACK_LIST.map(id => id + '.webp');
+          index = fbMatch;
+          gallery = 'feedback';
+        }
+      }
+      if (!items) {
+        items = [src];
+        index = 0;
+      }
+      lightboxState.items = items;
+      lightboxState.index = Math.max(0, Math.min(items.length - 1, index));
+      lightboxState.gallery = gallery;
+
+      updateLightboxUI(0);
       if (box) box.classList.add('open');
       syncBodyModalLock();
     }
@@ -4657,6 +4965,65 @@
         try { lastFocusedEl.focus(); } catch (e) {}
       }
     }
+
+    (function initLightboxSwipe() {
+      const box = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImg');
+      if (!box || !img) return;
+      let startX = 0, startY = 0, tracking = false, swiped = false;
+
+      function onStart(x, y) {
+        if (lightboxState.items.length <= 1) return;
+        startX = x; startY = y; tracking = true; swiped = false;
+        img.style.transition = 'none';
+      }
+      function onMove(x, y) {
+        if (!tracking) return;
+        const dx = x - startX;
+        const dy = y - startY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+          img.style.transform = `translateX(${Math.max(-120, Math.min(120, dx * 0.65))}px)`;
+        }
+      }
+      function onEnd(x, y) {
+        if (!tracking) return;
+        tracking = false;
+        img.style.transition = 'transform 0.22s var(--ease-silk), opacity 0.22s var(--ease-silk)';
+        const dx = x - startX;
+        const dy = y - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          swiped = true;
+          stepLightboxPhoto(dx < 0 ? 1 : -1);
+        } else {
+          img.style.transform = 'translateX(0)';
+        }
+      }
+
+      box.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      box.addEventListener('touchmove', e => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      box.addEventListener('touchend', e => {
+        if (e.changedTouches.length) onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }, { passive: true });
+
+      img.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        e.preventDefault();
+        onStart(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse' && tracking) onMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', e => {
+        if (e.pointerType === 'mouse' && tracking) onEnd(e.clientX, e.clientY);
+      });
+      img.addEventListener('click', e => {
+        if (swiped) { e.stopPropagation(); swiped = false; }
+      });
+    })();
 
     function closeWarpScreen() {
       const warp = document.getElementById('warpScreen');
@@ -4685,10 +5052,11 @@
         const ae = document.activeElement;
         if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.id !== 'fbPhotoScrubber') return;
         e.preventDefault();
-        stepFeedbackPhoto(e.key === 'ArrowRight' ? 1 : -1);
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
         if (lightboxOpen) {
-          const img = document.getElementById('lightboxImg');
-          if (img) img.src = FEEDBACK_LIST[currentFbIdx] + '.webp';
+          stepLightboxPhoto(dir);
+        } else {
+          stepFeedbackPhoto(dir);
         }
       }
     });
@@ -6054,10 +6422,13 @@
       ctx.moveTo(11, 4.5); ctx.lineTo(19, 6);
       ctx.stroke();
 
-      // Expressive Amber-Gold Eyes (blink + subtle mouse tracking!)
+      // Expressive Amber-Gold Eyes (blink + mouse or room firefly tracking!)
       const blinkScale = Math.max(0.08, 1 - r.blinkProgress);
-      const lookX = r.hasMouse ? clamp((r.mouseRx - r.rx) * r.facing * 3.5, -1.6, 1.6) : 0;
-      const lookY = r.hasMouse ? clamp((r.mouseRy - r.ry) * 2.5, -1.0, 1.0) : 0;
+      const trackTarget = r.hasMouse
+        ? { rx: r.mouseRx, ry: r.mouseRy }
+        : (r.fireflyTarget && r.state !== 'sleep' && r.state !== 'love' ? r.fireflyTarget : null);
+      const lookX = trackTarget ? clamp((trackTarget.rx - r.rx) * r.facing * 3.5, -1.6, 1.6) : 0;
+      const lookY = trackTarget ? clamp((trackTarget.ry - r.ry) * 2.5, -1.0, 1.0) : 0;
 
       if (happyClosedEyes) {
         ctx.strokeStyle = '#f2ce85';
@@ -6108,15 +6479,15 @@
       function getCoverTransform() {
         const natW = (bgImg && bgImg.naturalWidth) ? bgImg.naturalWidth : 1280;
         const natH = (bgImg && bgImg.naturalHeight) ? bgImg.naturalHeight : 720;
-        const boxW = (bgImg && bgImg.offsetWidth) ? bgImg.offsetWidth : w * 1.06;
-        const boxH = (bgImg && bgImg.offsetHeight) ? bgImg.offsetHeight : h * 1.06;
-        const boxL = (bgImg && typeof bgImg.offsetLeft === 'number') ? bgImg.offsetLeft : -w * 0.03;
-        const boxT = (bgImg && typeof bgImg.offsetTop === 'number') ? bgImg.offsetTop : -h * 0.03;
+        const boxW = (bgImg && bgImg.offsetWidth) ? bgImg.offsetWidth : w * 1.10;
+        const boxH = (bgImg && bgImg.offsetHeight) ? bgImg.offsetHeight : h * 1.10;
+        const boxL = (bgImg && typeof bgImg.offsetLeft === 'number') ? bgImg.offsetLeft : -w * 0.05;
+        const boxT = (bgImg && typeof bgImg.offsetTop === 'number') ? bgImg.offsetTop : -h * 0.05;
         const scale = Math.max(boxW / natW, boxH / natH);
         const drawW = natW * scale;
         const drawH = natH * scale;
         const ox = boxL + (boxW - drawW) * 0.5 + roomBgShiftX;
-        const oy = boxT + (boxH - drawH) * 0.48 + roomBgShiftY;
+        const oy = boxT + (boxH - drawH) * 0.45 + roomBgShiftY;
         return { ox, oy, drawW, drawH, scale };
       }
 
@@ -6144,15 +6515,42 @@
         cross: Math.random() < 0.28
       }));
 
-      // Drifting golden dust motes inside the diagonal moonbeam
-      const dustMotes = Array.from({ length: 16 }, () => ({
-        ix: 0.42 + Math.random() * 0.28,
-        iy: 0.22 + Math.random() * 0.56,
-        vx: 0.005 + Math.random() * 0.008,
-        vy: 0.004 + Math.random() * 0.009,
+      // 1-2 gentle warm golden fireflies drifting organically inside the cozy cat room
+      const roomFireflies = [0, 1].map((idx) => ({
+        active: idx === 0,
+        ix: 0.34 + idx * 0.32,
+        iy: 0.58 + idx * 0.10,
+        baseX: 0.36 + idx * 0.30,
+        baseY: 0.60 + idx * 0.08,
+        ampX: 0.14 + Math.random() * 0.08,
+        ampY: 0.07 + Math.random() * 0.05,
+        freqX: 0.24 + Math.random() * 0.14,
+        freqY: 0.34 + Math.random() * 0.18,
         phase: Math.random() * Math.PI * 2,
-        r: 0.9 + Math.random() * 1.35
+        glowPhase: Math.random() * Math.PI * 2,
+        glowSpeed: 1.5 + Math.random() * 1.1,
+        life: idx === 0 ? (11 + Math.random() * 6) : 0,
+        maxLife: 15,
+        cooldown: idx === 0 ? 0 : (3.5 + Math.random() * 5.0),
+        r: 1.9 + idx * 0.35
       }));
+
+      function spawnRoomFirefly(ff) {
+        ff.active = true;
+        ff.baseX = 0.24 + Math.random() * 0.54;
+        ff.baseY = 0.50 + Math.random() * 0.24;
+        ff.ampX = 0.11 + Math.random() * 0.10;
+        ff.ampY = 0.06 + Math.random() * 0.06;
+        ff.freqX = 0.22 + Math.random() * 0.16;
+        ff.freqY = 0.30 + Math.random() * 0.20;
+        ff.phase = Math.random() * Math.PI * 2;
+        ff.glowPhase = Math.random() * Math.PI * 2;
+        ff.glowSpeed = 1.4 + Math.random() * 1.1;
+        ff.maxLife = 11 + Math.random() * 7;
+        ff.life = ff.maxLife;
+        ff.ix = ff.baseX;
+        ff.iy = ff.baseY;
+      }
 
       // Soft night clouds drifting behind the arched window glass
       const clouds = [
@@ -6319,22 +6717,46 @@
         ctx.clearRect(0, 0, w, h);
         const tr = getCoverTransform();
 
-        // === A. ARCHED WINDOW SKY: CLOUDS, RADIANT MOON, TWINKLING STARS & SHOOTING STARS ===
-        const winL = imgPt(0.403, 0.506, tr);
-        const winR = imgPt(0.670, 0.506, tr);
-        const winArchY = imgPt(0.536, 0.252, tr).y;
+        // === A. ARCHED WINDOW SKY: PIXEL-ACCURATE EVENODD GLASS MASK (BEHIND WOOD MULLIONS & GIRL) ===
+        const winL = imgPt(0.406, 0.506, tr);
+        const winR = imgPt(0.671, 0.506, tr);
+        const winArchY = imgPt(0.538, 0.258, tr).y;
         const winRadX = (winR.x - winL.x) * 0.5;
-        const winRadY = winArchY - imgPt(0.536, 0.075, tr).y;
+        const winRadY = winArchY - imgPt(0.538, 0.082, tr).y;
         const winCx = (winL.x + winR.x) * 0.5;
+
+        function addMaskRect(x1, y1, x2, y2) {
+          const p1 = imgPt(x1, y1, tr);
+          const p2 = imgPt(x2, y2, tr);
+          ctx.rect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y);
+        }
 
         ctx.save();
         ctx.beginPath();
+        // Outer arched window glass
         ctx.moveTo(winL.x, winL.y);
         ctx.lineTo(winL.x, winArchY);
         ctx.ellipse(winCx, winArchY, Math.max(1, winRadX), Math.max(1, winRadY), 0, Math.PI, 0, false);
         ctx.lineTo(winR.x, winR.y);
         ctx.closePath();
-        ctx.clip();
+        // Subtract center vertical wooden divider bar
+        addMaskRect(0.523, 0.075, 0.548, 0.515);
+        // Subtract two horizontal wooden muntin bars on left pane
+        addMaskRect(0.398, 0.248, 0.528, 0.274);
+        addMaskRect(0.398, 0.367, 0.528, 0.393);
+        // Subtract seated girl head, hair & shawl silhouette blocking lower-right pane
+        const girlPoly = [
+          [0.628, 0.302], [0.652, 0.308], [0.676, 0.345], [0.676, 0.515],
+          [0.590, 0.515], [0.598, 0.452], [0.608, 0.390], [0.612, 0.345], [0.618, 0.315]
+        ];
+        const gp0 = imgPt(girlPoly[0][0], girlPoly[0][1], tr);
+        ctx.moveTo(gp0.x, gp0.y);
+        for (let gi = 1; gi < girlPoly.length; gi++) {
+          const gp = imgPt(girlPoly[gi][0], girlPoly[gi][1], tr);
+          ctx.lineTo(gp.x, gp.y);
+        }
+        ctx.closePath();
+        ctx.clip('evenodd');
 
         // 1. Soft drifting night clouds
         for (let i = 0; i < clouds.length; i++) {
@@ -6362,22 +6784,22 @@
         const moonPulse = 0.90 + Math.sin(sec * 1.55) * 0.10;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        // Wide luminous silver-blue moonlight corona
-        const mOuter = tr.drawW * 0.175 * moonPulse;
+        // Soft natural silver-blue moonlight corona (no harsh wooden-frame washout)
+        const mOuter = tr.drawW * 0.115 * moonPulse;
         const mOuterG = ctx.createRadialGradient(mp.x, mp.y, 2, mp.x, mp.y, mOuter);
-        mOuterG.addColorStop(0, `rgba(255, 246, 208, ${(0.36 * moonPulse).toFixed(3)})`);
-        mOuterG.addColorStop(0.32, `rgba(222, 234, 255, ${(0.22 * moonPulse).toFixed(3)})`);
-        mOuterG.addColorStop(0.68, `rgba(175, 206, 255, ${(0.08 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(0, `rgba(255, 246, 208, ${(0.15 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(0.38, `rgba(222, 234, 255, ${(0.08 * moonPulse).toFixed(3)})`);
+        mOuterG.addColorStop(0.72, `rgba(175, 206, 255, ${(0.03 * moonPulse).toFixed(3)})`);
         mOuterG.addColorStop(1, 'rgba(160, 195, 255, 0)');
         ctx.fillStyle = mOuterG;
         ctx.beginPath();
         ctx.arc(mp.x, mp.y, mOuter, 0, Math.PI * 2);
         ctx.fill();
-        // Crisp bright ivory-gold inner halo hugging the crescent
-        const mInner = tr.drawW * 0.058 * moonPulse;
+        // Gentle warm ivory halo hugging the crescent
+        const mInner = tr.drawW * 0.046 * moonPulse;
         const mInnerG = ctx.createRadialGradient(mp.x, mp.y, 1, mp.x, mp.y, mInner);
-        mInnerG.addColorStop(0, `rgba(255, 252, 232, ${(0.56 * moonPulse).toFixed(3)})`);
-        mInnerG.addColorStop(0.55, `rgba(255, 236, 178, ${(0.26 * moonPulse).toFixed(3)})`);
+        mInnerG.addColorStop(0, `rgba(255, 252, 232, ${(0.24 * moonPulse).toFixed(3)})`);
+        mInnerG.addColorStop(0.55, `rgba(255, 236, 178, ${(0.10 * moonPulse).toFixed(3)})`);
         mInnerG.addColorStop(1, 'rgba(255, 236, 178, 0)');
         ctx.fillStyle = mInnerG;
         ctx.beginPath();
@@ -6395,10 +6817,10 @@
           ctx.arc(sp.x, sp.y, st.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(252, 244, 220, ${al.toFixed(2)})`;
           ctx.fill();
-          if (st.cross && tw > 0.62) {
-            const arm = st.r * (2.6 + tw * 2.0);
-            ctx.strokeStyle = `rgba(255, 248, 224, ${(al * 0.65).toFixed(2)})`;
-            ctx.lineWidth = 0.8;
+          if (st.cross && tw > 0.72) {
+            const arm = st.r * (1.8 + tw * 1.2);
+            ctx.strokeStyle = `rgba(255, 248, 224, ${(al * 0.34).toFixed(2)})`;
+            ctx.lineWidth = 0.65;
             ctx.beginPath();
             ctx.moveTo(sp.x - arm, sp.y); ctx.lineTo(sp.x + arm, sp.y);
             ctx.moveTo(sp.x, sp.y - arm); ctx.lineTo(sp.x, sp.y + arm);
@@ -6452,38 +6874,60 @@
         }
         ctx.restore(); // End arched window clip
 
-        // === B. LUMINOUS DIAGONAL MOONBEAM & DRIFTING GOLDEN DUST MOTES ===
+        // === B. 1-2 WARM GOLDEN FIREFLIES DRIFTING IN THE CAT ROOM ===
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const beamTop1 = imgPt(0.51, 0.14, tr);
-        const beamTop2 = imgPt(0.66, 0.22, tr);
-        const beamBot1 = imgPt(0.30, 0.80, tr);
-        const beamBot2 = imgPt(0.58, 0.86, tr);
-        const bGrad = ctx.createLinearGradient(beamTop2.x, beamTop1.y, beamBot1.x, beamBot2.y);
-        bGrad.addColorStop(0, `rgba(226, 236, 255, ${(0.125 * moonPulse).toFixed(3)})`);
-        bGrad.addColorStop(0.48, `rgba(228, 220, 198, ${(0.062 * moonPulse).toFixed(3)})`);
-        bGrad.addColorStop(1, 'rgba(219, 192, 142, 0)');
-        ctx.fillStyle = bGrad;
-        ctx.beginPath();
-        ctx.moveTo(beamTop1.x, beamTop1.y);
-        ctx.lineTo(beamTop2.x, beamTop2.y);
-        ctx.lineTo(beamBot2.x, beamBot2.y);
-        ctx.lineTo(beamBot1.x, beamBot1.y);
-        ctx.closePath();
-        ctx.fill();
+        let bestFireflyTarget = null;
+        let bestFireflyBright = 0;
 
-        for (let i = 0; i < dustMotes.length; i++) {
-          const dm = dustMotes[i];
-          dm.ix += Math.sin(sec * 0.7 + dm.phase) * dm.vx * dt;
-          dm.iy -= dm.vy * dt;
-          if (dm.iy < 0.18) { dm.iy = 0.76; dm.ix = 0.40 + Math.random() * 0.26; }
-          const dp = imgPt(dm.ix, dm.iy, tr);
-          const al = 0.20 + (Math.sin(sec * 1.5 + dm.phase) * 0.5 + 0.5) * 0.38;
-          ctx.beginPath();
-          ctx.arc(dp.x, dp.y, dm.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(248, 232, 186, ${al.toFixed(2)})`;
-          ctx.fill();
+        for (let i = 0; i < roomFireflies.length; i++) {
+          const ff = roomFireflies[i];
+          if (ff.active) {
+            if (!singleStaticFrame) {
+              ff.life -= dt;
+              ff.phase += dt;
+            }
+            if (ff.life <= 0) {
+              ff.active = false;
+              ff.cooldown = 3.5 + Math.random() * 5.5;
+              continue;
+            }
+            ff.ix = clamp(ff.baseX + Math.sin(ff.phase * ff.freqX * 2.1 + i * 1.7) * ff.ampX, 0.14, 0.86);
+            ff.iy = clamp(ff.baseY + Math.cos(ff.phase * ff.freqY * 2.0 + i * 2.3) * ff.ampY, 0.42, 0.84);
+            const fadeIn = Math.min(1, (ff.maxLife - ff.life) / 1.8);
+            const fadeOut = Math.min(1, ff.life / 2.2);
+            const pulse = 0.32 + (Math.sin(sec * ff.glowSpeed + ff.glowPhase) * 0.5 + 0.5) * 0.68;
+            const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut * pulse));
+            const fpPt = imgPt(ff.ix, ff.iy, tr);
+
+            if (alpha > bestFireflyBright) {
+              bestFireflyBright = alpha;
+              bestFireflyTarget = { rx: fpPt.x / Math.max(1, w), ry: fpPt.y / Math.max(1, h) };
+            }
+
+            // Outer warm amber halo
+            const outerR = ff.r * (6.2 + pulse * 2.6);
+            const fg = ctx.createRadialGradient(fpPt.x, fpPt.y, 0.5, fpPt.x, fpPt.y, outerR);
+            fg.addColorStop(0, `rgba(255, 248, 206, ${(alpha * 0.88).toFixed(3)})`);
+            fg.addColorStop(0.32, `rgba(255, 214, 108, ${(alpha * 0.42).toFixed(3)})`);
+            fg.addColorStop(0.7, `rgba(232, 168, 62, ${(alpha * 0.12).toFixed(3)})`);
+            fg.addColorStop(1, 'rgba(232, 168, 62, 0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(fpPt.x, fpPt.y, outerR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crisp luminous firefly core
+            ctx.fillStyle = `rgba(255, 253, 232, ${(alpha * 0.96).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(fpPt.x, fpPt.y, ff.r * (0.72 + pulse * 0.35), 0, Math.PI * 2);
+            ctx.fill();
+          } else if (!singleStaticFrame) {
+            ff.cooldown -= dt;
+            if (ff.cooldown <= 0) spawnRoomFirefly(ff);
+          }
         }
+        catRig.fireflyTarget = bestFireflyTarget;
         ctx.restore();
 
         // === C. LIVING 3-LAYER HEARTH FIRE + FLOOR SPILL + EMBERS (exact raw 0.2282, 0.648) ===
@@ -7078,7 +7522,70 @@
         }, 170);
       });
 
+      const PURR_LINES_VI = [
+        'Gừ gừ... đúng chỗ rồi sen ơi, xoa tiếp đi 🐾💛',
+        'Ưm... gừ gừ êm quá, Hoàng Thượng muốn ngủ luôn rồi nè 😻',
+        'Xoa nhẹ vậy duyệt 10 điểm gừ gừ ✨🐱',
+        'Gừ gừ... tay sen ấm ghê, cho thêm chút nữa nha 💕'
+      ];
+      const PURR_LINES_EN = [
+        'Purrr... right there hooman, keep going 🐾💛',
+        'Mmmm... purring so hard I might fall asleep 😻',
+        'Gentle strokes approved, 10/10 purr vibes ✨🐱'
+      ];
+
+      window.__nnTriggerCatPurr = function(clientX, clientY, source) {
+        const now = Date.now();
+        isCatPurring = true;
+        startCatPurrAudio();
+        clearTimeout(catPurrIdleTimer);
+        catPurrIdleTimer = setTimeout(() => {
+          stopCatPurrAudio(false);
+        }, 540);
+
+        if (source === 'roam' && catHomeMode === 'ROAMING' && !roamCat.isDragging) {
+          roamCat.state = 'love';
+          roamCat.stateTimer = Math.max(roamCat.stateTimer, 2.2);
+          roamCat.tx = null;
+          roamCat.ty = null;
+          wakeRoamingLoop();
+        } else if (source === 'room' && catHomeMode === 'AT_HOME') {
+          if (catRig.state !== 'love') setCatState('love', 2.4);
+          else catRig.stateTimer = Math.max(catRig.stateTimer, 2.2);
+          catRig.targetRx = null;
+          catRig.targetRy = null;
+        }
+
+        if (now - lastPurrHeartAt > 360) {
+          lastPurrHeartAt = now;
+          spawnCatParticles(clientX, clientY - 12, ['♥', '✨']);
+        }
+        if (now - lastPurrLineAt > 4800) {
+          lastPurrLineAt = now;
+          const pLine = pickNonRepeat(lang === 'en' ? 'purr_en' : 'purr_vi', lang === 'en' ? PURR_LINES_EN : PURR_LINES_VI);
+          if (source === 'roam') showRoamingCatBubble(pLine, 3400);
+          else showCatHeadBubble(pLine, 3400);
+        }
+      };
+
+      let roamRubLastX = null, roamRubAccum = 0, roamRubLastAt = 0;
+
       hit.addEventListener('pointermove', e => {
+        // Desktop hover-rub over roaming cat -> gentle purring without breaking click or scruff-grab!
+        if (dragPointerId === null && !roamCat.isDragging && e.pointerType === 'mouse' && catHomeMode === 'ROAMING') {
+          const now = Date.now();
+          if (now - roamRubLastAt > 650) { roamRubLastX = e.clientX; roamRubAccum = 0; }
+          roamRubLastAt = now;
+          if (roamRubLastX !== null) {
+            roamRubAccum += Math.abs(e.clientX - roamRubLastX);
+            roamRubLastX = e.clientX;
+            if (roamRubAccum >= 26) {
+              roamRubAccum = 12;
+              window.__nnTriggerCatPurr(e.clientX, e.clientY, 'roam');
+            }
+          }
+          return;
+        }
         if (dragPointerId !== e.pointerId) return;
         const dx0 = e.clientX - dragStartX;
         const dy0 = e.clientY - dragStartY;
@@ -7418,6 +7925,7 @@
         const catPxX = catRig.rx * rect.width;
         const catPxY = catRig.ry * rect.height - 28;
         if (Math.hypot(clickX - catPxX, clickY - catPxY) < 56) {
+          if (Date.now() - roomJustRubbedAt < 380) return;
           handleCat3DTap(e.clientX, e.clientY);
           return;
         }
@@ -7469,15 +7977,61 @@
         });
       });
 
+      let roomRubLastX = null, roomRubAccum = 0, roomRubLastAt = 0, roomTouchRubbing = false, roomJustRubbedAt = 0;
+
+      arena.addEventListener('pointerdown', e => {
+        if (catHomeMode !== 'AT_HOME') return;
+        const rect = arena.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const catPxX = catRig.rx * rect.width;
+        const catPxY = catRig.ry * rect.height - 26;
+        if (Math.hypot(px - catPxX, py - catPxY) < 62) {
+          roomTouchRubbing = true;
+          roomRubLastX = e.clientX;
+          roomRubAccum = 0;
+          roomRubLastAt = Date.now();
+        }
+      }, { passive: true });
+
+      arena.addEventListener('pointerup', () => { roomTouchRubbing = false; }, { passive: true });
+      arena.addEventListener('pointercancel', () => { roomTouchRubbing = false; }, { passive: true });
+
       arena.addEventListener('pointermove', e => {
         const rect = arena.getBoundingClientRect();
-        catRig.mouseRx = (e.clientX - rect.left) / rect.width;
-        catRig.mouseRy = (e.clientY - rect.top) / rect.height;
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        catRig.mouseRx = px / rect.width;
+        catRig.mouseRy = py / rect.height;
         catRig.hasMouse = true;
         if (bgImg && window.innerWidth > 860) {
           roomBgShiftX = (catRig.mouseRx - 0.5) * -10;
           roomBgShiftY = (catRig.mouseRy - 0.5) * -6;
           bgImg.style.transform = `translate3d(${roomBgShiftX.toFixed(1)}px, ${roomBgShiftY.toFixed(1)}px, 0)`;
+        }
+        // Detect gentle rubbing/stroking over the cat inside the room (Desktop hover OR Mobile touch-rub)
+        if (catHomeMode === 'AT_HOME' && (e.pointerType === 'mouse' || roomTouchRubbing)) {
+          const catPxX = catRig.rx * rect.width;
+          const catPxY = catRig.ry * rect.height - 26;
+          if (Math.hypot(px - catPxX, py - catPxY) < 64) {
+            const now = Date.now();
+            if (now - roomRubLastAt > 650) { roomRubLastX = e.clientX; roomRubAccum = 0; }
+            roomRubLastAt = now;
+            if (roomRubLastX !== null) {
+              roomRubAccum += Math.abs(e.clientX - roomRubLastX);
+              roomRubLastX = e.clientX;
+              if (roomRubAccum >= 26) {
+                roomRubAccum = 12;
+                roomJustRubbedAt = now;
+                if (typeof window.__nnTriggerCatPurr === 'function') {
+                  window.__nnTriggerCatPurr(e.clientX, e.clientY, 'room');
+                }
+              }
+            }
+          } else {
+            roomRubAccum = 0;
+            roomRubLastX = null;
+          }
         }
       }, { passive: true });
 

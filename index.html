@@ -336,10 +336,37 @@
       justify-content: space-between;
       gap: 12px;
       padding: 0 clamp(16px, 4vw, 40px);
-      background: rgba(12, 10, 9, 0.86);
+      background: rgba(12, 10, 9, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
+      transform: translate3d(0, 0, 0);
+      transition: transform 260ms var(--ease-silk);
+      will-change: transform;
+    }
+    .top-bar.topbar-hidden {
+      transform: translate3d(0, calc(-100% - 4px), 0);
+      pointer-events: none;
+    }
+    .top-cat-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      border-color: var(--gold-soft);
+      background: var(--bg-elevated);
+    }
+    .top-cat-btn:hover {
+      border-color: var(--gold);
+      background: var(--crimson-soft);
+      transform: translateY(-1px);
+    }
+    .top-cat-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
     }
     .brand {
       display: inline-flex;
@@ -1044,6 +1071,10 @@
       background: var(--bg-card-solid);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
+      transition: top 260ms var(--ease-silk);
+    }
+    body.topbar-is-hidden .booking-summary-card {
+      top: 16px;
     }
     .altar-status-badge {
       display: inline-flex;
@@ -1862,8 +1893,7 @@
       flex-wrap: wrap;
     }
 
-    /* Mobile Bottom Dock (Hidden on Desktop) */
-    .mobile-booking-bar { display: none; }
+
 
     /* =====================================================================
        4. 4 UNIFIED OVERLAYS & MODALS (BLUR ZONE #3)
@@ -2386,21 +2416,35 @@
       :root {
         --section-py: 40px;
       }
-      body { padding-bottom: 84px; }
+      body { padding-bottom: 0; }
       .sumie-crescent-moon { width: 58px; height: 58px; top: 8vh; right: 6vw; opacity: 0.45; }
 
-      /* Top Bar: Eliminate duplicate CTA spam, keep Sound + Lang accessible */
-      .top-bar { padding: 0 14px; height: 56px; }
+      /* Top Bar Mobile: Ultra-clean single row (Logo + Cat Face + EN + Smart Pill CTA) */
+      .top-bar { padding: 0 12px; height: 56px; gap: 8px; }
       .top-nav { display: none; }
-      .top-actions .pill-crimson { display: none; }
-      .brand { font-size: 1.15rem; gap: 8px; }
-      .top-actions { gap: 8px; }
-      #soundBtn, #langBtn {
+      .brand { font-size: 1.05rem; gap: 7px; }
+      .brand-logo-sm { width: 24px; height: 24px; }
+      .top-actions { gap: 6px; flex-shrink: 0; }
+      #catNavBtn {
         display: inline-flex;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0 11px;
-        font-size: 0.8rem;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0;
+      }
+      #langBtn {
+        display: inline-flex;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0 9px;
+        font-size: 0.74rem;
+      }
+      .top-actions .pill-crimson {
+        display: inline-flex;
+        min-height: 38px;
+        padding: 0 13px;
+        font-size: 0.75rem;
       }
 
       .page-main { padding-top: 56px; }
@@ -2573,57 +2617,10 @@
       .faq-item summary { padding: 14px 16px; font-size: 1.06rem; }
       .faq-answer { padding: 0 16px 14px; font-size: 0.86rem; }
       .channel-grid { grid-template-columns: 1fr; }
-      .site-footer { padding: 32px 16px calc(88px + env(safe-area-inset-bottom)); }
+      .site-footer { padding: 32px 16px calc(32px + env(safe-area-inset-bottom)); }
       .footer-inner { justify-content: center; text-align: center; gap: 18px; }
       .footer-brand { flex-direction: column; gap: 8px; }
-
-      /* Mobile Bottom Dock (Blur Zone #2) */
-      .mobile-booking-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        position: fixed;
-        left: 0; right: 0; bottom: 0;
-        z-index: 65;
-        min-height: 58px;
-        padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
-        background: rgba(12, 10, 9, 0.92);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid var(--border-subtle);
-        transition: transform 220ms var(--ease-silk), opacity 220ms ease;
-      }
-      .mobile-booking-bar.dock-hidden {
-        transform: translateY(120%);
-        opacity: 0;
-        pointer-events: none;
-      }
-      .m-bar-cat-btn {
-        flex: 0 0 auto;
-        min-height: 44px;
-        padding: 0 14px;
-        border-radius: var(--r-sm);
-        background: var(--bg-elevated);
-        border: 1px solid var(--border-strong);
-        color: var(--text-primary);
-        font-size: 0.84rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .m-bar-cta {
-        flex: 1 1 auto;
-        min-height: 44px;
-        padding: 0 16px;
-        border-radius: var(--r-sm);
-        background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
-        border: 1px solid var(--border-strong);
-        color: var(--text-primary);
-        font-size: 0.88rem;
-        font-weight: 700;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .silk-toast { bottom: 78px; }
+      .silk-toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
     }
 
 
@@ -2994,7 +2991,7 @@
 
       /* P0-3: Lighter mobile GPU pipeline */
       .sumie-washi-noise { display: none; }
-      .top-bar, .mobile-booking-bar {
+      .top-bar {
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
       }
@@ -3047,10 +3044,6 @@
         overflow: visible;
       }
       .cat-head-bubble.is-tarot::after { display: none; }
-
-      /* P1-2: Mobile dock full-width CTA when in companion */
-      .mobile-booking-bar.in-companion .m-bar-cat-btn { display: none; }
-      .mobile-booking-bar.in-companion .m-bar-cta { flex: 1 1 100%; width: 100%; }
 
       /* P1-6: All 13+ Mobile Tap Targets >= 44x44px */
       .m-promise-dot {
@@ -3177,10 +3170,24 @@
       <li><button type="button" data-sec="sec-promises" onclick="scrollToSection('sec-promises')" data-i18n="nav_promises">3 Lời Hứa</button></li>
       <li><button type="button" data-sec="sec-booking" onclick="scrollToSection('sec-booking')" data-i18n="nav_booking">Đặt Lịch</button></li>
       <li><button type="button" data-sec="sec-feedback" onclick="scrollToSection('sec-feedback')" data-i18n="nav_feedback">Kho Hồi Âm</button></li>
-      <li><button type="button" data-sec="sec-companion" onclick="scrollToSection('sec-companion')" data-i18n="nav_companion">Mèo &amp; Tạp Chí</button></li>
+      <li><button type="button" data-sec="sec-journal" onclick="scrollToSection('sec-journal')" data-i18n="nav_journal">Tạp Chí</button></li>
     </ul>
     <div class="top-actions">
-      <button type="button" class="pill-ghost" id="soundBtn" onclick="toggleSound()" title="Âm thanh" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
+      <button type="button" class="pill-ghost top-cat-btn" id="catNavBtn" onclick="jumpToCatSection()" title="Góc Mèo Đen" data-i18n-aria="aria_top_cat" aria-label="Đi xuống Góc Mèo Đen">
+        <svg width="21" height="21" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 13 L5 4 L13 9 Q16 8 19 9 L27 4 L25 13 C27 15.5 27.5 19.2 25.8 22.4 C23.8 26 20.2 27.5 16 27.5 C11.8 27.5 8.2 26 6.2 22.4 C4.5 19.2 5 15.5 7 13 Z" fill="#120f14" stroke="#dbc08e" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M7.8 11.4 L6.9 6.6 L11.4 9.5 Z" fill="#9b2a37"/>
+          <path d="M24.2 11.4 L25.1 6.6 L20.6 9.5 Z" fill="#9b2a37"/>
+          <ellipse cx="11.8" cy="17.2" rx="2.4" ry="2.6" fill="#f2cc78"/>
+          <ellipse cx="20.2" cy="17.2" rx="2.4" ry="2.6" fill="#f2cc78"/>
+          <ellipse cx="11.9" cy="17.2" rx="0.95" ry="2.0" fill="#0c090e"/>
+          <ellipse cx="20.1" cy="17.2" rx="0.95" ry="2.0" fill="#0c090e"/>
+          <circle cx="11.2" cy="16.3" r="0.65" fill="#fff9ee"/>
+          <circle cx="19.5" cy="16.3" r="0.65" fill="#fff9ee"/>
+          <path d="M14.7 20.6 L17.3 20.6 L16 22.1 Z" fill="#e895a8"/>
+          <path d="M13.8 23 Q16 24.4 18.2 23" fill="none" stroke="#dbc08e" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+      </button>
       <button type="button" class="pill-ghost" id="langBtn" onclick="toggleLang()" data-i18n-aria="aria_lang" aria-label="Đổi ngôn ngữ">EN</button>
       <button type="button" class="pill-crimson" onclick="scrollToSection('sec-booking')" data-i18n="nav_cta">Đặt lịch 0đ</button>
     </div>
@@ -3650,12 +3657,6 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Dock -->
-  <div class="mobile-booking-bar" id="mobileBookingBar" aria-live="polite">
-    <button type="button" class="m-bar-cat-btn" onclick="jumpToCatSection()" data-i18n="dock_cat">🐾 Góc Mèo</button>
-    <button type="button" class="m-bar-cta" onclick="scrollToSection('sec-booking')" data-i18n="dock_cta">Đặt Lịch · 0đ Đặt Cọc</button>
-  </div>
-
   <!-- ===================================================================
        4 UNIFIED OVERLAYS
   =================================================================== -->
@@ -3970,6 +3971,8 @@
         nav_booking: 'Đặt Lịch',
         nav_feedback: 'Kho Hồi Âm',
         nav_companion: 'Mèo & Tạp Chí',
+        nav_journal: 'Tạp Chí',
+        aria_top_cat: 'Đi xuống Góc Mèo Đen',
         nav_cta: 'Đặt lịch 0đ',
         hero_eyebrow: 'NOWNOW TAROT · TÂM LÝ HỌC & CHIÊM NGHIỆM',
         hero_h1_line1: 'Đặt xuống những rối ren.',
@@ -4158,6 +4161,8 @@
         aria_close: 'Đóng'
       },
       en: {
+        nav_journal: 'Journal',
+        aria_top_cat: 'Jump to Black Cat Sanctuary',
         faq_sub: 'Key things first-time clients often ask before starting a 1-on-1 session with NowNow Tarot.',
         faq_q6: 'Does a reading at NowNow Tarot replace medical, clinical mental health, or legal advice?',
         faq_a6: 'No. Tarot and cognitive reflection sessions at NowNow Tarot offer a grounded space for emotional clarity and personal perspective. They do not replace medical diagnosis or treatment, clinical psychotherapy, legal counsel, or financial advice. If you are facing physical health concerns, a severe mental health crisis, or legal matters, please consult a licensed doctor, therapist, or qualified professional.'
@@ -6730,8 +6735,8 @@
       if (isMobile) {
         // P1-3 Clean Reading Corridor on Mobile: 80% stay along lower left/right edge, 20% dart across chasing firefly then return to edge without stopping mid-screen to speak
         const currentlyMiddle = roamCat.x > vw * 0.22 && roamCat.x < vw * 0.78;
-        const bandTop = Math.max(140, vh - 125);
-        const bandBot = Math.max(bandTop + 10, vh - 86);
+        const bandTop = Math.max(140, vh - 68);
+        const bandBot = Math.max(bandTop + 10, vh - 26);
         if (currentlyMiddle || r < 0.80) {
           const goRight = roamCat.x < vw * 0.5;
           roamCat.tx = goRight ? (vw - 34) : 34;
@@ -6832,7 +6837,7 @@
         prevDirty = null;
         updateCachedArenaRect();
         roamCat.x = clamp(roamCat.x, 34, vw - 34);
-        roamCat.y = clamp(roamCat.y, 110, vh - (vw <= 860 ? 86 : 22));
+        roamCat.y = clamp(roamCat.y, 110, vh - (vw <= 860 ? 26 : 22));
       }
       resize();
       window.addEventListener('resize', resize, { passive: true });
@@ -6869,7 +6874,7 @@
           catHomeMode = 'ROAMING';
           const exitFromTop = rect.bottom < 30;
           roamCat.x = clamp(rect.left + rect.width * catRig.rx, 42, vw - 42);
-          roamCat.y = exitFromTop ? Math.min(vh * 0.34, 170) : (vh - (vw <= 860 ? 92 : 30));
+          roamCat.y = exitFromTop ? Math.min(vh * 0.34, 170) : (vh - (vw <= 860 ? 34 : 30));
           roamCat.facing = catRig.facing;
           roamCat.gaitPhase = catRig.gaitPhase;
           setCatRoomStatus('cat_state_roaming');
@@ -6915,7 +6920,7 @@
 
       // Initial spawn position
       roamCat.x = vw <= 860 ? 34 : Math.min(110, vw * 0.08);
-      roamCat.y = vw <= 860 ? (vh - 96) : (vh - 28);
+      roamCat.y = vw <= 860 ? (vh - 34) : (vh - 28);
       if (!catRoamEnabled) {
         catHomeMode = 'AT_HOME';
       } else {
@@ -8624,9 +8629,9 @@
           ['sec-promises', 'sec-promises'],
           ['sec-booking', 'sec-booking'],
           ['sec-feedback', 'sec-feedback'],
-          ['sec-companion', 'sec-companion'],
-          ['sec-journal', 'sec-companion'],
-          ['sec-faq', 'sec-companion']
+          ['sec-companion', 'sec-journal'],
+          ['sec-journal', 'sec-journal'],
+          ['sec-faq', 'sec-journal']
         ];
         const navObs = new IntersectionObserver(entries => {
           entries.forEach(en => {
@@ -8662,48 +8667,63 @@
         }, { passive: true });
       }
 
-      // 5. Smart Mobile Bottom Dock: auto-hide in Hero, in Booking, or while typing
-      const mBar = document.getElementById('mobileBookingBar');
-      if (mBar) {
-        let dockInputFocused = false;
-        let dockInHero = true;
-        let dockInBooking = false;
-        let dockInCompanion = false;
-        const syncMobileDock = () => {
-          const hide = dockInputFocused || dockInHero || dockInBooking;
-          mBar.classList.toggle('dock-hidden', hide);
-          mBar.classList.toggle('in-companion', dockInCompanion);
+      // 5. Smart Auto-Hide Top Bar (PC & Mobile, iOS Safari rubber-band bounce safe)
+      const topBarEl = document.querySelector('.top-bar');
+      if (topBarEl) {
+        let lastScrollY = Math.max(0, window.scrollY || 0);
+        let scrollAcc = 0;
+        let topBarHidden = false;
+        let topBarRaf = false;
+
+        const setTopBarHidden = (hide) => {
+          if (topBarHidden === hide) return;
+          topBarHidden = hide;
+          topBarEl.classList.toggle('topbar-hidden', hide);
+          document.body.classList.toggle('topbar-is-hidden', hide);
         };
-        document.addEventListener('focusin', e => {
-          if (window.innerWidth <= 860 && e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
-            dockInputFocused = true;
-            syncMobileDock();
+
+        const evaluateTopBarScroll = () => {
+          topBarRaf = false;
+          const docEl = document.documentElement;
+          const maxScroll = Math.max(0, (docEl.scrollHeight || 0) - window.innerHeight);
+          const curY = clamp(window.scrollY || 0, 0, maxScroll);
+          const delta = curY - lastScrollY;
+          lastScrollY = curY;
+
+          // Always visible in top 80px zone
+          if (curY <= 80) {
+            scrollAcc = 0;
+            setTopBarHidden(false);
+            return;
           }
-        });
-        document.addEventListener('focusout', () => {
-          setTimeout(() => {
-            const ae = document.activeElement;
-            dockInputFocused = !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));
-            syncMobileDock();
-          }, 80);
-        });
-        if ('IntersectionObserver' in window) {
-          const dockObs = new IntersectionObserver(entries => {
-            entries.forEach(en => {
-              if (en.target.id === 'sec-hero') dockInHero = en.isIntersecting;
-              if (en.target.id === 'sec-booking') dockInBooking = en.isIntersecting;
-              if (en.target.id === 'sec-companion') dockInCompanion = en.isIntersecting;
-            });
-            syncMobileDock();
-          }, { threshold: 0.02, rootMargin: '0px 0px -64px 0px' });
-          const heroEl = document.getElementById('sec-hero');
-          const bookEl = document.getElementById('sec-booking');
-          const compEl = document.getElementById('sec-companion');
-          if (heroEl) dockObs.observe(heroEl);
-          if (bookEl) dockObs.observe(bookEl);
-          if (compEl) dockObs.observe(compEl);
-        }
-        syncMobileDock();
+
+          // Ignore iOS bottom rubber-band bounce oscillation
+          if (maxScroll > 120 && curY >= maxScroll - 20) {
+            return;
+          }
+
+          // Reset directional accumulator on direction change
+          if ((delta > 0 && scrollAcc < 0) || (delta < 0 && scrollAcc > 0)) {
+            scrollAcc = 0;
+          }
+          scrollAcc += delta;
+
+          if (scrollAcc > 12) {
+            scrollAcc = 0;
+            setTopBarHidden(true);
+          } else if (scrollAcc < -8) {
+            scrollAcc = 0;
+            setTopBarHidden(false);
+          }
+        };
+
+        window.addEventListener('scroll', () => {
+          if (topBarRaf) return;
+          topBarRaf = true;
+          requestAnimationFrame(evaluateTopBarScroll);
+        }, { passive: true });
+
+        topBarEl.addEventListener('focusin', () => setTopBarHidden(false));
       }
 
       // Sync responsive JS layouts cleanly when crossing 860px breakpoint

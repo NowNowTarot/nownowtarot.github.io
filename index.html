@@ -5204,6 +5204,9 @@
       renderWebReviews();
     }
 
+    const NN_FB_OUTBOX_KEY = 'nn_fb_outbox_v1';
+    const NN_FB_JUST_SUBMITTED_KEY = 'nn_fb_just_submitted';
+
     function fetchLiveWebReviews(forceNetwork = false) {
       const CACHE_KEY = 'nn_reviews_v1';
       const CACHE_TTL = 5 * 60 * 1000;
@@ -5217,12 +5220,25 @@
             return;
           }
         } catch (e) {}
+      } else {
+        try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
+      }
+
+      let useNoCache = false;
+      if (forceNetwork) {
+        try {
+          if (sessionStorage.getItem(NN_FB_JUST_SUBMITTED_KEY) === '1') {
+            useNoCache = true;
+            sessionStorage.removeItem(NN_FB_JUST_SUBMITTED_KEY);
+          }
+        } catch (e) {}
       }
 
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timeoutId = setTimeout(() => { if (controller) controller.abort(); }, 3500);
+      const timeoutId = setTimeout(() => { if (controller) controller.abort(); }, 8000);
+      const apiUrl = `${NOWNOW_FEEDBACK_API}?action=get_approved${useNoCache ? '&nocache=1' : ''}`;
 
-      fetch(`${NOWNOW_FEEDBACK_API}?action=get_approved`, controller ? { signal: controller.signal } : {})
+      fetch(apiUrl, controller ? { signal: controller.signal } : {})
         .then(r => r.json())
         .then(data => {
           clearTimeout(timeoutId);
@@ -7867,7 +7883,10 @@
 
       const files = Array.from(inputEl.files).slice(0, remain);
       const projectedTotal = fbSelectedImagesBase64.length + files.length;
-      const budgetPerImg = projectedTotal >= 2 ? 21500 : 34000;
+      const weakNet = isWeakNetworkConnection();
+      const singleBudget = weakNet ? 24000 : 34000;
+      const dualBudget = weakNet ? 15500 : 21500;
+      const budgetPerImg = projectedTotal >= 2 ? dualBudget : singleBudget;
       let failedCount = 0;
 
       for (const f of files) {
@@ -7878,8 +7897,8 @@
 
       if (fbSelectedImagesBase64.length >= 2) {
         for (let i = 0; i < fbSelectedImagesBase64.length; i++) {
-          if (fbSelectedImagesBase64[i].length > 21500) {
-            fbSelectedImagesBase64[i] = await recompressDataUrlToBudget(fbSelectedImagesBase64[i], 21500);
+          if (fbSelectedImagesBase64[i].length > dualBudget) {
+            fbSelectedImagesBase64[i] = await recompressDataUrlToBudget(fbSelectedImagesBase64[i], dualBudget);
           }
         }
       }
@@ -7920,7 +7939,135 @@
       fbDraftTimer = setTimeout(() => sendFeedbackDraftToSheets(false), 900);
     }
 
-    function submitClientFeedback() {
+    function isWeakNetworkConnection() {
+      try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (!conn) return false;
+        if (conn.saveData) return true;
+        const et = String(conn.effectiveType || '').toLowerCase();
+        if (et === 'slow-2g' || et === '2g' || et === '3g') return true;
+        if (typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 1.5) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function getFeedbackOutbox() {
+      try {
+        const raw = localStorage.getItem(NN_FB_OUTBOX_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveFeedbackToOutbox(payload) {
+      if (!payload || !payload.session) return;
+      try {
+        const box = getFeedbackOutbox();
+        box[payload.session] = { savedAt: Date.now(), payload };
+        localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
+      } catch (e) {
+        // Fallback if images exceed localStorage quota: still preserve text + chips
+        try {
+          const box = getFeedbackOutbox();
+          const slimPayload = Object.assign({}, payload, { images: [] });
+          box[payload.session] = { savedAt: Date.now(), payload: slimPayload };
+          localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
+        } catch (e2) {}
+      }
+    }
+
+    function removeFeedbackFromOutbox(sessionId) {
+      if (!sessionId) return;
+      try {
+        const box = getFeedbackOutbox();
+        if (box[sessionId]) {
+          delete box[sessionId];
+          if (Object.keys(box).length === 0) localStorage.removeItem(NN_FB_OUTBOX_KEY);
+          else localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
+        }
+      } catch (e) {}
+    }
+
+    async function postFeedbackWithRetry(payload, maxRetries = 2) {
+      const bodyStr = JSON.stringify(payload);
+      const canKeepAlive = bodyStr.length < 60000;
+      const backoffMs = [1500, 3000];
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = setTimeout(() => { if (controller) controller.abort(); }, 12000);
+        try {
+          const fetchOpts = {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          };
+          if (canKeepAlive) fetchOpts.keepalive = true;
+          if (controller) fetchOpts.signal = controller.signal;
+
+          const r = await fetch(NOWNOW_FEEDBACK_API, fetchOpts);
+          clearTimeout(timeoutId);
+          let data = null;
+          try { data = await r.json(); } catch (e) {}
+
+          if (r.ok && data && (data.status === 'success' || data.status === 'denied' || data.status === 'empty')) {
+            return { ok: true, data };
+          }
+          if (attempt < maxRetries) {
+            await new Promise(res => setTimeout(res, backoffMs[attempt] || 3000));
+            continue;
+          }
+          return { ok: r.ok, data };
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (attempt < maxRetries) {
+            await new Promise(res => setTimeout(res, backoffMs[attempt] || 3000));
+            continue;
+          }
+          return { ok: false, data: null };
+        }
+      }
+      return { ok: false, data: null };
+    }
+
+    let fbOutboxFlushing = false;
+    async function flushPendingFeedbackOutbox() {
+      if (fbOutboxFlushing) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      const box = getFeedbackOutbox();
+      const keys = Object.keys(box);
+      if (!keys.length) return;
+      fbOutboxFlushing = true;
+      const maxAgeMs = 7 * 24 * 60 * 60 * 1000;
+      try {
+        for (const sessKey of keys) {
+          const entry = box[sessKey];
+          if (!entry || !entry.payload || (Date.now() - (entry.savedAt || 0)) > maxAgeMs) {
+            removeFeedbackFromOutbox(sessKey);
+            continue;
+          }
+          const { ok, data } = await postFeedbackWithRetry(entry.payload, 1);
+          if (ok && data && (data.status === 'success' || data.status === 'denied' || data.status === 'empty')) {
+            removeFeedbackFromOutbox(sessKey);
+            if (data.status === 'success' || data.status === 'denied') {
+              markSessionSubmittedLocal(sessKey);
+              if (data.status === 'success') {
+                try {
+                  sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
+                  sessionStorage.removeItem('nn_reviews_v1');
+                } catch (e) {}
+              }
+            }
+          }
+        }
+      } finally {
+        fbOutboxFlushing = false;
+      }
+    }
+
+    async function submitClientFeedback() {
       const msgText = (document.getElementById('fbMessageText')?.value || '').trim();
       const hasImgs = Array.isArray(fbSelectedImagesBase64) && fbSelectedImagesBase64.length > 0;
       const touchStr = Array.from(fbTouchpointsSet).join(', ');
@@ -7951,57 +8098,50 @@
         images: safeImages
       };
 
-      fetch(NOWNOW_FEEDBACK_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      })
-        .then(async r => {
-          let data = null;
-          try { data = await r.json(); } catch (e) {}
-          return { ok: r.ok, data };
-        })
-        .then(({ ok, data }) => {
-          if (ok && data && data.status === 'success') {
-            if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_submit');
-            markSessionSubmittedLocal(activeClientSessionId);
-            playChime(880, 0.32);
-            showSessionNotice(
-              lang === 'en' ? 'Letter Sealed & Delivered ✨' : 'Thư Đã Được Niêm Phong ✨',
-              lang === 'en'
-                ? 'NowNow has received your warm note and unlocked your Free Lifelong Check-Ins perk. Thank you so much!'
-                : 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'
-            );
-            showBonusTarotGift();
-          } else if (data && data.status === 'denied') {
-            markSessionSubmittedLocal(activeClientSessionId);
-            setFbSubmitBtnState(false);
-            showSessionNotice(
-              t('sess_done_title'),
-              data.message || t('sess_done_body'),
-              false,
-              { titleKey: 'sess_done_title', bodyKey: 'sess_done_body' }
-            );
-          } else if (data && data.status === 'empty') {
-            setFbSubmitBtnState(false);
-            showToast(data.message || (lang === 'en' ? 'Please write a short note or attach a photo first.' : 'Bạn viết đôi dòng cảm nhận hoặc đính kèm ảnh kỷ niệm trước khi gửi nhé!'));
-          } else {
-            setFbSubmitBtnState(false);
-            showSessionNotice(
-              lang === 'en' ? 'Connection hiccup' : 'Kết nối hơi chập chờn',
-              (data && data.message) || (lang === 'en' ? 'Your letter could not be sent yet. Your message and photos are still safe, please try again.' : 'Thư chưa kịp gửi đi, nội dung và ảnh của bạn vẫn còn nguyên, bạn thử gửi lại nhé!'),
-              true
-            );
-          }
-        })
-        .catch(() => {
-          setFbSubmitBtnState(false);
-          showSessionNotice(
-            lang === 'en' ? 'Connection hiccup' : 'Kết nối hơi chập chờn',
-            lang === 'en' ? 'Your letter could not be sent yet. Your message and photos are still safe, please try again.' : 'Thư chưa kịp gửi đi, nội dung và ảnh của bạn vẫn còn nguyên, bạn thử gửi lại nhé!',
-            true
-          );
-        });
+      saveFeedbackToOutbox(payload);
+
+      const { ok, data } = await postFeedbackWithRetry(payload, 2);
+
+      if (ok && data && data.status === 'success') {
+        removeFeedbackFromOutbox(activeClientSessionId);
+        try {
+          sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
+          sessionStorage.removeItem('nn_reviews_v1');
+        } catch (e) {}
+        if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_submit');
+        markSessionSubmittedLocal(activeClientSessionId);
+        playChime(880, 0.32);
+        showSessionNotice(
+          lang === 'en' ? 'Letter Sealed & Delivered ✨' : 'Thư Đã Được Niêm Phong ✨',
+          lang === 'en'
+            ? 'NowNow has received your warm note and unlocked your Free Lifelong Check-Ins perk. Thank you so much!'
+            : 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'
+        );
+        showBonusTarotGift();
+      } else if (data && data.status === 'denied') {
+        removeFeedbackFromOutbox(activeClientSessionId);
+        markSessionSubmittedLocal(activeClientSessionId);
+        setFbSubmitBtnState(false);
+        showSessionNotice(
+          t('sess_done_title'),
+          data.message || t('sess_done_body'),
+          false,
+          { titleKey: 'sess_done_title', bodyKey: 'sess_done_body' }
+        );
+      } else if (data && data.status === 'empty') {
+        removeFeedbackFromOutbox(activeClientSessionId);
+        setFbSubmitBtnState(false);
+        showToast(data.message || (lang === 'en' ? 'Please write a short note or attach a photo first.' : 'Bạn viết đôi dòng cảm nhận hoặc đính kèm ảnh kỷ niệm trước khi gửi nhé!'));
+      } else {
+        setFbSubmitBtnState(false);
+        showSessionNotice(
+          lang === 'en' ? 'Connection hiccup' : 'Kết nối hơi chập chờn',
+          (data && data.message) || (lang === 'en'
+            ? 'Your letter and photos are safely saved on your device and will auto-send when your connection returns, or you can tap Send again now.'
+            : 'Mạng đang yếu nhưng thư và ảnh đã được lưu an toàn trên máy bạn. Hệ thống sẽ tự gửi lại ngay khi có mạng, hoặc bạn có thể bấm gửi lại ngay nhé!'),
+          true
+        );
+      }
     }
 
     /* =========================================================================
@@ -8637,6 +8777,8 @@
       fetchLiveWebReviews();
       checkUrlForSessionParam();
       initClarityAndDigitalFootprint();
+      flushPendingFeedbackOutbox();
+      window.addEventListener('online', () => { flushPendingFeedbackOutbox(); });
     });
   </script>
 </body>

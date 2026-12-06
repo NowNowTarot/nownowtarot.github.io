@@ -20,13 +20,16 @@
   <meta property="og:image" content="https://nownowtarot.github.io/banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NowNow Tarot — Trải bài Tarot 1:1 kết hợp Tâm lý học Nhận thức CBT &amp; Carl Jung, 0đ đặt cọc">
   <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NowNow Tarot | Thấu Cảm Lý Trí (@nownowtarot)">
   <meta name="twitter:description" content="Gỡ rối nhận thức &amp; định hướng tinh thần cùng NowNow Tarot. 0đ đặt cọc, xem xong nhẹ lòng mới thanh toán.">
   <meta name="twitter:image" content="https://nownowtarot.github.io/banner.jpg">
+  <meta name="twitter:image:alt" content="NowNow Tarot — Tarot kết hợp Tâm lý học CBT &amp; Carl Jung">
 
   <!-- Favicons -->
   <link rel="icon" href="https://nownowtarot.github.io/favicon.ico" sizes="any">
@@ -37,29 +40,33 @@
   <link rel="icon" type="image/png" sizes="512x512" href="https://nownowtarot.github.io/android-chrome-512x512.png">
   <link rel="manifest" href="https://nownowtarot.github.io/site.webmanifest">
 
-  <!-- Fonts -->
+  <!-- Fonts & LCP Preload -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-sanctuary.webp" fetchpriority="high" type="image/webp">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
-  <!-- JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "NowNow Tarot",
-    "alternateName": ["NowNowTarot", "NowNow"],
-    "url": "https://nownowtarot.github.io/"
-  }
-  </script>
+  <!-- Unified JSON-LD @graph -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "WebSite",
+        "@id": "https://nownowtarot.github.io/#website",
+        "name": "NowNow Tarot",
+        "alternateName": ["NowNowTarot", "@nownowtarot", "NowNow"],
+        "url": "https://nownowtarot.github.io/",
+        "inLanguage": ["vi-VN", "en"],
+        "publisher": {
+          "@id": "https://nownowtarot.github.io/#organization"
+        }
+      },
+      {
+        "@type": ["Organization", "OnlineBusiness"],
         "@id": "https://nownowtarot.github.io/#organization",
         "name": "NowNow Tarot",
+        "alternateName": "@nownowtarot",
         "url": "https://nownowtarot.github.io/",
         "logo": {
           "@type": "ImageObject",
@@ -67,6 +74,27 @@
           "width": 512,
           "height": 512
         },
+        "knowsAbout": [
+          "Tarot Reading",
+          "Cognitive Behavioral Therapy (CBT)",
+          "Jungian Psychology",
+          "Emotional Counseling"
+        ],
+        "areaServed": ["VN", "DE", "US", "AU", "JP", "SG", "Global"],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "url": "https://m.me/NowNowTarot",
+            "availableLanguage": ["Vietnamese", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "url": "https://ig.me/m/nownowtarot",
+            "availableLanguage": ["Vietnamese", "English"]
+          }
+        ],
         "sameAs": [
           "https://www.instagram.com/nownowtarot/",
           "https://www.threads.com/@nownowtarot",
@@ -75,16 +103,29 @@
         ]
       },
       {
-        "@type": ["ProfessionalService", "Service"],
+        "@type": "Service",
         "@id": "https://nownowtarot.github.io/#service",
         "name": "NowNow Tarot - Trải Bài Tarot & Tâm Lý Học Nhận Thức (CBT & Carl Jung)",
+        "serviceType": "1-on-1 Tarot Reading & Cognitive Psychology Reflection",
         "url": "https://nownowtarot.github.io/",
         "image": "https://nownowtarot.github.io/banner.jpg",
-        "priceRange": "29.500₫ - 469.000₫",
         "description": "Phiên trải bài Tarot 1:1 kết hợp Tâm lý học Nhận thức (CBT & Carl Jung). 0đ đặt cọc, nhẹ lòng mới tính phí, mở khóa đặc quyền tâm sự 0đ trọn đời.",
         "provider": {
           "@id": "https://nownowtarot.github.io/#organization"
         },
+        "areaServed": ["VN", "DE", "US", "AU", "JP", "SG", "Global"],
+        "availableChannel": [
+          {
+            "@type": "ServiceChannel",
+            "name": "Voice Note 2 chiều",
+            "serviceUrl": "https://m.me/NowNowTarot"
+          },
+          {
+            "@type": "ServiceChannel",
+            "name": "Google Meet 1:1",
+            "serviceUrl": "https://ig.me/m/nownowtarot"
+          }
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Bảng giá trải bài 1:1 NowNow Tarot",
@@ -142,6 +183,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Khách có thể chọn Voice Note 2 chiều hoặc gọi Google Meet (không cần lộ mặt). Sau phiên xem, khách nhận đầy đủ ảnh trải bài cùng file ghi âm hoặc link Record riêng tư để nghe lại bất cứ lúc nào, đồng thời mở khóa đặc quyền tâm sự 0đ trọn đời."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Khách ở nước ngoài (Đức, Mỹ, Úc, Nhật...) đặt lịch theo múi giờ nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hệ thống ở Chương III tự động quy đổi khung giờ làm việc tại Việt Nam (Ban Ngày 9h00–00:00 VN, Cú Đêm 00:00–4h00 VN) sang đúng giờ địa phương của bạn để đặt lịch dễ dàng mà không cần tự tính chênh lệch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Đặc quyền làm bạn tâm sự 0đ trọn đời hoạt động ra sao?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chỉ cần sau 1 lần trải bài cùng NowNow Tarot, bất cứ khi nào sau này bạn thấy chông chênh hoặc cần người lắng nghe tỉnh táo đều có thể nhắn tâm sự hoàn toàn 0đ mà không bị ép đặt thêm phiên mới."
             }
           }
         ]
@@ -2562,15 +2619,8 @@
 
     /* Desktop / Laptop Custom Cat Paw Cursor (Sumi-e Gold & Crimson) */
     @media (hover: hover) and (pointer: fine) {
-      html, body {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate(-14 14 14)' stroke='%230c0a09' stroke-width='1.5' stroke-linejoin='round'%3E%3Cellipse cx='7.5' cy='11.2' rx='2.5' ry='3.1' fill='%23dbc08e'/%3E%3Cellipse cx='12' cy='7.8' rx='2.5' ry='3.2' fill='%23dbc08e'/%3E%3Cellipse cx='16.8' cy='8.2' rx='2.5' ry='3.2' fill='%23dbc08e'/%3E%3Cellipse cx='20.8' cy='11.8' rx='2.4' ry='3' fill='%23dbc08e'/%3E%3Cpath d='M14 13.2c-3.8 0-6.6 2.8-6.6 5.9 0 2 1.5 3.3 3.6 3.3 1.3 0 2.2-.5 3-.5s1.7.5 3 .5c2.1 0 3.6-1.3 3.6-3.3 0-3.1-2.8-5.9-6.6-5.9z' fill='%23dbc08e'/%3E%3C/g%3E%3C/svg%3E") 14 14, auto;
-      }
-      a, button, summary, label, select, input[type="range"], input[type="checkbox"],
-      .cf-card, .rv-photo-frame, .cat-arena, .cat-real-body, .brand {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg transform='rotate(-10 15 15)' stroke='%23dbc08e' stroke-width='1.4' stroke-linejoin='round'%3E%3Cellipse cx='8' cy='12' rx='2.7' ry='3.3' fill='%23b32a34'/%3E%3Cellipse cx='12.8' cy='8.4' rx='2.7' ry='3.4' fill='%23b32a34'/%3E%3Cellipse cx='17.8' cy='8.8' rx='2.7' ry='3.4' fill='%23b32a34'/%3E%3Cellipse cx='22.1' cy='12.6' rx='2.6' ry='3.2' fill='%23b32a34'/%3E%3Cpath d='M15 14.2c-4.1 0-7.1 3-7.1 6.3 0 2.2 1.6 3.5 3.9 3.5 1.4 0 2.3-.5 3.2-.5s1.8.5 3.2.5c2.3 0 3.9-1.3 3.9-3.5 0-3.3-3-6.3-7.1-6.3z' fill='%23b32a34'/%3E%3C/g%3E%3C/svg%3E") 15 15, pointer;
-      }
-      input[type="text"], textarea {
-        cursor: text;
+      #catArena, #roamingCatHitbox, .cat-slider-wrap, .cat-dock-btn {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(143,31,39,0.88)' stroke='%23dbc08e' stroke-width='1.3'/%3E%3Cg fill='%23f5eee3'%3E%3Ccircle cx='9.6' cy='11.2' r='1.8'/%3E%3Ccircle cx='14' cy='8.8' r='2'/%3E%3Ccircle cx='18.4' cy='11.2' r='1.8'/%3E%3Cpath d='M14 12.6c-2.6 0-4.5 1.75-4.5 3.7 0 1.3 1 2.15 2.35 2.15.95 0 1.55-.32 2.15-.32s1.2.32 2.15.32c1.35 0 2.35-.85 2.35-2.15 0-1.95-1.9-3.7-4.5-3.7z'/%3E%3C/g%3E%3C/svg%3E") 11 6, pointer !important;
       }
     }
 
@@ -2586,6 +2636,460 @@
       }
       .ink-reveal { opacity: 1; transform: none; }
     }
+
+    /* =====================================================================
+       V16 MAX-PING DESIGN, WCAG 2.2, VIEWPORT, A11Y & MOBILE POLISH
+    ===================================================================== */
+    :root {
+      --border-subtle: rgba(219, 192, 142, 0.22);
+      --border-control: rgba(219, 192, 142, 0.46);
+      --border-strong: rgba(219, 192, 142, 0.50);
+    }
+
+    html.modal-lock { overflow: hidden; }
+
+    /* P2-1: Sumi-e Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .silk-textarea:focus-visible {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(219, 192, 142, 0.35);
+    }
+
+    /* P1-4: WCAG 2.2 Contrast & Vietnamese Typography */
+    .silk-textarea, .tz-select, .tf-btn, .topic-chip, .ms-btn, .sess-choice-chip {
+      border-color: var(--border-control);
+    }
+    .rv-avatar-seal, .hub-seal { color: var(--text-primary); }
+    .promise-num, .sess-stamp-badge, .sess-step-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+    .hero-h1 { line-height: 1.18; }
+    .sec-title { line-height: 1.22; }
+    .slider-min-display, .slider-price-display, .journal-num, .fb-counter-pill {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .warp-text { font-weight: 500; }
+    .tf-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* P0-2: Dynamic Viewport Units (svh / dvh) & Safe Area */
+    .hero-sec {
+      min-height: min(680px, calc(100vh - var(--nav-height)));
+      min-height: min(680px, calc(100svh - var(--nav-height)));
+    }
+    .sumie-crescent-moon { top: 10svh; }
+    .summary-preview-box {
+      max-height: min(190px, calc(100vh - 380px));
+      max-height: min(190px, calc(100dvh - 380px));
+    }
+    .lightbox-img {
+      max-height: 82vh;
+      max-height: 82dvh;
+    }
+    .roaming-cat-canvas {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .roaming-cat-hitbox {
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    .sumie-overlay {
+      overscroll-behavior: contain;
+    }
+    .session-card {
+      max-height: 90vh;
+      max-height: calc(var(--vvh, 100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+
+    /* P1-3: Compact Roaming Cat Bubble (3-line clamp) */
+    .roaming-cat-bubble {
+      max-width: min(228px, 64vw);
+      font-size: 0.75rem;
+      padding: 7px 11px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* P0-1: Interstitial Warp Screen Fallback Controls */
+    .warp-actions {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .warp-actions.is-visible { display: flex; }
+    .warp-action-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(219, 192, 142, 0.35);
+      box-shadow: 0 8px 22px rgba(143, 31, 39, 0.38);
+    }
+    .warp-action-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 0.84rem;
+      text-decoration: none;
+      border: 1px solid var(--border-control);
+      cursor: pointer;
+    }
+    .warp-iab-tip {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 34ch;
+    }
+    .warp-iab-tip.is-visible { display: block; }
+
+    /* P0-6: Skeleton Cards for Feedback Loading */
+    .rv-skeleton-card {
+      min-height: 220px;
+      border-radius: var(--r-md);
+      background: linear-gradient(110deg, #171210 25%, #211a17 50%, #171210 75%);
+      background-size: 200% 100%;
+      animation: rvShimmer 1.5s infinite linear;
+      border: 1px solid var(--border-subtle);
+    }
+    @keyframes rvShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .rv-retry-bar {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* P1-2: Slider Value Hint, Quick Consult Link & Chapter Soft CTA */
+    .slider-value-hint {
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-top: 4px;
+      margin-bottom: 4px;
+      text-align: right;
+      min-height: 18px;
+      line-height: 1.35;
+    }
+    .quick-consult-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 8px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .quick-consult-link:hover { opacity: 1; color: var(--text-primary); }
+    .chapter-soft-cta {
+      margin-top: 26px;
+      padding: 16px 20px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.14), rgba(21, 17, 16, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chapter-soft-cta-text {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* P2-2: Chapter Dividers, Coverflow Lacquer & Zoom Badge, Mobile Swipe Hint, Laptop Journal Clamp, Footer Trust */
+    .chapter-sec + .chapter-sec {
+      padding-top: calc(var(--section-py) * 0.72);
+    }
+    .chapter-sec + .chapter-sec::before {
+      content: '';
+      display: block;
+      width: min(360px, 72%);
+      height: 1px;
+      margin: 0 auto calc(var(--section-py) * 0.72);
+      background: linear-gradient(90deg, transparent, rgba(219, 192, 142, 0.22) 28%, rgba(179, 42, 52, 0.42) 50%, rgba(219, 192, 142, 0.22) 72%, transparent);
+    }
+    .cf-card {
+      background: radial-gradient(circle at 50% 35%, #221a17 0%, #130f0d 100%);
+    }
+    .cf-zoom-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(12, 10, 9, 0.76);
+      border: 1px solid rgba(219, 192, 142, 0.4);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .cf-card.pos-0 .cf-zoom-badge { opacity: 1; }
+    .mobile-swipe-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-top: 8px;
+      opacity: 0.86;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-swipe-hint.is-faded { opacity: 0; pointer-events: none; }
+    .footer-trust-line {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* P2-2: Laptop Journal 5-line clamp for even 3-column grid */
+    @media (min-width: 861px) {
+      .hero-sec {
+        padding-top: clamp(24px, 3.5vh, 44px);
+        padding-bottom: clamp(32px, 4.5vh, 56px);
+      }
+      .hero-art-frame {
+        max-height: min(490px, calc(100svh - var(--nav-height) - 72px));
+      }
+      .journal-quote.is-clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .journal-expand-inline.is-visible {
+        display: inline-block;
+      }
+    }
+
+    /* P1-1 & P2-2: Short Laptop Screens (1366x768 & 125% Windows DPI) */
+    @media (max-height: 760px) and (min-width: 861px) {
+      .hero-art-frame { aspect-ratio: 10 / 11; }
+      .hero-grid { gap: 28px; }
+      .booking-summary-card { padding: 16px; }
+      .letter-scroll-wrap { margin: 8px 0 12px; }
+      .summary-preview-box {
+        max-height: min(155px, calc(100dvh - 340px));
+      }
+      .portal-cta-btn {
+        min-height: 44px;
+        padding: 10px 14px;
+      }
+    }
+    @media (max-height: 600px) and (min-width: 861px) {
+      .booking-summary-card { padding: 12px 14px; }
+      .summary-head { margin-bottom: 6px; padding-bottom: 6px; }
+      .letter-scroll-wrap { margin: 6px 0 8px; }
+      .summary-preview-box {
+        max-height: 104px;
+        padding: 8px 42px 8px 12px;
+        font-size: 0.78rem;
+      }
+      .portal-cta-stack { gap: 6px; }
+      .portal-cta-btn { min-height: 40px; padding: 8px 12px; }
+      .quick-consult-link { margin-top: 4px; min-height: 36px; padding: 4px 8px; }
+      .zero-deposit-note { margin-top: 6px; }
+    }
+
+    /* Mobile Overrides (<= 860px) */
+    @media (max-width: 860px) {
+      /* P0-2: Zero iOS auto-zoom (explicit 16px, immune to mobile html root 15px) */
+      .silk-textarea, .tz-select, #fbMessageText, #fbNameInput {
+        font-size: 16px !important;
+        min-height: 44px;
+      }
+      .sumie-crescent-moon { top: 8svh; }
+
+      /* P0-3: Lighter mobile GPU pipeline */
+      .sumie-washi-noise { display: none; }
+      .top-bar, .mobile-booking-bar {
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+
+      /* P1-1: Balanced Mobile Above-the-Fold */
+      .hero-logo-img { display: none; }
+      .hero-brand-row { margin-bottom: 8px; }
+      .hero-brand-label {
+        border-left: none;
+        padding-left: 0;
+        font-size: 0.68rem;
+        letter-spacing: 0.11em;
+      }
+      .hero-sec { padding-top: 14px; padding-bottom: 24px; min-height: auto; }
+      .hero-grid { gap: 16px; }
+      .hero-h1 { font-size: clamp(1.82rem, 7.2vw, 2.3rem); line-height: 1.18; }
+      .hero-sub { margin-top: 10px; font-size: 0.875rem; line-height: 1.58; }
+      .hero-price-pill { margin-top: 12px; }
+      .hero-actions { margin-top: 14px; gap: 8px; }
+      .hero-art-frame {
+        aspect-ratio: 16 / 10;
+        max-height: 220px;
+      }
+      .hero-art-frame img { object-position: center 34%; }
+
+      /* P2-2: Chapter II peek next card + swipe hint */
+      .promise-card { flex: 0 0 80vw; }
+      .mobile-swipe-hint { display: block; }
+
+      /* P0-5: Full 78-card Tarot bubble without ellipsis truncation */
+      .cat-head-bubble.is-tarot {
+        left: 50% !important;
+        top: 48px !important;
+        width: calc(100% - 20px);
+        max-width: calc(100% - 20px);
+        max-height: 175px;
+        overflow-y: auto;
+        pointer-events: auto;
+        text-align: left;
+        padding: 10px 13px;
+        transform: translate3d(-50%, 0, 0) scale(0.96);
+      }
+      .cat-head-bubble.is-tarot.show {
+        transform: translate3d(-50%, 0, 0) scale(1);
+      }
+      .cat-head-bubble.is-tarot .cat-head-bubble-text {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+      }
+      .cat-head-bubble.is-tarot::after { display: none; }
+
+      /* P1-2: Mobile dock full-width CTA when in companion */
+      .mobile-booking-bar.in-companion .m-bar-cat-btn { display: none; }
+      .mobile-booking-bar.in-companion .m-bar-cta { flex: 1 1 100%; width: 100%; }
+
+      /* P1-6: All 13+ Mobile Tap Targets >= 44x44px */
+      .m-promise-dot {
+        position: relative;
+        width: 36px;
+        height: 44px;
+        background: transparent !important;
+        border: none;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .m-promise-dot::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(219, 192, 142, 0.35);
+        transition: all 0.25s ease;
+      }
+      .m-promise-dot.active::after {
+        width: 24px;
+        background: var(--gold);
+      }
+      .fb-thumb-remove {
+        position: relative;
+        width: 26px;
+        height: 26px;
+      }
+      .fb-thumb-remove::after {
+        content: '';
+        position: absolute;
+        inset: -9px;
+      }
+      .cat-roam-toggle-btn {
+        position: relative;
+        min-height: 32px;
+      }
+      .cat-roam-toggle-btn::after {
+        content: '';
+        position: absolute;
+        inset: -6px 0;
+      }
+      .ms-btn,
+      .topic-chip,
+      .tab-btn,
+      .j-filter-btn,
+      .cat-dock-btn,
+      .cat-dock-btn.tarot,
+      .cat-dock-btn.book,
+      .sess-choice-chip,
+      .tz-toggle-btn,
+      .journal-cat-btn,
+      .journal-link,
+      .journal-expand-inline,
+      .footer-utils .pill-ghost {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cat-sound-mini-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .copy-letter-icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .summary-preview-box {
+        padding-right: 54px;
+      }
+      .chapter-soft-cta {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2597,7 +3101,7 @@
 
   <!-- Global Roaming Black Cat Overlay (Runs freely across page, docks into #catArena) -->
   <canvas id="roamingCatCanvas" class="roaming-cat-canvas" aria-hidden="true"></canvas>
-  <button type="button" id="roamingCatHitbox" class="roaming-cat-hitbox" aria-label="Chạm nựng Hoàng Thượng Mèo Đen"></button>
+  <button type="button" id="roamingCatHitbox" class="roaming-cat-hitbox" data-i18n-aria="aria_roaming_cat" aria-label="Chạm nựng Hoàng Thượng Mèo Đen"></button>
   <div id="roamingCatBubble" class="roaming-cat-bubble" aria-live="polite"></div>
 
   <!-- 2px Red Silk Scroll Progress -->
@@ -2608,7 +3112,7 @@
   <!-- Top Navigation Bar -->
   <header class="top-bar">
     <a class="brand" href="#sec-hero" onclick="event.preventDefault(); scrollToSection('sec-hero');">
-      <img src="image_403e9a.png" alt="NowNow Tarot Logo" class="brand-logo-sm" onerror="this.style.display='none'">
+      <img src="image_403e9a.png" alt="NowNow Tarot Logo" class="brand-logo-sm" width="44" height="44" decoding="async" onerror="this.style.display='none'">
       <span>NowNow Tarot</span>
     </a>
     <ul class="top-nav" id="topNav">
@@ -2619,8 +3123,8 @@
       <li><button type="button" data-sec="sec-companion" onclick="scrollToSection('sec-companion')" data-i18n="nav_companion">Mèo &amp; Tạp Chí</button></li>
     </ul>
     <div class="top-actions">
-      <button type="button" class="pill-ghost" id="soundBtn" onclick="toggleSound()" title="Âm thanh" aria-label="Bật hoặc tắt âm thanh">🔔</button>
-      <button type="button" class="pill-ghost" id="langBtn" onclick="toggleLang()" aria-label="Đổi ngôn ngữ">EN</button>
+      <button type="button" class="pill-ghost" id="soundBtn" onclick="toggleSound()" title="Âm thanh" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
+      <button type="button" class="pill-ghost" id="langBtn" onclick="toggleLang()" data-i18n-aria="aria_lang" aria-label="Đổi ngôn ngữ">EN</button>
       <button type="button" class="pill-crimson" onclick="scrollToSection('sec-booking')" data-i18n="nav_cta">Đặt lịch 0đ</button>
     </div>
   </header>
@@ -2633,7 +3137,7 @@
       <div class="hero-grid">
         <div class="hero-col-text">
           <div class="hero-brand-row">
-            <img src="image_403e9a.png" alt="Logo NowNow Tarot" class="hero-logo-img" onerror="this.style.display='none'">
+            <img src="image_403e9a.png" alt="Logo NowNow Tarot" class="hero-logo-img" width="44" height="44" decoding="async" onerror="this.style.display='none'">
             <div class="hero-brand-label" data-i18n="hero_eyebrow">NOWNOW TAROT · TÂM LÝ HỌC &amp; CHIÊM NGHIỆM</div>
           </div>
           <h1 class="hero-h1">
@@ -2654,7 +3158,7 @@
         </div>
 
         <div class="hero-art-frame">
-          <img src="assets/hero-sanctuary.webp" alt="Phòng trà Tarot ấm cúng cùng Hoàng Thượng Mèo Đen NowNow Tarot">
+          <img src="assets/hero-sanctuary.webp" alt="Phòng trà Tarot ấm cúng cùng Hoàng Thượng Mèo Đen NowNow Tarot" width="800" height="1000" fetchpriority="high" decoding="sync">
           <div class="hero-art-shade" aria-hidden="true"></div>
           <div class="hero-art-seal" aria-hidden="true">NN</div>
         </div>
@@ -2677,7 +3181,7 @@
       <div class="promises-grid ink-reveal" id="promisesGrid">
         <article class="promise-card">
           <div class="promise-media">
-            <img src="assets/tarot_moon.webp" alt="Lá I The Moon: 0đ Đặt Cọc" loading="lazy">
+            <img src="assets/tarot_moon.webp" alt="Lá I The Moon: 0đ Đặt Cọc" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
             <span class="promise-num" data-i18n="p1_num">LÁ I · THE MOON</span>
           </div>
@@ -2690,7 +3194,7 @@
 
         <article class="promise-card">
           <div class="promise-media">
-            <img src="assets/tarot_star.webp" alt="Lá II The Star: Tarot x CBT và Carl Jung" loading="lazy">
+            <img src="assets/tarot_star.webp" alt="Lá II The Star: Tarot x CBT và Carl Jung" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
             <span class="promise-num" data-i18n="p2_num">LÁ II · THE STAR</span>
           </div>
@@ -2703,7 +3207,7 @@
 
         <article class="promise-card">
           <div class="promise-media">
-            <img src="assets/tarot_cat.webp" alt="Lá III Companion: Tâm Sự 0đ Trọn Đời" loading="lazy">
+            <img src="assets/tarot_cat.webp" alt="Lá III Companion: Tâm Sự 0đ Trọn Đời" width="640" height="400" loading="lazy" decoding="async">
             <div class="promise-media-shade" aria-hidden="true"></div>
             <span class="promise-num" data-i18n="p3_num">LÁ III · COMPANION</span>
           </div>
@@ -2715,6 +3219,7 @@
         </article>
       </div>
 
+      <div class="mobile-swipe-hint" id="mobileSwipeHint" data-i18n="p_swipe_hint">← Vuốt xem 3 lời hứa →</div>
       <div class="mobile-promise-dots" id="mobilePromiseDots" aria-label="Chuyển thẻ lời hứa">
         <button type="button" class="m-promise-dot active" onclick="scrollToPromiseCard(0)" aria-label="Lời hứa 1"></button>
         <button type="button" class="m-promise-dot" onclick="scrollToPromiseCard(1)" aria-label="Lời hứa 2"></button>
@@ -2744,13 +3249,13 @@
             </div>
             <button type="button" class="tz-toggle-btn" id="tzToggleBtn" onclick="toggleMobileTimezone()" data-i18n="tz_change">Đổi</button>
           </div>
-          <select id="tzSelector" class="tz-select" aria-label="Chọn múi giờ"></select>
+          <select id="tzSelector" class="tz-select" data-i18n-aria="aria_tz" aria-label="Chọn múi giờ"></select>
         </div>
 
         <div class="booking-grid">
           <div>
             <div class="step-block">
-              <div class="step-title"><span class="step-badge">1</span> <span data-i18n="b_step1">Chọn Khung Giờ &amp; Thời Lượng</span></div>
+              <h3 class="step-title"><span class="step-badge">1</span> <span data-i18n="b_step1">Chọn Khung Giờ &amp; Thời Lượng</span></h3>
               <div class="tf-grid">
                 <button type="button" class="tf-btn active" id="tfDayBtn" onclick="setTimeframe('day')">
                   <div class="tf-btn-title" data-i18n="b_day">Ban Ngày</div>
@@ -2772,6 +3277,7 @@
                   <div class="slider-price-display" id="sliderPriceText">~59K</div>
                 </div>
               </div>
+              <div id="sliderValueHint" class="slider-value-hint" aria-live="polite"></div>
 
               <div class="cat-slider-wrap" id="catSliderWrap">
                 <div class="cat-slider-track">
@@ -2787,7 +3293,7 @@
                     </svg>
                   </div>
                 </div>
-                <input type="range" id="durationSlider" class="cat-range-native" min="15" max="180" step="5" value="30" aria-label="Chọn số phút trải bài">
+                <input type="range" id="durationSlider" class="cat-range-native" min="15" max="180" step="5" value="30" data-i18n-aria="aria_duration" aria-label="Chọn số phút trải bài">
               </div>
 
               <div class="milestones-row">
@@ -2804,7 +3310,7 @@
             </div>
 
             <div class="step-block">
-              <div class="step-title"><span class="step-badge">2</span> <span data-i18n="b_step2">Hình Thức &amp; Chủ Đề Muốn Gỡ Rối</span></div>
+              <h3 class="step-title"><span class="step-badge">2</span> <span data-i18n="b_step2">Hình Thức &amp; Chủ Đề Muốn Gỡ Rối</span></h3>
               <div class="tf-grid" style="margin-bottom:14px;">
                 <button type="button" class="tf-btn active" id="chVoiceBtn" onclick="setChannelType('Voice Note 2 chiều')">
                   <div class="tf-btn-title" data-i18n="b_voice_title">Voice Note 2 chiều</div>
@@ -2830,11 +3336,11 @@
 
           <div class="booking-summary-card" id="bookingSummaryCard">
             <div class="altar-status-badge" data-i18n="b_seal_badge">Thư Đã Niêm Phong · Sẵn Sàng</div>
-            <div class="step-title" style="margin-bottom:4px;"><span class="step-badge">3</span> <span data-i18n="b_step3">Chuyển Kênh Đặt Lịch</span></div>
+            <h3 class="step-title" style="margin-bottom:4px;"><span class="step-badge">3</span> <span data-i18n="b_step3">Chuyển Kênh Đặt Lịch</span></h3>
             <p style="font-size:0.8rem; color:var(--text-secondary);" data-i18n="b_step3_sub">Chạm một kênh bên dưới để tự động chép sẵn bức thư và mở kênh trò chuyện ngay lập tức.</p>
 
             <div class="letter-scroll-wrap">
-              <button type="button" id="copyBookingOnlyBtn" class="copy-letter-icon-btn" onclick="copyBookingOnly()" title="Sao chép nội dung bức thư" aria-label="Sao chép nội dung bức thư">
+              <button type="button" id="copyBookingOnlyBtn" class="copy-letter-icon-btn" onclick="copyBookingOnly()" title="Sao chép nội dung bức thư" data-i18n-aria="aria_copy_letter" aria-label="Sao chép nội dung bức thư">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
               <div class="summary-preview-box" id="bookingPreviewBox"></div>
@@ -2859,6 +3365,9 @@
               </span>
               <span>↗</span>
             </button>
+            <button type="button" class="quick-consult-link" onclick="openChannelPortal()" data-i18n="b_quick_consult">
+              Chưa rõ cần mấy phút? Nhắn thẳng Now tư vấn trước ↗
+            </button>
           </div>
         </div>
       </div>
@@ -2878,35 +3387,34 @@
       </div>
 
       <div class="tab-bar ink-reveal" role="tablist">
-        <button type="button" class="tab-btn active" id="tabBtnWeb" onclick="switchFeedbackTab('web')">
+        <button type="button" class="tab-btn active" id="tabBtnWeb" role="tab" aria-selected="true" aria-controls="paneWeb" onclick="switchFeedbackTab('web')">
           <span data-i18n="fb_tab_web">Hồi âm trên Web</span> <span id="webReviewCountBadge"></span>
         </button>
-        <button type="button" class="tab-btn" id="tabBtnPhotos" onclick="switchFeedbackTab('photos')">
+        <button type="button" class="tab-btn" id="tabBtnPhotos" role="tab" aria-selected="false" aria-controls="panePhotos" onclick="switchFeedbackTab('photos')">
           <span data-i18n="fb_tab_photos">Ảnh tin nhắn gốc (52)</span>
         </button>
       </div>
 
       <div class="silk-panel ink-reveal">
-        <div class="tab-pane active" id="paneWeb">
+        <div class="tab-pane active" id="paneWeb" role="tabpanel" aria-labelledby="tabBtnWeb">
           <div class="reviews-grid" id="webReviewsGrid">
-            <div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-secondary);" data-i18n="fb_loading">
-              Đang đồng bộ hồi âm mới nhất từ hệ thống NowNow...
-            </div>
+            <div class="rv-skeleton-card" aria-hidden="true"></div>
+            <div class="rv-skeleton-card" aria-hidden="true"></div>
           </div>
           <div style="text-align:center; margin-top:20px;">
             <button type="button" class="pill-ghost hidden" id="loadMoreWebReviewsBtn" onclick="loadMoreWebReviews()" data-i18n="fb_load_more">Xem thêm hồi âm ↓</button>
           </div>
         </div>
 
-        <div class="tab-pane" id="panePhotos">
+        <div class="tab-pane" id="panePhotos" role="tabpanel" aria-labelledby="tabBtnPhotos">
           <div class="coverflow-viewport" id="fbViewerBox">
-            <div class="cf-card pos-m2" id="cfCardM2" onclick="stepFeedbackPhoto(-2)"><img src="" alt="Hồi âm trước" loading="lazy"></div>
-            <div class="cf-card pos-m1" id="cfCardM1" onclick="stepFeedbackPhoto(-1)"><img src="" alt="Hồi âm gần nhất" loading="lazy"></div>
-            <div class="cf-card pos-0" id="cfCard0" onclick="openLightbox(FEEDBACK_LIST[currentFbIdx] + '.webp')"><img id="fbMainImg" src="fb53.webp" alt="Feedback khách hàng NowNow Tarot" loading="lazy"></div>
-            <div class="cf-card pos-p1" id="cfCardP1" onclick="stepFeedbackPhoto(1)"><img src="" alt="Hồi âm tiếp theo" loading="lazy"></div>
-            <div class="cf-card pos-p2" id="cfCardP2" onclick="stepFeedbackPhoto(2)"><img src="" alt="Hồi âm kế tiếp" loading="lazy"></div>
-            <button type="button" class="fb-nav-btn fb-prev" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
-            <button type="button" class="fb-nav-btn fb-next" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
+            <div class="cf-card pos-m2" id="cfCardM2" onclick="stepFeedbackPhoto(-2)"><img alt="Hồi âm trước" loading="lazy" decoding="async"></div>
+            <div class="cf-card pos-m1" id="cfCardM1" onclick="stepFeedbackPhoto(-1)"><img alt="Hồi âm gần nhất" loading="lazy" decoding="async"></div>
+            <div class="cf-card pos-0" id="cfCard0" onclick="openLightbox(FEEDBACK_LIST[currentFbIdx] + '.webp')"><img id="fbMainImg" alt="Feedback khách hàng NowNow Tarot" loading="lazy" decoding="async"><span class="cf-zoom-badge" data-i18n="fb_zoom_badge">Chạm phóng to ⤢</span></div>
+            <div class="cf-card pos-p1" id="cfCardP1" onclick="stepFeedbackPhoto(1)"><img alt="Hồi âm tiếp theo" loading="lazy" decoding="async"></div>
+            <div class="cf-card pos-p2" id="cfCardP2" onclick="stepFeedbackPhoto(2)"><img alt="Hồi âm kế tiếp" loading="lazy" decoding="async"></div>
+            <button type="button" class="fb-nav-btn fb-prev" data-i18n-aria="aria_prev_photo" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
+            <button type="button" class="fb-nav-btn fb-next" data-i18n-aria="aria_next_photo" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
             <div class="fb-counter-pill" id="fbCounterPill">01 / 52</div>
           </div>
           <div class="cf-controls-bar">
@@ -2914,12 +3422,17 @@
               Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to
             </div>
             <div class="fb-scrubber-row">
-              <button type="button" class="fb-scrub-btn" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
-              <input type="range" id="fbPhotoScrubber" class="fb-scrub-range" min="0" max="51" step="1" value="0" aria-label="Thanh trượt chọn 52 ảnh hồi âm" oninput="selectFeedbackPhoto(Number(this.value), true)" onchange="selectFeedbackPhoto(Number(this.value), true)">
-              <button type="button" class="fb-scrub-btn" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
+              <button type="button" class="fb-scrub-btn" data-i18n-aria="aria_prev_photo" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
+              <input type="range" id="fbPhotoScrubber" class="fb-scrub-range" min="0" max="51" step="1" value="0" data-i18n-aria="aria_scrubber" aria-label="Thanh trượt chọn 52 ảnh hồi âm" oninput="selectFeedbackPhoto(Number(this.value), true)" onchange="selectFeedbackPhoto(Number(this.value), true)">
+              <button type="button" class="fb-scrub-btn" data-i18n-aria="aria_next_photo" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="chapter-soft-cta ink-reveal">
+        <div class="chapter-soft-cta-text" data-i18n="soft_cta_text">Thấy đủ an tâm rồi? Chọn khung giờ hợp với bạn — luôn 0đ đặt cọc.</div>
+        <button type="button" class="btn-primary" onclick="scrollToSection('sec-booking')" data-i18n="soft_cta_btn">Chọn Khung Giờ Của Bạn ↑</button>
       </div>
     </section>
 
@@ -2932,19 +3445,19 @@
           <span class="chapter-seal">V</span>
           <span data-i18n="cat_eyebrow">Chương V · Thư Giãn &amp; Giải Đáp</span>
         </div>
-        <h2 class="sec-title" data-i18n-html="cat_heading_html">Gặp Bạn <em>Mèo Lữ Hành</em> Giữ Cửa</h2>
-        <p class="sec-lead" data-i18n="cat_sub">Chạm bất kỳ đâu trên nền để gọi bé mèo chạy tới, hoặc bấm rút nhanh 1 lá Tarot trước khi đặt lịch.</p>
+        <h2 class="sec-title" data-i18n-html="cat_heading_html">Góc Nhỏ <em>Đền Trăng</em> &amp; Hoàng Thượng Mèo Đen</h2>
+        <p class="sec-lead" data-i18n="cat_sub">Chạm lên sàn gỗ gọi bé mèo chạy tới, chạm lò sưởi cho bé ngủ ấm, chạm bàn Tarot hoặc nựng trực tiếp bé mèo.</p>
       </div>
 
       <div class="silk-panel ink-reveal">
-        <div class="cat-arena" id="catArena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
-          <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Now" class="room-bg-img" id="roomBgImg" loading="lazy">
+        <div class="cat-arena" id="catArena" data-i18n-aria="aria_cat_arena" aria-label="Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen">
+          <img src="assets/cat-room-bg.webp" alt="Phòng trà Tarot có cửa sổ chiêm tinh, lò sưởi và Now" class="room-bg-img" id="roomBgImg" width="1280" height="720" loading="lazy" decoding="async">
           <div class="room-vignette" aria-hidden="true"></div>
           <canvas id="roomFxCanvas" class="room-fx-canvas" aria-hidden="true"></canvas>
 
           <div class="cat-room-badge" id="catRoomStateBadge">
             <span class="cat-room-dot" aria-hidden="true"></span>
-            <span id="catRoomStateText" data-i18n="cat_state_idle">Đang dạo quanh thảm đỏ...</span>
+            <span id="catRoomStateText">Đang dạo quanh phòng trà...</span>
           </div>
           <button type="button" class="cat-roam-toggle-btn is-active" id="catRoamToggleBtn" onclick="toggleCatRoaming(event)" data-i18n="cat_roam_on">🐾 Tự do dạo web</button>
 
@@ -2953,13 +3466,13 @@
           </div>
         </div>
 
-        <div class="cat-playground-dock" role="toolbar" aria-label="Tương tác với Mèo Lữ Hành 3D">
+        <div class="cat-playground-dock" role="toolbar" data-i18n-aria="aria_cat_toolbar" aria-label="Tương tác với Hoàng Thượng Mèo Đen">
           <button type="button" class="cat-dock-btn tarot" onclick="catChatReply('tarot')" data-i18n="cat_btn_tarot">🎴 Rút 1 lá Tarot</button>
           <button type="button" class="cat-dock-btn" onclick="catChatReply('love')" data-i18n="cat_btn_love">💘 Tình yêu</button>
           <button type="button" class="cat-dock-btn" onclick="catChatReply('cbt')" data-i18n="cat_btn_cbt">🧠 Góc nhìn CBT</button>
           <button type="button" class="cat-dock-btn" onclick="catChatReply('career')" data-i18n="cat_btn_career">💼 Công việc</button>
           <button type="button" class="cat-dock-btn" onclick="catChatReply('gossip')" data-i18n="cat_btn_gossip">🤭 Chuyện phiếm</button>
-          <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-label="Bật hoặc tắt âm thanh">🔔</button>
+          <button type="button" class="cat-sound-mini-btn" id="catSoundMiniBtn" onclick="toggleSound()" title="Bật/tắt tiếng mèo" aria-pressed="true" data-i18n-aria="aria_sound" aria-label="Bật hoặc tắt âm thanh">🔔</button>
           <button type="button" class="cat-dock-btn book" onclick="scrollToSection('sec-booking')" data-i18n="cat_btn_book">Đặt lịch 0đ ↑</button>
         </div>
       </div>
@@ -2968,6 +3481,10 @@
     <!-- TẠP CHÍ TÂM LÝ THREADS (#sec-journal) -->
     <section class="chapter-sec" id="sec-journal">
       <div class="chapter-header ink-reveal">
+        <div class="chapter-kicker">
+          <span class="chapter-seal">VI</span>
+          <span data-i18n="j_eyebrow">Tạp Chí · Threads</span>
+        </div>
         <h2 class="sec-title" data-i18n-html="j_heading_html">Góc Nhìn Tâm Lý <em>Trên Threads</em></h2>
         <p class="sec-lead" data-i18n="j_sub">Những bài viết thẳng thắn về tình yêu, ranh giới cảm xúc và tâm lý nhận thức từ @nownowtarot.</p>
         <div class="journal-filter-row" id="journalFilterRow">
@@ -2982,11 +3499,15 @@
       </div>
     </section>
 
-    <!-- 3 CÂU HỎI THƯỜNG GẶP (#sec-faq) - KHỚP 100% JSON-LD FAQPage -->
+    <!-- 5 CÂU HỎI THƯỜNG GẶP (#sec-faq) - KHỚP 100% JSON-LD FAQPage -->
     <section class="chapter-sec" id="sec-faq">
       <div class="chapter-header ink-reveal">
+        <div class="chapter-kicker">
+          <span class="chapter-seal">VII</span>
+          <span data-i18n="faq_eyebrow">Giải Đáp · FAQ</span>
+        </div>
         <h2 class="sec-title" data-i18n-html="faq_heading_html">Câu Hỏi <em>Thường Gặp</em></h2>
-        <p class="sec-lead" data-i18n="faq_sub">Ba điều khách mới thường hỏi nhất trước khi bước vào phiên trải bài 1:1 cùng NowNow Tarot.</p>
+        <p class="sec-lead" data-i18n="faq_sub">Năm điều khách mới thường hỏi nhất trước khi bước vào phiên trải bài 1:1 cùng NowNow Tarot.</p>
       </div>
 
       <div class="faq-list ink-reveal">
@@ -3010,6 +3531,25 @@
             Khách có thể chọn Voice Note 2 chiều hoặc gọi Google Meet (không cần lộ mặt). Sau phiên xem, khách nhận đầy đủ ảnh trải bài cùng file ghi âm hoặc link Record riêng tư để nghe lại bất cứ lúc nào, đồng thời mở khóa đặc quyền tâm sự 0đ trọn đời.
           </div>
         </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq_q4">Khách ở nước ngoài (Đức, Mỹ, Úc, Nhật...) đặt lịch theo múi giờ nào?</summary>
+          <div class="faq-answer" data-i18n="faq_a4">
+            Hệ thống ở Chương III tự động quy đổi khung giờ làm việc tại Việt Nam (Ban Ngày 9h00–00:00 VN, Cú Đêm 00:00–4h00 VN) sang đúng giờ địa phương của bạn để đặt lịch dễ dàng mà không cần tự tính chênh lệch.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq_q5">Đặc quyền làm bạn tâm sự 0đ trọn đời hoạt động ra sao?</summary>
+          <div class="faq-answer" data-i18n="faq_a5">
+            Chỉ cần sau 1 lần trải bài cùng NowNow Tarot, bất cứ khi nào sau này bạn thấy chông chênh hoặc cần người lắng nghe tỉnh táo đều có thể nhắn tâm sự hoàn toàn 0đ mà không bị ép đặt thêm phiên mới.
+          </div>
+        </details>
+      </div>
+
+      <div class="chapter-soft-cta ink-reveal">
+        <div class="chapter-soft-cta-text" data-i18n="soft_cta_text">Thấy đủ an tâm rồi? Chọn khung giờ hợp với bạn — luôn 0đ đặt cọc.</div>
+        <button type="button" class="btn-primary" onclick="scrollToSection('sec-booking')" data-i18n="soft_cta_btn">Chọn Khung Giờ Của Bạn ↑</button>
       </div>
     </section>
   </main>
@@ -3018,10 +3558,11 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="image_403e9a.png" alt="NowNow Tarot" class="brand-logo-sm" style="width:42px;height:42px;" onerror="this.style.display='none'">
+        <img src="image_403e9a.png" alt="NowNow Tarot" class="brand-logo-sm" width="42" height="42" decoding="async" style="width:42px;height:42px;" onerror="this.style.display='none'">
         <div>
           <div class="footer-brand-name">NowNow Tarot</div>
           <div class="footer-brand-sub" data-i18n="footer_tagline">Tarot × Tâm Lý Học Nhận Thức (CBT &amp; Carl Jung)</div>
+          <div class="footer-trust-line" data-i18n="footer_trust">Bảo mật danh tính · 0đ đặt cọc · Không dùng AI trả lời thay người</div>
         </div>
       </div>
       <div class="embossed-social-row" aria-label="Kết nối mạng xã hội NowNow Tarot">
@@ -3039,7 +3580,7 @@
         </a>
       </div>
       <div class="footer-utils">
-        <button type="button" class="pill-ghost" onclick="toggleSound()" data-i18n="footer_sound">🔔 Âm thanh</button>
+        <button type="button" class="pill-ghost" id="footerSoundBtn" onclick="toggleSound()" aria-pressed="true" data-i18n="footer_sound">🔔 Âm thanh</button>
         <button type="button" class="pill-ghost" onclick="toggleLang()">🌐 VI / EN</button>
       </div>
     </div>
@@ -3057,11 +3598,11 @@
   <!-- 1. Channel Portal -->
   <section class="sumie-overlay" id="eclipsePortal" aria-hidden="true" onclick="if(event.target===this) closeChannelPortal()">
     <div class="portal-content">
-      <button type="button" class="sumie-modal-close" onclick="closeChannelPortal()" aria-label="Đóng">✕</button>
+      <button type="button" class="sumie-modal-close" onclick="closeChannelPortal()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
       <div class="hub-seal">NN</div>
-      <h2 style="font-family:var(--font-serif); font-size:clamp(1.7rem,3.6vw,2.4rem); font-weight:600; line-height:1.15;" data-i18n-html="portal_title_html">
+      <div role="heading" aria-level="2" style="font-family:var(--font-serif); font-size:clamp(1.7rem,3.6vw,2.4rem); font-weight:600; line-height:1.15;" data-i18n-html="portal_title_html">
         Chọn kênh <em style="color:var(--gold); font-style:italic;">chuyển thẳng</em> tới NowNow
-      </h2>
+      </div>
       <p id="portalContextLine" style="font-size:0.84rem; color:var(--text-secondary);" data-i18n="portal_ctx">
         0đ đặt cọc · Tự động sao chép sẵn lời chào đặt lịch để bạn dán gửi ngay
       </p>
@@ -3082,21 +3623,28 @@
     </div>
   </section>
 
-  <!-- 2. Channel Warp Screen -->
-  <div class="sumie-overlay warp-screen" id="warpScreen" aria-hidden="true">
+  <!-- 2. Channel Warp Screen (In-App Browser Safe Interstitial) -->
+  <div class="sumie-overlay warp-screen" id="warpScreen" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this) closeWarpScreen()">
+    <button type="button" class="sumie-modal-close" id="warpCloseBtn" onclick="closeWarpScreen()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
     <div class="warp-core">
       <div class="warp-crest-disc">
-        <img src="image_403e9a.png" alt="NowNow Tarot Seal" onerror="this.style.display='none'">
+        <img src="image_403e9a.png" alt="NowNow Tarot Seal" width="52" height="52" decoding="async" onerror="this.style.display='none'">
       </div>
       <div class="warp-text" id="warpText" data-i18n="warp_msg">Đang kết nối sang Messenger NowNow Tarot...</div>
       <div class="warp-progress-bar"><div class="warp-progress-fill"></div></div>
       <div class="warp-sub" id="warpSub" data-i18n="warp_sub">ĐÃ SAO CHÉP BỨC THƯ ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI</div>
+      <div class="warp-actions" id="warpActions">
+        <a id="warpPrimaryLink" class="warp-action-primary" href="https://m.me/NowNowTarot" rel="noopener">Mở ngay ↗</a>
+        <a id="warpSecondaryLink" class="warp-action-secondary hidden" href="https://www.instagram.com/nownowtarot/" rel="noopener">Mở bằng ứng dụng ↗</a>
+        <button type="button" class="warp-action-secondary" id="warpCopyAgainBtn" onclick="copyBookingOnly()" data-i18n="warp_copy_btn">📋 Sao chép lại bức thư</button>
+      </div>
+      <p class="warp-iab-tip" id="warpIabTip" data-i18n="warp_iab_tip">Nếu trình duyệt trong app chưa tự chuyển, chạm nút đỏ ở trên hoặc bấm ··· → Mở bằng Safari/Chrome.</p>
     </div>
   </div>
 
   <!-- 3. Photo Lightbox -->
   <div class="sumie-overlay" id="photoLightbox" onclick="closeLightbox()">
-    <button type="button" class="sumie-modal-close" onclick="closeLightbox()" aria-label="Đóng">✕</button>
+    <button type="button" class="sumie-modal-close" onclick="closeLightbox()" data-i18n-aria="aria_close" aria-label="Đóng">✕</button>
     <div onclick="event.stopPropagation()" style="display:flex; flex-direction:column; align-items:center; max-width:92vw;">
       <img id="lightboxImg" src="" alt="Ảnh hồi âm" class="lightbox-img">
       <div class="lightbox-caption" data-i18n="lightbox_hint">Chạm nền ngoài hoặc nhấn ESC để đóng</div>
@@ -3122,7 +3670,7 @@
       <div id="fbFormState" class="hidden">
         <div class="sess-hero-intro">
           <div class="sess-for-tag"><span data-i18n="sess_for">Dành riêng cho</span> <span id="fbFormClientName" style="color:var(--text-primary); font-weight:600;">bạn</span></div>
-          <h3 data-i18n="sess_welcome_title">Cùng Now Nhìn Lại Buổi Trò Chuyện</h3>
+          <div role="heading" aria-level="2" style="font-family:var(--font-serif); font-size:1.55rem; font-weight:600; color:var(--text-primary); margin:4px 0 6px;" data-i18n="sess_welcome_title">Cùng Now Nhìn Lại Buổi Trò Chuyện</div>
           <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="sess_welcome_sub">Chọn nhanh vài cảm nhận rồi gửi đôi dòng cho Now để khép lại phiên hôm nay nhé.</p>
         </div>
 
@@ -3195,7 +3743,7 @@
 
       <div id="fbNoticeState" class="hidden" style="padding:24px 8px; text-align:center;">
         <div style="margin-bottom:14px;"><span class="sess-stamp-badge" style="font-size:0.9rem; padding:8px 16px;">NOWNOW</span></div>
-        <h3 id="fbNoticeTitle" style="font-family:var(--font-serif); font-size:1.45rem; color:var(--gold); margin-bottom:10px;"></h3>
+        <div role="heading" aria-level="2" id="fbNoticeTitle" style="font-family:var(--font-serif); font-size:1.45rem; color:var(--gold); margin-bottom:10px;"></div>
         <p id="fbNoticeBody" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.65; max-width:44ch; margin:0 auto 18px;"></p>
         <div id="fbBonusTarotBox" class="hidden" style="margin:14px auto; padding:14px; border-radius:var(--r-sm); border:1px solid var(--border-subtle); background:var(--bg-input); text-align:left;">
           <div style="font-size:0.74rem; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;" data-i18n="sess_bonus_label">Thông điệp nhỏ tặng riêng bạn</div>
@@ -3210,6 +3758,7 @@
   <div class="silk-toast" id="silkToast" role="status"></div>
 
   <script src="nownow-cat-data.js" defer></script>
+  <script src="nownow-content-data.js" defer></script>
 
   <script>
     /* =========================================================================
@@ -3274,9 +3823,16 @@
         ]
       }
     ];
+    function getThreadsPosts() {
+      return Array.isArray(window.THREADS_POSTS) ? window.THREADS_POSTS : [];
+    }
 
-    const THREADS_POSTS = [{"num": 1, "date": "@nownowtarot • 07/11/2026", "stat": "🔥 203,6K View • 3,4K Tim", "body": "\"T xin bổ sung thêm một cái nữa đó là hợp nhau về cách giải quyết mâu thuẫn. Lúc bình yên, vui vẻ thì rủ nhau đi ăn ngon, nói chuyện phiếm, hay gần gũi thể xác rất dễ hợp. Nhma khi đụng chuyện mà một người chọn chiến tranh lạnh bỏ mặc, còn một người gào thét mất kiểm soát thì bao nhiêu sự hợp lúc đầu cũng tan thành mây khói hết\"", "link": "https://www.threads.com/share/Fy5eZd5xj"}, {"num": 2, "date": "@nownowtarot • 15/11/2026", "stat": "🔥 157,6K View • 1,9K Tim", "body": "\"Theo mình thì tuyệt đối đừng yêu một người vì tiềm năng của anh ta, rồi tự ảo tưởng tình yêu của mình có thể cảm hóa được họ. Bạn đang tìm người đồng hành, k phải mở trung tâm phục hồi nhân phẩm hay làm nhà đầu tư mạo hiểm\"", "link": "https://www.threads.com/share/D3Y0WGHjJ"}, {"num": 3, "date": "@nownowtarot • 09/11/2026", "stat": "🔥 121,3K View • 4,4K Tim", "body": "\"Theo mình thì 1ng có tam quan vững vàng và văn minh thật sự thể hiện rõ nhất ở năng lực chấp nhận sự khác biệt. Họ hiểu rằng trải nghiệm sống, môi trường lớn lên của mỗi người khác nhau nên góc nhìn sẽ khác nhau. Họ có thể k đồng tình với quan điểm của ngkhac nhưng họ k bao giờ dùng sự phán xét hay miệt thị để dìm ngta xuống nhằm chứng minh mình thượng đẳng. Ở cạnh một người như vậy sẽ luôn cảm thấy an toàn, vì họ k cố nhào nặn mình thành cái khuôn của họ\"", "link": "https://www.threads.com/share/HmqJ7b9Aw"}, {"num": 4, "date": "@nownowtarot • 25/11/2026", "stat": "🔥 75,6K View • 4,4K Tim", "body": "\"Cgiác này dễ dính một cái bẫy gọi là thiên kiến nhận thức muộn á bồ. Mình hay lấy phiên bản tỉnh táo và nhiều kinh nghiệm của hiện tại để phán xét phiên bản bồng bột năm xưa, mà quên mất chính nhờ cú vấp đó mình mới có được sự bình tĩnh bây giờ. Cầm sẵn đáp án trên tay rồi quay lại trách bản thân hồi đó sao k làm bài tốt hơn thì bất công cho phiên bản cũ lắm luôn á 😞\"", "link": "https://www.threads.com/share/EHK1fTCVd"}, {"num": 5, "date": "@nownowtarot • 07/11/2026", "stat": "🔥 73,9K View • 3,6K Tim", "body": "\"Đúm òi nè nhma nói chính xác hơn thì là tình yêu sẽ đến vào lúc bạn bận để ý đến bản thân mình. Khi bạn ngừng coi chuyện có bồ là kpi phải hoàn thành, bạn chuyển toàn bộ năng lượng đó sang nâng cấp năng lực, ngoại hình và sự nghiệp. Khi cái cây nở hoa rực rỡ thì bướm tự khắc bay tới chứ chẳng ai đứng giữa bãi đất trống huýt sáo mà gọi được đàn bướm. Nó là như vậy đoá\"", "link": "https://www.threads.com/share/HnhWeoIBI"}, {"num": 6, "date": "@nownowtarot • 13/11/2026", "stat": "🔥 60,3K View • 1,1K Tim", "body": "\"T đồng ý nha. Lịch sự là phép tối thiểu dành cho mng, còn sự ưu tiên độc quyền là điều cốt lõi của tình yêu. Khi 1 ng k phân biệt được ranh giới giữa tôn trọng xã giao và tạo ngoại lệ cho ngkhác giới, họ đang tự làm lạm phát giá trị của mqh mà chẳng cần tới người thứ ba nào chen vào\"", "link": "https://www.threads.com/share/FOiTsIi5G"}, {"num": 7, "date": "@nownowtarot • 06/11/2026", "stat": "🔥 54,7K View • 2,4K Tim", "body": "\"Ê t nhớ có 1 fact thú dị như này. 90% serotonin được tạo ra ở ruột chứ không phải ở não. Nên khi mental health chạm đáy thì hệ vi sinh đường ruột bị mất cân bằng, các chủng khuẩn hảo ngọt lập tức gửi tín hiệu qua dây thần kinh phế vị để hack não bộ, ép mình thèm đường để nuôi tụi nó. Nhiều khi k phải mình thèm bánh ngọt đâu mà là vi khuẩn đường ruột đang điều khiển suy nghĩ đó 👀👀🥹\"", "link": "https://www.threads.com/share/Dj1Guqivc"}, {"num": 8, "date": "@nownowtarot • 24/09/2026", "stat": "🔥 52,8K View • 1,9K Tim", "body": "\"T coi bài t xong t thấy duyên vận hành y chang cái thuật toán tóp tóp á bà. Ngày nào bà cũng lặp đúng 1 lộ trình chỗ làm ->trường học ->hội bạn cũ thì thuật toán sẽ gắn mác bà đang full slot và ngừng đề xuất nhân tố mới. Duyên ngẫu nhiên nó là dạng nội dung khám phá. Muốn duyên phân phối bờ tới thì bà phải chủ động nạp từ khóa lạ kiểu rẽ nhầm một con đường, ngồi một quán cafe chưa từng tới hay học một thứ chả liên quan gì đến ngành của mình. Đổi hành vi thì thuật toán mới trả kết quả mới nha bà\"", "link": "https://www.threads.com/share/F8zay0SN_"}, {"num": 9, "date": "@nownowtarot • 18/11/2026", "stat": "🔥 48,9K View", "body": "\"Dưới góc độ tâm lý học hành vi thì điều này hoàn toàn có cơ sở nha bồ. Mọi thứ đều vận hành theo vòng lặp: niềm tin -> định hình nhận thức -> thúc đẩy hành động -> lặp lại tạo ra kết quả. Khi niềm tin đủ lớn, não bộ sẽ tự động bẻ lái nhận thức để nhìn đâu cũng thấy cơ hội. Từ đó mình sẽ dấn thân hành động và lặp lại nó mỗi ngày. Vậy nên nó sẽ đến k chỉ vì vũ trụ ship ước mơ tới, mà vì chính cái hệ thống niềm tin đó đã âm thầm cày cuốc để mang kết quả về đóaaa\"", "link": "https://www.threads.com/share/HVs4Zdhhe"}, {"num": 10, "date": "@nownowtarot • 20/09/2026", "stat": "🔥 45,8K View • 1,9K Tim", "body": "\"t thấy bà khá giống kiểu hyper-vigilance kết hợp với romantic starvation nói nôm na là khao khát lãng mạn nhưng cảnh giác cao độ í. Kiểu bà khao khát được iu thương nên dễ rung động với những điều nhỏ nhặt nhma bộ não lại sợ hãi sự rủi ro nên liên tục ptích và kiềm chế. Kiểu bà độc thân kphải vì ế, mà vì tiềm thức đang đặt tiêu chuẩn an toàn lên mức cao nhất để k ai có thể làm tổn thương bà thêm một lần nào nữa. Cứ thong thả ikk khi nào não bộ thấy thực sự an toàn nó sẽ tự tắt chế độ phòng vệ\"", "link": "https://www.threads.com/share/EDYNzavnB"}, {"num": 11, "date": "@nownowtarot • 08/10/2026", "stat": "🔥 41,2K View • 1,8K Tim", "body": "\"Thực ra t thấy mấy người trong Outliers của Gladwell cũng đâu có tự dưng biết mình giỏi gì đâu :))) Cốt lõi của Outliers là: thứ chạm vào một thứ -> thấy mình chịu đựng được sự nhàm chán của nó lâu hơn người khác -> nhận được phản hồi tốt -> não tiết dopamine ->cày tiếp cho tới khi chạm mốc 10.000 giờ. Nên bí quyết để phát hiện ra điểm mạnh không phải là ngồi nghĩ xem mình giỏi gì mà là va đập đủ nhiều để xem mình lì đòn với thứ gì nhất í\"", "link": "https://www.threads.com/share/GsbumBuQV"}, {"num": 12, "date": "@nownowtarot • 17/10/2026", "stat": "🔥 40,7K View • 1,9K Tim", "body": "\"T làm tâm linh nên cực kỳ tin câu này nhma theo góc hơi ngược. Đôi khi ông trời cản lại k phải vì thứ đó xấu hay độc hại mà vì nó quá tốt và quá lớn so với bình chứa của bạn ở thời điểm hiện tại. Giống như dòng điện 220V mà cắm vào bóng đèn 110V thì đèn sẽ nổ tung vậy. Nếu vũ trụ cho bạn đạt đc thành tựu đó hoặc có được người đó ngay lúc tâm tính bạn chưa đủ vững, chính cái phước phần đó sẽ làm hại bạn. Sự k thành này là cái phanh gấp để chờ bạn nâng cấp xong bản thân rồi mới trao trả lại\"", "link": "https://www.threads.com/share/EGEoCAq8j"}, {"num": 13, "date": "@nownowtarot • 15/11/2026", "stat": "🔥 31,1K View • 1,2K Tim", "body": "\"Khum phải tâm linh đâu mà giới khoa học từng có giả thuyết về sinh vật Plasma thiệt á bà. Tức là trong môi trường tỷ độ như mặt Trời, các hạt điện tích có thể tự xoắn lại y hệt chuỗi DNA của mình và biết tự sao chép để sinh tồn. Nghĩa là sự sống k nhất thiết phải làm từ nước và carbon, mà làm bằng ánh sáng và năng lượng ấy\"", "link": "https://www.threads.com/share/FMJNhNl5p"}, {"num": 14, "date": "@nownowtarot • 19/09/2026", "stat": "🔥 27,6K View", "body": "\"T tin nhma dưới góc độ thực chứng chứ giao thoa với huyền học. Kiểu thời điểm chín muồi k phải là một cột mốc thời gian được ấn định sẵn bởi vũ trụ hay lá số, mà là điểm giao thoa giữa sự nâng cấp năng lượng và sự tối ưu hóa độ phủ sóng, kiểu đi ra gặp ng này ng kia nhiều hơn í. Ncl nó là kq của việc đã chuẩn bị xong tâm lý và bắt đầu phát ra những tín hiệu thu hút đúng tần số\"", "link": "https://www.threads.com/share/GcwVlKvWg"}, {"num": 15, "date": "@nownowtarot • 16/11/2026", "stat": "🔥 23,6K View • 1K Tim", "body": "\"1 người thầy dạy mình đã nói với mình câu này: bạn k nhận được những thứ bạn xứng đáng, bạn chỉ nhận được những thứ bạn có khả năng đàm phán. Từ lúc nghe thầy nói câu đó mình bỏ hẳn thói quen ngồi im chờ người khác công nhận trong cả công việc lẫn tình cảm. Muốn lương cao hay muốn được tôn trọng, tự đi mà nâng cấp định giá bản thân và học cách deal với cuộc đời. Và từ lúc đó xong mình cảm giác cuộc đời mình suôn sẻ hơn trước rất nhiều\"", "link": "https://www.threads.com/share/GZc61_HiT"}, {"num": 16, "date": "@nownowtarot • 14/11/2026", "stat": "🔥 18,9K View • 1,1K Tim", "body": "\"Hmm dưới góc độ thị trường thì người bth giờ đại trà quá rồi nên dễ bị bão hòa, còn hệ đin đin cung khôn lại thuộc phân khúc phiên bản giới hạn á bà. Kiểu gì cũm sẽ có một nhà đầu tư đủ bản lĩnh và gu mặn để nhìn ra tiềm năng của cổ phiếu độc lạ này :))))\"", "link": "https://www.threads.com/share/D5F_SB0Qh"}, {"num": 17, "date": "@nownowtarot • 20/09/2026", "stat": "❤️ 12,1K View", "body": "\"t từng bị kẹt trong cái loop này y hệt bồ. Nó giống như mình đi qua 3 tầng vậy á: tầng 1 là Nhận thức (kiểu biết mình đang làm gì) -> tầng 2 là metacognition phân tích gốc rễ tại sao mình làm vậy -> tầng 3 là over-analysis mổ xẻ suy nghĩ đến mức ám ảnh, buồn nôn luôn :)))))\"", "link": "https://www.threads.com/share/EATPUr8o0"}, {"num": 18, "date": "@nownowtarot • 29/09/2026", "stat": "❤️ 11,6K View", "body": "\"T nghĩ là bà k hề vô cảm, mà bà thuộc tuýp cực kỳ nhạy cảm. Vì tâm hồn quá dễ tổn thương nên bộ não mới phải khoác vỏ bọc có cũng được k có cũng chẳng sao để k ai làm đau bà được. Việc bà thấy mình trôi lửng lơ là do não đang tự động ngắt công tắc cảm xúc để bà k bị quá tải á. Đừng dằn vặt bản thân nữa nha bàaa\"", "link": "https://www.threads.com/share/D3-m0nQFQ"}, {"num": 19, "date": "@nownowtarot • Góc nhìn cuộc sống", "stat": "❤️ 1,2K Tim", "body": "\"Ứng cái bụng post này vô cùng. T nghĩ cần phân biệt rạch ròi đua đòi, phông bạt là vấn đề đạo đức, còn nhà nghèo, ở trọ chỉ là hoàn cảnh xuất phát. Sinh ra không ngậm thìa vàng đâu có nghĩa là k đc phép đối xử với bản thân như một công chúa.\"", "link": "https://www.threads.com/share/INyFAhG3D"}];
-
+    function isLikelyBotClient() {
+      try {
+        if (navigator.webdriver) return true;
+        return /(googlebot|google-inspectiontool|bingbot|gptbot|oai-searchbot|perplexitybot|claudebot|bytespider|bot|crawler|spider|facebookexternalhit|facebot|telegrambot|slackbot|twitterbot|linkedinbot|headless|lighthouse|pagespeed|curl|wget)/i.test(navigator.userAgent || '');
+      } catch (e) { return false; }
+    }
     const DEFAULT_SAMPLE_REVIEWS = [
       {
         clientName: 'Thảo Minh',
@@ -3425,7 +3981,7 @@
         j_read_orig: 'Đọc bài gốc ↗',
         j_cat_note: '🐾 Mèo bình',
         faq_heading_html: 'Câu Hỏi <em>Thường Gặp</em>',
-        faq_sub: 'Ba điều khách mới thường hỏi nhất trước khi bước vào phiên trải bài 1:1 cùng NowNow Tarot.',
+        faq_sub: 'Năm điều khách mới thường hỏi nhất trước khi bước vào phiên trải bài 1:1 cùng NowNow Tarot.',
         faq_q1: 'Xem Tarot tại NowNow Tarot có cần đặt cọc trước không?',
         faq_a1: 'Không. NowNow Tarot áp dụng chính sách 0đ đặt cọc, nhẹ lòng mới dừng đồng hồ và chỉ thanh toán theo số phút thực tế sau khi kết thúc phiên (Ban Ngày 30 phút 59K, 60 phút 99K, thêm +1,5K/phút).',
         faq_q2: 'Trải bài tại NowNow Tarot có cần cung cấp tên thật hay ngày tháng năm sinh không?',
@@ -3485,181 +4041,70 @@
         sess_notfound_body: 'Mã phiên trải bài này không tồn tại hoặc đã bị thu hồi. Bạn nhắn NowNow kiểm tra lại nhé!',
         sess_done_title: 'Phong Thư Đã Được Niêm Phong ✨',
         sess_done_body: 'Cảm ơn bạn đã gửi hồi âm cho phiên trải bài này rồi nhé!',
-        sess_char_unit: 'ký tự'
+        sess_char_unit: 'ký tự',
+        doc_title: 'NowNow Tarot | Thấu Cảm Lý Trí (@nownowtarot)',
+        p_swipe_hint: '← Vuốt xem 3 lời hứa →',
+        b_quick_consult: 'Chưa rõ cần mấy phút? Nhắn thẳng Now tư vấn trước ↗',
+        fb_retry_btn: 'Thử tải lại hồi âm mới nhất',
+        fb_zoom_badge: 'Chạm phóng to ⤢',
+        soft_cta_text: 'Thấy đủ an tâm rồi? Chọn khung giờ hợp với bạn — luôn 0đ đặt cọc.',
+        soft_cta_btn: 'Chọn Khung Giờ Của Bạn ↑',
+        j_eyebrow: 'Tạp Chí · Threads',
+        faq_eyebrow: 'Giải Đáp · FAQ',
+        faq_q4: 'Khách ở nước ngoài (Đức, Mỹ, Úc, Nhật...) đặt lịch theo múi giờ nào?',
+        faq_a4: 'Hệ thống ở Chương III tự động quy đổi khung giờ làm việc tại Việt Nam (Ban Ngày 9h00–00:00 VN, Cú Đêm 00:00–4h00 VN) sang đúng giờ địa phương của bạn để đặt lịch dễ dàng mà không cần tự tính chênh lệch.',
+        faq_q5: 'Đặc quyền làm bạn tâm sự 0đ trọn đời hoạt động ra sao?',
+        faq_a5: 'Chỉ cần sau 1 lần trải bài cùng NowNow Tarot, bất cứ khi nào sau này bạn thấy chông chênh hoặc cần người lắng nghe tỉnh táo đều có thể nhắn tâm sự hoàn toàn 0đ mà không bị ép đặt thêm phiên mới.',
+        footer_trust: 'Bảo mật danh tính · 0đ đặt cọc · Không dùng AI trả lời thay người',
+        footer_sound_off: '🔕 Âm thanh',
+        warp_copy_btn: '📋 Sao chép lại bức thư',
+        warp_iab_tip: 'Nếu trình duyệt trong app chưa tự chuyển, chạm nút đỏ ở trên hoặc bấm ··· → Mở bằng Safari/Chrome.',
+        aria_roaming_cat: 'Chạm nựng Hoàng Thượng Mèo Đen',
+        aria_sound: 'Bật hoặc tắt âm thanh',
+        aria_lang: 'Đổi ngôn ngữ',
+        aria_tz: 'Chọn múi giờ',
+        aria_duration: 'Chọn số phút trải bài',
+        aria_copy_letter: 'Sao chép nội dung bức thư',
+        aria_prev_photo: 'Ảnh trước',
+        aria_next_photo: 'Ảnh tiếp theo',
+        aria_scrubber: 'Thanh trượt chọn 52 ảnh hồi âm',
+        aria_cat_arena: 'Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen',
+        aria_cat_toolbar: 'Tương tác với Hoàng Thượng Mèo Đen',
+        aria_close: 'Đóng'
       },
-      en: {
-        nav_hero: 'Sanctuary',
-        nav_promises: '3 Promises',
-        nav_booking: 'Book',
-        nav_feedback: 'Reviews',
-        nav_companion: 'Cat & Journal',
-        nav_cta: 'Book · $0',
-        hero_eyebrow: 'NOWNOW TAROT · PSYCHOLOGY & REFLECTION',
-        hero_h1_line1: 'Put down the noise.',
-        hero_h1_line2: 'See your own mind clearly, right now.',
-        hero_subtitle: '1-on-1 Tarot grounded in CBT and Jungian psychology. No fear-mongering, no vague predictions. Zero deposit, pay only when you genuinely feel lighter.',
-        hero_price_anchor: 'From 59K / 30 mins · $0 deposit · Full privacy',
-        hero_cta_primary: 'Book a Session · $0 Deposit',
-        hero_cta_secondary: 'Read Real Client Letters',
-        p_eyebrow: 'Chapter II · 3 Core Promises',
-        p_heading_html: 'Three Promises For Your <em>Peace of Mind</em>',
-        p_lead: 'Zero fear-mongering, zero upsell pressure, and always a quiet seat waiting for you after our conversation.',
-        p1_num: 'CARD I · THE MOON',
-        p1_title: 'Zero Deposit · Pay Only When Lighter',
-        p1_desc: 'No upfront transfer required. At the end of our session, you only pay when you truly feel clear and relieved.',
-        p1_badge: 'Transparent by the minute',
-        p2_num: 'CARD II · THE STAR',
-        p2_title: 'Psychology-Led · Zero Fear-Mongering',
-        p2_desc: 'Cards act as a mirror to your subconscious through CBT and Jungian frameworks, helping you see the root cause instead of chasing fatalistic predictions.',
-        p2_badge: 'Tarot × CBT & Carl Jung',
-        p3_num: 'CARD III · COMPANION',
-        p3_title: 'Free Lifelong Check-Ins',
-        p3_desc: 'Whether a month or a year later, if life feels heavy again, just message Now. A quiet seat and a warm ear are always free for returning friends.',
-        p3_badge: 'Always here after',
-        b_eyebrow: 'Chapter III · Pricing & Booking',
-        b_heading_html: 'Choose <em>Your Session Time</em>',
-        b_sub: 'Pick a duration and your preferred channel. Your booking message will be drafted automatically, ready to send.',
-        b_tz_label: 'Your timezone:',
-        tz_change: 'Change',
-        b_step1: 'Choose Timeframe & Duration',
-        b_day: 'Daytime',
-        b_night: 'Night Owl',
-        b_dur_label: 'Estimated duration',
-        b_price_label: 'Estimated fee',
-        b_popular: 'Popular',
-        b_commit: '$0 deposit · Billed strictly by actual session time, pay only after you feel lighter.',
-        b_step2: 'Session Format & Topics',
-        b_voice_title: '2-Way Voice Notes',
-        b_voice_sub: 'Text & thoughtful voice recordings',
-        b_meet_title: '1-on-1 Google Meet',
-        b_meet_sub: 'Live real-time conversation',
-        b_topic1: 'Love & Relationships',
-        b_topic2: 'Career & Direction',
-        b_topic3: 'Mental Clarity & Anxiety',
-        b_topic4: 'Upcoming Period Overview',
-        b_topic5: 'Other Topics',
-        b_note_ph: 'Briefly share your question or preferred time (optional)...',
-        b_seal_badge: 'Booking Letter Sealed · Ready',
-        b_step3: 'Choose Your Channel',
-        b_step3_sub: 'Tap a channel below to copy your drafted message automatically and open chat right away.',
-        b_cta_msg: 'Open Messenger Now',
-        b_cta_ig: 'Open Instagram DM',
-        fb_eyebrow: 'Chapter IV · Love Wall',
-        fb_heading_html: 'Web Letters &amp; <em>Original Screenshots</em>',
-        fb_sub: '100% verified client reflections synced directly from NowNow Tarot sessions.',
-        fb_tab_web: 'Web Letters',
-        fb_tab_photos: 'Original Screenshots (52)',
-        fb_loading: 'Syncing latest verified reflections from NowNow...',
-        fb_load_more: 'Load more letters ↓',
-        fb_verified: '✨ Verified 1-on-1',
-        fb_replied: 'NowNow Tarot replied',
-        fb_recent: 'Recent',
-        fb_scrub_hint: 'Swipe, tap arrows, or drag the slider to browse 52 original screenshots · Tap center image to zoom',
-        cat_eyebrow: 'Chapter V · Unwind & FAQ',
-        cat_heading_html: 'The Moon <em>Sanctuary Room</em> &amp; Black Cat',
-        cat_sub: 'Tap the wooden floor to call the cat, tap the fireplace for a cozy nap, tap the Tarot table, or pet the cat directly.',
-        cat_state_idle: 'Exploring the tea room...',
-        cat_state_walk: 'Strolling across the rug...',
-        cat_state_run: 'Trotting right over to you!',
-        cat_state_sit: 'Sitting peacefully by the candle...',
-        cat_state_sleep: 'Curled up for a cozy nap...',
-        cat_state_play: 'Happy little hop ✨',
-        cat_state_roaming: 'Exploring the page right now...',
-        cat_state_returning: 'Trotting right back home!',
-        cat_roam_on: '🐾 Roaming ON',
-        cat_roam_off: '🏠 Stay in room',
-        cat_home_call: 'Home sweet home~ 🐾',
-        j_read_more: 'Read more',
-        j_read_less: 'Show less',
-        cat_btn_tarot: '🎴 Draw 1 Tarot',
-        cat_btn_love: '💘 Love',
-        cat_btn_cbt: '🧠 CBT View',
-        cat_btn_career: '💼 Career',
-        cat_btn_gossip: '🤭 Gossip',
-        cat_btn_book: 'Book · $0 ↑',
-        j_heading_html: 'Psychology Reflections <em>on Threads</em>',
-        j_sub: 'Honest reflections on relationships, emotional boundaries, and cognitive psychology from @nownowtarot.',
-        j_filter_all: 'All 19 essays',
-        j_filter_love: 'Love & Conflict',
-        j_filter_mind: 'Mind & Boundaries',
-        j_expand: 'Expand all 19 Threads essays ↓',
-        j_collapse: 'Collapse list ↑',
-        j_read_orig: 'Read original ↗',
-        j_cat_note: '🐾 Cat note',
-        faq_heading_html: 'Frequently Asked <em>Questions</em>',
-        faq_sub: 'Three things first-time visitors ask most before booking a 1-on-1 session with NowNow Tarot.',
-        faq_q1: 'Do I need to pay a deposit before a Tarot session at NowNow Tarot?',
-        faq_a1: 'No. NowNow Tarot operates on a $0 deposit policy. You stop the timer when you feel lighter and pay only for the actual minutes used after the session (Daytime 30 mins 59K VND, 60 mins 99K VND, +1.5K/min).',
-        faq_q2: 'Do I need to share my real name or date of birth?',
-        faq_a2: 'No. NowNow Tarot protects your anonymity completely. We never ask for your real name, birth date, or face photo, and 100% of sessions are human-led combining Tarot with CBT and Jungian psychology, never AI.',
-        faq_q3: 'How are online sessions held and can I save the recording?',
-        faq_a3: 'You can choose 2-Way Voice Notes or a Google Meet call (camera optional). Afterward, you receive full card spread photos plus audio files or a private recording link to revisit anytime, and unlock free lifelong check-ins.',
-        footer_tagline: 'Tarot × Cognitive Psychology (CBT & Carl Jung)',
-        footer_sound: '🔔 Sound',
-        dock_cat: '🐾 Cat Room',
-        dock_cta: 'Book · $0 Deposit',
-        portal_title_html: 'Choose your <em style="color:var(--gold); font-style:italic;">direct channel</em> to NowNow',
-        portal_ctx: '$0 deposit · Your booking message is copied automatically, ready to paste and send',
-        portal_msg_sub: '1-on-1 booking · $0 deposit',
-        portal_ig_sub: '@nownowtarot · Fast reply',
-        portal_slider_title: 'Customize Time & Topics',
-        portal_slider_sub: 'Adjust duration, timezone & focus',
-        warp_msg: 'Connecting to NowNow Tarot Messenger...',
-        warp_sub: 'BOOKING MESSAGE COPIED · JUST PASTE AND SEND',
-        lightbox_hint: 'Tap outside or press ESC to close',
-        sess_title: 'Post-Session Reflection Letter',
-        sess_sub: 'NowNow Tarot Sanctuary',
-        sess_loading: 'Opening the sealed letter for',
-        sess_for: 'Prepared for',
-        sess_welcome_title: 'Reflect on Today’s Session with Now',
-        sess_welcome_sub: 'Pick a few quick feelings and leave a short note to close today’s conversation.',
-        sess_s1_q: 'Before our session, how did your mind feel?',
-        sb_1: 'Tangled & Overthinking',
-        sb_2: 'Feeling lost',
-        sb_3: 'Heavy heart in love',
-        sb_4: 'Work & life pressure',
-        sb_5: 'Needed a clear perspective',
-        sess_s2_q: 'Right now after our session, how do you feel?',
-        sa_1: 'Noticeably lighter',
-        sa_2: 'Clearer on my next step',
-        sa_3: 'Truly heard & understood',
-        sa_4: 'Calmer and more grounded',
-        sess_s3_q: 'What resonated with you most?',
-        tp_1: 'Accurate psychology read',
-        tp_2: 'Zero judgment',
-        tp_3: 'Practical guidance',
-        tp_4: 'Warm, safe space',
-        tp_5: 'Deeply trustworthy',
-        sess_s4_q: 'A few words for Now',
-        sess_placeholder: 'Share how you feel after today’s Tarot session...',
-        sess_photo_title: 'Attach keepsake photos with Now',
-        sess_photo_sub: 'Up to 2 photos · Auto-compressed under 550KB',
-        sess_photo_add: '+ Add photos',
-        sess_photo_count: '{n}/2 selected ✨',
-        sess_share_label: 'Allow Now to share anonymously on the Love Wall (your name is automatically masked for privacy).',
-        sess_submit: 'Seal & Send Letter',
-        sess_sending: 'Sealing & sending...',
-        sess_bonus_label: 'A quiet gift note just for you',
-        sess_retry: 'Edit & try sending again',
-        sess_invalid_title: 'Invalid Session Code',
-        sess_invalid_body: 'This feedback link does not match a valid session format. Please double-check your message from NowNow.',
-        sess_notfound_title: 'Link Unavailable',
-        sess_notfound_body: 'This session code does not exist or has been revoked. Please message NowNow to verify.',
-        sess_done_title: 'Letter Already Sealed ✨',
-        sess_done_body: 'Thank you! Your reflection for this Tarot session has already been received.',
-        sess_char_unit: 'chars'
-      }
+      en: {}
     };
 
+    function getI18nDict(l) {
+      if (l === 'en') return (window.I18N_EN && Object.keys(window.I18N_EN).length) ? window.I18N_EN : I18N.vi;
+      return I18N.vi;
+    }
+
+    let currentCatStatusKey = 'cat_state_idle';
+
     function t(key) {
-      const dict = I18N[lang] || I18N.vi;
+      const dict = getI18nDict(lang);
       return dict[key] !== undefined ? dict[key] : (I18N.vi[key] || '');
+    }
+
+    function syncSoundButtonsUI() {
+      const icon = soundOn ? '🔔' : '🔕';
+      const b1 = document.getElementById('soundBtn');
+      const b2 = document.getElementById('catSoundMiniBtn');
+      const b3 = document.getElementById('footerSoundBtn');
+      if (b1) { b1.textContent = icon; b1.setAttribute('aria-pressed', String(soundOn)); }
+      if (b2) { b2.textContent = icon; b2.setAttribute('aria-pressed', String(soundOn)); }
+      if (b3) {
+        b3.textContent = soundOn ? t('footer_sound') : t('footer_sound_off');
+        b3.setAttribute('aria-pressed', String(soundOn));
+      }
     }
 
     function setLanguage(targetLang) {
       lang = targetLang === 'en' ? 'en' : 'vi';
       document.documentElement.lang = lang;
       try { localStorage.setItem('nn_lang', lang); } catch (e) {}
+      if (t('doc_title')) document.title = t('doc_title');
 
       const langBtn = document.getElementById('langBtn');
       if (langBtn) langBtn.textContent = lang === 'vi' ? 'EN' : 'VI';
@@ -3679,6 +4124,14 @@
         const val = t(k);
         if (val) el.setAttribute('placeholder', val);
       });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const k = el.getAttribute('data-i18n-aria');
+        const val = t(k);
+        if (val) el.setAttribute('aria-label', val);
+      });
+
+      syncSoundButtonsUI();
+      if (typeof setCatRoomStatus === 'function') setCatRoomStatus(currentCatStatusKey);
 
       // Re-sync all dynamic views & preserve stateful UI (journalExpanded, session notice, slider, reviews)
       populateTimezoneSelect();
@@ -3717,25 +4170,53 @@
       } catch (e) {}
     }
 
+    const catAudioCache = new Map();
+    let lastFocusedEl = null;
+
     function playRandomCatAudio() {
       if (!soundOn) return;
       try {
         const pick = CAT_AUDIO_FILES[Math.floor(Math.random() * CAT_AUDIO_FILES.length)];
         if (catAudioPlayer) { catAudioPlayer.pause(); catAudioPlayer.currentTime = 0; }
-        catAudioPlayer = new Audio(pick);
-        catAudioPlayer.volume = 0.52;
-        catAudioPlayer.play().catch(() => {});
+        let audio = catAudioCache.get(pick);
+        if (!audio) {
+          audio = new Audio(pick);
+          audio.preload = 'none';
+          audio.volume = 0.46;
+          catAudioCache.set(pick, audio);
+        }
+        audio.currentTime = 0;
+        catAudioPlayer = audio;
+        audio.play().catch(() => {});
       } catch (e) {}
     }
 
     function toggleSound() {
       soundOn = !soundOn;
-      const icon = soundOn ? '🔔' : '🔕';
-      const b1 = document.getElementById('soundBtn');
-      const b2 = document.getElementById('catSoundMiniBtn');
-      if (b1) b1.textContent = icon;
-      if (b2) b2.textContent = icon;
+      syncSoundButtonsUI();
       if (soundOn) playChime(880, 0.2);
+    }
+
+    function syncBodyModalLock() {
+      const anyOpen = document.body.classList.contains('portal-active') ||
+        !!document.querySelector('.sumie-overlay.open, #warpScreen.firing');
+      document.documentElement.classList.toggle('modal-lock', anyOpen);
+      if (!anyOpen && typeof window.__nnWakeRoamingLoop === 'function') {
+        window.__nnWakeRoamingLoop();
+      }
+    }
+
+    function syncModalViewport() {
+      const modal = document.getElementById('sessionFeedbackModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      const h = (window.visualViewport && window.visualViewport.height)
+        ? Math.round(window.visualViewport.height)
+        : window.innerHeight;
+      modal.style.setProperty('--vvh', h + 'px');
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncModalViewport, { passive: true });
     }
 
     function scrollToSection(id) {
@@ -3744,7 +4225,6 @@
     }
 
     function jumpToCatSection() {
-      ensureModelViewerLoaded();
       scrollToSection('sec-companion');
     }
 
@@ -3756,6 +4236,7 @@
     }
 
     function openChannelPortal(contextText) {
+      lastFocusedEl = document.activeElement;
       playChime(820, 0.25);
       if (contextText) {
         const el = document.getElementById('portalContextLine');
@@ -3767,49 +4248,105 @@
       }
       document.body.classList.add('portal-active');
       document.getElementById('eclipsePortal')?.setAttribute('aria-hidden', 'false');
+      syncBodyModalLock();
     }
 
     function closeChannelPortal() {
+      const wasOpen = document.body.classList.contains('portal-active');
       document.body.classList.remove('portal-active');
       document.getElementById('eclipsePortal')?.setAttribute('aria-hidden', 'true');
+      syncBodyModalLock();
+      if (wasOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
     }
 
     function openLightbox(src) {
+      lastFocusedEl = document.activeElement;
       const img = document.getElementById('lightboxImg');
       const box = document.getElementById('photoLightbox');
       if (img) img.src = src;
       if (box) box.classList.add('open');
+      syncBodyModalLock();
     }
 
     function closeLightbox() {
-      document.getElementById('photoLightbox')?.classList.remove('open');
+      const box = document.getElementById('photoLightbox');
+      const wasOpen = box && box.classList.contains('open');
+      if (box) box.classList.remove('open');
+      syncBodyModalLock();
+      if (wasOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
+    }
+
+    function closeWarpScreen() {
+      const warp = document.getElementById('warpScreen');
+      const wasOpen = warp && warp.classList.contains('firing');
+      if (warp) {
+        warp.classList.remove('firing');
+        warp.setAttribute('aria-hidden', 'true');
+      }
+      syncBodyModalLock();
+      if (wasOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
     }
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closeWarpScreen();
         closeChannelPortal();
         closeLightbox();
         closeSessionModal();
+        return;
+      }
+      const lightboxOpen = document.getElementById('photoLightbox')?.classList.contains('open');
+      const photosActive = document.getElementById('panePhotos')?.classList.contains('active');
+      if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (lightboxOpen || photosActive)) {
+        const ae = document.activeElement;
+        if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.id !== 'fbPhotoScrubber') return;
+        e.preventDefault();
+        stepFeedbackPhoto(e.key === 'ArrowRight' ? 1 : -1);
+        if (lightboxOpen) {
+          const img = document.getElementById('lightboxImg');
+          if (img) img.src = FEEDBACK_LIST[currentFbIdx] + '.webp';
+        }
       }
     });
 
     function copyTextSilently(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
       }
-      fallbackCopy(text);
-      return Promise.resolve();
+      return Promise.resolve(fallbackCopy(text));
     }
 
     function fallbackCopy(text) {
+      let copiedOk = false;
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.readOnly = true;
+      ta.contentEditable = 'true';
       ta.style.position = 'fixed';
-      ta.style.opacity = '0';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.fontSize = '16px';
+      ta.style.opacity = '0.01';
+      ta.style.pointerEvents = 'none';
       document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(ta);
+        const sel = window.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+        ta.setSelectionRange(0, 999999);
+        copiedOk = document.execCommand('copy');
+      } catch (e) {
+        copiedOk = false;
+      }
       document.body.removeChild(ta);
+      return copiedOk;
     }
 
     function showToast(msg) {
@@ -3821,46 +4358,154 @@
       window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
+    function detectBrowserEnv() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const isIAB = /Instagram|Barcelona|FBAN|FBAV|FB_IAB|Messenger|TikTok|BytedanceWebview|musical_ly|Zalo/i.test(ua);
+      const isInstagramIAB = /Instagram/i.test(ua);
+      return {
+        isIOS,
+        isAndroid,
+        isMobile: isIOS || isAndroid,
+        isIAB,
+        isInstagramIAB
+      };
+    }
+
+    function showWarpInterstitial(opts) {
+      const warp = document.getElementById('warpScreen');
+      const actions = document.getElementById('warpActions');
+      const primary = document.getElementById('warpPrimaryLink');
+      const secondary = document.getElementById('warpSecondaryLink');
+      const tip = document.getElementById('warpIabTip');
+      if (!warp) return;
+
+      lastFocusedEl = document.activeElement;
+      document.getElementById('warpText').textContent = opts.title;
+      document.getElementById('warpSub').textContent = t('warp_sub');
+      if (primary) {
+        primary.href = opts.primaryHref;
+        primary.textContent = opts.primaryLabel;
+        primary.target = opts.openBlank ? '_blank' : '_self';
+      }
+      if (secondary) {
+        if (opts.secondaryHref) {
+          secondary.href = opts.secondaryHref;
+          secondary.textContent = opts.secondaryLabel || 'Mở bằng ứng dụng ↗';
+          secondary.classList.remove('hidden');
+        } else {
+          secondary.classList.add('hidden');
+        }
+      }
+      if (actions) actions.classList.add('is-visible');
+      if (tip) tip.classList.toggle('is-visible', !!opts.showIabTip);
+
+      warp.classList.add('firing');
+      warp.setAttribute('aria-hidden', 'false');
+      syncBodyModalLock();
+
+      const onVis = () => {
+        if (document.hidden) {
+          closeWarpScreen();
+          document.removeEventListener('visibilitychange', onVis);
+        }
+      };
+      document.addEventListener('visibilitychange', onVis);
+    }
+
     function launchChannelPortal(platform) {
+      // 0ms synchronous tracking, clipboard copy & chime (never break user activation)
       if (typeof window.__nnTrackPortalBooking === 'function') window.__nnTrackPortalBooking(platform);
       const msg = buildBookingMessage();
       copyTextSilently(msg);
       playChime(960, 0.35);
+      closeChannelPortal();
 
-      const warp = document.getElementById('warpScreen');
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      document.getElementById('warpText').textContent = platform === 'messenger'
-        ? (lang === 'en' ? 'Connecting to NowNow Tarot Messenger...' : 'Đang kết nối sang Messenger NowNow Tarot...')
-        : (lang === 'en' ? 'Connecting to @nownowtarot Instagram DM...' : 'Đang kết nối sang Instagram @nownowtarot...');
-      document.getElementById('warpSub').textContent = t('warp_sub');
-      warp.classList.add('firing');
+      const env = detectBrowserEnv();
+      const isMsg = platform === 'messenger';
+      const mMeUrl = `https://m.me/NowNowTarot?text=${encodeURIComponent(msg)}`;
+      const igDmUrl = 'https://ig.me/m/nownowtarot';
+      const igProfileUrl = 'https://www.instagram.com/nownowtarot/';
+      const title = isMsg
+        ? (lang === 'en' ? 'Opening NowNow Tarot Messenger...' : 'Đang kết nối sang Messenger NowNow Tarot...')
+        : (lang === 'en' ? 'Opening @nownowtarot Instagram DM...' : 'Đang kết nối sang hộp thư Instagram @nownowtarot...');
 
-      setTimeout(() => {
-        if (platform === 'messenger') {
-          const webUrl = `https://m.me/NowNowTarot?text=${encodeURIComponent(msg)}`;
-          if (isMobile) {
-            window.location.href = `fb-messenger://user-thread/${FB_PAGE_ID}`;
-            setTimeout(() => { if (!document.hidden) window.open(webUrl, '_blank', 'noopener'); }, 750);
-          } else {
-            window.open(webUrl, '_blank', 'noopener');
-          }
+      // 1. Desktop / Laptop Chrome
+      if (!env.isMobile) {
+        const targetUrl = isMsg ? mMeUrl : igDmUrl;
+        const win = window.open(targetUrl, '_blank', 'noopener');
+        if (!win) {
+          showWarpInterstitial({
+            title,
+            primaryHref: targetUrl,
+            primaryLabel: isMsg ? (lang === 'en' ? 'Open Messenger ↗' : 'Mở Messenger ngay ↗') : (lang === 'en' ? 'Open Instagram DM ↗' : 'Mở hộp thư Instagram ↗'),
+            openBlank: true,
+            showIabTip: false
+          });
         } else {
-          const webUrl = 'https://www.instagram.com/nownowtarot/';
-          if (isMobile) {
-            window.location.href = 'instagram://user?username=nownowtarot';
-            setTimeout(() => { if (!document.hidden) window.open(webUrl, '_blank', 'noopener'); }, 750);
-          } else {
-            window.open(webUrl, '_blank', 'noopener');
-          }
-        }
-        setTimeout(() => {
-          warp.classList.remove('firing');
-          closeChannelPortal();
           showToast(lang === 'en'
             ? 'Booking message copied · Just paste and send to NowNow!'
             : 'Đã chép sẵn tin nhắn đặt lịch · Dán (Paste) và gửi cho NowNow nhé!');
-        }, 420);
-      }, 720);
+        }
+        return;
+      }
+
+      // 2. iOS Safari (outside In-App Browser)
+      if (env.isIOS && !env.isIAB) {
+        showToast(lang === 'en'
+          ? 'Booking letter copied to clipboard · Opening chat...'
+          : 'Đã lưu thư vào bộ nhớ tạm · Đang mở khung chat...');
+        window.location.href = isMsg ? mMeUrl : igDmUrl;
+        return;
+      }
+
+      // 3. iOS In-App Browser (Threads, Instagram, Facebook, TikTok, Zalo)
+      if (env.isIOS && env.isIAB) {
+        if (!isMsg && env.isInstagramIAB) {
+          window.location.href = igDmUrl;
+          return;
+        }
+        showWarpInterstitial({
+          title,
+          primaryHref: isMsg ? mMeUrl : igDmUrl,
+          primaryLabel: isMsg
+            ? (lang === 'en' ? 'Open Messenger Chat ↗' : 'Mở khung chat Messenger ↗')
+            : (lang === 'en' ? 'Open Instagram DM ↗' : 'Mở hộp thư Instagram DM ↗'),
+          secondaryHref: isMsg ? null : 'instagram://user?username=nownowtarot',
+          secondaryLabel: lang === 'en' ? 'Open Instagram App ↗' : 'Mở ứng dụng Instagram ↗',
+          openBlank: false,
+          showIabTip: true
+        });
+        if (isMsg) {
+          window.location.href = `fb-messenger://user-thread/${FB_PAGE_ID}`;
+        }
+        return;
+      }
+
+      // 4. Android (Chrome & Embedded WebView)
+      if (isMsg) {
+        const intentUrl = `intent://user-thread/${FB_PAGE_ID}#Intent;scheme=fb-messenger;package=com.facebook.orca;S.browser_fallback_url=${encodeURIComponent(mMeUrl)};end`;
+        showWarpInterstitial({
+          title,
+          primaryHref: intentUrl,
+          primaryLabel: lang === 'en' ? 'Open Messenger App ↗' : 'Mở ứng dụng Messenger ↗',
+          secondaryHref: mMeUrl,
+          secondaryLabel: lang === 'en' ? 'Open Messenger Web ↗' : 'Mở bằng trình duyệt m.me ↗',
+          openBlank: false,
+          showIabTip: env.isIAB
+        });
+      } else {
+        showWarpInterstitial({
+          title,
+          primaryHref: igDmUrl,
+          primaryLabel: lang === 'en' ? 'Open Instagram DM ↗' : 'Mở hộp thư Instagram DM ↗',
+          secondaryHref: igProfileUrl,
+          secondaryLabel: lang === 'en' ? 'Open @nownowtarot Profile ↗' : 'Mở trang hồ sơ Instagram ↗',
+          openBlank: false,
+          showIabTip: env.isIAB
+        });
+      }
     }
 
     /* =========================================================================
@@ -3869,8 +4514,8 @@
     let currentTimeframe = 'day';
     let currentMinutes = 30;
     let currentChannelType = 'Voice Note 2 chiều';
-    window.currentClientTimezone = (Intl && Intl.DateTimeFormat)
-      ? Intl.DateTimeFormat().resolvedOptions().timeZone
+    window.currentClientTimezone = (!isLikelyBotClient() && Intl && Intl.DateTimeFormat)
+      ? (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Ho_Chi_Minh')
       : 'Asia/Ho_Chi_Minh';
 
     function calculatePriceK(minutes, tf) {
@@ -3884,6 +4529,11 @@
         if (m <= 60) return Math.min(Math.round(119 + (m - 30) * 2.5), 169);
         return Math.round(169 + (m - 60) * 2.5);
       }
+    }
+
+    function formatPriceK(minutes, tf) {
+      const m = parseInt(minutes, 10);
+      return (tf === 'day' && m === 15) ? '29.5K' : `${calculatePriceK(m, tf)}K`;
     }
 
     function formatVnHourInTz(vnHour, tz) {
@@ -3946,8 +4596,8 @@
       if (lang === 'en') {
         if (meta.isVN) {
           if (lbl) lbl.textContent = 'Daytime 9:00 AM to 12:00 AM · Night Owl 12:00 AM to 4:00 AM (VN)';
-          if (dSub) dSub.textContent = '9:00 AM to 12:00 AM (VN) · from 29.5K';
-          if (nSub) nSub.textContent = '12:00 AM to 4:00 AM · from 60K';
+          if (dSub) dSub.textContent = '9:00 AM to 12:00 AM (VN) · from 29.5K VND';
+          if (nSub) nSub.textContent = '12:00 AM to 4:00 AM · from 60K VND';
         } else {
           if (lbl) lbl.textContent = `Daytime ${meta.dayStartLocal} to ${meta.dayEndLocal} · Night Owl ${meta.nightStartLocal} to ${meta.nightEndLocal} (your time)`;
           if (dSub) dSub.textContent = `${meta.dayStartLocal} to ${meta.dayEndLocal} (local)`;
@@ -3997,15 +4647,37 @@
     let _catRunTimer = null;
 
     function updateSliderUI() {
-      const priceK = calculatePriceK(currentMinutes, currentTimeframe);
       const minText = lang === 'en'
         ? (currentMinutes >= 120 && currentMinutes % 60 === 0 ? `${currentMinutes / 60} hrs (${currentMinutes}m)` : `${currentMinutes} mins`)
         : (currentMinutes >= 120 && currentMinutes % 60 === 0 ? `${currentMinutes / 60} giờ (${currentMinutes}p)` : `${currentMinutes} phút`);
-      const displayPrice = (currentTimeframe === 'day' && currentMinutes === 15) ? '29.5K' : `${priceK}K`;
+      const displayPrice = formatPriceK(currentMinutes, currentTimeframe);
       const minEl = document.getElementById('sliderMinText');
       const priceEl = document.getElementById('sliderPriceText');
       if (minEl) minEl.textContent = minText;
-      if (priceEl) priceEl.textContent = `~${displayPrice}`;
+      if (priceEl) priceEl.textContent = lang === 'en' ? `~${displayPrice} VND` : `~${displayPrice}`;
+
+      const hintEl = document.getElementById('sliderValueHint');
+      if (hintEl) {
+        let hint = '';
+        if (currentTimeframe === 'day' && currentMinutes === 60) {
+          hint = lang === 'en'
+            ? '✨ Save 19K VND vs two 30m sessions (99K instead of 118K)'
+            : '✨ Tiết kiệm 19K so với 2 lần 30p (99K thay vì 118K)';
+        } else if (currentTimeframe === 'day' && currentMinutes === 55) {
+          hint = lang === 'en'
+            ? '✨ Just +2K VND more for the full 60m package (99K)'
+            : '✨ Chỉ thêm 2K nữa để nâng trọn gói 60p (99K)';
+        } else if (currentTimeframe === 'night' && (currentMinutes === 50 || currentMinutes === 55)) {
+          hint = lang === 'en'
+            ? '✨ Reached 60m cap (169K VND) — extra minutes up to 60m included free'
+            : '✨ Đã chạm trần ưu đãi 60p (169K) — tặng thêm phút tới 60p không đổi giá';
+        } else if (currentTimeframe === 'night' && currentMinutes === 60) {
+          hint = lang === 'en'
+            ? '✨ Full 60m Night Owl rate (save 69K VND vs two 30m sessions)'
+            : '✨ Mức ưu đãi trọn 60p (tiết kiệm 69K so với 2 lần 30p)';
+        }
+        hintEl.textContent = hint;
+      }
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', parseInt(b.getAttribute('data-min'), 10) === currentMinutes));
 
       const pct = clamp(((currentMinutes - 15) / (180 - 15)) * 100, 0, 100);
@@ -4026,8 +4698,7 @@
 
     function buildBookingMessage() {
       const tzMeta = getClientTimezoneMeta(window.currentClientTimezone);
-      const priceK = calculatePriceK(currentMinutes, currentTimeframe);
-      const priceStr = (currentTimeframe === 'day' && currentMinutes === 15) ? '29.5K' : `${priceK}K`;
+      const priceStr = formatPriceK(currentMinutes, currentTimeframe);
       const selectedTags = Array.from(document.querySelectorAll('.topic-chip.selected')).map(el => el.textContent.trim());
       const customNote = (document.getElementById('bookingTopicInput')?.value || '').trim();
       if (lang === 'en') {
@@ -4085,12 +4756,22 @@
     /* =========================================================================
        5. DUAL FEEDBACK (WEB MASONRY + FALLBACK + 52-PHOTO COVERFLOW)
     ========================================================================= */
+    let fbPhotosInitialized = false;
+
     function switchFeedbackTab(tab) {
       const isWeb = tab === 'web';
-      document.getElementById('tabBtnWeb')?.classList.toggle('active', isWeb);
-      document.getElementById('tabBtnPhotos')?.classList.toggle('active', !isWeb);
+      const btnW = document.getElementById('tabBtnWeb');
+      const btnP = document.getElementById('tabBtnPhotos');
+      btnW?.classList.toggle('active', isWeb);
+      btnP?.classList.toggle('active', !isWeb);
+      btnW?.setAttribute('aria-selected', String(isWeb));
+      btnP?.setAttribute('aria-selected', String(!isWeb));
       document.getElementById('paneWeb')?.classList.toggle('active', isWeb);
       document.getElementById('panePhotos')?.classList.toggle('active', !isWeb);
+      if (!isWeb && !fbPhotosInitialized) {
+        fbPhotosInitialized = true;
+        initFeedbackPhotos();
+      }
       playChime(680, 0.16);
     }
 
@@ -4130,6 +4811,14 @@
 
     let webReviewsList = [];
     let webReviewsShown = 8;
+    let webReviewsIsFallback = false;
+
+    function getFallbackSampleReviews() {
+      if (lang === 'en' && Array.isArray(window.DEFAULT_SAMPLE_REVIEWS_EN) && window.DEFAULT_SAMPLE_REVIEWS_EN.length) {
+        return window.DEFAULT_SAMPLE_REVIEWS_EN;
+      }
+      return DEFAULT_SAMPLE_REVIEWS;
+    }
 
     function renderWebReviews() {
       const grid = document.getElementById('webReviewsGrid');
@@ -4137,7 +4826,7 @@
       const badge = document.getElementById('webReviewCountBadge');
       if (!grid) return;
 
-      const activeList = webReviewsList.length ? webReviewsList : DEFAULT_SAMPLE_REVIEWS;
+      const activeList = webReviewsList.length ? webReviewsList : getFallbackSampleReviews();
       if (badge) badge.textContent = `(${activeList.length})`;
 
       const slice = activeList.slice(0, webReviewsShown);
@@ -4193,6 +4882,9 @@
         });
         grid.innerHTML = `<div class="rv-masonry-col">${colL.join('')}</div><div class="rv-masonry-col">${colR.join('')}</div>`;
       }
+      if (webReviewsIsFallback) {
+        grid.insertAdjacentHTML('beforeend', `<div class="rv-retry-bar"><button type="button" class="pill-ghost" onclick="fetchLiveWebReviews(true)">${escapeHtml(t('fb_retry_btn'))}</button></div>`);
+      }
       if (moreBtn) moreBtn.classList.toggle('hidden', webReviewsShown >= activeList.length);
     }
 
@@ -4201,16 +4893,43 @@
       renderWebReviews();
     }
 
-    function fetchLiveWebReviews() {
-      fetch(`${NOWNOW_FEEDBACK_API}?action=get_approved`)
+    function fetchLiveWebReviews(forceNetwork = false) {
+      const CACHE_KEY = 'nn_reviews_v1';
+      const CACHE_TTL = 5 * 60 * 1000;
+      if (!forceNetwork) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && Array.isArray(cached.list) && cached.list.length && (Date.now() - cached.ts) < CACHE_TTL) {
+            webReviewsList = cached.list;
+            webReviewsIsFallback = false;
+            renderWebReviews();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = setTimeout(() => { if (controller) controller.abort(); }, 3500);
+
+      fetch(`${NOWNOW_FEEDBACK_API}?action=get_approved`, controller ? { signal: controller.signal } : {})
         .then(r => r.json())
         .then(data => {
+          clearTimeout(timeoutId);
           const list = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : (Array.isArray(data && data.reviews) ? data.reviews : []));
-          webReviewsList = list.length ? list.slice() : DEFAULT_SAMPLE_REVIEWS.slice();
+          if (list.length) {
+            webReviewsList = list.slice();
+            webReviewsIsFallback = false;
+            try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), list: webReviewsList })); } catch (e) {}
+          } else {
+            webReviewsList = [];
+            webReviewsIsFallback = true;
+          }
           renderWebReviews();
         })
         .catch(() => {
-          webReviewsList = DEFAULT_SAMPLE_REVIEWS.slice();
+          clearTimeout(timeoutId);
+          webReviewsList = [];
+          webReviewsIsFallback = true;
           renderWebReviews();
         });
     }
@@ -4274,11 +4993,10 @@
     let catArenaInView = false;
     let hearthFlareBoost = 0;
 
-    function ensureModelViewerLoaded() {}
-
     function setCatRoomStatus(key) {
+      currentCatStatusKey = key || 'cat_state_idle';
       const el = document.getElementById('catRoomStateText');
-      if (el) el.textContent = t(key);
+      if (el) el.textContent = t(currentCatStatusKey);
     }
 
     // Unified Cat Rig State (normalized coordinates rx in [0..1], ry in [0..1])
@@ -4306,12 +5024,14 @@
       hearts: []
     };
 
-    function updateCatBubblePos() {
+    let cachedRoomW = 640;
+    let cachedRoomH = 360;
+
+    function updateCatBubblePos(force = false) {
       const bub = document.getElementById('catHeadBubble');
-      const arena = document.getElementById('catArena');
-      if (!bub || !arena) return;
-      const w = arena.clientWidth || 640;
-      const h = arena.clientHeight || 360;
+      if (!bub || (!force && !bub.classList.contains('show'))) return;
+      const w = cachedRoomW || 640;
+      const h = cachedRoomH || 360;
       const px = clamp(catRig.rx * w, Math.min(165, w * 0.44), Math.max(w - 165, w * 0.56));
       const headOffset = (catRig.state === 'sleep' ? 54 : 88) * clamp(w / 780, 0.72, 1.12);
       const py = clamp(catRig.ry * h - headOffset, 68, h - 38);
@@ -4325,7 +5045,7 @@
       if (!bub || !txtEl || !htmlText) return;
       bub.classList.toggle('is-tarot', !!opts.isTarot);
       txtEl.innerHTML = htmlText;
-      updateCatBubblePos();
+      updateCatBubblePos(true);
       bub.classList.add('show');
       clearTimeout(catHeadBubbleTimer);
       catHeadBubbleTimer = setTimeout(() => bub.classList.remove('show'), durationMs);
@@ -4473,9 +5193,10 @@
         const pool = isEn ? (typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []) : (typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : (d.POOL_GOSSIP_AND_LIFE || []));
         replyHtml = pickNonRepeat(isEn ? 'en_career' : 'career', pool) || (isEn ? 'Clarity in career comes from testing and observing what keeps your curiosity steady ✨' : 'Đâu có ai mới ra đời đã biết liền mình hợp nghề gì đâu bà. Cứ va vấp rồi mới biết mình lì đòn với việc nào nhất ✨');
       } else if (mode === 'pet') {
-        const pool = isEn
+        const pool = Array.from(new Set(isEn
           ? [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_CAT_INDOOR_HOME || [])]
-          : [...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : []), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : (d.POOL_ROYAL_COMEDY || []))];
+          : [...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : (d.POOL_ROYAL_COMEDY || []))]
+        ));
         replyHtml = pickNonRepeat(isEn ? 'en_pet' : 'pet', pool) || (isEn ? 'Meow~ Nice pets! Now is right by the window if you want a 1-on-1 reading 🐾' : 'Meo~ Vuốt êm tay quá nha sen! Muốn trải bài sâu 1:1 thì bấm Đặt lịch 0đ nhé 🐾');
       } else if (mode === 'home') {
         const pool = isEn ? (d.EN_CAT_INDOOR_HOME || []) : (d.CAT_POOL_INDOOR_HOME || []);
@@ -4496,7 +5217,7 @@
           onArrive: () => {
             setCatState(mode === 'tarot' ? 'jump' : 'love', 5.2);
             spawnCatParticles(undefined, undefined, mode === 'tarot' ? ['✨', '🎴', '✨'] : ['♥', '✨', '🐾']);
-            showCatHeadBubble(replyHtml, 7800, { isTarot: true });
+            showCatHeadBubble(replyHtml, mode === 'tarot' ? 9500 : 7200, { isTarot: mode === 'tarot' });
           }
         });
       } else {
@@ -4890,10 +5611,19 @@
         r: 0.9 + Math.random() * 1.1
       }));
 
+      const ROOM_HOTSPOTS = window.__NN_ROOM_HOTSPOTS || {
+        fireplace: { rx: 0.22, ry: 0.58, discovered: false },
+        window: { rx: 0.54, ry: 0.42, discovered: false },
+        tarot: { rx: 0.78, ry: 0.56, discovered: false }
+      };
+      window.__NN_ROOM_HOTSPOTS = ROOM_HOTSPOTS;
+
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 860 ? 1.5 : 1.75);
         w = arena.clientWidth || 640;
         h = arena.clientHeight || 360;
+        cachedRoomW = w;
+        cachedRoomH = h;
         cvs.width = Math.round(w * dpr);
         cvs.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4904,10 +5634,10 @@
       let lastT = performance.now();
       let pawDropAcc = 0;
       let zzzAcc = 0;
+      const isReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-      function frame(now) {
-        requestAnimationFrame(frame);
-        if (document.hidden || !catArenaInView) { lastT = now; return; }
+      function renderRoomFrame(now, singleStaticFrame = false) {
+        if (!singleStaticFrame && (document.hidden || !catArenaInView)) { lastT = now; return; }
         const dt = Math.min((now - lastT) / 1000, 0.05);
         lastT = now;
         const sec = now * 0.001;
@@ -5050,6 +5780,23 @@
           catRig.blinkProgress = savedBlink;
         }
 
+        // 6.5 Breathing golden firefly hints on 3 undiscovered room hotspots (P2-2)
+        Object.values(ROOM_HOTSPOTS).forEach((hs, idx) => {
+          if (hs.discovered) return;
+          const pulse = 0.5 + 0.5 * Math.sin((sec * Math.PI * 2) / 3.2 + idx * 1.9);
+          const hx = hs.rx * w;
+          const hy = hs.ry * h;
+          const rad = 4 + pulse * 3;
+          const gHs = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, rad * 2.2);
+          gHs.addColorStop(0, `rgba(255, 236, 178, ${(0.35 + pulse * 0.35).toFixed(2)})`);
+          gHs.addColorStop(0.55, `rgba(219, 192, 142, ${(0.18 + pulse * 0.25).toFixed(2)})`);
+          gHs.addColorStop(1, 'rgba(219, 192, 142, 0)');
+          ctx.fillStyle = gHs;
+          ctx.beginPath();
+          ctx.arc(hx, hy, rad * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
         // 7. Floating golden zZz when sleeping
         for (let i = catRig.zzzList.length - 1; i >= 0; i--) {
           const z = catRig.zzzList[i];
@@ -5064,7 +5811,23 @@
 
         updateCatBubblePos();
       }
-      requestAnimationFrame(frame);
+
+      window.__nnRedrawRoomOnce = () => renderRoomFrame(performance.now(), true);
+
+      function frame(now) {
+        if (isReducedMotion()) {
+          renderRoomFrame(now, true);
+          return;
+        }
+        renderRoomFrame(now, false);
+        requestAnimationFrame(frame);
+      }
+
+      if (isReducedMotion()) {
+        renderRoomFrame(performance.now(), true);
+      } else {
+        requestAnimationFrame(frame);
+      }
     }
 
     /* =========================================================================
@@ -5111,6 +5874,8 @@
       btn.textContent = catRoamEnabled ? t('cat_roam_on') : t('cat_roam_off');
     }
 
+    let lastAutoBubbleAt = 0;
+
     function toggleCatRoaming(e) {
       if (e) e.stopPropagation();
       catRoamEnabled = !catRoamEnabled;
@@ -5123,6 +5888,7 @@
         showToast(lang === 'en' ? 'Cat will stay cozy inside the Moon Sanctuary 🏠' : 'Hoàng Thượng sẽ ngoan ngoãn ở yên trong chuồng 🏠');
       } else {
         showToast(lang === 'en' ? 'Cat is free to roam the page with you 🐾' : 'Hoàng Thượng lại được tung tăng dạo quanh web rồi 🐾');
+        if (typeof window.__nnWakeRoamingLoop === 'function') window.__nnWakeRoamingLoop();
       }
     }
 
@@ -5139,19 +5905,27 @@
       return (typeof CAT_HOURLY_DIAGNOSTICS !== 'undefined' && CAT_HOURLY_DIAGNOSTICS[bucket]) ? CAT_HOURLY_DIAGNOSTICS[bucket] : [];
     }
 
-    function pickRoamingArrivalDialogue(isIndoor = false) {
+    function pickRoamingArrivalDialogue(isIndoor = false, maxLen = 0) {
       const d = window.NOWNOW_CAT_V3_DATA || {};
+      const filterLen = arr => {
+        const clean = Array.from(new Set(arr.filter(Boolean)));
+        if (!maxLen) return clean;
+        const shortOnes = clean.filter(s => String(s).replace(/<[^>]+>/g, '').length <= maxLen);
+        return shortOnes.length ? shortOnes : clean;
+      };
+
       if (lang === 'en') {
-        const enPool = isIndoor
+        const enPool = filterLen(isIndoor
           ? [...(d.EN_CAT_INDOOR_HOME || []), ...(d.EN_GOSSIP || []), ...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : [])]
-          : [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_GOSSIP || []), ...(d.EN_CAT_INDOOR_HOME || []), ...(d.EN_TAROT_MINI || [])];
+          : [...(typeof CAT_POOL_EN_CLICK !== 'undefined' ? CAT_POOL_EN_CLICK : []), ...(d.EN_GOSSIP || []), ...(d.EN_CAT_INDOOR_HOME || [])]
+        );
         return pickNonRepeat(isIndoor ? 'indoor_en_mega' : 'roam_en_mega', enPool) || 'Meow~ Just checking in on you! 🐾';
       }
 
       const threadsFlat = (typeof THREADS_POST_COMMENTARY !== 'undefined')
         ? Object.values(THREADS_POST_COMMENTARY).flat()
         : [];
-      const allVi = [
+      const allVi = filterLen([
         ...(isIndoor ? (d.CAT_POOL_INDOOR_HOME || []) : []),
         ...getCurrentHourlyPool(),
         ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : []),
@@ -5160,11 +5934,9 @@
         ...(typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : []),
         ...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []),
         ...(typeof CAT_GOSSIP_STORIES !== 'undefined' ? CAT_GOSSIP_STORIES : []),
-        ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : []),
-        ...(typeof CAT_DRAG_LAND_REACTIONS !== 'undefined' ? CAT_DRAG_LAND_REACTIONS : []),
         ...(!isIndoor ? (d.CAT_POOL_INDOOR_HOME || []) : []),
         ...threadsFlat
-      ].filter(Boolean);
+      ]);
 
       // Context boost: 55% chance to pick from the section user is currently reading
       if (!isIndoor && Math.random() < 0.55) {
@@ -5174,13 +5946,13 @@
         const jEl = document.getElementById('sec-journal');
         let ctxPool = [];
         if (bookEl && y >= bookEl.offsetTop && y < bookEl.offsetTop + bookEl.offsetHeight) {
-          ctxPool = [...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : [])];
+          ctxPool = filterLen([...(typeof CAT_POOL_GUIDE_BOOKING !== 'undefined' ? CAT_POOL_GUIDE_BOOKING : []), ...(typeof CAT_POOL_CAREER_LIFE !== 'undefined' ? CAT_POOL_CAREER_LIFE : [])]);
         } else if (fbEl && y >= fbEl.offsetTop && y < fbEl.offsetTop + fbEl.offsetHeight) {
-          ctxPool = [...(typeof CAT_GOSSIP_STORIES !== 'undefined' ? CAT_GOSSIP_STORIES : []), ...(typeof CAT_POOL_LOVE_DECODE !== 'undefined' ? CAT_POOL_LOVE_DECODE : [])];
+          ctxPool = filterLen([...(typeof CAT_GOSSIP_STORIES !== 'undefined' ? CAT_GOSSIP_STORIES : []), ...(typeof CAT_POOL_LOVE_DECODE !== 'undefined' ? CAT_POOL_LOVE_DECODE : [])]);
         } else if (jEl && y >= jEl.offsetTop) {
-          ctxPool = [...(typeof CAT_POOL_CBT_JUNG !== 'undefined' ? CAT_POOL_CBT_JUNG : []), ...threadsFlat];
+          ctxPool = filterLen([...(typeof CAT_POOL_CBT_JUNG !== 'undefined' ? CAT_POOL_CBT_JUNG : []), ...threadsFlat]);
         } else {
-          ctxPool = [...getCurrentHourlyPool(), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : []), ...(typeof catPassiveDialogues !== 'undefined' ? catPassiveDialogues : [])];
+          ctxPool = filterLen([...getCurrentHourlyPool(), ...(typeof CAT_POOL_CUTE_SASSY !== 'undefined' ? CAT_POOL_CUTE_SASSY : [])]);
         }
         if (ctxPool.length) {
           return pickNonRepeat('roam_ctx_vi', ctxPool);
@@ -5188,7 +5960,7 @@
       }
 
       if (isIndoor && (d.CAT_POOL_INDOOR_HOME || []).length && Math.random() < 0.6) {
-        return pickNonRepeat('indoor_home_vi', d.CAT_POOL_INDOOR_HOME);
+        return pickNonRepeat('indoor_home_vi', filterLen(d.CAT_POOL_INDOOR_HOME));
       }
       return pickNonRepeat('roam_all_vi', allVi) || 'Meo~ Lướt web mỏi tay nhớ thở chậm một nhịp nha bà 🐾';
     }
@@ -5212,44 +5984,62 @@
       if (document.body.classList.contains('portal-active')) return true;
       if (document.querySelector('.sumie-overlay.open, #warpScreen.firing')) return true;
       const ae = document.activeElement;
-      if (window.innerWidth <= 860 && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return true;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return true;
       return false;
     }
 
     function pickNextRoamingWaypoint(vw, vh) {
       const isMobile = vw <= 860;
-      const bottomSafe = isMobile ? vh - 78 : vh - 24;
-      const topSafe = isMobile ? Math.max(130, vh * 0.42) : Math.max(140, vh * 0.34);
       const r = Math.random();
 
       if (isMobile) {
-        // Mobile anti-clutter choreography: playfully dart across mid-screen, then rest neatly at left/right margin
+        // P1-3 Clean Reading Corridor on Mobile: 80% stay along lower left/right edge, 20% dart across chasing firefly then return to edge without stopping mid-screen to speak
         const currentlyMiddle = roamCat.x > vw * 0.22 && roamCat.x < vw * 0.78;
-        if (currentlyMiddle || r < 0.45) {
+        const bandTop = Math.max(140, vh - 125);
+        const bandBot = Math.max(bandTop + 10, vh - 86);
+        if (currentlyMiddle || r < 0.80) {
           const goRight = roamCat.x < vw * 0.5;
-          roamCat.tx = goRight ? (vw - 38) : 38;
-          roamCat.ty = clamp(topSafe + Math.random() * (bottomSafe - topSafe), topSafe, bottomSafe);
+          roamCat.tx = goRight ? (vw - 34) : 34;
+          roamCat.ty = clamp(bandTop + Math.random() * (bandBot - bandTop), bandTop, bandBot);
           roamCat.state = 'run';
           roamCat.firefly.active = false;
         } else {
-          // Run playfully across the middle chasing a tiny golden firefly!
           const goRight = roamCat.x < vw * 0.5;
-          roamCat.tx = goRight ? (vw * (0.62 + Math.random() * 0.24)) : (vw * (0.14 + Math.random() * 0.24));
-          roamCat.ty = clamp(vh * (0.48 + Math.random() * 0.28), topSafe, bottomSafe);
+          roamCat.tx = goRight ? (vw * 0.72) : (vw * 0.28);
+          roamCat.ty = clamp(bandTop + Math.random() * (bandBot - bandTop), bandTop, bandBot);
           roamCat.state = 'run';
           roamCat.firefly.active = true;
           roamCat.firefly.x = roamCat.tx;
-          roamCat.firefly.y = roamCat.ty - 24;
+          roamCat.firefly.y = roamCat.ty - 22;
         }
       } else {
-        // Desktop/laptop: free playful roaming across lower & mid screen
-        roamCat.tx = clamp(64 + Math.random() * (vw - 128), 64, vw - 64);
-        roamCat.ty = clamp(topSafe + Math.random() * (bottomSafe - topSafe), topSafe, bottomSafe);
+        // P1-3 Laptop Gutter Corridor: 75% in outer gutters outside 1080px container or bottom strip
+        const gutter = Math.max(0, (vw - 1080) / 2);
+        const topSafe = Math.max(150, vh * 0.36);
+        const bottomStripTop = Math.max(topSafe, vh - 44);
+        const bottomStripBot = Math.max(bottomStripTop + 4, vh - 22);
+        if (r < 0.75 && gutter >= 90) {
+          const pickSide = Math.random();
+          if (pickSide < 0.4) {
+            roamCat.tx = clamp(44 + Math.random() * Math.max(10, gutter - 80), 44, Math.max(54, gutter - 36));
+            roamCat.ty = clamp(topSafe + Math.random() * (bottomStripBot - topSafe), topSafe, bottomStripBot);
+          } else if (pickSide < 0.8) {
+            const rightMin = Math.min(vw - 54, vw - gutter + 36);
+            roamCat.tx = clamp(rightMin + Math.random() * Math.max(10, (vw - 44) - rightMin), rightMin, vw - 44);
+            roamCat.ty = clamp(topSafe + Math.random() * (bottomStripBot - topSafe), topSafe, bottomStripBot);
+          } else {
+            roamCat.tx = clamp(64 + Math.random() * (vw - 128), 64, vw - 64);
+            roamCat.ty = clamp(bottomStripTop + Math.random() * (bottomStripBot - bottomStripTop), bottomStripTop, bottomStripBot);
+          }
+        } else {
+          roamCat.tx = clamp(64 + Math.random() * (vw - 128), 64, vw - 64);
+          roamCat.ty = clamp(bottomStripTop + Math.random() * (bottomStripBot - bottomStripTop), bottomStripTop, bottomStripBot);
+        }
         const dist = Math.hypot(roamCat.tx - roamCat.x, roamCat.ty - roamCat.y);
         roamCat.state = dist > 260 ? 'run' : 'walk';
-        roamCat.firefly.active = dist > 260 && Math.random() < 0.6;
+        roamCat.firefly.active = dist > 260 && Math.random() < 0.55;
         roamCat.firefly.x = roamCat.tx;
-        roamCat.firefly.y = roamCat.ty - 26;
+        roamCat.firefly.y = roamCat.ty - 24;
       }
       roamCat.stateTimer = 8;
     }
@@ -5264,22 +6054,129 @@
 
       let vw = window.innerWidth;
       let vh = window.innerHeight;
+      let cachedArenaRect = arena.getBoundingClientRect();
+      let arenaVisibleRatio = 0;
+      let prevDirty = null;
+      let lastHitX = -999;
+      let lastHitY = -999;
+      let roamRafId = 0;
+      let lastRenderTs = 0;
+      let lastScrollY = window.scrollY;
+      let scrollRafPending = false;
+
+      function updateCachedArenaRect() {
+        cachedArenaRect = arena.getBoundingClientRect();
+        const vTop = Math.max(0, cachedArenaRect.top);
+        const vBot = Math.min(vh, cachedArenaRect.bottom);
+        const vH = Math.max(0, vBot - vTop);
+        arenaVisibleRatio = cachedArenaRect.height > 0 ? vH / cachedArenaRect.height : 0;
+      }
+
+      function clearDirtyRegion() {
+        if (!prevDirty) {
+          ctx.clearRect(0, 0, vw, vh);
+          return;
+        }
+        const x = Math.max(0, Math.floor(prevDirty.minX));
+        const y = Math.max(0, Math.floor(prevDirty.minY));
+        const w = Math.min(vw - x, Math.ceil(prevDirty.maxX - x));
+        const h = Math.min(vh - y, Math.ceil(prevDirty.maxY - y));
+        if (w > 0 && h > 0) ctx.clearRect(x, y, w, h);
+        prevDirty = null;
+      }
+
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         vw = window.innerWidth;
         vh = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, vw <= 860 ? 1.5 : 1.75);
         cvs.width = Math.round(vw * dpr);
         cvs.height = Math.round(vh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        prevDirty = null;
+        updateCachedArenaRect();
         roamCat.x = clamp(roamCat.x, 34, vw - 34);
-        roamCat.y = clamp(roamCat.y, 110, vh - (vw <= 860 ? 74 : 20));
+        roamCat.y = clamp(roamCat.y, 110, vh - (vw <= 860 ? 86 : 22));
       }
       resize();
       window.addEventListener('resize', resize, { passive: true });
 
+      // Observe #catArena without per-frame getBoundingClientRect()
+      if ('IntersectionObserver' in window) {
+        const arenaDockObs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.target === arena) {
+              arenaVisibleRatio = en.intersectionRatio;
+              cachedArenaRect = en.boundingClientRect;
+              evaluateHomeState();
+            }
+          });
+        }, { threshold: [0, 0.22, 0.5] });
+        arenaDockObs.observe(arena);
+      }
+
+      function evaluateHomeState() {
+        const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const rect = cachedArenaRect;
+        if (!catRoamEnabled || reducedMotion) {
+          catHomeMode = 'AT_HOME';
+        } else if (catHomeMode === 'ROAMING' && arenaVisibleRatio >= 0.22 && rect.top < vh * 0.88 && rect.bottom > 80) {
+          catHomeMode = 'ENTERING_HOME';
+          roamCat.state = 'run';
+          roamCat.firefly.active = false;
+          setCatRoomStatus('cat_state_returning');
+          showRoamingCatBubble(t('cat_home_call'), 2200);
+          wakeRoamingLoop();
+        } else if (catHomeMode === 'AT_HOME' && (rect.bottom < 30 || rect.top > vh - 16)) {
+          catHomeMode = 'ROAMING';
+          const exitFromTop = rect.bottom < 30;
+          roamCat.x = clamp(rect.left + rect.width * catRig.rx, 42, vw - 42);
+          roamCat.y = exitFromTop ? Math.min(vh * 0.34, 170) : (vh - (vw <= 860 ? 92 : 30));
+          roamCat.facing = catRig.facing;
+          roamCat.gaitPhase = catRig.gaitPhase;
+          setCatRoomStatus('cat_state_roaming');
+          pickNextRoamingWaypoint(vw, vh);
+          wakeRoamingLoop();
+        } else if (catHomeMode === 'ENTERING_HOME' && (rect.bottom < 20 || rect.top > vh + 20)) {
+          catHomeMode = 'ROAMING';
+          setCatRoomStatus('cat_state_roaming');
+          pickNextRoamingWaypoint(vw, vh);
+          wakeRoamingLoop();
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const curY = window.scrollY;
+        if (Math.abs(curY - lastScrollY) > 120) {
+          hideRoamingCatBubble();
+        }
+        lastScrollY = curY;
+        if (scrollRafPending) return;
+        scrollRafPending = true;
+        requestAnimationFrame(() => {
+          scrollRafPending = false;
+          updateCachedArenaRect();
+          evaluateHomeState();
+        });
+      }, { passive: true });
+
+      // Wake / sleep on focus & visibility changes
+      document.addEventListener('focusin', () => {
+        if (isAnyOverlayOrInputActive()) {
+          hideRoamingCatBubble();
+          cvs.classList.add('is-hidden');
+          hit.classList.add('is-hidden');
+        }
+      });
+      document.addEventListener('focusout', () => {
+        setTimeout(() => { if (!isAnyOverlayOrInputActive()) wakeRoamingLoop(); }, 80);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) wakeRoamingLoop();
+      });
+
       // Initial spawn position
-      roamCat.x = vw <= 860 ? 44 : Math.min(180, vw * 0.18);
-      roamCat.y = vw <= 860 ? (vh - 82) : (vh - 26);
+      roamCat.x = vw <= 860 ? 34 : Math.min(110, vw * 0.08);
+      roamCat.y = vw <= 860 ? (vh - 96) : (vh - 28);
       if (!catRoamEnabled) {
         catHomeMode = 'AT_HOME';
       } else {
@@ -5287,7 +6184,7 @@
       }
       syncCatRoamToggleUI();
 
-      // Tap / Click roaming cat
+      // Tap / Click roaming cat -> always responds 100%
       hit.addEventListener('click', e => {
         e.stopPropagation();
         if (catHomeMode !== 'ROAMING') return;
@@ -5300,66 +6197,59 @@
         roamCat.ty = null;
         const line = pickRoamingArrivalDialogue(false);
         showRoamingCatBubble(line, 4500);
+        wakeRoamingLoop();
       });
 
       let lastT = performance.now();
       let pawAcc = 0;
 
+      function stopRoamingLoop() {
+        if (roamRafId) {
+          cancelAnimationFrame(roamRafId);
+          roamRafId = 0;
+        }
+      }
+
+      function wakeRoamingLoop() {
+        const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (document.hidden || reducedMotion || !catRoamEnabled || catHomeMode === 'AT_HOME' || isAnyOverlayOrInputActive()) return;
+        if (!roamRafId) {
+          lastT = performance.now();
+          roamRafId = requestAnimationFrame(tick);
+        }
+      }
+      window.__nnWakeRoamingLoop = wakeRoamingLoop;
+
       function tick(now) {
-        requestAnimationFrame(tick);
-        if (document.hidden) { lastT = now; return; }
+        roamRafId = 0;
+        const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const suppressed = reducedMotion || !catRoamEnabled || isAnyOverlayOrInputActive();
+
+        if (document.hidden || catHomeMode === 'AT_HOME' || suppressed) {
+          clearDirtyRegion();
+          cvs.classList.add('is-hidden');
+          hit.classList.add('is-hidden');
+          if (suppressed && catHomeMode !== 'AT_HOME') hideRoamingCatBubble();
+          return; // Fully stops rAF recursion (0ms CPU/GPU when AT_HOME or suppressed)
+        }
+
+        // Throttle to ~24fps when resting (idle / groom / curious)
+        const isResting = catHomeMode === 'ROAMING' && roamCat.tx === null && (roamCat.state === 'idle' || roamCat.state === 'groom' || roamCat.state === 'curious') && roamCat.pawPrints.length === 0;
+        if (isResting && (now - lastRenderTs) < 41) {
+          roamRafId = requestAnimationFrame(tick);
+          return;
+        }
+        lastRenderTs = now;
+
         const dt = Math.min((now - lastT) / 1000, 0.05);
         lastT = now;
         const sec = now * 0.001;
 
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const suppressed = reducedMotion || !catRoamEnabled || isAnyOverlayOrInputActive();
-
-        // Check #catArena visibility for seamless home docking
-        const rect = arena.getBoundingClientRect();
-        const visibleTop = Math.max(0, rect.top);
-        const visibleBot = Math.min(vh, rect.bottom);
-        const visibleH = Math.max(0, visibleBot - visibleTop);
-        const visibleRatio = rect.height > 0 ? visibleH / rect.height : 0;
-        const homeTargetX = rect.left + rect.width * 0.50;
-        const homeTargetY = rect.top + rect.height * 0.85;
-
-        if (!catRoamEnabled || reducedMotion) {
-          catHomeMode = 'AT_HOME';
-        } else if (catHomeMode === 'ROAMING' && visibleRatio >= 0.22 && rect.top < vh * 0.88 && rect.bottom > 80) {
-          // User scrolled down to the cat's house -> sprint straight inside!
-          catHomeMode = 'ENTERING_HOME';
-          roamCat.state = 'run';
-          roamCat.firefly.active = false;
-          setCatRoomStatus('cat_state_returning');
-          showRoamingCatBubble(t('cat_home_call'), 2200);
-        } else if (catHomeMode === 'AT_HOME' && (rect.bottom < 30 || rect.top > vh - 16)) {
-          // User scrolled away from the cat's house -> cat trots back out to roam!
-          catHomeMode = 'ROAMING';
-          const exitFromTop = rect.bottom < 30;
-          roamCat.x = clamp(rect.left + rect.width * catRig.rx, 42, vw - 42);
-          roamCat.y = exitFromTop ? Math.min(vh * 0.34, 170) : (vh - (vw <= 860 ? 84 : 30));
-          roamCat.facing = catRig.facing;
-          roamCat.gaitPhase = catRig.gaitPhase;
-          setCatRoomStatus('cat_state_roaming');
-          pickNextRoamingWaypoint(vw, vh);
-        } else if (catHomeMode === 'ENTERING_HOME' && (rect.bottom < 20 || rect.top > vh + 20)) {
-          // User scrolled past the room before cat finished entering -> back to roaming
-          catHomeMode = 'ROAMING';
-          setCatRoomStatus('cat_state_roaming');
-          pickNextRoamingWaypoint(vw, vh);
-        }
-
-        // Clear overlay when AT_HOME or suppressed
-        ctx.clearRect(0, 0, vw, vh);
-        if (catHomeMode === 'AT_HOME' || suppressed) {
-          cvs.classList.add('is-hidden');
-          hit.classList.add('is-hidden');
-          if (suppressed && catHomeMode !== 'AT_HOME') hideRoamingCatBubble();
-          return;
-        }
         cvs.classList.remove('is-hidden');
         hit.classList.toggle('is-hidden', catHomeMode !== 'ROAMING');
+
+        // Clear only previous dirty rect
+        clearDirtyRegion();
 
         // Update blink & ear twitch
         roamCat.blinkTimer -= dt;
@@ -5387,7 +6277,9 @@
         }
 
         if (catHomeMode === 'ENTERING_HOME') {
-          // Sprint straight into the live rug coordinates inside #catArena
+          const rect = cachedArenaRect;
+          const homeTargetX = rect.left + rect.width * 0.50;
+          const homeTargetY = rect.top + rect.height * 0.85;
           const dx = homeTargetX - roamCat.x;
           const dy = homeTargetY - roamCat.y;
           const dist = Math.hypot(dx, dy);
@@ -5401,7 +6293,6 @@
             roamCat.pawPrints.push({ x: roamCat.x, y: roamCat.y, life: 1.0 });
           }
           if (dist <= speed * dt + 14) {
-            // SEAMLESS 1:1 HANDOFF INTO #catArena!
             catRig.rx = clamp((homeTargetX - rect.left) / Math.max(1, rect.width), 0.16, 0.84);
             catRig.ry = clamp((homeTargetY - rect.top) / Math.max(1, rect.height), 0.72, 0.91);
             catRig.facing = roamCat.facing;
@@ -5412,19 +6303,20 @@
             hideRoamingCatBubble();
             setCatState('jump', 2.4);
             spawnCatParticles(homeTargetX, homeTargetY - 24, ['🐾', '✨', '♥']);
+            cvs.classList.add('is-hidden');
+            hit.classList.add('is-hidden');
             setTimeout(() => {
               if (catHomeMode === 'AT_HOME') {
                 const indoorLine = pickRoamingArrivalDialogue(true);
                 if (indoorLine) showCatHeadBubble(indoorLine, 5400);
               }
             }, 650);
-            return;
+            return; // Stop roaming rAF immediately on docking
           } else {
             roamCat.x += (dx / dist) * speed * dt;
             roamCat.y += (dy / dist) * speed * dt;
           }
         } else {
-          // Normal ROAMING movement
           if (roamCat.tx !== null && roamCat.ty !== null) {
             const dx = roamCat.tx - roamCat.x;
             const dy = roamCat.ty - roamCat.y;
@@ -5445,17 +6337,22 @@
               roamCat.ty = null;
               roamCat.firefly.active = false;
               const isMidMobile = isMobile && roamCat.x > vw * 0.22 && roamCat.x < vw * 0.78;
-              const line = pickRoamingArrivalDialogue(false);
               if (isMidMobile) {
-                roamCat.state = 'jump';
-                roamCat.jumpTime = 0.001;
-                roamCat.stateTimer = 2.6;
-                if (line) showRoamingCatBubble(line, 3600);
+                // Dart across middle without stopping to block text: immediately pick edge waypoint
+                pickNextRoamingWaypoint(vw, vh);
               } else {
                 const restPool = ['idle', 'groom', 'curious', 'idle'];
                 roamCat.state = restPool[Math.floor(Math.random() * restPool.length)];
-                roamCat.stateTimer = 4.8 + Math.random() * 2.0;
-                if (line) showRoamingCatBubble(line, 4500);
+                roamCat.stateTimer = 5.0 + Math.random() * 2.5;
+                // P1-3 Anti-clutter cooldown: min 18s between auto bubbles & 45% chance, max 105 chars
+                const nowMs = Date.now();
+                if ((nowMs - lastAutoBubbleAt) >= 18000 && Math.random() < 0.45) {
+                  const line = pickRoamingArrivalDialogue(false, 105);
+                  if (line) {
+                    lastAutoBubbleAt = nowMs;
+                    showRoamingCatBubble(line, 4200);
+                  }
+                }
               }
             } else {
               roamCat.x += (dx / dist) * speed * dt;
@@ -5467,19 +6364,29 @@
           }
         }
 
-        // Draw golden pawprints
+        // Compute dirty rect bounds for this frame (±95px safe margin)
+        let minX = roamCat.x - 95, maxX = roamCat.x + 95;
+        let minY = roamCat.y - 95, maxY = roamCat.y + 95;
+
         for (let i = roamCat.pawPrints.length - 1; i >= 0; i--) {
           const pp = roamCat.pawPrints[i];
           pp.life -= dt * 0.75;
           if (pp.life <= 0) { roamCat.pawPrints.splice(i, 1); continue; }
+          if (pp.x - 16 < minX) minX = pp.x - 16;
+          if (pp.x + 16 > maxX) maxX = pp.x + 16;
+          if (pp.y - 16 < minY) minY = pp.y - 16;
+          if (pp.y + 16 > maxY) maxY = pp.y + 16;
           ctx.fillStyle = `rgba(219, 192, 142, ${(pp.life * 0.36).toFixed(2)})`;
           ctx.beginPath(); ctx.ellipse(pp.x, pp.y, 3.6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Draw golden firefly lure when chasing
         if (roamCat.firefly.active && catHomeMode === 'ROAMING') {
           const fx = roamCat.firefly.x + Math.sin(sec * 5.2) * 8;
           const fy = roamCat.firefly.y + Math.cos(sec * 4.4) * 6;
+          if (fx - 24 < minX) minX = fx - 24;
+          if (fx + 24 > maxX) maxX = fx + 24;
+          if (fy - 24 < minY) minY = fy - 24;
+          if (fy + 24 > maxY) maxY = fy + 24;
           const g = ctx.createRadialGradient(fx, fy, 1, fx, fy, 12);
           g.addColorStop(0, 'rgba(255, 238, 178, 0.95)');
           g.addColorStop(0.5, 'rgba(219, 192, 142, 0.35)');
@@ -5488,24 +6395,30 @@
           ctx.beginPath(); ctx.arc(fx, fy, 12, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Draw Articulated Black Cat on roaming layer
-        const scale = vw <= 860 ? 0.84 : 1.02;
+        const scale = vw <= 860 ? 0.72 : 1.0;
         const savedBlink = roamCat.blinkProgress;
         roamCat.blinkProgress = effBlink;
         drawArticulatedBlackCat(ctx, roamCat.x, roamCat.y, scale, sec, roamCat);
         roamCat.blinkProgress = savedBlink;
+        prevDirty = { minX, minY, maxX, maxY };
 
-        // Sync hitbox & bubble position
-        hit.style.left = roamCat.x.toFixed(1) + 'px';
-        hit.style.top = roamCat.y.toFixed(1) + 'px';
+        // GPU translate3d hitbox (only update when delta > 0.5px)
+        if (Math.abs(roamCat.x - lastHitX) > 0.5 || Math.abs(roamCat.y - lastHitY) > 0.5) {
+          lastHitX = roamCat.x;
+          lastHitY = roamCat.y;
+          hit.style.transform = `translate3d(${roamCat.x.toFixed(1)}px, ${roamCat.y.toFixed(1)}px, 0) translate(-50%, -82%)`;
+        }
         if (bub && bub.classList.contains('show')) {
-          const bx = clamp(roamCat.x, Math.min(130, vw * 0.42), Math.max(vw - 130, vw * 0.58));
+          const bx = clamp(roamCat.x, Math.min(120, vw * 0.40), Math.max(vw - 120, vw * 0.60));
           const by = clamp(roamCat.y - 68 * scale, 74, vh - 96);
           bub.style.left = bx.toFixed(1) + 'px';
           bub.style.top = by.toFixed(1) + 'px';
         }
+
+        roamRafId = requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+
+      wakeRoamingLoop();
     }
 
     function initCatPlayground() {
@@ -5536,8 +6449,10 @@
 
         // Fireplace hotspot -> flare fire & cat curls up warmly + indoor home story
         if (rx >= 0.08 && rx <= 0.35 && ry >= 0.34 && ry <= 0.74) {
+          if (window.__NN_ROOM_HOTSPOTS) window.__NN_ROOM_HOTSPOTS.fireplace.discovered = true;
           hearthFlareBoost = 1.0;
           playChime(660, 0.2);
+          if (typeof window.__nnRedrawRoomOnce === 'function') window.__nnRedrawRoomOnce();
           commandCatWalkTo(0.28, 0.86, {
             onArrive: () => {
               setCatState('sleep', 8);
@@ -5549,7 +6464,9 @@
 
         // Window / Now hotspot -> cat trots near Now & shares indoor-home story
         if (rx >= 0.42 && rx <= 0.65 && ry >= 0.14 && ry <= 0.68) {
+          if (window.__NN_ROOM_HOTSPOTS) window.__NN_ROOM_HOTSPOTS.window.discovered = true;
           playChime(760, 0.16);
+          if (typeof window.__nnRedrawRoomOnce === 'function') window.__nnRedrawRoomOnce();
           commandCatWalkTo(0.56, 0.78, {
             onArrive: () => {
               catChatReply('home', '', { skipCenterRun: true, x: e.clientX, y: e.clientY });
@@ -5560,6 +6477,8 @@
 
         // Tarot table hotspot -> draw 1 Tarot card
         if (rx >= 0.64 && rx <= 0.92 && ry >= 0.44 && ry <= 0.72) {
+          if (window.__NN_ROOM_HOTSPOTS) window.__NN_ROOM_HOTSPOTS.tarot.discovered = true;
+          if (typeof window.__nnRedrawRoomOnce === 'function') window.__nnRedrawRoomOnce();
           catChatReply('tarot', '', { x: e.clientX, y: e.clientY });
           return;
         }
@@ -5632,13 +6551,19 @@
     }
 
     function showThreadsCatComment(postNum, cardEl, fromClick = false) {
-      if (typeof THREADS_POST_COMMENTARY === 'undefined') return;
-      const pool = THREADS_POST_COMMENTARY[String(postNum - 1)];
-      if (!pool || !pool.length) return;
-      const line = pickNonRepeat('threads_c_' + postNum, pool);
+      let line = '';
+      if (lang === 'en') {
+        const enPool = (typeof CAT_POOL_EN_CLICK !== 'undefined' && CAT_POOL_EN_CLICK.length) ? CAT_POOL_EN_CLICK : ['Thoughtful essay worth sitting with tonight 🐾'];
+        line = pickNonRepeat('threads_c_en_' + postNum, enPool);
+      } else {
+        if (typeof THREADS_POST_COMMENTARY === 'undefined') return;
+        const pool = THREADS_POST_COMMENTARY[String(postNum - 1)];
+        if (!pool || !pool.length) return;
+        line = pickNonRepeat('threads_c_' + postNum, pool);
+      }
       const noteEl = cardEl ? cardEl.querySelector('.journal-cat-note') : null;
       if (noteEl && line) {
-        noteEl.textContent = '🐾 Hoàng Thượng: ' + line;
+        noteEl.textContent = (lang === 'en' ? '🐾 Black Cat: ' : '🐾 Hoàng Thượng: ') + line;
         cardEl.classList.add('cat-whisper-open');
       }
       if (fromClick && line) {
@@ -5665,7 +6590,7 @@
     function renderJournalPosts() {
       const grid = document.getElementById('journalGrid');
       if (!grid) return;
-      const filtered = THREADS_POSTS.filter(p => activeJournalFilter === 'all' || classifyPost(p.body) === activeJournalFilter);
+      const filtered = getThreadsPosts().filter(p => activeJournalFilter === 'all' || classifyPost(p.body) === activeJournalFilter);
       const readOrig = escapeHtml(t('j_read_orig'));
       const catNote = escapeHtml(t('j_cat_note'));
       const readMoreTxt = escapeHtml(t('j_read_more'));
@@ -5733,12 +6658,7 @@
       } catch (e) { return false; }
     }
 
-    function isLikelyBotClient() {
-      try {
-        if (navigator.webdriver) return true;
-        return /(bot|crawler|spider|facebookexternalhit|facebot|telegrambot|slackbot|twitterbot|linkedinbot|headless|lighthouse|pagespeed|curl|wget)/i.test(navigator.userAgent || '');
-      } catch (e) { return false; }
-    }
+    /* isLikelyBotClient() hoisted to top of script for timezone & SEO guard */
 
     function getSubmittedSessionsCache() {
       try { return JSON.parse(localStorage.getItem(FB_SUBMITTED_CACHE_KEY) || '{}') || {}; }
@@ -5828,7 +6748,10 @@
       const s2 = document.getElementById('fbFormClientName');
       if (s1) s1.textContent = activeClientName;
       if (s2) s2.textContent = activeClientName;
+      lastFocusedEl = document.activeElement;
       document.getElementById('sessionFeedbackModal')?.classList.add('open');
+      syncBodyModalLock();
+      syncModalViewport();
 
       if (!/^NNT-[A-Z0-9]{4,12}$/i.test(activeClientSessionId)) {
         showSessionNotice(t('sess_invalid_title'), t('sess_invalid_body'), false, { titleKey: 'sess_invalid_title', bodyKey: 'sess_invalid_body' });
@@ -5843,9 +6766,13 @@
         document.getElementById('fbFormState')?.classList.remove('hidden');
       }
 
-      fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`)
+      const sessCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const sessTimeout = setTimeout(() => { if (sessCtrl) sessCtrl.abort(); }, 5000);
+
+      fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`, sessCtrl ? { signal: sessCtrl.signal } : {})
         .then(r => r.json())
         .then(data => {
+          clearTimeout(sessTimeout);
           if (!data) return;
           if (data.status === 'completed' || data.status === 'already_submitted' || data.submitted) {
             markSessionSubmittedLocal(activeClientSessionId);
@@ -5858,13 +6785,16 @@
               if (s1) s1.textContent = activeClientName;
               if (s2) s2.textContent = activeClientName;
             }
-            document.getElementById('fbLoadingState')?.classList.add('hidden');
-            document.getElementById('fbNoticeState')?.classList.add('hidden');
-            document.getElementById('fbFormState')?.classList.remove('hidden');
+            const userStartedTyping = ((document.getElementById('fbMessageText')?.value || '').trim().length > 0) || !!fbStateBeforeVal || !!fbStateAfterVal || fbTouchpointsSet.size > 0;
+            if (!userStartedTyping) {
+              document.getElementById('fbLoadingState')?.classList.add('hidden');
+              document.getElementById('fbNoticeState')?.classList.add('hidden');
+              document.getElementById('fbFormState')?.classList.remove('hidden');
+            }
             armHumanSessionTrack(activeClientSessionId);
           }
         })
-        .catch(() => {});
+        .catch(() => { clearTimeout(sessTimeout); });
       return true;
     }
 
@@ -5885,8 +6815,14 @@
     }
 
     function closeSessionModal() {
-      sendFeedbackDraftToSheets(true);
-      document.getElementById('sessionFeedbackModal')?.classList.remove('open');
+      const modal = document.getElementById('sessionFeedbackModal');
+      const wasOpen = modal && modal.classList.contains('open');
+      if (wasOpen) sendFeedbackDraftToSheets(true);
+      modal?.classList.remove('open');
+      syncBodyModalLock();
+      if (wasOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
     }
 
     function cleanFbDraftText(raw) {
@@ -6331,12 +7267,26 @@
         return `${Math.floor(s / 60)}p ${String(s % 60).padStart(2, '0')}s`;
       }
 
-      setInterval(() => {
-        if (document.hidden) return;
-        fpState.activeSec += 1;
-        const sec = fpState.currentSection || 'Trang chính';
-        fpState.sectionDwellSec[sec] = (fpState.sectionDwellSec[sec] || 0) + 1;
-      }, 1000);
+      let lastVisibleAt = document.hidden ? 0 : Date.now();
+      function flushVisibleDwell() {
+        if (!lastVisibleAt) return;
+        const nowMs = Date.now();
+        const addSec = Math.floor((nowMs - lastVisibleAt) / 1000);
+        if (addSec > 0) {
+          fpState.activeSec += addSec;
+          const sec = fpState.currentSection || 'Trang chính';
+          fpState.sectionDwellSec[sec] = (fpState.sectionDwellSec[sec] || 0) + addSec;
+          lastVisibleAt += addSec * 1000;
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          flushVisibleDwell();
+          lastVisibleAt = 0;
+        } else {
+          lastVisibleAt = Date.now();
+        }
+      });
 
       window.addEventListener('scroll', () => {
         const maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -6365,15 +7315,26 @@
         secMap.forEach(([id]) => { const el = document.getElementById(id); if (el) secObs.observe(el); });
       }
 
+      let sliderStopDebounce = null;
       window.__nnTrackBooking = function(kind) {
         fpState.userModifiedBooking = true;
         fpState.lastSliderMin = currentMinutes;
-        const stopTag = `${currentMinutes}p`;
-        if (fpState.sliderStops[fpState.sliderStops.length - 1] !== stopTag) {
-          fpState.sliderStops.push(stopTag);
-          if (fpState.sliderStops.length > 5) fpState.sliderStops.shift();
+        const commitStop = () => {
+          const stopTag = `${currentMinutes}p`;
+          if (fpState.sliderStops[fpState.sliderStops.length - 1] !== stopTag) {
+            fpState.sliderStops.push(stopTag);
+            if (fpState.sliderStops.length > 5) fpState.sliderStops.shift();
+          }
+        };
+        if (kind === 'slider') {
+          clearTimeout(sliderStopDebounce);
+          sliderStopDebounce = setTimeout(() => {
+            fpState.sliderChanges++;
+            commitStop();
+          }, 300);
+        } else {
+          commitStop();
         }
-        if (kind === 'slider') fpState.sliderChanges++;
       };
 
       window.__nnTrackPortalBooking = function(ch) {
@@ -6424,6 +7385,7 @@
       }, { passive: true });
 
       function buildFootprintPayload() {
+        flushVisibleDwell();
         const deltaSec = Math.max(0, fpState.activeSec - fpState.lastSentActiveSec);
         fpState.lastSentActiveSec = fpState.activeSec;
 
@@ -6466,8 +7428,8 @@
         if (fpState.userModifiedBooking) {
           const chShort = /meet/i.test(currentChannelType) ? 'Google Meet' : 'Voice Note';
           const tfLabel = currentTimeframe === 'night' ? 'Cú Đêm' : 'Ban Ngày';
-          const priceK = calculatePriceK(currentMinutes, currentTimeframe);
-          const finalCfg = `✅ Chốt: ${chShort} • ${tfLabel} • ${currentMinutes}p (${priceK}K)`;
+          const priceStr = formatPriceK(currentMinutes, currentTimeframe);
+          const finalCfg = `✅ Chốt: ${chShort} • ${tfLabel} • ${currentMinutes}p (${priceStr})`;
           if (fpState.sliderChanges > 0) {
             const stopsStr = fpState.sliderStops.length ? fpState.sliderStops.join(' ➔ ') : `${currentMinutes}p`;
             bookingConfig = `🎚️ Kéo thanh trượt (${fpState.sliderChanges} lần • ${stopsStr}) ➔ ${finalCfg}`;
@@ -6523,7 +7485,7 @@
       }
 
       setTimeout(() => { if (!document.hidden) syncFootprint(false); }, 4500);
-      setInterval(() => { if (!document.hidden && fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false); }, 25000);
+      setInterval(() => { if (!document.hidden) { flushVisibleDwell(); if (fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false); } }, 25000);
       document.addEventListener('visibilitychange', () => { if (document.hidden) syncFootprint(true); });
       window.addEventListener('pagehide', () => syncFootprint(true));
     }
@@ -6584,7 +7546,9 @@
       const pGrid = document.getElementById('promisesGrid');
       const pDots = Array.from(document.querySelectorAll('#mobilePromiseDots .m-promise-dot'));
       if (pGrid && pDots.length) {
+        const swipeHintEl = document.getElementById('mobileSwipeHint');
         pGrid.addEventListener('scroll', () => {
+          if (swipeHintEl && pGrid.scrollLeft > 24) swipeHintEl.classList.add('is-faded');
           const cards = pGrid.querySelectorAll('.promise-card');
           if (!cards.length) return;
           const center = pGrid.scrollLeft + pGrid.clientWidth / 2;
@@ -6603,9 +7567,11 @@
         let dockInputFocused = false;
         let dockInHero = true;
         let dockInBooking = false;
+        let dockInCompanion = false;
         const syncMobileDock = () => {
           const hide = dockInputFocused || dockInHero || dockInBooking;
           mBar.classList.toggle('dock-hidden', hide);
+          mBar.classList.toggle('in-companion', dockInCompanion);
         };
         document.addEventListener('focusin', e => {
           if (window.innerWidth <= 860 && e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
@@ -6625,13 +7591,16 @@
             entries.forEach(en => {
               if (en.target.id === 'sec-hero') dockInHero = en.isIntersecting;
               if (en.target.id === 'sec-booking') dockInBooking = en.isIntersecting;
+              if (en.target.id === 'sec-companion') dockInCompanion = en.isIntersecting;
             });
             syncMobileDock();
-          }, { threshold: 0.22 });
+          }, { threshold: 0.02, rootMargin: '0px 0px -64px 0px' });
           const heroEl = document.getElementById('sec-hero');
           const bookEl = document.getElementById('sec-booking');
+          const compEl = document.getElementById('sec-companion');
           if (heroEl) dockObs.observe(heroEl);
           if (bookEl) dockObs.observe(bookEl);
+          if (compEl) dockObs.observe(compEl);
         }
         syncMobileDock();
       }
@@ -6660,6 +7629,9 @@
       document.getElementById('bookingTopicInput')?.addEventListener('input', updateBookingPreview);
       document.getElementById('fbImageInput')?.addEventListener('change', e => handleFbPhotoChange(e.target));
       document.getElementById('fbMessageText')?.addEventListener('input', onFbDraftInput);
+      document.getElementById('fbMessageText')?.addEventListener('focus', e => {
+        setTimeout(() => { try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {} }, 260);
+      });
       document.addEventListener('visibilitychange', () => { if (document.hidden) sendFeedbackDraftToSheets(true); });
       window.addEventListener('pagehide', () => sendFeedbackDraftToSheets(true));
 
@@ -6668,7 +7640,6 @@
       try { if (localStorage.getItem('nn_lang') === 'en') initialLang = 'en'; } catch (e) {}
       setLanguage(initialLang);
 
-      initFeedbackPhotos();
       initCatPlayground();
       initRoamingCatSystem();
       fetchLiveWebReviews();

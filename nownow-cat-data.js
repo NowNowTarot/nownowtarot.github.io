@@ -95,7 +95,7 @@ let catPassiveDialogues = [
   "Ngồi canh web từ sáng tới tối mỏi nhừ 4 cái chân măng cụt rồi, bà thương tui thì vuốt đầu cái coi 😿🛋️",
   "Thấy đôi mắt vàng của tui hơm? Ban đêm sáng trưng, chuyên soi mấy bà hay thức khuya tự nghĩ chuyện buồn đó 👀🔦",
   "Đừng nhìn tui bằng ánh mắt đó, tui chỉ có 1 tế bào não thôi và hiện tại nó đang bận nghĩ tới hộp pate tối nay 🧠🥫",
-  "Chạm nhẹ tay thôi sen, rớt cái mũ trên đầu tui bây giờ! Sáng năn nỉ mỏi miệng Now mới đội cho đó 🎩✨",
+  "Chạm nhẹ tay thôi sen, rung cái chuông vàng trên vòng cổ đỏ của tui giờ! Sáng Now mới thắt cho gọn gàng đó 🔔✨",
   "Nãy có con bướm ảo bay ngang định vồ mà nhớ đang trong ca trực nên phải ngồi im giữ thể diện nè 🦋😼"
 ];
 
@@ -127,9 +127,9 @@ const CAT_POOL_CBT_JUNG = [
 ];
 
 const CAT_POOL_LOVE_DECODE = [
-  "Đứa nào làm bà khóc sưng mắt tối qua đâu, chỉ mặt ra đây tui giơ cánh tay cơ bắp này lên dằn mặt giùm cho 😾💪",
-  "Mập mờ không chịu rõ ràng hả? Để tui dùng cánh tay lực điền này vẫy gọi đúng người tử tế tới thay thế luôn cho lẹ 🐾💘",
-  "Người ta không đủ sức giữ lời hứa thì thôi bà ơi, để Hoàng Thượng tay to này gánh bớt nỗi buồn cho bà nhẹ vai nha 💪🫂",
+  "Đứa nào làm bà khóc sưng mắt tối qua đâu, chỉ mặt ra đây tui xòe móng mèo đen rung chuông dằn mặt giùm cho 😾🐾",
+  "Mập mờ không chịu rõ ràng hả? Để tui rung cái chuông vàng trên cổ gọi đúng người tử tế tới thay thế luôn cho lẹ 🔔💘",
+  "Người ta không đủ sức giữ lời hứa thì thôi bà ơi, để Hoàng Thượng Mèo Đen ngồi đây gánh bớt nỗi buồn cho bà nhẹ vai nha 🐾🫂",
   "Bắt quả tang định thoát ra vào coi trang cá nhân người ta nữa đúng hơm?! Cất máy xuống ngay, coi xong lại mất ngủ bây giờ 🛑😿",
   "Không trả lời tin nhắn chính là câu trả lời rõ nhất rồi bà ơi. Đừng tự mở phòng PR biện minh 'chắc ảnh bận' giùm người ta nữa 📱💔",
   "Cứ chăm cho cuộc sống của mình vui vẻ, xịn xò trước đi bà, tự khắc người tử tế sẽ tới gõ cửa 🌺🦋",
@@ -170,14 +170,14 @@ const CAT_POOL_CAREER_LIFE = [
 ];
 
 const CAT_POOL_CUTE_SASSY = [
-  "Thấy cánh tay cơ bắp bên trái của tui hơm? Tập tạ từ hồi gánh deadline với đấm bay mấy đứa red flag giùm khách nhà Now đó 💪😼",
-  "Mặt thì tròn vo vô tri vậy thôi chứ tay phải tui búng phát bay sạch muộn phiền của bà liền á 🐾💥",
-  "Ủa sao tập có một tay? Tại tay kia để dành nhỏ xíu cho dễ thương, còn tay này để gánh cả thế giới giùm bà đó 😹💪",
-  "Chạm vô tui một cái tui gồng chuột cho coi nè! Hình trái tim trên bắp tay là bằng chứng tui mạnh nhưng lòng mềm xỉu 💖💪",
-  "Lúc đứng canh web tui vẫy cánh tay cơ bắp như mèo thần tài gọi vía lành cho bà, còn vô nhà là xả cơ về dáng mèo tròn nằm sưởi cho êm 🐾✨",
-  "Ai kêu mèo đen ẻo lả? Tui ăn hạt vị cá hồi kết hợp whey vũ trụ nên tay lực điền cỡ này đó bà ơi 🐟💪",
-  "Chạm 2 cái tui ôm tim lấp lánh tặng bà, chạm 3 cái tui xả cơ lăn ngửa phơi bụng liền luôn nha 💖🐾",
-  "Bà khỏi sợ bị ai ăn hiếp nữa nha, có Hoàng Thượng tay đô đứng góc màn hình bảo kê từ sáng tới khuya luôn 🛡️😼",
+  "Thấy chiếc vòng cổ đỏ chuông vàng của tui hơm? Đeo vô để đi tuần quanh web xua mấy đứa red flag giùm khách nhà Now đó 🔔😼",
+  "Dáng tui thanh mảnh hiền khô vậy thôi chứ vẫy đuôi một cái là quét sạch muộn phiền của bà liền á 🐾✨",
+  "Ủa sao tui cứ chạy theo đom đóm hoài? Tại chạy vậy cho dẻo chân còn giữ năng lượng tốt canh web giùm bà đó 😹✨",
+  "Chạm vô tui một cái tui rung chuông vàng tặng bà nghe nè! Nhìn mặt lạnh lùng vậy thôi chứ lòng tui mềm xỉu 💖🔔",
+  "Lúc dạo quanh web tui tung tăng đuổi đom đóm gọi vía lành cho bà, còn về phòng trà là cuộn tròn bên bếp lửa sưởi cho êm 🐾✨",
+  "Ai kêu mèo đen khó gần? Tui ăn hạt vị cá hồi đều đặn nên bộ lông đen mượt mà, chạy dạo khắp web không biết mệt luôn đó 🐟🐈‍⬛",
+  "Chạm vô tui tui kêu meo ngọt xớt tặng bà, còn kéo xuống phòng trà là tui chạy tót vô thảm đỏ đón bà liền luôn nha 💖🐾",
+  "Bà khỏi sợ cô đơn nữa nha, có Hoàng Thượng Mèo Đen đeo chuông vàng đi tuần quanh màn hình bảo kê từ sáng tới khuya luôn 🛡️😼",
   "Meo~ Tui vừa nhìn chằm chằm vào bức tường 10 phút... không phải thấy ma đâu, tại tui quên mình định đi đâu á 👁️👄👁️🐾",
   "Gãi đúng chỗ dưới cằm tui rồi! Lát xem bài xong nhớ nhắc Now mua 2 thanh súp cá ngừ trả công nha 🐾🐟",
   "Tui là mèo canh tiệm đàng hoàng chứ bộ cục bông hả mà chọt hoài... nhma vuốt thêm cái nữa đi, cũng êm á 😻✨",
@@ -188,7 +188,7 @@ const CAT_POOL_CUTE_SASSY = [
   "Ngồi canh web từ sáng tới tối mỏi nhừ 4 cái chân măng cụt rồi, bà thương tui thì vuốt đầu cái coi 😿🛋️",
   "Thấy đôi mắt vàng của tui hơm? Ban đêm sáng trưng, chuyên soi mấy bà hay thức khuya tự nghĩ chuyện buồn đó 👀🔦",
   "Đừng nhìn tui bằng ánh mắt đó, tui chỉ có 1 tế bào não thôi và hiện tại nó đang bận nghĩ tới hộp pate tối nay 🧠🥫",
-  "Chạm nhẹ tay thôi sen, rớt cái mũ trên đầu tui bây giờ! Sáng năn nỉ mỏi miệng Now mới đội cho đó 🎩✨",
+  "Chạm nhẹ tay thôi sen, rung cái chuông vàng trên vòng cổ đỏ của tui giờ! Sáng Now mới thắt cho gọn gàng đó 🔔✨",
   "Nãy có con bướm ảo bay ngang định vồ mà nhớ đang trong ca trực nên phải ngồi im giữ thể diện nè 🦋😼",
   "Ai bảo mèo đen là xui là chưa gặp tui rồi! Tui chuyên hút vía xui với mấy chuyện bực mình ra khỏi đời bà đó 🍀🐈‍⬛",
   "Nãy giờ lướt web mà cau mày căng quá nha bà! Giãn cái chân mày ra, thở ra một hơi dài coi nào 😊🌸",
@@ -213,15 +213,15 @@ const CAT_POOL_CUTE_SASSY = [
 ];
 
 const CAT_POOL_GUIDE_BOOKING = [
-  "Bà ngại gọi trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Bước 1 nha, vừa nằm đắp chăn vừa gửi voice tâm sự riêng tư cực kỳ 🎙️🛌",
+  "Bà ngại gọi trực tiếp hả? Chọn 'Voice Note 2 chiều' ở Bước 2 nha, vừa nằm đắp chăn vừa gửi voice tâm sự riêng tư cực kỳ 🎙️🛌",
   "Còn muốn nói chuyện trực tiếp gỡ rối liền và có video ghi lại để nghe sau thì chọn 'Gọi Google Meet' nha bà 💻✨",
   "Ở nhà Now không có bắt đặt cọc trước đâu. Nói chuyện tới khi bà thấy thông suốt, nhẹ lòng mới dừng đồng hồ tính phí ⏳💝",
   "Bà bấm mở Hộp Thư Feedback coi thử đi, toàn ảnh chụp tin nhắn thật của khách sau khi xem bài xong á, đọc ấm lòng xỉu 📱🔥",
   "Mấy bài viết trên Threads của Now toàn mấy chục tới 200K view, bà bấm mở Tạp Chí Tâm Thức đọc thử vài bài là hiểu gu liền 🧵📖",
   "Chưa biết chọn bao nhiêu phút hả? Kéo thử thanh trượt ở dưới đi bà, kéo tới đâu tui gợi ý xem hợp với chuyện gì tới đó liền 🎚️🐾",
   "Nhớ chạm chọn mấy chủ đề ở Bước 2 (chọn nhiều chủ đề cùng lúc được luôn nha), lát bấm Đặt lịch nó tự chép sẵn cho bà khỏi gõ lại 📋✨",
-  "Góc trên bên trái có nút Menu kìa bà, bấm vô là nhảy thẳng tới mục bà cần coi luôn cho lẹ 🧭",
-  "Góc trên bên phải có cờ Việt Nam 🇻🇳 với cờ Anh 🇬🇧, bấm phát là đổi ngôn ngữ cả trang luôn á 🌍",
+  "Thanh điều hướng trên cùng dẫn thẳng tới từng chương đặt lịch, hồi âm với phòng trà của tui luôn cho lẹ nè bà 🧭",
+  "Góc trên bên phải có nút EN/VI kìa bà, bấm phát là đổi ngôn ngữ cả trang siêu mượt luôn á 🌍",
   "Xem bài xong Now gửi lại đủ ảnh chụp trải bài kèm file ghi âm riêng, sau này buồn buồn mở nghe lại vẫn thấm 💌🎧",
   "Chuyện dài hay rối cỡ nào cũng đừng ngại kể nha bà. Now nghe quen cả mấy nghìn giờ rồi, cứ kể tới đâu tụi mình gỡ tới đó 🤝💖",
   "Ở Now là trò chuyện 1:1 người thật việc thật, lắng nghe kỹ câu chuyện của riêng bà chứ không nói mấy câu chung chung sáo rỗng đâu 🕯️",
@@ -229,7 +229,7 @@ const CAT_POOL_GUIDE_BOOKING = [
   "Trong Hộp Thư Feedback có 2 tab lận: 1 bên là ảnh chụp tin nhắn khách gửi, 1 bên là hồi âm mới nhất cập nhật trực tiếp từ web ⭐",
   "Nhiều bà sợ chưa biết đặt câu hỏi sao thì khỏi lo nha. Bà chỉ cần kể sơ chuyện đang vướng, Now sẽ tự dẫn dắt cùng bà 🕯️🌷",
   "Lúc bấm nút Đặt lịch qua Messenger hay Instagram, nội dung tự chép sẵn rồi, qua khung chat bà chỉ việc Dán rồi gửi thôi ⚡📲",
-  "Dòng chữ chạy ở mục Feedback là hồi âm thật của khách vừa xem xong gửi về đó, bà rê chuột vào là nó dừng lại cho đọc nha 🕊️💌",
+  "Ở Chương Hồi Âm có đủ thư khách gửi trực tiếp từ web lẫn 52 ảnh tin nhắn thật luôn, bà bấm qua lại hai tab đọc cho ấm lòng nha 🕊️💌",
   "Xem bài 1 lần là làm bạn luôn, sau này có đêm nào tủi thân hay vướng chuyện nhỏ cứ nhắn tâm sự 0đ với Now thoải mái nha 💝🤝"
 ];
 
@@ -310,17 +310,17 @@ const CAT_RETURN_TAB_REACTIONS = [
 
 const CAT_DRAG_LAND_REACTIONS = [
   "Hạ cánh an toàn! Ngồi góc này rộng rãi thoáng mát, duyệt luôn 🐾✨",
-  "Phù~ Bay một vòng muốn rớt cái mũ luôn á sen! Chỗ này êm nè 😻🎩",
+  "Phù~ Chạy một vòng rung leng keng cái chuông vàng luôn á sen! Góc này êm nè 😻🔔",
   "Đặt tui ở đây rồi thì nhớ kéo xuống chọn số phút đặt lịch với Now nha bà 🐾💖",
   "Góc này nhìn rõ hết trơn luôn, bà cứ tự nhiên xem tiếp nha 👀🌟",
-  "Cảm ơn sen bế tui qua chỗ mới nha, đứng mãi góc kia mỏi hết cả 4 chân 🐾🛋️",
+  "Đổi góc đứng mới rồi nè, ngồi mãi mép kia cũng mỏi 4 chân lắm chứ bộ 🐾🛋️",
   "Chốt chỗ ngồi mới! Cần tui chỉ mục nào cứ chạm nhẹ đầu tui nha 🧭🐱",
-  "Bế tui đi dạo vòng quanh màn hình vui ghê, lần sau bế nhẹ nhẹ kẻo tui say sóng nha 😹🌊"
+  "Chạy dạo vòng quanh màn hình đuổi đom đóm vui ghê, bà lướt nhẹ tay thôi kẻo tui chạy theo hụt hơi nha 😹✨"
 ];
 
 const CAT_POOL_EN_CLICK = [
-  "See this giant buff arm? Built from flexing away red flags and carrying heavy hearts for NowNow clients 💪😼",
-  "Tiny innocent face, ridiculously swole lucky-cat waving arm—tap me twice for sparkle hearts, three times for belly rolls! 🐾💖",
+  "See my red collar with the little gold bell? I patrol this page to chase away red flags for NowNow clients 🔔😼",
+  "Sleek black fur, bright amber eyes, and a gold bell—tap me for a soft purr, or scroll down to visit my cozy tea room! 🐾💖",
   "Meow~ Right under the chin! That's the sweet spot. Don't forget my tuna treats later! 🐾🐟",
   "I just stared at the wall for 10 minutes... not a ghost, I just forgot what I was doing 👁️👄👁️🐾",
   "Drop the 'I'm totally fine' act, bestie. You might fool everyone else, not this black cat! 🧠✨",
@@ -330,13 +330,13 @@ const CAT_POOL_EN_CLICK = [
   "Once you stop rushing to find someone, you relax—and that's when the right people actually notice you ✨🌺",
   "No deposit needed here. We talk until your chest feels lighter, then stop the clock ⏳💖",
   "One reading makes us friends for life—free venting anytime you have a rough night 🤝🌙",
-  "Shy about live calls? Pick Two-Way Voice Notes in Step 1—stay under your blanket and talk at your own pace 🎙️🛌",
+  "Shy about live calls? Pick Two-Way Voice Notes in Step 2—stay under your blanket and talk at your own pace 🎙️🛌",
   "Quick tip: being hungry makes every problem feel twice as heavy. Grab a warm snack before spiraling 🍰🐾",
   "Don't stay somewhere draining just because you already spent years there. Better to step out now than lose more time ⏳✂️",
   "Half the pain in a blurry situationship is them giving 10% while your head fills in the other 90% 🎨🌫️",
   "Someone who truly cares won't leave you up at 2 AM guessing where you stand 💡💖",
   "Open the Feedback Hub to read 52 real client chat screenshots and honest notes from people who sat right where you are 📱⭐",
-  "Prefer talking face-to-face? Pick Google Meet in Step 1—you'll get a private recording to rewatch later 💻🎧",
+  "Prefer talking face-to-face? Pick Google Meet in Step 2—you'll get a private recording to rewatch later 💻🎧",
   "No real name, birthday, or face photo needed. Just a real human listening and reading with you 🔒✨",
   "You're not broken—you're just tired from holding everything in for too long 🌱"
 ];
@@ -479,7 +479,7 @@ window.NOWNOW_CAT_V3_DATA = {
   "🤫 <b>Behind the scenes:</b> Changing up your usual routine—even trying a new café—often brings unexpected luck 🧭✨"
 ],
   CAT_POOL_INDOOR_HOME: [
-  "Vô tới nhà sưởi bên bếp lửa là tui xả cơ về dáng mèo mũm mĩm liền cho êm, lúc nào ra ngoài đứng canh web mới bật chế độ tay thần tài nha 🔥🐾",
+  "Vô tới phòng trà bên bếp lửa là tui cuộn tròn nằm sưởi cho êm, lúc nào ra ngoài dạo web mới chạy tung tăng đuổi đom đóm nha 🔥🐾",
   "Ngủ cuộn tròn thổi bong bóng mũi zZz bên bếp lửa ấm quá trời luôn bà ơi 😴🫧",
   "Lâu lâu tui ngồi xoa má rửa mặt cho đẹp trai để lát ra ngoài vườn còn tiếp khách nhà Now nè 🐾✨",
   "Bà thấy cô gái nhỏ đang ngồi bên bàn Tarot dưới khung cửa sổ kia hơm? Now đang chạm tay vào 3 lá bài chuẩn bị trải cho khách đó 🔮🌙",
@@ -501,26 +501,26 @@ window.NOWNOW_CAT_V3_DATA = {
   "Now hay gọi tui là trợ lý cấp cao, nghe oai ghê chứ việc chính của tui là nằm sưởi ấm cái thảm nhung với canh giờ ăn hạt thôi 🎓🐾",
   "Có bữa đọc feedback khách khen dễ thương quá, Now ngồi cười tủm tỉm một mình suốt cả chiều làm tui tưởng trúng số luôn á 🥰📱",
   "Hễ trời trở gió se lạnh là Now lại nhóm bếp lửa này lên, pha ly trà ấm rồi hai cô trò ngồi nghe nhạc chill tới khuya 🔥🍵",
-  "Now dặn tui tiếp khách phải giữ dáng mèo đen huyền bí. Huyền bí được đúng 3 phút là tui lăn ngửa phơi bụng đòi gãi cằm liền 🙃😻",
+  "Now dặn tui tiếp khách phải giữ dáng mèo đen huyền bí. Huyền bí được đúng 3 phút là tui dụi đầu rung chuông đòi gãi cằm liền 🙃😻",
   "Có hôm Now mải tư vấn quên giờ cho tui ăn tối, tui ngồi sát bếp lửa nhìn chằm chằm vô lưng... 5 phút sau có pate liền 😹",
   "Tui với Now chia việc rõ ràng: Now lo gỡ rối tâm lý, còn tui lo phần vô tri với hút sạch chuyện buồn cho khách ghé thăm 🤝✨",
   "Meo~ Lướt tới cuối trang rồi thì ghé vô căn nhà gỗ này nghỉ chân xíu đi bà, ngoài kia gió lạnh lắm 🔥🏠",
-  "Thấy cái lò sưởi góc phải cháy ấm hơm? Nằm duỗi 4 cái chân bên ánh lửa vầy bao nhiêu mệt mỏi tan hết trơn 🛋️🔥",
-  "Ống khói nhà tui đang nhả trái tim bay lên trời kìa! Gửi hết bình an với sự sáng suốt tới cho bà nha ♥✨",
-  "Nhìn qua khung cửa sổ bên trái kìa bà... Trăng khuyết treo giữa trời đêm, lòng bà hôm nay đã nhẹ đi phần nào chưa? 🌙💖",
-  "Chưa vội đặt lịch thì bấm mấy ô ngay dưới ghé Threads với IG của Now chơi nha, ngày nào cũng có bài hay lắm 🌷📱",
-  "Trên tường gỗ có khắc chữ NowNow Tarot kìa bà, góc này lúc nào cũng giữ sẵn ngọn lửa ấm đợi mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
+  "Thấy cái lò sưởi góc trái cháy ấm hơm? Nằm duỗi 4 cái chân bên ánh lửa vầy bao nhiêu mệt mỏi tan hết trơn 🛋️🔥",
+  "Mấy đốm đom đóm vàng trong phòng trà đang bay lấp lánh kìa! Gửi hết bình an với sự sáng suốt tới cho bà nha ✨🕯️",
+  "Nhìn qua khung cửa sổ vòm giữa phòng kìa bà... Trăng khuyết treo giữa trời đêm, lòng bà hôm nay đã nhẹ đi phần nào chưa? 🌙💖",
+  "Chưa vội đặt lịch thì kéo xuống Tạp Chí Threads đọc vài góc nhìn tâm lý của Now chơi nha, nhiều bài thấm lắm 🌷📱",
+  "Phòng trà gỗ trầm ấm của NowNow Tarot lúc nào cũng giữ sẵn ánh nến với bếp lửa góc trái đợi mấy tâm hồn nhiều tâm sự ghé về 🏡🕯️"
 ],
   EN_CAT_INDOOR_HOME: [
-  "Back home by the fireplace, I switch off buff mode and curl up into a cozy little furball blowing sleep bubbles 😴🫧",
+  "Back home by the left fireplace, I curl up on the crimson rug into a cozy little black furball blowing sleep bubbles 😴🫧",
   "Meow~ See that girl sitting by the arched window? That's Now, quietly watching the moon after a deep reading 🌙🪑",
   "Little secret: online Now is sharp and calm, at home she baby-talks me by the fireplace in the cheesiest voice ever 😹🍼",
   "Yesterday I stepped right onto a card while Now was shuffling—she thought it was a cosmic sign, I just wanted salmon treats 🐾🃏",
   "Whenever a late-night reading ends and the client feels lighter, I get a tuna treat. So booking literally feeds this cat 🐟✨",
-  "Now tells me to look mysterious for guests... which lasts about 3 minutes before I roll over asking for chin scratches 🙃😻",
+  "Now tells me to look mysterious for guests... which lasts about 3 minutes before I nudge your hand asking for chin scratches 🙃😻",
   "At 2 AM, Now often sits by that moonlit window listening to Night Owl voice notes while I keep her feet warm 🦉🕯️",
-  "Come warm up by the fireplace! Look at the little hearts floating out of the chimney—sending calm your way ♥🔥",
+  "Come warm up by the fireplace on the left! Look at the golden fireflies drifting across the tea room—sending calm your way ✨🔥",
   "Look at the crescent moon shining through the window... Has your heart started feeling a bit lighter tonight? 🌙💖",
-  "Not ready to book yet? Tap the cards below to hang out on NowNow's Threads & IG 🌷📱"
+  "Not ready to book yet? Scroll down to browse NowNow's Threads journal essays anytime 🌷📱"
 ]
 };

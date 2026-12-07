@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bản Đồ Soi Chiếu Nội Tâm 60 Câu | NowNow Tarot</title>
-  <meta name="description" content="Trắc nghiệm tự soi chiếu nội tâm 60 câu theo mô hình HMFCL đa chiều, biểu tượng học Carl Jung và Tarot cùng NowNow Tarot. 18+, phi lâm sàng, xử lý 100% cục bộ trên thiết bị.">
+  <meta name="description" content="Hành trình tự soi chiếu nội tâm 60 câu kết hợp biểu tượng học Carl Jung và Tarot cùng bé mèo đen NowNow Tarot. 18+, phi lâm sàng, ẩn danh và riêng tư.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0c0a09">
   <link rel="canonical" href="https://nownowtarot.github.io/test-noi-tam.html">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="NowNow Tarot">
   <meta property="og:url" content="https://nownowtarot.github.io/test-noi-tam.html">
   <meta property="og:title" content="Bản Đồ Soi Chiếu Nội Tâm 60 Câu | NowNow Tarot">
-  <meta property="og:description" content="Khám phá 5 trục nội tâm, 12 Nguyên mẫu Jung × Tarot và Bóng Tối Nghịch Lý của riêng bạn. Xử lý 100% cục bộ, miễn phí, 18+ phi lâm sàng.">
+  <meta property="og:description" content="Khám phá 5 trục nội tâm, 12 Nguyên mẫu Jung × Tarot và Bóng Tối Nghịch Lý của riêng bạn. Ẩn danh, miễn phí, 18+ phi lâm sàng.">
   <meta property="og:image" content="https://nownowtarot.github.io/banner.jpg">
   <meta property="og:locale" content="vi_VN">
 
@@ -225,30 +225,46 @@
       line-height: 1.65;
     }
     .intro-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto 24px;
       text-align: left;
+      border-top: 1px solid rgba(219, 192, 142, 0.14);
+      border-bottom: 1px solid rgba(219, 192, 142, 0.14);
     }
     .intro-pillar {
-      background: rgba(12, 10, 9, 0.62);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--r-sm);
-      padding: 12px 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 6px;
+      border-bottom: 1px solid rgba(219, 192, 142, 0.08);
+    }
+    .intro-pillar:last-child {
+      border-bottom: none;
+    }
+    .intro-pillar::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 10px;
+      opacity: 0.85;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+    .intro-pillar-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .intro-pillar strong {
-      display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--gold);
-      margin-bottom: 4px;
       font-weight: 600;
+      letter-spacing: 0.01em;
     }
     .intro-pillar span {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-      display: block;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
     .btn-primary {
       display: inline-flex;
@@ -470,30 +486,34 @@
       color: var(--gold);
     }
 
-    /* Part 3: Whisper Strip (Mobile) */
+    /* Part 3: Floating Whisper Pill on Mobile (0px wasted space when hidden) */
     .whisper-strip {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 16px;
-      min-height: 40px;
+      position: fixed;
+      top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 648px;
+      z-index: 45;
+      pointer-events: none;
       display: flex;
-      align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
     .whisper-pill {
       width: 100%;
-      padding: 7px 13px;
-      border-radius: var(--r-sm);
-      background: rgba(23, 18, 16, 0.92);
-      border: 1px solid rgba(219, 192, 142, 0.28);
-      border-left: 2px solid var(--gold);
-      color: var(--text-secondary);
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(20, 15, 13, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      border-left: 2.5px solid var(--gold);
+      color: var(--text-question);
       font-size: 12.8px;
-      line-height: 1.4;
+      line-height: 1.48;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62);
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       pointer-events: none;
       transition: opacity 0.28s var(--ease-ink), transform 0.28s var(--ease-ink);
     }
@@ -502,27 +522,56 @@
       transform: translateY(0);
     }
 
-    /* Part 4 & 5: Main Reading & Thumb Zone */
+    /* Part 4 & 5: Seamless Editorial Reading Canvas (Question-First on Mobile & Desktop) */
     .quiz-stage {
       flex: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 690px;
       margin: 0 auto;
-      padding: 6px 16px 8px;
+      padding: 4px 18px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 14px;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(219, 192, 142, 0.22) transparent;
     }
+    .quiz-stage::-webkit-scrollbar {
+      width: 5px;
+    }
+    .quiz-stage::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .quiz-stage::-webkit-scrollbar-thumb {
+      background: rgba(219, 192, 142, 0.22);
+      border-radius: 999px;
+    }
+    .quiz-stage::-webkit-scrollbar-thumb:hover {
+      background: rgba(219, 192, 142, 0.42);
+    }
+
     .question-wrap {
-      flex: 0 1 auto;
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 8px 2px 12px;
+      background: transparent;
+      border: none;
+      padding: 6px 2px 14px;
+      position: relative;
       transition: opacity 0.22s var(--ease-ink), transform 0.22s var(--ease-ink);
+    }
+    .question-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(219, 192, 142, 0.36), rgba(143, 31, 39, 0.28) 52%, transparent);
     }
     .question-wrap.leaving {
       opacity: 0;
@@ -532,23 +581,41 @@
       opacity: 0;
       transform: translateX(14px);
     }
+    .question-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.82;
+      margin-bottom: 8px;
+    }
+    .question-kicker::before {
+      content: '';
+      width: 14px;
+      height: 1px;
+      background: var(--crimson-bright);
+    }
     .question-stem {
       font-family: var(--font-sans);
       font-size: 17.5px;
       font-weight: 500;
-      line-height: 1.58;
-      color: var(--text-question);
+      line-height: 1.56;
+      color: var(--text-primary);
       text-align: left;
-      letter-spacing: -0.005em;
+      letter-spacing: -0.008em;
     }
 
-    /* 4 Option Cards in Lower Thumb Zone */
+    /* 4 Clear Tactile Option Cards */
     .options-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: auto;
-      padding-bottom: 4px;
+      margin-top: 0;
+      padding-bottom: 14px;
       transition: opacity 0.22s var(--ease-ink), transform 0.22s var(--ease-ink);
     }
     .options-grid.leaving { opacity: 0; transform: translateX(-14px); }
@@ -556,13 +623,13 @@
 
     .opt-card {
       width: 100%;
-      min-height: 56px;
-      padding: 13px 16px;
-      border-radius: var(--r-md);
-      background: var(--bg-card-solid);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-option);
-      font-size: 15.5px;
+      min-height: 54px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(28, 22, 19, 0.92), rgba(21, 16, 14, 0.94));
+      border: 1px solid rgba(219, 192, 142, 0.16);
+      color: #ede5d8;
+      font-size: 15.2px;
       font-weight: 400;
       line-height: 1.52;
       text-align: left;
@@ -571,27 +638,34 @@
       gap: 12px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.18s var(--ease-ink), border-color 0.18s, background 0.18s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      transition: transform 0.18s var(--ease-ink), border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
     .opt-card::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
+      top: 10px;
+      bottom: 10px;
+      width: 2.5px;
+      border-radius: 0 3px 3px 0;
       background: transparent;
-      transition: background 0.18s;
+      transition: background 0.2s;
     }
     .opt-card:hover {
-      border-color: var(--border-strong);
-      background: #1d1614;
+      border-color: rgba(219, 192, 142, 0.42);
+      background: linear-gradient(180deg, rgba(36, 27, 23, 0.96), rgba(26, 19, 17, 0.96));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+    }
+    .opt-card:hover::before {
+      background: rgba(219, 192, 142, 0.55);
     }
     .opt-card.selected {
-      transform: scale(0.985);
+      transform: scale(0.988);
       border-color: var(--gold);
-      background: rgba(143, 31, 39, 0.24);
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.30), rgba(28, 20, 18, 0.96));
       color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(143, 31, 39, 0.24);
     }
     .opt-card.selected::before {
       background: var(--crimson-bright);
@@ -600,7 +674,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 1px solid rgba(219, 192, 142, 0.32);
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      background: rgba(12, 10, 9, 0.45);
       color: var(--gold);
       font-size: 11.5px;
       font-weight: 600;
@@ -609,6 +684,7 @@
       justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
     .opt-card.selected .opt-badge {
       background: var(--gold);
@@ -617,17 +693,29 @@
     }
     .opt-text { flex: 1; }
 
-    /* Part 6: Bottom Control Bar */
+    /* Part 6: Bottom Control Bar with Soft Top Fade */
     .quiz-bottombar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 16px max(10px, env(safe-area-inset-bottom));
-      max-width: 680px;
+      padding: 8px 18px max(10px, env(safe-area-inset-bottom));
+      max-width: 690px;
       width: 100%;
       margin: 0 auto;
       flex-shrink: 0;
-      border-top: 1px solid rgba(219, 192, 142, 0.08);
+      position: relative;
+      background: var(--bg-canvas);
+      border-top: 1px solid rgba(219, 192, 142, 0.10);
+    }
+    .quiz-bottombar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -22px;
+      height: 22px;
+      background: linear-gradient(to bottom, transparent, var(--bg-canvas));
+      pointer-events: none;
     }
     .btn-back {
       min-height: 44px;
@@ -646,15 +734,15 @@
       background: rgba(219, 192, 142, 0.08);
     }
     .btn-back:disabled {
-      opacity: 0.32;
+      opacity: 0.30;
       cursor: not-allowed;
     }
     .btn-save-code {
       min-height: 44px;
       padding: 8px 12px;
       border-radius: var(--r-pill);
-      color: var(--text-muted);
-      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-size: 12.8px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -664,42 +752,53 @@
       color: var(--gold);
       background: rgba(219, 192, 142, 0.08);
     }
+    .icon-btn svg, .btn-save-code svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .btn-save-code svg {
+      width: 15px;
+      height: 15px;
+    }
 
     .kbd-hint,
     .bottom-auto-hint {
       display: none;
     }
 
-    /* Desktop Cat Anchor (Bottom-Left outside 680px column, strictly >=32px gap) */
+    /* Desktop Cat Anchor (Bottom-Left outside 690px column, strictly >=32px gap) */
     .desktop-cat-dock {
       display: none;
     }
 
     @media (min-width: 861px) {
-      .quiz-topbar { min-height: 60px; padding-top: 14px; }
+      .quiz-topbar { min-height: 58px; padding-top: 12px; }
       .quiz-stage {
         justify-content: center;
-        gap: 24px;
-        padding: 18px 20px;
+        gap: 18px;
+        padding: 8px 24px 16px;
       }
       .question-wrap {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--r-lg);
-        padding: 26px 28px;
-        box-shadow: var(--shadow-card);
+        padding: 8px 4px 18px;
       }
       .question-stem {
         font-size: 21px;
-        line-height: 1.56;
+        line-height: 1.52;
       }
       .options-grid {
         margin-top: 0;
-        gap: 14px;
+        gap: 11px;
+        padding-bottom: 4px;
       }
       .opt-card {
-        padding: 16px 20px;
-        font-size: 16px;
+        padding: 14px 18px;
+        font-size: 15.5px;
       }
       .kbd-hint {
         display: inline;
@@ -765,8 +864,7 @@
 
     @media (max-width: 560px) {
       .intro-shell { padding: 26px 18px 22px; }
-      .intro-pillars { grid-template-columns: 1fr; }
-      .question-stem { font-size: 17px; }
+      .question-stem { font-size: 17px; line-height: 1.52; }
       .opt-card { font-size: 15.5px; padding: 12px 14px; min-height: 54px; }
     }
 
@@ -1310,6 +1408,8 @@
       }
     }
   </style>
+  <!-- Kết nối kho hội thoại gốc của bé mèo đen từ trang chính NowNow Tarot -->
+  <script src="nownow-cat-data.js" defer></script>
 </head>
 <body>
 
@@ -1334,16 +1434,22 @@
 
       <div class="intro-pillars">
         <div class="intro-pillar">
-          <strong>5 Trục × 12 Nguyên Mẫu</strong>
-          <span>Đo lường đa chiều kèm lớp Bóng Tối Nghịch Lý sắc nét.</span>
+          <div class="intro-pillar-body">
+            <strong>12 Nguyên Mẫu Nội Tâm</strong>
+            <span>Chạm vào nét sáng rực rỡ lẫn tầng sâu ẩn giấu bên trong bạn.</span>
+          </div>
         </div>
         <div class="intro-pillar">
-          <strong>Chống Đoán Ý</strong>
-          <span>Xáo trộn thông minh mỗi lượt, cân bằng mọi lựa chọn.</span>
+          <div class="intro-pillar-body">
+            <strong>Mỗi Lượt Một Nhịp Riêng</strong>
+            <span>Không có đáp án đúng sai, mọi phản xạ tự nhiên đều dẫn về bản thể thật.</span>
+          </div>
         </div>
         <div class="intro-pillar">
-          <strong>100% Riêng Tư</strong>
-          <span>Không hỏi tên hay SĐT, toàn bộ chạy cục bộ trên máy bạn.</span>
+          <div class="intro-pillar-body">
+            <strong>Ẩn Danh &amp; Dịu Nhẹ</strong>
+            <span>Không cần đăng nhập, không hỏi tên hay SĐT, giữ trọn không gian riêng tư.</span>
+          </div>
         </div>
       </div>
 
@@ -1390,8 +1496,12 @@
         <div class="mobile-cat-dock" id="mobileCatDock" title="Chạm nhẹ vào bé mèo NowNow" role="button" tabindex="0" aria-label="Chạm nhẹ vào bé mèo NowNow">
           <canvas id="mobileCatCanvas" width="48" height="44"></canvas>
         </div>
-        <button type="button" class="icon-btn" id="btnToggleSound" aria-label="Bật hoặc tắt âm thanh" title="Bật/tắt tiếng mèo">🔕</button>
-        <button type="button" class="icon-btn is-active" id="btnToggleCat" aria-label="Ẩn hoặc hiện bé mèo NowNow" title="Ẩn/hiện bé mèo">🐾</button>
+        <button type="button" class="icon-btn" id="btnToggleSound" aria-label="Bật hoặc tắt âm thanh" title="Bật/tắt âm thanh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+        <button type="button" class="icon-btn is-active" id="btnToggleCat" aria-label="Ẩn hoặc hiện bé mèo NowNow" title="Ẩn/hiện bé mèo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V5l4 3h6l4-3v5a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"/><path d="M10.8 14.2c.7.6 1.7.6 2.4 0"/></svg>
+        </button>
       </div>
     </header>
 
@@ -1403,6 +1513,7 @@
     <!-- 4 & 5. Reading Zone + Lower Thumb Zone -->
     <div class="quiz-stage" id="quizStage">
       <div class="question-wrap" id="questionWrap">
+        <div class="question-kicker" id="questionKicker">Câu 01 / 60</div>
         <h2 class="question-stem" id="questionStem"></h2>
       </div>
       <div class="options-grid" id="optionsGrid" role="radiogroup" aria-label="Bốn lựa chọn phản xạ"></div>
@@ -1411,8 +1522,8 @@
     <!-- 6. Bottom Control Bar -->
     <footer class="quiz-bottombar">
       <button type="button" class="btn-back" id="btnBack" disabled aria-label="Quay lại câu trước">← Câu trước <span class="kbd-hint">(← / Backspace)</span></button>
-      <span class="bottom-auto-hint" aria-hidden="true">Phím 1–4 chọn nhanh · Tự động lưu cục bộ</span>
-      <button type="button" class="btn-save-code" id="btnSaveCode" title="Sao chép đường dẫn lưu mạch làm tiếp trên Safari/Chrome">🔖 Lưu mạch</button>
+      <span class="bottom-auto-hint" aria-hidden="true">Phím 1–4 chọn nhanh · Tự động giữ mạch</span>
+      <button type="button" class="btn-save-code" id="btnSaveCode" title="Sao chép đường dẫn lưu mạch làm tiếp trên Safari/Chrome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg><span>Lưu mạch</span></button>
     </footer>
 
     <!-- Desktop Cat Anchor (Bottom-Left outside 680px reading column) -->
@@ -1449,6 +1560,9 @@
       <canvas id="ritualCatCanvas" width="110" height="86"></canvas>
     </div>
     <p class="ritual-caption" id="ritualCaption" aria-live="polite"></p>
+      <div id="ritualRetryBox" style="display:none;margin-top:14px;text-align:center;">
+        <button type="button" class="btn-primary" id="btnRetryScore" style="padding:11px 22px;font-size:14px;">Thử kết nối lại để mở kết quả</button>
+      </div>
   </section>
 
   <!-- =====================================================================
@@ -1563,45 +1677,25 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Embedded Data Payload (Decoded into window.NOWNOW_INNER_TEST_DATA on boot) -->
-  <script id="testData" type="application/json">{"meta": {"version": "1.0.0", "locale": "vi-VN", "brand": "NowNow Tarot", "canonicalUrl": "https://nownowtarot.github.io/test-noi-tam.html", "bookingUrl": "https://nownowtarot.github.io/#sec-booking", "minAge": 18, "disclaimerVi": "Công cụ tự soi chiếu tâm lý nhận thức phổ thông kết hợp biểu tượng học Carl Jung và Tarot dành cho người từ 18+. Hoàn toàn không mang tính chẩn đoán y khoa, tâm lý lâm sàng hay bói toán mê tín dị đoan; dữ liệu chỉ xử lý cục bộ trên thiết bị của bạn."}, "config": {"scoring": {"alpha": 0.55, "lambda": 1.0, "maxIter": 8, "tol": 1e-06, "displaySlope": 1.45, "equanimityNormThreshold": 0.85, "intenseNormThreshold": 1.65}, "shuffle": {"minPairGap": 15, "maxAttempts": 150, "shuffleOptionsPerItem": true, "tierBoundaries": {"T1": 10, "T2": 38, "T3": 12}}, "validity": {"rtBaseSec": 1.2, "rtPerSyllableSec": 0.032, "rtClampMinSec": 2.8, "rtClampMaxSec": 4.8, "rteHardMin": 0.8, "maxLongStringHard": 8, "posChi2Hard": 16.27, "csLowWithRteCutoff": 0.12, "casLowMax": 52.0, "casCautionMax": 68.0, "rapidNudgeStreak": 3}, "ux": {"autoAdvanceDelayMs": 280, "maxConsecutiveBacktracks": 3, "storageKey": "nownow_inner_test_v1", "storageTtlDays": 7, "endowedProgressStartPct": 4.0}, "exportCard": {"story916": {"width": 1080, "height": 1920, "safeTop": 270, "safeBottom": 380, "safeSide": 65}, "feed45": {"width": 1080, "height": 1350, "safeTop": 100, "safeBottom": 250, "safeSide": 100}}}, "axes": [{"code": "L", "index": 0, "nameVi": "Lăng kính Nhận thức", "negLabel": "Trực giác Tổng thể", "posLabel": "Phân tích Cấu trúc", "shortDescVi": "Cách bạn tiếp nhận và giải mã thông tin: nắm bắt bầu không khí toàn cảnh hay bóc tách quy luật nhân quả rành mạch."}, {"code": "R", "index": 1, "nameVi": "Nhịp điệu Cảm xúc", "negLabel": "Chứa đựng Tĩnh lặng", "posLabel": "Bộc lộ Lan tỏa", "shortDescVi": "Cách bạn điều tiết dòng cảm xúc: lắng lọc âm thầm bên trong hay gọi tên và giải tỏa trực tiếp qua biểu đạt."}, {"code": "B", "index": 2, "nameVi": "Biên độ Ranh giới", "negLabel": "Tự chủ Độc lập", "posLabel": "Gắn kết Cộng hưởng", "shortDescVi": "Cách bạn giữ vị thế trong mối quan hệ: ưu tiên không gian tự quyết riêng hay nhịp hòa hợp nâng đỡ hai chiều."}, {"code": "C", "index": 3, "nameVi": "Trục Điều hướng", "negLabel": "Thuận dòng Ứng biến", "posLabel": "Kiến tạo Chủ động", "shortDescVi": "Cách bạn đối diện với bất định: linh hoạt xoay chuyển theo dòng chảy hay đặt khung dự phòng và cầm lái chủ động."}, {"code": "D", "index": 4, "nameVi": "Động lực Chuyển hóa", "negLabel": "Gìn giữ Đào sâu", "posLabel": "Khai mở Bứt phá", "shortDescVi": "Động lực dài hạn dẫn lối bạn: củng cố nền tảng bền vững hay thử nghiệm chân trời mới để mở rộng bản thân."}], "validityPairs": [{"pairId": "SYN-1", "kind": "synonym", "q1": "Q03", "q2": "Q28"}, {"pairId": "SYN-2", "kind": "synonym", "q1": "Q05", "q2": "Q33"}, {"pairId": "SYN-3", "kind": "synonym", "q1": "Q08", "q2": "Q39"}, {"pairId": "SYN-4", "kind": "synonym", "q1": "Q15", "q2": "Q52"}, {"pairId": "ANT-1", "kind": "reverse_mirror", "q1": "Q04", "q2": "Q31"}, {"pairId": "ANT-2", "kind": "reverse_mirror", "q1": "Q12", "q2": "Q50"}, {"pairId": "ANT-3", "kind": "reverse_mirror", "q1": "Q18", "q2": "Q55"}, {"pairId": "ANT-4", "kind": "reverse_mirror", "q1": "Q22", "q2": "Q58"}], "questions": [{"id": "Q01", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "R"], "parity": -1, "stem": "Cuối tuần bạn bất ngờ có một buổi chiều hoàn toàn trống lịch và không ai hẹn trước. Khoảnh khắc đầu tiên, điều gì kéo bạn tự nhiên nhất?", "options": [{"key": "A", "text": "Thử tự học một kỹ năng hay tìm hiểu một chủ đề mới theo dàn ý rõ ràng trong không gian yên tĩnh của riêng mình."}, {"key": "B", "text": "Bước ra một con phố lạ chưa từng đi, để trực giác dẫn lối và hào hứng chia sẻ ngay vài khung hình hay cảm nhận mới mẻ với bạn bè."}, {"key": "C", "text": "Ngồi ở quán quen, sắp xếp lại danh sách việc cần tinh chỉnh cho tuần tới rồi gọi trò chuyện rôm rả với một người bạn cũ."}, {"key": "D", "text": "Ở yên trong góc phòng quen thuộc, bật một bản nhạc cũ và để cảm xúc tự trôi nhẹ nhàng mà không cần phải nói chuyện với ai."}]}, {"id": "Q02", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["L", "B", "C"], "parity": 1, "stem": "Nhóm bạn thân dự định tổ chức một chuyến đi ngắn hai ngày nhưng ai cũng bận và chưa chốt được gì. Bạn thường bước vào câu chuyện theo cách nào?", "options": [{"key": "A", "text": "Tổng hợp lịch rảnh, ngân sách và sở thích của từng người rồi dựng nhanh một bảng phương án hợp lý để cả nhóm dễ thống nhất."}, {"key": "B", "text": "Tự chọn trước khung giờ và nơi mình muốn đi, báo rõ với nhóm để ai khớp lịch thì đồng hành, còn lịch trình đến nơi tính sau."}, {"key": "C", "text": "Hỏi thăm xem dạo này mọi người đang cần không khí nghỉ dưỡng hay vui náo nhiệt, rồi cùng nhau chốt đại một điểm có cảm giác hợp gu nhất."}, {"key": "D", "text": "Lên khung cho phần trải nghiệm riêng mình muốn có trong chuyến đi đó, giữ đủ khoảng trống tự do mà vẫn đi chung khung thời gian với nhóm."}]}, {"id": "Q03", "tier": "T1", "framing": "direct", "pairId": "SYN-1", "activeAxes": ["L", "C", "D"], "parity": 1, "stem": "Bạn nhận được một đề nghị cộng tác nghe khá hấp dẫn ở một lĩnh vực bạn chưa từng làm trước đây. Bước phản xạ đầu tiên của bạn là gì?", "options": [{"key": "A", "text": "Liệt kê tiêu chí rủi ro–lợi ích, đặt mốc kiểm tra rõ ràng và chủ động thử sức xem cơ hội mới này mở ra được gì."}, {"key": "B", "text": "Phân tích kỹ xem công việc này có làm loãng nền tảng hiện tại không, rồi giữ thái độ mở chờ thêm dữ kiện tự nhiên thay vì vội cam kết."}, {"key": "C", "text": "Tin vào cảm giác chắc chắn với giá trị mình đang xây dựng, chủ động đặt điều kiện rõ ràng để bảo toàn những gì mình đã gầy dựng."}, {"key": "D", "text": "Cảm thấy mạch hứng khởi bật lên nên sẵn sàng bước thử vào trải nghiệm mới và vừa làm vừa cảm nhận cách xoay xở."}]}, {"id": "Q04", "tier": "T1", "framing": "direct", "pairId": "ANT-1", "activeAxes": ["B", "D", "R"], "parity": 1, "stem": "Khi bạn nảy ra một ý tưởng mới mẻ muốn thay đổi nhịp sinh hoạt hoặc công việc của bản thân, điều gì tiếp thêm sức bền cho bạn nhiều nhất?", "options": [{"key": "A", "text": "Có một hai người đồng hành cùng thử cái mới, sẵn sàng nghe mình kể hào hứng và góp thêm góc nhìn sống động."}, {"key": "B", "text": "Cảm giác mình đang lặng lẽ vun đắp điều gì đó bền lâu, ổn định để những người mình thương luôn có điểm tựa yên tâm."}, {"key": "C", "text": "Được toàn quyền tự mình thử nghiệm hướng đi mới trong im lặng, không phải giải trình hay chờ sự gật đầu từ ai khác."}, {"key": "D", "text": "Giữ vững nhịp sống cốt lõi do tự tay mình chọn và thoải mái chia sẻ quan điểm cá nhân rành mạch khi cần bảo vệ ranh giới đó."}]}, {"id": "Q05", "tier": "T1", "framing": "direct", "pairId": "SYN-2", "activeAxes": ["R", "B", "L"], "parity": -1, "stem": "Sau một ngày có nhiều chuyện vui lẫn chút lấn cấn nhỏ, bạn gặp lại người thân thiết vào buổi tối. Nhịp trò chuyện tự nhiên của bạn thường ra sao?", "options": [{"key": "A", "text": "Kể lại câu chuyện theo dòng cảm xúc ngay lúc đó, vừa chia sẻ vừa lắng nghe cảm nhận của đối phương để hai bên thấy gần gũi."}, {"key": "B", "text": "Nói thẳng và rõ ràng những điểm mình thấy hợp lý hay chưa ổn trong ngày, rồi chủ động xin chút khoảng riêng để tự tái tạo năng lượng."}, {"key": "C", "text": "Giữ nhịp điềm tĩnh, ưu tiên hỏi han xem ngày của đối phương thế nào trước và âm thầm xâu chuỗi lại chuyện của mình trong đầu."}, {"key": "D", "text": "Giữ lại các dư âm trong lòng để tự cảm nhận một mình trong yên lặng, chỉ trò chuyện đôi câu nhẹ nhàng không đi sâu vào chi tiết."}]}, {"id": "Q06", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["D", "R", "B"], "parity": 1, "stem": "Bạn vừa gia nhập một cộng đồng hoặc môi trường làm việc mới được vài tuần. Cách bạn tạo dựng chỗ đứng dễ chịu cho mình là gì?", "options": [{"key": "A", "text": "Chủ động bắt chuyện cởi mở, mang đến góc nhìn mới mẻ và nhanh chóng kết nối năng lượng chung với mọi người."}, {"key": "B", "text": "Lặng lẽ quan sát cách vận hành rồi tự đề xuất những cải tiến táo bạo bằng năng lực độc lập của riêng mình."}, {"key": "C", "text": "Trao đổi thẳng thắn phong cách làm việc quen thuộc của bản thân ngay từ đầu để giữ nhịp ổn định và ranh giới rõ ràng."}, {"key": "D", "text": "Điềm đạm hòa vào nếp sinh hoạt sẵn có, tạo sự tin cậy bền bỉ qua sự chu đáo và lắng nghe ít phô trương."}]}, {"id": "Q07", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["C", "R", "B"], "parity": -1, "stem": "Trong một buổi thảo luận quan trọng, mọi người bắt đầu nói lệch khỏi mục tiêu ban đầu và bầu không khí hơi rối. Phản xạ tự nhiên của bạn là gì?", "options": [{"key": "A", "text": "Lên tiếng trực tiếp kéo cuộc thảo luận về đúng trọng tâm và chốt lại các đầu việc rõ ràng theo quan điểm độc lập của mình."}, {"key": "B", "text": "Giữ sắc mặt điềm tĩnh, âm thầm ghi chú lại các ý chính rồi nhẹ nhàng tóm tắt thành khung chung để mọi người cùng thấy được lắng nghe."}, {"key": "C", "text": "Cởi mở tung hứng theo những nhánh ý tưởng bất ngờ đang nảy ra, khích lệ mọi người cứ nói hết suy nghĩ để không khí thêm gắn kết."}, {"key": "D", "text": "Ngồi lùi lại quan sát dòng chảy câu chuyện tự xoay chuyển, giữ khoảng lặng riêng và chỉ lên tiếng khi thật sự thấy cần thiết."}]}, {"id": "Q08", "tier": "T1", "framing": "direct", "pairId": "SYN-3", "activeAxes": ["C", "D", "B"], "parity": 1, "stem": "Khi nhìn về kế hoạch sáu tháng sắp tới của mình, hình ảnh nào khiến lòng bạn thấy hào hứng và đúng nhịp nhất?", "options": [{"key": "A", "text": "Có một lộ trình rõ ràng để bứt phá sang cột mốc mới cùng những người đồng hành cùng chí hướng."}, {"key": "B", "text": "Mọi đầu việc cốt lõi do tự mình quản lý đều vào nếp vững vàng, kỷ luật và ổn định hơn từng ngày."}, {"key": "C", "text": "Giữ lịch trình đủ thoáng để bất cứ lúc nào gặp cơ hội thú vị là có thể tự do rẽ hướng khám phá ngay."}, {"key": "D", "text": "Trôi theo nhịp sống nhẹ nhàng, chăm chút sâu hơn cho những mối quan hệ và thói quen thân thuộc mà không tự ép mình bằng quá nhiều chỉ tiêu."}]}, {"id": "Q09", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["L", "R", "D"], "parity": -1, "stem": "Bạn vừa đọc xong một cuốn sách hoặc xem một bộ phim để lại nhiều suy ngẫm sâu. Bạn thường tiêu hóa trải nghiệm đó ra sao?", "options": [{"key": "A", "text": "Mổ xẻ cấu trúc câu chuyện, đối chiếu với những giá trị mình vốn tâm đắc rồi hào hứng bàn luận phân tích với người hiểu chuyện."}, {"key": "B", "text": "Lặng lẽ ghi chép lại các ý tưởng sắc bén có thể áp dụng để đổi mới cách làm hiện tại của mình mà không cần kể ngay với ai."}, {"key": "C", "text": "Chia sẻ ngay những rung động mạnh mẽ vừa chạm tới mình và để cảm hứng đó thôi thúc thử một trải nghiệm mới mẻ."}, {"key": "D", "text": "Cất giữ dư vị ấy trong im lặng như một mảnh ký ức thân quen, thỉnh thoảng mở ra ngẫm lại mỗi khi lòng lắng xuống."}]}, {"id": "Q10", "tier": "T1", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "D"], "parity": 1, "stem": "Một dự án cá nhân hoặc công việc chung đột ngột đổi yêu cầu ngay sát hạn chót. Cách xử lý giúp bạn thấy vững tay nhất là gì?", "options": [{"key": "A", "text": "Nhanh chóng họp lại với những người liên quan, dựng phương án mới táo bạo hơn và chia rõ từng bước để cả nhóm cùng xoay trục."}, {"key": "B", "text": "Điều chỉnh nhẹ nhàng trên nền công sức chung đã làm, cùng mọi người linh hoạt ứng biến cho trọn vẹn mà không gây xáo trộn lớn."}, {"key": "C", "text": "Tự khoanh vùng phần việc thuộc trách nhiệm mình, thiết lập lại trật tự chặt chẽ để bảo vệ chất lượng nền tảng đã chuẩn bị."}, {"key": "D", "text": "Coi thay đổi đột ngột này là cơ hội để tự mình thử một hướng tiếp cận khác lạ hơn, vừa làm vừa nương theo tình hình thực tế."}]}, {"id": "Q11", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "D", "L"], "parity": -1, "stem": "Một người bạn rất thân rủ bạn cùng bỏ ngang lối đi an toàn để bắt đầu một ý tưởng hoàn toàn mới. Trong đầu bạn, điều gì nặng ký nhất?", "options": [{"key": "A", "text": "Niềm tin vào sự đồng điệu giữa hai người và cảm giác rạo rực khi được cùng nhau mở ra một hành trình chưa từng có."}, {"key": "B", "text": "Trách nhiệm giữ gìn tình bạn lâu dài, nên cần tính toán thật kỹ để không vì bước đi mạo hiểm mà làm sứt mẻ mối quan hệ."}, {"key": "C", "text": "Sự tỉnh táo đánh giá tính khả thi của ý tưởng mới và quyền tự quyết độc lập xem mình có muốn đi con đường đó bằng chính sức mình không."}, {"key": "D", "text": "Cảm giác trực giác sâu bên trong rằng mình vẫn cần giữ lấy sự bình ổn riêng và đào sâu con đường hiện tại thay vì bị cuốn theo nhịp người khác."}]}, {"id": "Q12", "tier": "T2", "framing": "direct", "pairId": "ANT-2", "activeAxes": ["L", "B", "D"], "parity": -1, "stem": "Khi đứng trước một quyết định lớn ảnh hưởng cả tương lai của bạn lẫn kỳ vọng của gia đình, điều gì giúp bạn cảm thấy yên lòng với lựa chọn cuối cùng?", "options": [{"key": "A", "text": "Đã cân đo thấu đáo các yếu tố thực tế sao cho vẹn toàn nhất với sự ổn định chung và tình cảm gia đình."}, {"key": "B", "text": "Đã chứng minh bằng lập luận rõ ràng rằng bước ngoặt mới này là xứng đáng và mình hoàn toàn đủ sức tự chịu trách nhiệm."}, {"key": "C", "text": "Cảm nhận được sự ấm áp ủng hộ của người thân làm điểm tựa để mình mạnh dạn bước qua cánh cửa mới."}, {"key": "D", "text": "Tin vào tiếng nói tĩnh lặng từ bên trong rằng mình đang trung thành với nhịp sống sâu sắc và giá trị bền vững của riêng mình."}]}, {"id": "Q13", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["R", "C", "L"], "parity": -1, "stem": "Công sức bạn bỏ ra suốt nhiều tuần bị đánh giá chưa đúng mức vì một sự hiểu lầm trong quy trình. Phản ứng thật của bạn trong ngày hôm đó là gì?", "options": [{"key": "A", "text": "Lên tiếng ngay bằng cảm xúc chân thật và chủ động sắp xếp lại buổi làm rõ để mọi chuyện đi đúng quỹ đạo mình mong muốn."}, {"key": "B", "text": "Chia sẻ thẳng thắn phần dữ kiện thực tế để mọi người biết rõ ngọn ngành, rồi nhẹ lòng để sự việc tự điều chỉnh theo thời gian."}, {"key": "C", "text": "Giữ bình tĩnh bên ngoài, âm thầm rà soát toàn bộ bằng chứng và thiết lập lại quy trình chặt chẽ hơn để chuyện này không lặp lại."}, {"key": "D", "text": "Lùi lại một bước trong im lặng, cảm nhận sự chùng xuống rồi tự cho phép mọi thứ lắng qua mà không muốn gồng lên tranh cãi."}]}, {"id": "Q14", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "R", "B"], "parity": -1, "stem": "Trong một mối quan hệ đã kéo dài nhiều năm, hai người dần rơi vào lịch trình lặp lại quen thuộc. Bạn thường nhìn nhận giai đoạn này thế nào?", "options": [{"key": "A", "text": "Nói thẳng mong muốn làm mới trải nghiệm và chủ động tạo ra những không gian khám phá mới cho chính mình để năng lượng không cũ đi."}, {"key": "B", "text": "Lặng lẽ tìm cách thổi luồng gió mới vào đời sống chung qua những thay đổi tinh tế để cả hai cùng thấy hào hứng trở lại."}, {"key": "C", "text": "Trân trọng sự thân thuộc hiện có và thích thường xuyên bày tỏ sự biết ơn, trò chuyện ấm áp để giữ lửa cho nếp sống bền lâu."}, {"key": "D", "text": "Thấy dễ chịu với nhịp bình yên ít sóng gió, mỗi người giữ được không gian tĩnh tại riêng mà không cần bày vẽ thêm điều mới mẻ."}]}, {"id": "Q15", "tier": "T2", "framing": "direct", "pairId": "SYN-4", "activeAxes": ["L", "R", "C"], "parity": -1, "stem": "Một rắc rối bất ngờ xảy ra ngay trước khi bạn chuẩn bị bước vào một buổi hẹn hoặc sự kiện quan trọng. Phản xạ trong 10 phút đầu tiên của bạn là gì?", "options": [{"key": "A", "text": "Bóc tách nhanh nguyên nhân cốt lõi, vừa nói ra suy nghĩ với người bên cạnh để xả bớt căng thẳng vừa linh hoạt điều chỉnh kịch bản."}, {"key": "B", "text": "Giữ vẻ ngoài thật điềm tĩnh, âm thầm tính phương án dự phòng B–C trong đầu và nhanh chóng nắm lại quyền kiểm soát tình hình."}, {"key": "C", "text": "Bắt nhịp ngay cảm giác cấp bách, bộc lộ rõ điều mình cần và quyết đoán xoay chuyển cục diện theo trực giác nhạy bén."}, {"key": "D", "text": "Hít sâu giữ lòng lắng lại, chấp nhận phần bất ngờ vừa xảy ra và nương theo diễn biến tự nhiên xem tình huống mở ra lối nào."}]}, {"id": "Q16", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "R"], "parity": -1, "stem": "Một người bạn đang trải qua chuyện buồn lớn và tìm đến bạn giữa tuần khi công việc của bạn cũng đang chất đống. Bạn thường ứng xử ra sao?", "options": [{"key": "A", "text": "Sắp xếp lại toàn bộ lịch trong đầu thật gọn để dành hẳn một khung giờ nghiêm túc ngồi nghe và giúp bạn ấy gỡ từng đầu mối trong sự điềm tĩnh."}, {"key": "B", "text": "Gác lại công việc sang một bên theo dòng cảm xúc ngay lúc đó, bày tỏ sự thương cảm nồng ấm và ở bên bạn ấy bao lâu cũng được."}, {"key": "C", "text": "Nói rõ ràng nhưng chân thành về lịch bận hiện tại của mình và chủ động hẹn một khung giờ cụ thể để không bị vỡ nhịp của bản thân."}, {"key": "D", "text": "Gửi lời hỏi thăm nhẹ nhàng, giữ cho mình đủ khoảng trống tĩnh lặng và để tự nhiên khi nào cả hai đều rảnh thoáng mới gặp sâu hơn."}]}, {"id": "Q17", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "L", "B"], "parity": 1, "stem": "Khi phải học một kỹ năng phức tạp hoặc bắt đầu một công việc hoàn toàn mới, môi trường nào giúp bạn tiến bộ nhanh và vững nhất?", "options": [{"key": "A", "text": "Có giáo trình logic rõ từng bước, mốc đánh giá cụ thể và một nhóm học chung để trao đổi, giữ kỷ luật cùng nhau."}, {"key": "B", "text": "Tự mình đặt kỷ luật luyện tập hằng ngày, cảm nhận trực tiếp qua thực hành thực tế để tìm ra phong cách riêng không phụ thuộc ai."}, {"key": "C", "text": "Tự do nghiên cứu tài liệu chuyên sâu theo mạch tò mò riêng của bản thân mà không bị gò bó bởi lịch trình hay nhịp nhóm."}, {"key": "D", "text": "Được thả mình vào môi trường cởi mở nhiều cảm hứng, học lây qua tương tác tự nhiên với những người xung quanh."}]}, {"id": "Q18", "tier": "T2", "framing": "direct", "pairId": "ANT-3", "activeAxes": ["R", "B", "C"], "parity": 1, "stem": "Giữa bạn và một người rất quan trọng xảy ra bất đồng quan điểm khá căng. Con đường giải tỏa nào khiến bạn thấy mối quan hệ thực sự khỏe lên?", "options": [{"key": "A", "text": "Ngồi xuống nói hết những điều ấm ức trong lòng ngay khi có thể, cùng nhau đặt lại quy ước chung rõ ràng để hiểu nhau hơn."}, {"key": "B", "text": "Bày tỏ thật rành mạch cảm xúc và giới hạn của bản thân, rồi để không gian mở cho mỗi người tự ngẫm xem muốn bước tiếp thế nào."}, {"key": "C", "text": "Cho cả hai một khoảng lặng dịu lại thay vì đôi co lúc nóng, tin rằng sự quan tâm âm thầm và thời gian sẽ tự hàn gắn nhịp chung."}, {"key": "D", "text": "Tự mình lùi về giữ cân bằng bên trong, xác định rõ nguyên tắc riêng của mình rồi mới quay lại trao đổi gọn ghẽ khi mọi thứ đã nguôi."}]}, {"id": "Q19", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "L", "R"], "parity": -1, "stem": "Bạn nhận ra một đồng nghiệp hoặc người thân đang vô tình lặp lại một sai lầm ảnh hưởng trực tiếp tới kết quả chung. Bạn thường chọn cách góp ý nào?", "options": [{"key": "A", "text": "Phân tích kỹ nguyên nhân trong đầu rồi chọn lúc riêng tư, điềm đạm chỉ ra từng điểm cụ thể để bảo vệ thể diện cho họ và lợi ích chung."}, {"key": "B", "text": "Hỏi thăm cảm giác của họ trước, nói ra sự lo lắng chân thành của mình bằng giọng ấm áp để hai bên tự cảm thấy cần điều chỉnh."}, {"key": "C", "text": "Chỉ thẳng vào sự việc bằng dữ kiện rõ ràng và nói ngay tại chỗ để phần việc của mình lẫn của họ đều minh bạch, không vòng vo."}, {"key": "D", "text": "Âm thầm điều chỉnh phần liên quan đến mình và giữ im lặng quan sát xem họ có tự nhận ra tín hiệu từ thực tế hay không."}]}, {"id": "Q20", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["R", "C", "D"], "parity": 1, "stem": "Có một giai đoạn bạn cảm thấy nhịp sống hằng ngày trở nên đều đều và hơi thiếu lửa. Bạn thường đánh thức bản thân bằng cách nào?", "options": [{"key": "A", "text": "Nói lớn mục tiêu mới với mọi người để tạo động lực, lập ngay thử thách 30 ngày mới mẻ và bám sát kỷ luật mỗi ngày."}, {"key": "B", "text": "Tâm sự thẳng nỗi chán ngán với người tin cậy rồi thả lỏng bản thân quay về chăm chút lại những thú vui quen thuộc từng làm mình vui."}, {"key": "C", "text": "Lặng lẽ siết lại thời gian biểu, cắt bớt những thứ gây nhiễu và tập trung đào sâu hoàn thiện một việc nền tảng quan trọng nhất."}, {"key": "D", "text": "Âm thầm cho mình một chuyến đi hoặc trải nghiệm lạ không báo trước, để sự ngẫu hứng tự đánh thức lại cảm giác tò mò."}]}, {"id": "Q21", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "R", "C"], "parity": 1, "stem": "Bạn nhận lời dẫn dắt một hoạt động mới chưa từng có tiền lệ và mọi người đang nhìn vào bước đi đầu tiên của bạn. Phong cách dẫn nhịp nào gần với bạn nhất?", "options": [{"key": "A", "text": "Truyền năng lượng hào hứng ra bên ngoài, đề xuất cách làm đột phá và dựng khung hành động nhanh để mọi người cùng chạy."}, {"key": "B", "text": "Giữ phong thái điềm tĩnh ít nói, mở ra những ý tưởng mới táo bạo nhưng để mọi người tự do xoay xở theo diễn biến thực tế."}, {"key": "C", "text": "Trò chuyện cởi mở để lắng nghe kinh nghiệm cũ của mọi người, gìn giữ những phần đã hiệu quả và linh hoạt ghép thêm cái mới từ từ."}, {"key": "D", "text": "Âm thầm kiểm soát chặt những phần cốt lõi đã được kiểm chứng, đi từng bước chắc chắn để không xảy ra rủi ro ngoài ý muốn."}]}, {"id": "Q22", "tier": "T2", "framing": "direct", "pairId": "ANT-4", "activeAxes": ["R", "D", "L"], "parity": -1, "stem": "Khi bạn thật sự say mê một dự định mới mẻ cho riêng mình, biểu hiện tự nhiên nhất của bạn trong vài tuần đầu tiên là gì?", "options": [{"key": "A", "text": "Hào hứng kể về tầm nhìn và cảm giác mới lạ ấy với người xung quanh, để sự hứng khởi lan tỏa và tự dẫn dắt bước tiếp theo."}, {"key": "B", "text": "Thảo luận kỹ lưỡng với người có kinh nghiệm về tính bền vững và những bài học nền tảng trước khi quyết định mở rộng."}, {"key": "C", "text": "Lặng lẽ nghiên cứu chuyên sâu, thử nghiệm âm thầm những cách làm đột phá đến khi có kết quả cụ thể mới công bố."}, {"key": "D", "text": "Giữ niềm say mê ấy trong khoảng tĩnh của riêng mình, chậm rãi nuôi dưỡng từng chút một như chăm một mầm cây lâu năm."}]}, {"id": "Q23", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["L", "R", "D"], "parity": 1, "stem": "Bạn phát hiện một quan điểm mình từng tin suốt nhiều năm bỗng bị lung lay trước một trải nghiệm mới hoàn toàn khác biệt. Phản ứng của bạn thường là gì?", "options": [{"key": "A", "text": "Hào hứng đem vấn đề ra tranh luận logic với người khác, sẵn sàng cập nhật hệ tư duy mới nếu lập luận thuyết phục hơn."}, {"key": "B", "text": "Lặng lẽ kiểm chứng kỹ từng bằng chứng mới so với nền tảng cũ, chỉ điều chỉnh từng phần thật sự chắc chắn thay vì bỏ ngang tất cả."}, {"key": "C", "text": "Chia sẻ ngay cảm giác bối rối và trân trọng những ký ức gắn với niềm tin cũ để lòng kịp thích nghi mà không thấy hụt hẫng."}, {"key": "D", "text": "Để cảm giác mới mẻ ấy âm thầm thấm vào bên trong, mở lòng đón nhận một cách nhìn khác mà không cần giải thích hay chứng minh với ai."}]}, {"id": "Q24", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "L", "R"], "parity": 1, "stem": "Cuối tháng nhìn lại, bạn thấy mình tiêu hao nhiều năng lượng nhưng thành quả chưa rõ ràng như kỳ vọng. Bạn thường tự chỉnh nhịp theo hướng nào?", "options": [{"key": "A", "text": "Ngồi phân tích thẳng thắn từng khoản thời gian đã tốn, chia sẻ quyết tâm thay đổi với người thân và lập bảng kỷ luật mới ngay."}, {"key": "B", "text": "Lắng nghe cảm giác chệch nhịp sâu bên trong rồi âm thầm cắt bỏ những thói quen gây mệt, tự kéo bản thân về đúng quỹ đạo."}, {"key": "C", "text": "Rà soát nguyên nhân một cách khách quan trong im lặng, rút ra vài bài học cốt lõi rồi để tháng mới tự vận hành nhẹ nhàng hơn."}, {"key": "D", "text": "Nói ra cho nhẹ lòng với người hiểu mình rằng tháng này hơi đuối, sau đó cho phép bản thân thả lỏng nghỉ vài ngày chờ cảm hứng quay lại."}]}, {"id": "Q25", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "B"], "parity": -1, "stem": "Nếu được chọn một môi trường sống và làm việc trong ba năm tới, bức tranh nào mang lại cho bạn cảm giác \"đây là nơi mình thuộc về\" rõ nhất?", "options": [{"key": "A", "text": "Nơi đề cao năng lực sắc bén, thử thách mới liên tục và trao cho mỗi cá nhân quyền tự do kiến tạo dấu ấn riêng."}, {"key": "B", "text": "Một cộng đồng sáng tạo đầy cảm hứng, nơi mọi người cùng cảm nhận và thử nghiệm những ý tưởng khác biệt không sợ cũ kỹ."}, {"key": "C", "text": "Một tổ chức minh bạch, quy chuẩn rõ ràng và gắn bó lâu dài, nơi mỗi người hiểu rõ vai trò và nương tựa bền vững vào nhau."}, {"key": "D", "text": "Một không gian riêng tư sâu lắng, nhịp sống chậm vừa đủ để mình tự do nuôi dưỡng chiều sâu nội tâm và sự ổn định lâu dài."}]}, {"id": "Q26", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "R"], "parity": 1, "stem": "Một người có chuyên môn bạn rất nể đưa ra lời khuyên trái ngược hoàn toàn với hướng bạn đang định chọn. Cách bạn tiếp nhận lời khuyên đó là gì?", "options": [{"key": "A", "text": "Hỏi vặn lại từng lập luận để mở rộng góc nhìn mới, hào hứng trao đổi trực diện nhằm tìm ra giải pháp đột phá hơn cả hai phương án cũ."}, {"key": "B", "text": "Lặng lẽ ghi nhận cảm giác tò mò mà lời khuyên ấy gợi lên, tự mình thử một hướng hoàn toàn mới khác với lối mòn trước đây."}, {"key": "C", "text": "Im lặng đối chiếu lời khuyên đó với các dữ kiện nền tảng mình đã tích lũy, ưu tiên giữ phần giải pháp an toàn và hợp logic nhất."}, {"key": "D", "text": "Chia sẻ thật cảm nhận và lý do khiến mình vẫn gắn bó với hướng cũ, để giữ trọn cảm giác tin cậy quen thuộc của bản thân."}]}, {"id": "Q27", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["R", "B", "D"], "parity": 1, "stem": "Trong một buổi tụ họp đông người mà bạn chỉ quen vài gương mặt, năng lượng của bạn thường chảy theo chiều nào?", "options": [{"key": "A", "text": "Chủ động trò chuyện cởi mở, bắt sóng nhanh với những người mới gặp và thích kéo mọi người vào chung một nhịp vui tươi."}, {"key": "B", "text": "Trò chuyện thẳng thắn, dí dỏm theo phong cách quen thuộc của mình với vài người hợp gu, còn lại vẫn giữ khoảng cách độc lập thoải mái."}, {"key": "C", "text": "Ngồi cạnh những người đã thân, lặng lẽ lắng nghe và chăm chút cho cảm giác dễ chịu của nhóm nhỏ quen thuộc."}, {"key": "D", "text": "Quan sát bầu không khí từ xa trong sự tĩnh lặng, chỉ đến bắt chuyện riêng nếu bắt gặp một nhân vật hay ý tưởng thật sự mới lạ."}]}, {"id": "Q28", "tier": "T2", "framing": "direct", "pairId": "SYN-1", "activeAxes": ["L", "C", "D"], "parity": 1, "stem": "Một cánh cửa cơ hội mới mở ra đúng lúc công việc cũ của bạn đang vào guồng khá êm. Khi đặt lên bàn cân, điều gì thường chốt quyết định của bạn?", "options": [{"key": "A", "text": "Tính toán xong lộ trình chuyển đổi bài bản, nhìn rõ dư địa tăng trưởng mới và chủ động cầm lái bước sang chương tiếp theo."}, {"key": "B", "text": "Phân tích kỹ thấy nền tảng hiện tại vẫn còn giá trị lớn, nên chọn giữ thế linh hoạt quan sát thêm chứ không vội thay đổi."}, {"key": "C", "text": "Cảm nhận sâu sắc rằng sự vững chắc mình đã dựng nên rất đáng bảo vệ, nên chủ động giữ chắc khung hiện tại và khép lại lời mời."}, {"key": "D", "text": "Nghe thấy một thôi thúc đổi mới rất rõ trong lòng nên chọn bước thử sang trải nghiệm mới, tin rằng đi rồi sẽ tìm ra cách thích nghi."}]}, {"id": "Q29", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "D"], "parity": -1, "stem": "Khi bạn và người thương hoặc bạn cùng nhà có hai thói quen sinh hoạt trái ngược nhau, cách dàn xếp nào khiến bạn thấy dễ thở lâu dài?", "options": [{"key": "A", "text": "Cùng nhau ngồi xuống thống nhất một lịch sinh hoạt chung ổn định, để cả hai đều biết rõ nhịp của nhau và giữ nếp nhà yên ấm."}, {"key": "B", "text": "Khuyến khích cả hai thử đổi mới thói quen theo từng giai đoạn, linh hoạt chiều theo cảm hứng chung mà không cần quy định cứng."}, {"key": "C", "text": "Thiết kế lại không gian riêng cho từng người theo cách sáng tạo mới mẻ, mỗi người tự chủ lịch của mình không làm phiền nhau."}, {"key": "D", "text": "Tôn trọng thói quen cũ vốn có của mỗi người, cứ sống tự nhiên song song và tự thích nghi dần mà không cần đặt ra luật lệ."}]}, {"id": "Q30", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "B", "C"], "parity": -1, "stem": "Giữa năm, bạn nhìn thấy bạn bè đồng trang lứa ai cũng đang rẽ sang những hướng rất khác nhau. Cảm giác và bước đi của bạn thường nghiêng về đâu?", "options": [{"key": "A", "text": "Lấy cảm hứng từ câu chuyện của mọi người để mạnh dạn mở lòng thử thêm những trải nghiệm mới theo nhịp tự nhiên đầy hứng khởi."}, {"key": "B", "text": "Tập trung hoạch định một bước đột phá riêng biệt của bản thân, tự kiểm soát tốc độ đi của mình mà không so đo theo đám đông."}, {"key": "C", "text": "Càng thấy trân quý những người đồng hành gần gũi hiện tại và chủ động vun vén kế hoạch chung vững chắc hơn từng ngày."}, {"key": "D", "text": "Mỉm cười chúc mừng họ rồi nhẹ nhàng quay về nhịp sống điềm đạm của riêng mình, đào sâu những gì đã chọn mà không vội chạy theo ai."}]}, {"id": "Q31", "tier": "T2", "framing": "reverse", "pairId": "ANT-1", "activeAxes": ["B", "D", "R"], "parity": 1, "stem": "Trong những bối cảnh dưới đây, kiểu môi trường nào khiến bạn nhanh hụt năng lượng và muốn rời đi sớm nhất?", "options": [{"key": "A", "text": "Một nơi ai làm việc nấy khép kín, mọi quy trình lặp lại lối mòn cũ kỹ và chẳng ai chịu chia sẻ thật suy nghĩ của mình."}, {"key": "B", "text": "Một nơi mạnh ai nấy chạy theo cái mới liên tục, ồn ào phô trương cảm xúc nhưng thiếu hẳn sự gắn bó bền lâu và bình yên."}, {"key": "C", "text": "Một nơi mọi thứ luôn gắn chặt vào nếp cũ của số đông, liên tục phải hòa đồng trò chuyện và không có chỗ cho thử nghiệm riêng."}, {"key": "D", "text": "Một nơi liên tục đòi hỏi phải thay đổi theo tập thể trong khi mọi góp ý thẳng thắn đều bị dè chừng, không ai giữ nổi ranh giới riêng."}]}, {"id": "Q32", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["L", "R", "B"], "parity": -1, "stem": "Khi xem xét có nên đặt niềm tin sâu vào một người mới quen hay không, \"bộ lọc\" nào trong bạn hoạt động nhạy bén nhất?", "options": [{"key": "A", "text": "Đối thoại thẳng thắn, quan sát xem lời nói và cách lập luận của họ có nhất quán không, đồng thời giữ ranh giới tự chủ cho mình."}, {"key": "B", "text": "Lặng lẽ theo dõi cách họ hành xử thực tế với những người xung quanh qua thời gian để xem họ có đáng để gắn bó lâu dài không."}, {"key": "C", "text": "Tin vào cảm giác ấm áp và độ đồng điệu năng lượng khi hai người cởi mở chia sẻ câu chuyện đời tư cùng nhau."}, {"key": "D", "text": "Dựa vào linh cảm tinh tế từ những chi tiết rất nhỏ trong im lặng, giữ cho mình một khoảng cách an toàn cho tới khi thực sự thấy tin."}]}, {"id": "Q33", "tier": "T2", "framing": "direct", "pairId": "SYN-2", "activeAxes": ["R", "B", "L"], "parity": -1, "stem": "Khi trong lòng bạn có một nỗi băn khoăn kéo dài nhiều ngày chưa gỡ được, điều gì thường mang lại cảm giác nhẹ nhõm đầu tiên?", "options": [{"key": "A", "text": "Được kể hết dòng cảm xúc rối ren ấy với một người thật sự thấu hiểu, không cần phải nói gãy gọn mà chỉ cần thấy mình không đơn độc."}, {"key": "B", "text": "Nói thẳng ra điều đang vướng thành lời rõ ràng, tự phân tích xem nút thắt nằm ở đâu rồi tự mình quyết định bước tiếp theo."}, {"key": "C", "text": "Giữ bình tĩnh bên ngoài, âm thầm xâu chuỗi mọi chi tiết cho thật rõ ràng để không trút gánh nặng cảm xúc lên người thân thiết."}, {"key": "D", "text": "Rút vào một khoảng lặng hoàn toàn một mình, để những đợt sóng cảm nhận tự lắng xuống mà không cần phải diễn đạt thành lời."}]}, {"id": "Q34", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["L", "R", "B"], "parity": 1, "stem": "Bạn phát hiện một người bạn rất quý đang chuẩn bị đưa ra một quyết định mà bạn thấy có nhiều rủi ro. Bạn sẽ đứng cạnh họ theo cách nào?", "options": [{"key": "A", "text": "Ngồi xuống phân tích rõ ràng từng nguy cơ một cách thẳng thắn và nhiệt thành vì thực sự lo cho chặng đường của họ."}, {"key": "B", "text": "Gửi gọn vài dữ kiện khách quan để họ tự cân nhắc, giữ thái độ điềm tĩnh và tôn trọng hoàn toàn quyền tự quyết của họ."}, {"key": "C", "text": "Nói thật cảm giác bất an mà trực giác mình đang thấy, chia sẻ góc nhìn riêng rồi để họ tự chọn con đường của mình."}, {"key": "D", "text": "Không vội can ngăn bằng lý lẽ, chỉ lặng lẽ ở gần lắng nghe và sẵn sàng làm chỗ dựa nếu họ cảm thấy chông chênh."}]}, {"id": "Q35", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "C"], "parity": -1, "stem": "Nếu buộc phải đánh đổi giữa hai nhịp làm việc trong một dự án dài hạn, kiểu vận hành nào khiến bạn phát huy tốt nhất năng lực của mình?", "options": [{"key": "A", "text": "Được tự do thử nghiệm những giải pháp thông minh mới mẻ, liên tục phân tích phản hồi thực tế và xoay hướng nhanh không bị trói tay."}, {"key": "B", "text": "Được tự tay dẫn dắt một ý tưởng sáng tạo hoàn toàn mới theo cảm hứng nhạy bén, có lộ trình và mốc kiểm soát do mình cầm nhịp."}, {"key": "C", "text": "Nắm vững một hệ thống logic đã chuẩn hóa, tối ưu từng chi tiết nhỏ theo kế hoạch chặt chẽ để đạt độ chính xác cao nhất."}, {"key": "D", "text": "Chậm rãi đào sâu vào một mảng công việc giàu ý nghĩa quen thuộc, để cảm nhận nghề nghiệp tự chín dần theo thời gian."}]}, {"id": "Q36", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "C"], "parity": 1, "stem": "Khi bạn muốn thay đổi một thói quen đã theo mình nhiều năm, cách tiếp cận nào thường giúp bạn đi đường dài hiệu quả nhất?", "options": [{"key": "A", "text": "Tìm hiểu cơ chế khoa học phía sau, đặt lộ trình thử nghiệm phương pháp mới và theo dõi tiến độ từng tuần một cách kỷ luật."}, {"key": "B", "text": "Thay đổi hẳn bối cảnh sống hoặc thử một cú hích mới đầy hứng khởi, rồi để cảm giác tươi mới tự cuốn mình bước qua nếp cũ."}, {"key": "C", "text": "Hiểu rõ vì sao thói quen cũ từng có ích, điều chỉnh từng chút thật nhẹ nhàng và linh hoạt để không gây sốc cho nhịp sống hiện tại."}, {"key": "D", "text": "Giữ chắc những thói quen nền tảng tốt mình vốn có, kiên nhẫn tự rèn lại nhịp sinh hoạt quen thuộc bằng cảm nhận bền bỉ mỗi ngày."}]}, {"id": "Q37", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["D", "L", "B"], "parity": 1, "stem": "Khi trò chuyện sâu về tương lai với người bạn đồng hành, chủ đề nào thường làm đôi mắt bạn sáng lên nhiều nhất?", "options": [{"key": "A", "text": "Cùng nhau vẽ ra những mục tiêu mới đầy tham vọng, bàn xem cần học thêm kỹ năng và xây bước đệm thực tế nào để chạm tới."}, {"key": "B", "text": "Những vùng đất chưa từng đặt chân tới, những trải nghiệm phá vỡ giới hạn giúp cá nhân mình khám phá xem bản thân có thể đi xa tới đâu."}, {"key": "C", "text": "Cách củng cố tài chính, năng lực cốt lõi và sự tự chủ vững vàng để bản thân không bị chao đảo trước biến động bên ngoài."}, {"key": "D", "text": "Hình ảnh một cuộc sống bình yên sâu sắc, nơi những người mình yêu thương luôn được chăm chút và giữ trọn sự ấm áp dài lâu."}]}, {"id": "Q38", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["R", "C", "D"], "parity": -1, "stem": "Một kế hoạch bạn ấp ủ rất kỹ đột nhiên bị hoãn vô thời hạn vì yếu tố khách quan ngoài tầm tay. Sau cú chững lại đầu tiên, bạn thường làm gì?", "options": [{"key": "A", "text": "Nói thẳng sự tiếc nuối cho nhẹ lòng, rồi nhanh chóng khoanh vùng những gì đang có để giữ nguyên thành quả đã chuẩn bị cho dịp sau."}, {"key": "B", "text": "Kể ra nỗi hụt hẫng với người thân thiết rồi xem đó là tín hiệu mở đường để hào hứng thử ngay một hướng mới khác hẳn."}, {"key": "C", "text": "Giữ nét điềm tĩnh, lặng lẽ chuyển toàn bộ kỷ luật và nguồn lực sang xây dựng một dự án đột phá khác do chính mình chủ động."}, {"key": "D", "text": "Im lặng chấp nhận nhịp dừng này, thu mình về chăm sóc lại sự ổn định vốn có và chờ thời điểm chín muồi tự nhiên."}]}, {"id": "Q39", "tier": "T2", "framing": "direct", "pairId": "SYN-3", "activeAxes": ["C", "D", "B"], "parity": 1, "stem": "Khi đứng trước một năm mới với nhiều ngã rẽ mở ra, cảm giác thành công đối với bạn nghiêng nhiều hơn về sắc thái nào?", "options": [{"key": "A", "text": "Đã chủ động kiến tạo và chạm tới một cột mốc hoàn toàn mới mẻ cùng những người đồng hành gắn bó."}, {"key": "B", "text": "Đã tự tay giữ vững trật tự, kỷ luật và chiều sâu ổn định cho cuộc sống cá nhân giữa muôn vàn xao động."}, {"key": "C", "text": "Đã cho phép bản thân tự do thử nghiệm, dịch chuyển qua những trải nghiệm mới lạ mà không bị trói buộc bởi kịch bản cố định."}, {"key": "D", "text": "Đã sống đủ chậm và thả lỏng để những kết nối thân thương cũ trở nên sâu đậm và an yên hơn."}]}, {"id": "Q40", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "D", "L"], "parity": 1, "stem": "Bạn nhận được hai lời mời cho cùng một kỳ nghỉ dài: một chuyến đi khám phá hoàn toàn mới và một kỳ nghỉ quen thuộc. Yếu tố nào dễ thuyết phục bạn nhất?", "options": [{"key": "A", "text": "Có nhóm bạn hoặc gia đình cùng hào hứng khám phá vùng đất mới, lại có lịch trình rõ ràng đáng đồng tiền bát gạo."}, {"key": "B", "text": "Được quay lại nơi thân quen đầy kỷ niệm ấm áp cùng những người mình thương để thực sự nạp lại cảm giác thuộc về."}, {"key": "C", "text": "Được tự mình xách ba lô tới một miền đất lạ, để bản thân hoàn toàn tự do cảm nhận thế giới mới không phải chiều nhịp ai."}, {"key": "D", "text": "Ở lại nơi quen yên tĩnh, tự sắp xếp thời gian nghỉ ngơi hợp lý để vừa hồi sức vừa trau dồi sâu hơn cho mục tiêu riêng của mình."}]}, {"id": "Q41", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "L", "B"], "parity": -1, "stem": "Khi hai người bạn của bạn có hiểu lầm và cả hai đều tìm đến bạn để tâm sự riêng, cách đứng giữa nào khiến bạn thấy đúng với mình nhất?", "options": [{"key": "A", "text": "Tách rạch ròi sự kiện đúng–sai, giữ ranh giới không để mình bị cuốn vào cảm xúc hai bên và đề xuất bước giải quyết gọn ghẽ."}, {"key": "B", "text": "Cảm nhận được nỗi tổn thương của cả hai nên chủ động đứng ra làm cầu nối, sắp xếp một cuộc hẹn nhẹ nhàng để họ tháo gỡ."}, {"key": "C", "text": "Lắng nghe cả hai bằng sự thấu cảm, giúp mỗi người nhìn rõ góc khuất logic của câu chuyện rồi để họ tự quyết định thời điểm làm hòa."}, {"key": "D", "text": "Nghe mỗi người một chút để tôn trọng cảm xúc của họ, nhưng giữ khoảng cách tự nhiên và tin chuyện của ai rồi người đó sẽ tự xoay xở."}]}, {"id": "Q42", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "D", "L"], "parity": 1, "stem": "Khi bạn đối diện với một bài toán khó mà cách làm quen thuộc không còn hiệu quả, dòng suy nghĩ tự nhiên của bạn vận hành thế nào?", "options": [{"key": "A", "text": "Hệ thống lại giả định cũ, chủ động thiết kế một hướng thử nghiệm mới đột phá và kiểm soát chặt từng bước triển khai."}, {"key": "B", "text": "Quay về bám sát những nguyên tắc cốt lõi mình cảm thấy chắc tay nhất, siết lại kỷ luật để giữ thế chủ động trước khi mạo hiểm."}, {"key": "C", "text": "Tạm bỏ hết khung cũ sang một bên, thả lỏng đầu óc đón nhận những liên tưởng bất ngờ để tìm ra một lối rẽ hoàn toàn khác lạ."}, {"key": "D", "text": "Bình tĩnh rà soát kỹ từng chi tiết nhỏ trong nền tảng hiện có, kiên nhẫn điều chỉnh dần theo thực tế mà không vội đập đi xây lại."}]}, {"id": "Q43", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["L", "B", "C"], "parity": -1, "stem": "Bạn đang chuẩn bị góp sức vào một dự án thiện nguyện hoặc cộng đồng cùng nhiều người chưa từng làm chung. Vai trò nào khiến bạn thấy phát huy đúng sở trường nhất?", "options": [{"key": "A", "text": "Kết nối thông tin giữa các thành viên, làm rõ những điểm còn mơ hồ và linh hoạt lấp vào chỗ trống để cả nhóm chạy trơn tru."}, {"key": "B", "text": "Đảm nhận một mảng chuyên môn độc lập đòi hỏi tư duy phân tích cao và tự chịu trách nhiệm hoàn thành đúng chuẩn mình đặt ra."}, {"key": "C", "text": "Trực tiếp gắn kết tinh thần mọi người, nhạy bén nắm bắt cảm xúc tập thể và chủ động dẫn dắt nhịp chung luôn ấm áp, đúng tiến độ."}, {"key": "D", "text": "Lặng lẽ đóng góp phần sáng tạo hoặc hỗ trợ phía sau theo cảm hứng riêng, không cần nắm vai trò điều phối hay gắn chặt với quy trình cứng."}]}, {"id": "Q44", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "L", "R"], "parity": 1, "stem": "Bạn nhận được một lời khen rất nồng nhiệt trước mặt nhiều người về một thành quả bạn vừa đạt được. Bên trong bạn lúc đó thường diễn ra điều gì?", "options": [{"key": "A", "text": "Vui vẻ cảm ơn cởi mở, nhắc tên những người đã góp sức cùng mình và chia sẻ gọn cách làm thực tế giúp đạt kết quả ấy."}, {"key": "B", "text": "Mỉm cười khiêm tốn ít nói, thấy ấm lòng nhất ở cảm giác công sức của mình đã mang lại điều tốt đẹp cho mọi người."}, {"key": "C", "text": "Ghi nhận lời khen một cách điềm tĩnh, trong đầu đã tự rà xem điểm nào làm tốt và điểm nào bản thân có thể tối ưu thêm lần sau."}, {"key": "D", "text": "Thấy hào hứng chia sẻ câu chuyện cảm hứng đằng sau nỗ lực riêng của mình, tận hưởng trọn vẹn khoảnh khắc tự hào cá nhân đó."}]}, {"id": "Q45", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "L"], "parity": -1, "stem": "Trong một kỳ làm việc cao điểm, cả nhóm cùng chịu áp lực lớn và bắt đầu có dấu hiệu mệt mỏi. Phản xạ nâng đỡ tự nhiên của bạn nghiêng về hướng nào?", "options": [{"key": "A", "text": "Cảm nhận nhanh độ căng của từng người, chủ động sắp xếp lại nhịp nghỉ và phân chia lại gánh nặng để cả nhóm giữ vững đội hình."}, {"key": "B", "text": "Cùng mọi người rà xem đầu việc nào thật sự quan trọng để cắt bớt phần rườm rà, nhẹ nhàng thả lỏng bớt tiêu chuẩn cho đỡ ngộp."}, {"key": "C", "text": "Tập trung giải quyết phần việc của mình thật nhanh và chuẩn xác bằng phương pháp tối ưu, giúp giảm tải gián tiếp mà không can thiệp sâu vào cách làm của người khác."}, {"key": "D", "text": "Giữ cho riêng mình một nhịp thở bình tĩnh không bị cuốn theo sự hoảng loạn chung, tự xoay xở phần việc cá nhân một cách nhẹ nhàng."}]}, {"id": "Q46", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "L"], "parity": 1, "stem": "Khi bạn phải hợp tác chặt chẽ với một người có phong cách làm việc khác hẳn mình, điều gì giúp mối hợp tác đó vận hành êm nhất?", "options": [{"key": "A", "text": "Hai bên ngồi xuống thống nhất quy tắc làm việc rõ ràng ngay từ đầu, lấy mục tiêu chung và sự tôn trọng lẫn nhau làm trục chính."}, {"key": "B", "text": "Dành thời gian trò chuyện cho hiểu tính nết nhau, rồi cứ vừa làm vừa linh hoạt bù trừ tự nhiên mà không cần quá nhiều luật lệ."}, {"key": "C", "text": "Chia tách dứt khoát hai phần việc độc lập, mình chủ động nắm trọn nhịp của phần mình dựa trên kinh nghiệm cảm nhận thực tế."}, {"key": "D", "text": "Thống nhất kết quả đầu ra bằng vài tiêu chí ngắn gọn, còn cách thức thực hiện để mỗi người tự do sáng tạo theo logic riêng."}]}, {"id": "Q47", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "D", "L"], "parity": -1, "stem": "Khi nhìn lại một sai lầm cũ từng khiến bạn mất khá nhiều thời gian hoặc cơ hội, bài học nào ở lại lâu nhất trong bạn?", "options": [{"key": "A", "text": "Lần sau khi thấy cảm giác thôi thúc muốn bứt phá, mình sẽ tự tin nắm quyền quyết định sớm hơn thay vì chần chừ."}, {"key": "B", "text": "Sự chuẩn bị kỹ càng và giữ kỷ luật với các nguyên tắc nền tảng luôn là tấm khiên đáng tin cậy nhất trước rủi ro."}, {"key": "C", "text": "Không nên tự trói mình vào một giả định duy nhất; giữ đầu óc phân tích linh hoạt để sẵn sàng đổi chiến lược mới là điều quan trọng."}, {"key": "D", "text": "Có những chuyện không thể cưỡng cầu; lùi lại chậm một nhịp để lắng nghe cảm nhận sâu bên trong và trân trọng cái đang có sẽ đỡ vấp hơn."}]}, {"id": "Q48", "tier": "T2", "framing": "direct", "pairId": null, "activeAxes": ["C", "D", "R"], "parity": 1, "stem": "Bạn đột nhiên có một ý tưởng táo bạo có thể thay đổi hẳn cách làm hiện tại, nhưng vẫn còn khoảng 30% yếu tố chưa chắc chắn. Bạn thường làm gì tiếp theo?", "options": [{"key": "A", "text": "Trình bày ngay ý tưởng đầy hào hứng, vạch sẵn lộ trình thử nghiệm có kiểm soát để biến điều mới mẻ ấy thành hiện thực sớm nhất."}, {"key": "B", "text": "Giữ ý tưởng đó lại trong im lặng, chủ động kiểm tra thật kỹ mọi rủi ro để bảo vệ sự ổn định hiện tại trước khi đụng vào."}, {"key": "C", "text": "Âm thầm thử một phiên bản nhỏ đầy ngẫu hứng ở hậu trường xem nó tự dẫn đi đâu, chưa vội nói ra cũng chưa vội đóng khung kế hoạch."}, {"key": "D", "text": "Chia sẻ ý tưởng như một câu chuyện thú vị cho vui với mọi người, nhưng vẫn ưu tiên nhịp sống cũ êm ả thay vì tự làm xáo trộn lịch hiện tại."}]}, {"id": "Q49", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["C", "R", "B"], "parity": 1, "stem": "Đêm muộn sau một tuần dài quay cuồng, bạn nhận ra mình đã cố gắng đáp ứng rất nhiều kỳ vọng xung quanh. Khoảnh khắc thật lòng với chính mình, bạn thấy điều gì khó buông nhất?", "options": [{"key": "A", "text": "Muốn nói ra hết cho người thương hiểu nỗi vất vả của mình nhưng vẫn không yên tâm buông tay khỏi vai trò người đứng ra lo liệu mọi thứ."}, {"key": "B", "text": "Tự giữ hết áp lực trong im lặng vì tin chỉ khi tự tay mình kiểm soát mọi khâu thì mọi thứ mới thực sự an toàn."}, {"key": "C", "text": "Muốn được tự do bày tỏ cảm xúc thật và sống phóng khoáng không phải theo khuôn mẫu nào, dù biết đôi khi điều đó khiến mình thấy hơi chênh vênh."}, {"key": "D", "text": "Âm thầm chiều theo nhịp của những người mình thương để giữ sự êm ấm, dù sâu bên trong đôi lúc quên mất chính mình đang muốn gì."}]}, {"id": "Q50", "tier": "T3", "framing": "reverse", "pairId": "ANT-2", "activeAxes": ["L", "B", "D"], "parity": -1, "stem": "Nếu tưởng tượng về một giai đoạn cuộc sống khiến bạn thấy lạc lõng với chính mình nhất, hình ảnh nào khiến bạn chùn lòng rõ rệt nhất?", "options": [{"key": "A", "text": "Phải chạy theo những đổi thay vội vàng thiếu căn cứ rõ ràng, lại phải cắt đứt những sợi dây gắn bó bền chặt với người thân quen."}, {"key": "B", "text": "Bị trói chặt trong những quy ước cảm tính quen thuộc của số đông, không còn quyền tự lập suy xét hay bước ra chân trời mới."}, {"key": "C", "text": "Sống khép kín một mình trong những nguyên tắc cũ kỹ, khô khan tính toán từng li từng tí mà mất đi hơi ấm đồng điệu và nguồn cảm hứng mới."}, {"key": "D", "text": "Bị cuốn vào guồng xoay chiều lòng người khác bằng những kế hoạch phô trương liên tục, không còn khoảng lặng sâu để nghe tiếng lòng riêng."}]}, {"id": "Q51", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["C", "L", "R"], "parity": -1, "stem": "Khi đứng trước một sự thật khá chạnh lòng về một mối quan hệ hoặc một dự định không còn như xưa, cách bạn đi qua nỗi buồn đó thường mang dáng vẻ nào?", "options": [{"key": "A", "text": "Giữ bình tĩnh bên ngoài, âm thầm bóc tách nguyên nhân cho thật thông suốt rồi chủ động sắp đặt lại cuộc sống để khép chương cũ gọn gàng."}, {"key": "B", "text": "Cho phép mình nói ra nỗi đau một cách thành thật nhưng vẫn giữ thế chủ động quyết định ranh giới dứt khoát theo trực giác mách bảo."}, {"key": "C", "text": "Tâm sự rành mạch câu chuyện với một người tin cậy để nhìn mọi thứ sáng tỏ hơn, rồi để thời gian tự nhiên làm dịu vết xước."}, {"key": "D", "text": "Thu mình vào một góc yên tĩnh, lặng lẽ ở cùng nỗi buồn cho tới khi nó tự lắng xuống như một cơn mưa cuối ngày."}]}, {"id": "Q52", "tier": "T3", "framing": "direct", "pairId": "SYN-4", "activeAxes": ["L", "R", "C"], "parity": -1, "stem": "Giữa một biến cố bất ngờ làm đảo lộn kế hoạch quan trọng nhất trong năm, sức mạnh nội tâm nào trong bạn thường trỗi dậy trước tiên?", "options": [{"key": "A", "text": "Sự tỉnh táo gọi tên đúng vấn đề, nói ra thẳng thắn với người liên quan rồi mềm dẻo điều chỉnh bước đi theo thực tế mới."}, {"key": "B", "text": "Sự điềm tĩnh lạnh đầu, thu cảm xúc vào trong để nhanh chóng lập phương án thay thế và giữ chặt tay lái không để mọi thứ trượt khỏi tầm kiểm soát."}, {"key": "C", "text": "Bản năng nhạy bén bùng lên mạnh mẽ, bày tỏ rõ lập trường và quyết đoán xoay chuyển cục diện ngay lập tức."}, {"key": "D", "text": "Độ sâu tĩnh tại lạ thường; thay vì chống cự, mình lặng lẽ thở qua cơn sóng và cảm nhận xem dòng chảy mới đang đưa mình về đâu."}]}, {"id": "Q53", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["B", "C", "R"], "parity": 1, "stem": "Nếu một người hiểu bạn rất sâu nói ra một điều về \"cách bạn yêu thương và bảo vệ bản thân\", câu nhận xét nào khiến bạn khẽ gật đầu nhất?", "options": [{"key": "A", "text": "Bạn luôn chân thành bày tỏ sự quan tâm và chủ động gánh vác phần sắp xếp để những người bên cạnh luôn thấy an toàn."}, {"key": "B", "text": "Bạn thương người khác bằng sự dịu dàng ít lời, sẵn sàng nương theo nhịp của họ miễn là bầu không khí được yên bình."}, {"key": "C", "text": "Bạn ít khi bộc lộ nỗi yếu lòng ra ngoài mà chọn tự mình đứng vững, giữ kỷ luật và ranh giới rõ để không phải dựa dẫm vào ai."}, {"key": "D", "text": "Bạn sống rất thật với cảm xúc tức thời, luôn cần một vùng trời tự do phóng khoáng và thích những mối quan hệ không ràng buộc cứng nhắc."}]}, {"id": "Q54", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["R", "B", "D"], "parity": -1, "stem": "Khi nghĩ về những mối quan hệ bạn thực sự muốn giữ bên đời nhiều năm nữa, cảm giác nào khiến bạn muốn mở cửa trái tim mình lâu dài?", "options": [{"key": "A", "text": "Có thể thoải mái chia sẻ mọi chuyện vui buồn hằng ngày, cùng nhau giữ gìn một nếp gắn bó ấm áp và thủy chung qua năm tháng."}, {"key": "B", "text": "Được nói thật mọi ý tưởng táo bạo không sợ phán xét, tôn trọng bầu trời riêng của nhau và cùng truyền cảm hứng để mỗi người bứt phá."}, {"key": "C", "text": "Không cần nói quá nhiều lời hoa mỹ nhưng luôn âm thầm hiểu nhau và sẵn sàng đồng hành khi một trong hai muốn thử hướng đi mới."}, {"key": "D", "text": "Một sự tôn trọng tĩnh lặng và bền bỉ — có thể im lặng bên nhau hàng giờ, ai cũng giữ được không gian riêng nhưng chẳng bao giờ xa cách."}]}, {"id": "Q55", "tier": "T3", "framing": "reverse", "pairId": "ANT-3", "activeAxes": ["R", "B", "C"], "parity": 1, "stem": "Trong một mối quan hệ gần gũi, kiểu ứng xử nào của đối phương khiến bạn thấy mệt mỏi và dễ đóng lòng nhất?", "options": [{"key": "A", "text": "Khi có chuyện lại chọn im lặng né tránh, tách biệt hoàn toàn và cứ để mọi thứ lửng lơ không chịu cùng nhau giải quyết rõ ràng."}, {"key": "B", "text": "Luôn kìm nén cảm xúc thật nhưng lại ngầm áp đặt kỳ vọng chung chặt chẽ khiến mình mất hết không gian thở tự nhiên."}, {"key": "C", "text": "Luôn phản ứng bùng nổ ngay lập tức, khăng khăng giữ ranh giới cái tôi cứng nhắc và ép mọi thứ vào đúng khuôn của riêng họ."}, {"key": "D", "text": "Lúc nào cũng đòi hỏi phải chia sẻ mọi cảm xúc tức thì, cuốn mình vào những cảm xúc thất thường khó lường mà không tôn trọng sự điềm tĩnh riêng."}]}, {"id": "Q56", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["C", "D", "R"], "parity": -1, "stem": "Ở khoảnh khắc yên ắng nhìn lại chặng đường hai năm gần nhất, điều gì khiến bạn thấy tự hào âm ỉ nhất về phiên bản hiện tại của mình?", "options": [{"key": "A", "text": "Đã âm thầm tự rèn kỷ luật để tự tay mở ra một cánh cửa mới mà trước kia bản thân từng nghĩ mình chưa đủ sức."}, {"key": "B", "text": "Đã đủ thẳng thắn bảo vệ những giá trị cốt lõi của mình và giữ vững nếp sống ngăn nắp dù xung quanh nhiều biến động."}, {"key": "C", "text": "Đã dám sống cởi mở, nói ra điều mình muốn và cho phép bản thân linh hoạt trải nghiệm nhiều phiên bản mới mẻ của chính mình."}, {"key": "D", "text": "Đã học được cách lặng yên chấp nhận những nhịp trầm, giữ được chiều sâu bình thản mà không cần chứng minh điều gì ồn ào."}]}, {"id": "Q57", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["D", "R", "C"], "parity": -1, "stem": "Nếu ngày mai bạn có quyền nhấn một nút \"làm nhẹ đi 50%\" cho một gánh nặng tinh thần bạn hay tự đặt lên vai mình, bạn muốn buông bớt điều nào nhất?", "options": [{"key": "A", "text": "Nỗi ngại ngần khi muốn bộc lộ hết khát khao thay đổi và bước vào một chương mới tự do mà không phải sợ mình làm lệch nhịp quen."}, {"key": "B", "text": "Cảm giác phải tự gồng một mình trong im lặng để kiểm soát hoàn hảo mọi bước tiến mới trước khi dám cho người khác nhìn thấy."}, {"key": "C", "text": "Áp lực phải luôn rõ lời, vẹn tròn và chu toàn từng chi tiết nhỏ để giữ mọi thứ xung quanh luôn vận hành đúng như cũ."}, {"key": "D", "text": "Thói quen lặng lẽ cất quá nhiều suy tư vào sâu bên trong, cứ để mặc chúng trôi âm ỉ mà khó tìm lúc đặt xuống thật sự."}]}, {"id": "Q58", "tier": "T3", "framing": "reverse", "pairId": "ANT-4", "activeAxes": ["R", "D", "L"], "parity": -1, "stem": "Trong công việc hay đời sống tinh thần, cảm giác nào dưới đây là nỗi sợ ngầm khiến bạn dễ chùn bước hoặc cạn sức nhất?", "options": [{"key": "A", "text": "Cảm giác bị mắc kẹt mãi trong một khuôn mẫu khô khan, lặp đi lặp lại không có chút mới mẻ nào và chẳng có chỗ để bộc lộ cảm hứng thật."}, {"key": "B", "text": "Cảm giác phải chạy theo những trào lưu mơ hồ thiếu căn cứ, lại phải giấu kín suy nghĩ không được đối thoại thẳng để bảo vệ những giá trị bền lâu."}, {"key": "C", "text": "Cảm giác phải liên tục phô diễn cảm xúc bề mặt trong một môi trường cũ kỹ cảm tính, không có khoảng tĩnh để đào sâu lý trí và kiến tạo cái mới."}, {"key": "D", "text": "Cảm giác bị ép phải liên tục thay đổi ồn ào theo những bảng đo lý tính lạnh lẽo, mất đi sự tĩnh tại sâu lắng để chạm vào trực giác quen thuộc."}]}, {"id": "Q59", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["R", "C", "L"], "parity": 1, "stem": "Giả sử có một tấm gương chỉ phản chiếu phần \"rất thật\" mà bạn ít khi cho thế giới bên ngoài thấy hết, bạn nghĩ tấm gương đó đang nhìn thấy điều gì?", "options": [{"key": "A", "text": "Một người rất muốn nói ra hết những suy tính rành mạch trong đầu nhưng đôi khi vẫn giữ chặt quyền cầm lái vì sợ mọi thứ đi chệch hướng."}, {"key": "B", "text": "Một trái tim nhạy cảm giàu rung động, chỉ mong được bộc lộ chân thật và thả mình nhẹ nhõm mà không phải tính toán thiệt hơn."}, {"key": "C", "text": "Một nội tâm rất giàu trực giác và sâu sắc nhưng luôn giữ lớp vỏ điềm tĩnh, tự đặt kỷ luật cao cho bản thân trong im lặng."}, {"key": "D", "text": "Một trí óc tỉnh táo quan sát mọi chuyện rõ như ban ngày nhưng chọn mỉm cười lùi lại trong yên tĩnh, để mọi thứ tự đến và tự đi."}]}, {"id": "Q60", "tier": "T3", "framing": "direct", "pairId": null, "activeAxes": ["D", "B", "C"], "parity": 1, "stem": "Ngay trước khoảnh khắc lá bài đại diện cho nội tâm hiện tại của bạn được lật mở, câu nhắn gửi nào bạn muốn tặng cho chính mình lúc này nhất?", "options": [{"key": "A", "text": "\"Hãy tiếp tục bước tới những chân trời mới một cách chủ động, và đừng quên mang theo những người thật sự thương mình cùng đi.\""}, {"key": "B", "text": "\"Cứ tự do mở lối đi riêng và thử những điều trái tim mách bảo, không cần phải xin phép hay khớp vào bất kỳ khung mẫu nào.\""}, {"key": "C", "text": "\"Hãy cho phép mình chậm lại một nhịp, tựa vào hơi ấm của những kết nối bền lâu và để mọi điều đẹp đẽ tự chín dần.\""}, {"key": "D", "text": "\"Giữ vững ranh giới và chiều sâu mà bạn đã kiên nhẫn xây đắp — chính sự điềm tĩnh tự chủ này là ngọn đèn bền nhất của bạn.\""}]}], "archetypes": [{"id": "A01", "romanNumeral": "I", "nameVi": "Người Dẫn Lửa", "tarotTitle": "The Magician", "centroid": [0.3, 0.02, -0.63, 0.36, 0.62], "tagline": "Tự nhóm ngọn lửa của mình giữa màn sương, rồi biến ý tưởng thành đường đi.", "keywords": ["Tự lực", "Tiên phong", "Sắc bén"], "portraitVi": "Bạn nhìn thế giới như một bàn làm việc giàu chất liệu đang chờ được tái cấu trúc. Khi người khác còn hỏi \"liệu có ai làm cùng không\", bạn đã phác xong phương án khả thi và bắt tay thử nghiệm bước đầu tiên. Bạn tin vào năng lực xoay xở độc lập và tìm thấy nguồn sống rõ rệt nhất khi đang khai phá lãnh địa chưa ai vạch sẵn.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài của bạn là sự tự chủ, nhanh nhạy và luôn có lối ra cho mọi tình huống", "hiddenDriveVi": "Nhưng động lực ẩn bên trong là nỗi ngại bị lệ thuộc hoặc bị chậm nhịp khiến bạn thường tự ôm lấy phần khó nhất trước khi kịp cho người khác cơ hội chứng minh sự đáng tin cậy.", "viralOneLiner": "Bạn tự mở được trăm cánh cửa cho riêng mình, nhưng lại ngần ngại nhất trước cánh cửa phải gõ để nhờ ai đó mở giúp.", "gentleVersionVi": "Bạn sở hữu năng lực tự xoay xở và mở đường rất đáng quý. Đôi khi việc tự gánh phần khó chỉ là thói quen muốn bảo vệ nhịp độ của mình. Hãy thử cho một người đáng tin cùng bước vào sớm hơn một chút để vai mình được nhẹ đi nhé.", "integrationPromptVi": "Cho phép một người đáng tin bước vào khi kế hoạch mới hoàn thiện 70%, thay vì chỉ mời họ tới xem thành phẩm 100%."}, "softCtaPromptVi": "Nếu bạn đang phân vân chuyện nào nên tự mình mở lối và chuyện nào có thể san sẻ bớt gánh nặng cho nhẹ lòng..."}, {"id": "A02", "romanNumeral": "II", "nameVi": "Nữ Tư Tế Tĩnh Mặc", "tarotTitle": "The High Priestess", "centroid": [-0.62, -0.57, -0.41, -0.09, -0.34], "tagline": "Đọc thấy sóng ngầm dưới mặt hồ phẳng lặng mà hiếm khi cần lên tiếng.", "keywords": ["Thấu cảm ngầm", "Tĩnh tại", "Kín đáo"], "portraitVi": "Bạn tiếp nhận thế giới bằng độ nhạy tinh vi với ánh mắt, khoảng lặng và sự lệch nhịp rất nhỏ giữa lời nói với thái độ của người đối diện. Bạn cần không gian riêng sâu để lọc lại những gì vừa cảm nhận, và chỉ mở lời khi chắc chắn điều mình sắp nói chạm đúng tầng gốc rễ.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài điềm đạm, kín đáo, tưởng như không điều gì làm lay động được", "hiddenDriveVi": "Nhưng động lực ẩn bên trong là phản xạ tự vệ khi đọc quá nhanh những tín hiệu mơ hồ, khiến bạn đôi lúc tự rút lui và dựng bức tường im lặng ngay trước khi người thật lòng tìm thấy lối vào.", "viralOneLiner": "Bạn nhìn thấu lòng người rất nhanh, nên đôi khi chọn đóng cửa trước cả khi họ kịp gõ một tiếng thật lòng.", "gentleVersionVi": "Độ nhạy tinh tế giúp bạn đọc được nhiều tầng cảm xúc mà người khác dễ lướt qua. Khi lòng muốn lùi vào im lặng để giữ bình yên, một câu hỏi mở dịu dàng sẽ giúp bạn kiểm chứng cảm nhận mà vẫn giữ trọn không gian riêng.", "integrationPromptVi": "Thử kiểm chứng trực giác bằng một câu hỏi mở dịu dàng thay vì tự kết luận trong im lặng."}, "softCtaPromptVi": "Nếu có một tín hiệu mơ hồ nào đó khiến trực giác bạn băn khoăn mãi mà chưa muốn nói ra cùng ai..."}, {"id": "A03", "romanNumeral": "0", "nameVi": "Kẻ Lữ Hành Vô Định", "tarotTitle": "The Fool", "centroid": [-0.4, 0.11, -0.42, -0.58, 0.56], "tagline": "Chỉ thấy mình thật sự đang sống khi chân chạm vào một lối rẽ chưa có bản đồ.", "keywords": ["Phóng khoáng", "Tò mò", "Ứng biến"], "portraitVi": "Bạn hít thở bằng sự tự do và cảm giác rộng mở của những khả năng chưa bị đóng khung. Trong khi nhiều người cần lộ trình năm năm mới yên tâm, bạn tỏa sáng nhất khi được bước vào trải nghiệm mới, tin vào trực giác xoay xở tại chỗ và không để nhãn dán quá khứ định nghĩa mình.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài nhẹ tênh, cởi mở và sẵn sàng buông bỏ cũ kỹ mà chẳng luyến tiếc", "hiddenDriveVi": "Nhưng động lực ẩn bên trong là nỗi sợ vô hình trước sự ràng buộc lâu dài, khiến bạn đôi khi rời đi ngay trước khoảnh khắc một công việc hay mối quan hệ đòi hỏi đi vào chiều sâu không còn cảm giác mới lạ.", "viralOneLiner": "Bạn đi rất nhanh để không bị cũ kỹ, nhưng đôi khi lại rời khỏi vườn ngay trước mùa cây kịp bén rễ sâu.", "gentleVersionVi": "Sự tự do và tâm hồn rộng mở là nguồn sáng rất đẹp của bạn. Đôi lúc cảm giác ngại dừng lâu chỉ là cách bạn giữ cho mình không bị cũ kỹ; hãy cứ đi chậm lại một nhịp ở nơi bạn thật sự thấy bình yên nhé.", "integrationPromptVi": "Phân biệt đâu là giới hạn đang bóp nghẹt mình và đâu là cam kết tự nguyện giúp bạn đi xa hơn."}, "softCtaPromptVi": "Nếu bạn đang đứng trước một ngã rẽ mới và tự hỏi đâu là cam kết đáng dừng lại, đâu là điều nên buông nhẹ..."}, {"id": "A04", "romanNumeral": "IV", "nameVi": "Người Dựng Thành", "tarotTitle": "The Emperor", "centroid": [0.46, -0.52, -0.29, 0.65, -0.08], "tagline": "Xây những bức tường vững chãi bằng kỷ luật để giữa giông bão vẫn đứng yên.", "keywords": ["Vững chãi", "Kỷ luật", "Đáng tin"], "portraitVi": "Bạn tìm thấy sự bình yên trong trật tự rõ ràng, lời hứa đi đôi với hành động và khả năng chủ động tính trước hai bước. Khi mọi thứ hỗn loạn, bạn là người giữ đầu lạnh, thu cảm xúc vào trong và đưa tập thể hay chính cuộc sống mình quay về quỹ đạo an toàn.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài chín chắn, điềm tĩnh, ít than vãn và luôn có phương án dự phòng", "hiddenDriveVi": "Nhưng động lực ẩn bên trong là nỗi sợ bất lực khi mất chỗ dựa khiến bạn siết chặt tay lái đến mức khó cho phép mình mệt mỏi, yếu mềm hay đón nhận sự vỗ về vô điều kiện.", "viralOneLiner": "Bạn dựng thành cao để bảo vệ bình yên, nhưng đôi lúc chính mình lại quên mất cách hạ cầu xuống để được vỗ về.", "gentleVersionVi": "Bản lĩnh vững chãi và sự chu toàn của bạn là điểm tựa rất lớn cho những người xung quanh. Đôi khi tay lái siết chặt chỉ vì bạn muốn giữ mọi thứ an toàn; bạn hoàn toàn xứng đáng có những lúc đặt vai xuống để được vỗ về.", "integrationPromptVi": "Thực tập buông quyền điều phối ở một việc nhỏ mỗi tuần để thấy thế giới vẫn ổn ngay cả khi bạn không gồng vai."}, "softCtaPromptVi": "Nếu bạn đang cân nhắc điều gì cần giữ vững tay lái và điều gì đã tới lúc đặt xuống cho nhẹ vai..."}, {"id": "A05", "romanNumeral": "IX", "nameVi": "Ngọn Đèn Ẩn Sĩ", "tarotTitle": "The Hermit", "centroid": [0.39, -0.48, -0.58, -0.23, -0.49], "tagline": "Tự soi sáng bằng ngọn đèn tĩnh lặng, đi chậm để chạm tới phần thật nhất.", "keywords": ["Chiều sâu", "Tỉnh táo", "Độc lập"], "portraitVi": "Bạn không chạy theo nhịp ồn ào bề mặt. Với bạn, giá trị nằm ở sự thấu hiểu rành mạch qua thời gian dài chiêm nghiệm, nơi lý trí sắc bén song hành cùng khoảng lặng riêng tư. Bạn ít bạn xã giao nhưng rất chung thủy với những giá trị và mối quan hệ đã vượt qua thử thách của sự chân thật.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài tự tại, thông tuệ, chẳng mấy khi cần sự công nhận ồn ào của đám đông", "hiddenDriveVi": "Nhưng động lực ẩn bên trong đôi khi dùng tiêu chuẩn \"phải thật sâu mới đáng mở lời\" làm lá chắn tránh sự lúng túng của kết nối đời thường, khiến cảm giác lẻ loi lớn dần ngay cả khi có người muốn ngồi cạnh.", "viralOneLiner": "Bạn quá quen tự thắp đèn đi một mình, nên ngay cả khi rất muốn có người đồng hành, bạn vẫn vô thức bước lùi nửa bước.", "gentleVersionVi": "Chiều sâu chiêm nghiệm và sự tỉnh táo độc lập là ngọn đèn rất bền bên trong bạn. Không phải cuộc trò chuyện nào cũng cần sâu sắc ngay từ phút đầu, cứ cho phép những kết nối đời thường ấm áp từ từ gõ cửa nhé.", "integrationPromptVi": "Cho phép những cuộc trò chuyện đời thường chưa cần sâu sắc ngay trở thành nhịp cầu ấm áp dẫn vào thế giới của bạn."}, "softCtaPromptVi": "Nếu có một câu hỏi bạn đã tự chiêm nghiệm rất lâu trong im lặng nhưng cần một tấm gương tĩnh lặng cùng soi chiếu..."}, {"id": "A06", "romanNumeral": "III", "nameVi": "Người Gieo Vườn", "tarotTitle": "The Empress", "centroid": [-0.38, 0.49, 0.61, -0.18, -0.47], "tagline": "Nuôi dưỡng không gian ấm áp để những người quanh mình được thở nhẹ và lớn lên.", "keywords": ["Ấm áp", "Trọn vẹn", "Bền bỉ"], "portraitVi": "Bạn cảm nhận hạnh phúc rõ nhất qua hơi ấm của sự gắn bó, những chăm chút tinh tế đời thường và niềm vui khi nhìn thấy những người mình thương yên ổn. Bạn biểu đạt tình cảm chân thành, giàu trực giác chăm sóc và có năng lực biến một môi trường xa lạ thành chốn thân thuộc.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài rộng lượng, dịu dàng và luôn là bến đỗ cho người khác tìm tới", "hiddenDriveVi": "Nhưng động lực ẩn bên trong chứa nỗi sợ mất kết nối nếu mình trở nên kém hữu ích, khiến bạn quen đặt nhu cầu người khác lên trước rồi âm thầm chạnh lòng khi không ai nhận ra khu vườn của chính bạn cũng đang khát nước.", "viralOneLiner": "Bạn chăm từng tán cây xung quanh xanh tốt, nhưng lại ngại ngùng nhất khi phải nói thẳng rằng chính mình cũng cần được tưới nước.", "gentleVersionVi": "Trái tim ấm áp và năng lực chăm chút của bạn khiến mọi người xung quanh thấy thật dễ thở. Bên cạnh việc tưới mát cho những tán cây quanh mình, đừng quên nói khẽ khi chính khu vườn trong lòng bạn cũng cần được nghỉ ngơi nhé.", "integrationPromptVi": "Nói rõ một nhu cầu nhỏ của bản thân ngay khi vừa thấy mệt, trước khi sự cho đi biến thành mỏi mệt ngầm."}, "softCtaPromptVi": "Nếu bạn đã chăm lo cho mọi người quanh mình đủ lâu và muốn có một góc trà ấm chỉ để lắng nghe chính mình..."}, {"id": "A07", "romanNumeral": "VII", "nameVi": "Kẻ Phá Xiềng", "tarotTitle": "The Chariot", "centroid": [0.09, 0.52, 0.2, 0.57, 0.59], "tagline": "Biến cảm xúc mạnh thành lực đẩy, cầm dây cương bứt tốc qua mọi giới hạn cũ.", "keywords": ["Quyết liệt", "Nhiệt huyết", "Dẫn nhịp"], "portraitVi": "Bạn mang nguồn năng lượng chuyển động mạnh mẽ, thẳng thắn bộc lộ khát khao và sẵn sàng đứng mũi chịu sào kéo cả tập thể vượt qua giai đoạn trì trệ. Khi đã nhìn thấy đích đến, bạn không thích vòng vo hay chờ điều kiện hoàn hảo — bạn tiến thẳng tới trước và điều chỉnh bánh xe ngay trên đường chạy.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài hừng hực khí thế, tự tin và luôn sẵn sàng chinh phục cột mốc kế tiếp", "hiddenDriveVi": "Nhưng động lực ẩn bên trong đôi khi dùng tốc độ để né tránh khoảnh khắc ngồi yên đối diện với cảm giác trống trải hoặc nỗi sợ dừng lại đồng nghĩa với tụt hậu.", "viralOneLiner": "Bạn chạy rất giỏi khi có một đích đến phía trước, nhưng lại bối rối nhất vào những buổi tối chẳng còn ngọn núi nào để leo.", "gentleVersionVi": "Nguồn nhiệt huyết và sự quyết liệt giúp bạn vượt qua nhiều giới hạn đáng nể. Những buổi tối tạm dừng lại không có mục tiêu mới không phải là chững lại, mà là lúc nạp lại sức bền cho chặng đường dài phía trước.", "integrationPromptVi": "Coi những khoảng dừng không mục tiêu là một phần của bản lĩnh cầm lái, không phải dấu hiệu của sự chững lại."}, "softCtaPromptVi": "Nếu bạn đang muốn nhìn rõ đích đến tiếp theo của mình thực sự xuất phát từ khát khao thật hay chỉ là áp lực phải tiến nhanh..."}, {"id": "A08", "romanNumeral": "XI", "nameVi": "Người Giữ Cán Cân", "tarotTitle": "Justice", "centroid": [0.68, -0.07, 0.48, 0.4, -0.37], "tagline": "Đặt lý lẽ sáng rõ cạnh lòng trắc ẩn để mọi mối quan hệ đều công bằng và bền lâu.", "keywords": ["Minh bạch", "Công tâm", "Trách nhiệm"], "portraitVi": "Bạn có tư duy rành mạch, coi trọng chữ tín và luôn cố gắng nhìn đủ hai phía trước khi đưa ra phán xét. Khác với kiểu lý trí lạnh lùng xa cách, sự phân tích của bạn hướng tới việc giữ cho tập thể và những người thân yêu vận hành công bằng, rõ ràng và không ai phải chịu thiệt thòi vô lý.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài khách quan, chín chắn và là người phân xử đáng tin cậy trong mắt mọi người", "hiddenDriveVi": "Nhưng động lực ẩn bên trong hay tự ép cảm xúc của chính mình phải \"có lý do chính đáng\" mới được phép buồn hay giận, và tự dằn vặt gay gắt nhất mỗi khi bản thân phạm một sai sót nhỏ.", "viralOneLiner": "Bạn đo đếm rất công tâm cho cả thế giới, nhưng lại dùng chiếc cân khắt khe nhất để xét xử từng cảm xúc lỡ nhịp của chính mình.", "gentleVersionVi": "Sự minh bạch và công tâm của bạn khiến người khác luôn thấy tin cậy. Bạn xứng đáng được đối xử dịu dàng như chính cách bạn bao dung cho người khác, kể cả với những cảm xúc chưa kịp tìm ra lý do rõ ràng.", "integrationPromptVi": "Cho phép mình có những cảm giác chưa cần lý giải ngay mà không phải biện hộ bằng lập luận đúng–sai."}, "softCtaPromptVi": "Nếu bạn đang có một quyết định khó phân xử giữa lý trí rành mạch và cảm xúc sâu bên trong..."}, {"id": "A09", "romanNumeral": "XVIII", "nameVi": "Người Đọc Sóng Ngầm", "tarotTitle": "The Moon", "centroid": [-0.6, 0.43, -0.38, -0.39, -0.4], "tagline": "Sống thật với từng tầng rung động sâu thẳm và biến nỗi nhạy cảm thành nghệ thuật tự hiểu.", "keywords": ["Nhạy bén", "Chân thật", "Chiều sâu cảm xúc"], "portraitVi": "Bạn trải nghiệm đời sống ở độ phân giải cảm xúc rất cao — một câu nói nhẹ, một bản nhạc khuya hay một ánh nhìn thoáng qua đều tạo nên dư âm rõ rệt trong bạn. Bạn khao khát được bộc lộ chân thực đúng màu sắc riêng, giữ quyền tự do cảm nhận mà không bị đóng khung vào khuôn mẫu khô cứng.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài sâu sắc, giàu biểu cảm và dám chạm vào góc khuất mà người khác né tránh", "hiddenDriveVi": "Nhưng động lực ẩn bên trong đôi khi để trí tưởng tượng nhạy bén phóng đại tín hiệu mơ hồ thành kịch bản nặng nề, vừa khao khát được hiểu trọn vẹn vừa dễ tự co lại vì sợ cường độ cảm xúc của mình làm người khác choáng ngợp.", "viralOneLiner": "Bạn gọi tên rất giỏi những tầng sóng sâu nhất trong lòng mình, nhưng đôi lúc lại tin nhầm bóng đổ dưới ánh trăng là sự thật duy nhất.", "gentleVersionVi": "Cảm xúc sâu và sự chân thật giúp bạn chạm tới những tầng rung động rất đẹp của đời sống. Vào những đêm sóng lòng dâng cao, hãy neo lại một điều cụ thể và êm dịu quanh mình để lòng được thở nhẹ hơn nhé.", "integrationPromptVi": "Neo lại một dữ kiện cụ thể nhìn thấy được giữa những đêm cảm xúc dâng cao để phân biệt cảm nhận với suy diễn."}, "softCtaPromptVi": "Nếu những đợt sóng cảm xúc dạo gần đây khiến bạn muốn phân biệt rõ đâu là linh cảm thật và đâu là nỗi lo đang phóng đại..."}, {"id": "A10", "romanNumeral": "XVII", "nameVi": "Ngọn Nến Đồng Cảm", "tarotTitle": "The Star", "centroid": [-0.39, 0.38, 0.55, -0.33, 0.54], "tagline": "Giữ ánh sáng hy vọng dịu dàng để vừa làm mới mình vừa sưởi ấm người đồng hành.", "keywords": ["Cảm hứng", "Đồng điệu", "Rộng mở"], "portraitVi": "Bạn mang tinh thần hướng sáng tự nhiên, dễ nhận ra tiềm năng đẹp đẽ ẩn bên trong người khác và luôn tin vào những chương mới tốt đẹp hơn. Bạn kết nối bằng sự chân thành cởi mở, thích cùng những người đồng điệu khám phá ý tưởng mới và lan tỏa cảm giác dễ thở ở bất cứ nơi đâu bạn ghé qua.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài dịu dàng, tích cực và luôn thắp lại niềm tin cho bạn bè những ngày u ám", "hiddenDriveVi": "Nhưng động lực ẩn bên trong hay nén đi nỗi thất vọng thật hoặc né tránh xung đột trực diện vì sợ làm vỡ bầu không khí đẹp đẽ, để rồi lòng mình âm ỉ mệt khi thực tế không khớp với lý tưởng.", "viralOneLiner": "Bạn thắp hy vọng cho người khác rất dịu dàng, nhưng lại hay giấu kín những đêm ngọn nến của chính mình chỉ muốn tắt lặng một chút.", "gentleVersionVi": "Ánh sáng hy vọng dịu dàng bạn mang tới luôn sưởi ấm những người đang chông chênh. Ngay cả những ngày ngọn nến trong lòng bạn cần nghỉ ngơi một chút, sự chân thật với cảm xúc mệt mỏi vẫn giữ nguyên vẻ đẹp ấm áp của bạn.", "integrationPromptVi": "Thừa nhận nỗi buồn hay ranh giới không đồng nghĩa với mất đi sự ấm áp; sự thật thà mới là ánh sáng bền nhất."}, "softCtaPromptVi": "Nếu bạn đang giữ nhiều kỳ vọng đẹp cho một mối quan hệ hay chặng đường mới nhưng sâu bên trong vẫn thấy chút chông chênh..."}, {"id": "A11", "romanNumeral": "VIII", "nameVi": "Người Đứng Trong Bão", "tarotTitle": "Strength", "centroid": [-0.13, -0.63, 0.44, 0.29, -0.56], "tagline": "Dùng sự điềm tĩnh mềm mà cứng để ôm trọn giông gió và giữ yên mái nhà chung.", "keywords": ["Bền bỉ", "Điềm đạm", "Che chở"], "portraitVi": "Sức mạnh của bạn không ồn ào hay phô trương, mà nằm ở sức chịu đựng bền bỉ và trái tim chung thủy với những người bạn đã chọn bảo vệ. Khi sóng gió ập tới, bạn không hoảng loạn hay trút bực dọc ra ngoài; bạn lặng lẽ đứng vững, thu xếp ổn thỏa từng việc và giữ cho người bên cạnh cảm giác có điểm tựa.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài bình thản, chịu thương chịu khó, tưởng chừng không cơn bão nào quật ngã nổi", "hiddenDriveVi": "Nhưng động lực ẩn bên trong là thói quen nuốt ngược nỗi mệt vào trong để \"không làm ai lo\", khiến người thân dần mặc định bạn luôn ổn và để lại cảm giác cô đơn ngay giữa những người bạn hết lòng che chở.", "viralOneLiner": "Bạn chịu được rất nhiều giông gió cho người mình thương, đến mức mọi người quên mất rằng bờ vai vững nhất cũng có lúc mỏi rã rời.", "gentleVersionVi": "Sức bền điềm đạm và lòng che chở của bạn là mái hiên bình yên giữa giông gió. Bạn không cần phải đợi đến khi quá tải mới lên tiếng; chia sẻ bớt một phần nhỏ khi lòng còn nhẹ cũng là cách yêu thương chính mình.", "integrationPromptVi": "Chia sẻ bớt 20% gánh nặng ngay khi nó còn nhẹ thay vì đợi đến lúc không thể gánh nổi một mình nữa."}, "softCtaPromptVi": "Nếu bạn đã quen đứng vững chịu gió một mình quá lâu và cần một nơi an toàn để đặt bớt gánh nặng xuống..."}, {"id": "A12", "romanNumeral": "XIV", "nameVi": "Người Dệt Giao Lộ", "tarotTitle": "Temperance", "centroid": [0.59, 0.33, 0.43, -0.45, 0.39], "tagline": "Kiên nhẫn hòa trộn những thái cực tưởng như đối nghịch thành một nhịp sống sáng suốt.", "keywords": ["Hài hòa", "Sáng suốt", "Linh hoạt"], "portraitVi": "Bạn sở hữu góc nhìn rộng và khả năng nối nhịp đáng nể giữa lý trí với cảm xúc, giữa cái mới với con người xung quanh. Bạn không thích cưỡng ép sự việc vào một khuôn cứng nhắc; thay vào đó, bạn phân tích thấu đáo, trao đổi cởi mở và khéo léo điều phối các mảnh ghép khác nhau để tìm ra điểm giao thoa đẹp nhất.", "shadowParadox": {"personaVi": "Lớp vỏ bên ngoài khéo léo, thấu tình đạt lý và hiếm khi cực đoan", "hiddenDriveVi": "Nhưng động lực ẩn bên trong đôi khi vì nhìn quá rõ ưu–nhược điểm của mọi phương án và muốn các phía đều êm đẹp nên chần chừ quá lâu ở giao lộ, đánh mất khoảnh khắc cần chọn một lập trường dứt khoát cho riêng mình.", "viralOneLiner": "Bạn nhìn ra nét đẹp ở mọi ngã rẽ, nên đôi khi đứng lại quá lâu ở giao lộ chỉ vì sợ chọn một đường sẽ làm buồn những lối còn lại.", "gentleVersionVi": "Sự sáng suốt và khả năng lắng nghe đa chiều giúp bạn dung hòa được nhiều góc nhìn khó. Đứng ở giao lộ, chọn một con đường gần với nhịp tim mình nhất lúc này đã là một quyết định đủ trọn vẹn rồi.", "integrationPromptVi": "Nhớ rằng một lựa chọn dứt khoát không cần làm hài lòng 100% các góc nhìn mới là lựa chọn đúng đắn."}, "softCtaPromptVi": "Nếu bạn đang dừng khá lâu ở một giao lộ quan trọng và cần một góc nhìn sáng rõ để chọn dứt khoát hướng đi cho mình..."}], "catDialogues": {"milestones": {"1": ["Meo~ Mình ngồi ngay đây nghe nhịp lòng bạn, không có đáp án đúng hay sai đâu nhé.", "Thả lỏng vai một chút nha, cứ chọn câu nào nghe gần với phản xạ thật của bạn nhất."], "12": ["Nhịp khởi động êm lắm rồi đó, đi tiếp từ từ cùng mình nha 🐾", "Mười hai bước nhỏ đầu tiên đã qua nhẹ tênh, bạn cứ giữ tốc độ thoải mái này nhé."], "24": ["Mỏi mắt chưa nè? Chớp mắt thả lỏng hai giây rồi mình đi tiếp đoạn giữa sâu hơn chút nha.", "Mình vẫn ngồi yên trên góc này đợi bạn, không cần vội đâu nhé 🕯️"], "30": ["Nửa chặng đường rồi! Bức phác thảo nội tâm của bạn bắt đầu lộ những nét mực đầu tiên rồi đó.", "Vừa qua mốc giữa đường rồi nè, hít một hơi chậm rồi đi tiếp nửa sau nhé 🌙"], "42": ["Sắp chạm đoạn lắng sâu nhất rồi, bạn đang đi rất vững nhịp luôn đó.", "Hơn hai phần ba đường rồi nha, đèn trà của Now ấm lên dần rồi nè 🐾"], "52": ["Chỉ còn tám câu cuối cùng thôi, nghe thật khẽ tiếng lòng mình ở đoạn này nhé.", "Gần tới khoảnh khắc lật lá bài rồi, giữ nhịp thật chậm cho mấy câu lắng cuối nha ✨"], "58": ["Hai bước nữa thôi là mình dùng chân lật lá bài cho bạn xem rồi đó!"]}, "rapidNudge": ["Khoan đã nào, bạn bấm nhanh quá chuông vàng trên cổ mình kêu leng keng chưa kịp đọc luôn đó 🔔 Chậm lại một nhịp nhé!", "Ơ kìa, đi nhanh quá kẻo bỏ quên cảm giác thật ở phía sau đó bạn ơi. Đọc thêm hai giây cho bản đồ thật chuẩn nha 🐾", "Mèo chạy theo không kịp tay bạn luôn nè! Thở chậm một chút rồi chọn lại thật thong thả nhé."], "resume": ["A bạn quay lại rồi! Mình vẫn giữ nguyên dấu trang ở câu trước cho bạn nè."], "ritualSteps": ["Sáu mươi nét mực đã chạm đủ trên giấy...", "Thở chậm một nhịp nhé, mình lật lá bài đây...", "Lá bài soi chiếu của bạn hôm nay hiện ra rồi ✨"], "lowAuthenticity": "Hình như hôm nay bạn đang hơi vội hoặc lướt khá nhanh nên những nét mực trên bản đồ còn hơi nhòe. Nếu có 5 phút yên tĩnh hơn, bạn làm lại một lượt chậm rãi cùng mình để tấm gương này phản chiếu thật chính xác nhé 🐾"}, "_wp": "XltYWF5aWVhYXl5ZWFhaWltYWFpeWF5ZWF5YWltYWlheW1haWFpZWF5YWF5ZXlhYWltaWFheW1pYWFpZWFleWF5YW15YWlhbWlheWFlaWFpbXl5YWFleWlhYWVpeWFhbWlpYWFheWVheWFpbWF5YXltYWlhaWVhaWF5bXlhYWlleWFheWVpYWFpbWlhYWFleXlhYW15aWFhbWl5YWFlaWl5eWFhbXlpYWFlaXlhYWVpaWFhbWFheXllYWF5aW1hYWl5bWFhaWllbWF5YXllYXlhaWVhaWF5bWFpYWl5YXlhbXlhaWFlaWF5YWVpYWlhbW15YXlhZXlhaWFlaWF5YW1pYWlhYXltYXlhaWVheWF5ZWFpYWltYWl5eWFtYXlpYWVhaXlhZWFpaWFtYWFteXlhYWV5aWFhZWl5YWFtaWlheWFleWFpYW15YXlhbWlhaWFlaWFheXllYWF5aW1hYWl5bWFhaWllYXlteWFhaWV5YWF5ZWlhYWltaWFhYXlheWVheWFpbWFpYXltYWlhaWVheWFleWFpYW15YXlhbWlhaWFlaW15YWF5ZXlhYWllaWFheW1pYWFpeXlhYWV5aWFhbWl5YWFtaWlhYWV5ZWF5YWltYXlheW1haWFpZWFpYXlhbWF5aWFlYXl5YWVhaWlhbWFpeWVhYXlpbWFheXltYWFpaWVhYWlheXlhZWF5aWFtYWl5YW1haWlhZXlhYXlleWFhaW1pYWF5bWlhYWllYWF5eW1hYXlpZWFhaXllYWFpaW1hYXlteWFhaWV5YWF5ZWlhYWltaWFleWF5YW15YWlhbWlheWFlaWFpeXltYWF5aWVhYWl5ZWFhaWltYWFteXlhYWV5aWFhZWl5YWFtaWlhYXl5ZWFheWltYWFpeW1hYWlpZWFheWFhbXlpYWFleXlhYWVpaWFhbWl5YWFleWlhYW15eWFhbWlpYWFlaXlhZWF5aWFtYXl5YW1haWlhZWFpYXlheW1heWFpZWFpYXllYWlhaW1hYWV5eWFhbXlpYWFtaXlhYWVpaWVheWF5bWF5YWltYWlheWVhaWFpeWFteWFpYWV5YXlhZWlhaWFtaWFlYWF5eW1hYXlpbWFhaXllYWFpaXlheW1heWFpZWFpYXllYWlhaW1heWV5YWFpbXlhYXltaWFhaWVpYWFtYXl5YWVheWlhZWFpeWFtYWlpYWVheXlhbWF5aWFtYWl5YWVhaWlhbWFheXllYWF5aWVhYWl5bWFhaWlhZWF5eWFtYXlpYW1haXlhZWFpaWF5ZXlhYWlteWFheW1pYWFpZWlheWF5YW15YWlhZWlheWFlaWFpYW15bWF5YWllYXlheWVhaWFpbWFpYXl5YW1heWlhZWFpeWFlYWlpYW1hYWV5eWFhbXlpYWFtaXlhYWVpaWFheXlhbWF5aWFlYWl5YWVhaWlhbWF5eWVhYXlpbWFhaXltYWFpaWVhYW1heXlhZWF5aWFlYWl5YW1haWlheWFteWFpYWV5YXlhZWlhaWFtaW15YWF5ZXlhYWllaWFheW1pYWFpZXlheWFteWFpYW1pYXlhZWlhaWFhYXlleWFhaW15YWF5bWlhYWlla"}</script>
+  <!-- Embedded Client Payload (Scoring & Archetypes secured on Cloudflare Edge) -->
+  <script id="testData" type="application/json">
+{"meta":{"version":"1.0.0","locale":"vi-VN","brand":"NowNow Tarot","canonicalUrl":"https://nownowtarot.github.io/test-noi-tam.html","bookingUrl":"https://nownowtarot.github.io/#sec-booking","minAge":18,"disclaimerVi":"Công cụ tự soi chiếu tâm lý nhận thức phổ thông kết hợp biểu tượng học Carl Jung và Tarot dành cho người từ 18+. Hoàn toàn không mang tính chẩn đoán y khoa, tâm lý lâm sàng hay bói toán mê tín dị đoan; kết quả được xử lý ẩn danh và không thu thập thông tin định danh cá nhân."},"config":{"ux":{"autoAdvanceDelayMs":280,"maxConsecutiveBacktracks":3,"storageKey":"nownow_inner_test_v1","storageTtlDays":7,"endowedProgressStartPct":4.0},"exportCard":{"story916":{"width":1080,"height":1920,"safeTop":270,"safeBottom":380,"safeSide":65},"feed45":{"width":1080,"height":1350,"safeTop":100,"safeBottom":250,"safeSide":100}}},"axes":[{"code":"L","index":0,"nameVi":"Lăng kính Nhận thức","negLabel":"Trực giác Tổng thể","posLabel":"Phân tích Cấu trúc","shortDescVi":"Cách bạn tiếp nhận và giải mã thông tin: nắm bắt bầu không khí toàn cảnh hay bóc tách quy luật nhân quả rành mạch."},{"code":"R","index":1,"nameVi":"Nhịp điệu Cảm xúc","negLabel":"Chứa đựng Tĩnh lặng","posLabel":"Bộc lộ Lan tỏa","shortDescVi":"Cách bạn điều tiết dòng cảm xúc: lắng lọc âm thầm bên trong hay gọi tên và giải tỏa trực tiếp qua biểu đạt."},{"code":"B","index":2,"nameVi":"Biên độ Ranh giới","negLabel":"Tự chủ Độc lập","posLabel":"Gắn kết Cộng hưởng","shortDescVi":"Cách bạn giữ vị thế trong mối quan hệ: ưu tiên không gian tự quyết riêng hay nhịp hòa hợp nâng đỡ hai chiều."},{"code":"C","index":3,"nameVi":"Trục Điều hướng","negLabel":"Thuận dòng Ứng biến","posLabel":"Kiến tạo Chủ động","shortDescVi":"Cách bạn đối diện với bất định: linh hoạt xoay chuyển theo dòng chảy hay đặt khung dự phòng và cầm lái chủ động."},{"code":"D","index":4,"nameVi":"Động lực Chuyển hóa","negLabel":"Gìn giữ Đào sâu","posLabel":"Khai mở Bứt phá","shortDescVi":"Động lực dài hạn dẫn lối bạn: củng cố nền tảng bền vững hay thử nghiệm chân trời mới để mở rộng bản thân."}],"questions":[{"id":"Q01","tier":"T1","stem":"Cuối tuần bạn bất ngờ có một buổi chiều hoàn toàn trống lịch và không ai hẹn trước. Khoảnh khắc đầu tiên, điều gì kéo bạn tự nhiên nhất?","options":[{"key":"A","text":"Thử tự học một kỹ năng hay tìm hiểu một chủ đề mới theo dàn ý rõ ràng trong không gian yên tĩnh của riêng mình."},{"key":"B","text":"Bước ra một con phố lạ chưa từng đi, để trực giác dẫn lối và hào hứng chia sẻ ngay vài khung hình hay cảm nhận mới mẻ với bạn bè."},{"key":"C","text":"Ngồi ở quán quen, sắp xếp lại danh sách việc cần tinh chỉnh cho tuần tới rồi gọi trò chuyện rôm rả với một người bạn cũ."},{"key":"D","text":"Ở yên trong góc phòng quen thuộc, bật một bản nhạc cũ và để cảm xúc tự trôi nhẹ nhàng mà không cần phải nói chuyện với ai."}]},{"id":"Q02","tier":"T1","stem":"Nhóm bạn thân dự định tổ chức một chuyến đi ngắn hai ngày nhưng ai cũng bận và chưa chốt được gì. Bạn thường bước vào câu chuyện theo cách nào?","options":[{"key":"A","text":"Tổng hợp lịch rảnh, ngân sách và sở thích của từng người rồi dựng nhanh một bảng phương án hợp lý để cả nhóm dễ thống nhất."},{"key":"B","text":"Tự chọn trước khung giờ và nơi mình muốn đi, báo rõ với nhóm để ai khớp lịch thì đồng hành, còn lịch trình đến nơi tính sau."},{"key":"C","text":"Hỏi thăm xem dạo này mọi người đang cần không khí nghỉ dưỡng hay vui náo nhiệt, rồi cùng nhau chốt đại một điểm có cảm giác hợp gu nhất."},{"key":"D","text":"Lên khung cho phần trải nghiệm riêng mình muốn có trong chuyến đi đó, giữ đủ khoảng trống tự do mà vẫn đi chung khung thời gian với nhóm."}]},{"id":"Q03","tier":"T1","stem":"Bạn nhận được một đề nghị cộng tác nghe khá hấp dẫn ở một lĩnh vực bạn chưa từng làm trước đây. Bước phản xạ đầu tiên của bạn là gì?","options":[{"key":"A","text":"Liệt kê tiêu chí rủi ro–lợi ích, đặt mốc kiểm tra rõ ràng và chủ động thử sức xem cơ hội mới này mở ra được gì."},{"key":"B","text":"Phân tích kỹ xem công việc này có làm loãng nền tảng hiện tại không, rồi giữ thái độ mở chờ thêm dữ kiện tự nhiên thay vì vội cam kết."},{"key":"C","text":"Tin vào cảm giác chắc chắn với giá trị mình đang xây dựng, chủ động đặt điều kiện rõ ràng để bảo toàn những gì mình đã gầy dựng."},{"key":"D","text":"Cảm thấy mạch hứng khởi bật lên nên sẵn sàng bước thử vào trải nghiệm mới và vừa làm vừa cảm nhận cách xoay xở."}]},{"id":"Q04","tier":"T1","stem":"Khi bạn nảy ra một ý tưởng mới mẻ muốn thay đổi nhịp sinh hoạt hoặc công việc của bản thân, điều gì tiếp thêm sức bền cho bạn nhiều nhất?","options":[{"key":"A","text":"Có một hai người đồng hành cùng thử cái mới, sẵn sàng nghe mình kể hào hứng và góp thêm góc nhìn sống động."},{"key":"B","text":"Cảm giác mình đang lặng lẽ vun đắp điều gì đó bền lâu, ổn định để những người mình thương luôn có điểm tựa yên tâm."},{"key":"C","text":"Được toàn quyền tự mình thử nghiệm hướng đi mới trong im lặng, không phải giải trình hay chờ sự gật đầu từ ai khác."},{"key":"D","text":"Giữ vững nhịp sống cốt lõi do tự tay mình chọn và thoải mái chia sẻ quan điểm cá nhân rành mạch khi cần bảo vệ ranh giới đó."}]},{"id":"Q05","tier":"T1","stem":"Sau một ngày có nhiều chuyện vui lẫn chút lấn cấn nhỏ, bạn gặp lại người thân thiết vào buổi tối. Nhịp trò chuyện tự nhiên của bạn thường ra sao?","options":[{"key":"A","text":"Kể lại câu chuyện theo dòng cảm xúc ngay lúc đó, vừa chia sẻ vừa lắng nghe cảm nhận của đối phương để hai bên thấy gần gũi."},{"key":"B","text":"Nói thẳng và rõ ràng những điểm mình thấy hợp lý hay chưa ổn trong ngày, rồi chủ động xin chút khoảng riêng để tự tái tạo năng lượng."},{"key":"C","text":"Giữ nhịp điềm tĩnh, ưu tiên hỏi han xem ngày của đối phương thế nào trước và âm thầm xâu chuỗi lại chuyện của mình trong đầu."},{"key":"D","text":"Giữ lại các dư âm trong lòng để tự cảm nhận một mình trong yên lặng, chỉ trò chuyện đôi câu nhẹ nhàng không đi sâu vào chi tiết."}]},{"id":"Q06","tier":"T1","stem":"Bạn vừa gia nhập một cộng đồng hoặc môi trường làm việc mới được vài tuần. Cách bạn tạo dựng chỗ đứng dễ chịu cho mình là gì?","options":[{"key":"A","text":"Chủ động bắt chuyện cởi mở, mang đến góc nhìn mới mẻ và nhanh chóng kết nối năng lượng chung với mọi người."},{"key":"B","text":"Lặng lẽ quan sát cách vận hành rồi tự đề xuất những cải tiến táo bạo bằng năng lực độc lập của riêng mình."},{"key":"C","text":"Trao đổi thẳng thắn phong cách làm việc quen thuộc của bản thân ngay từ đầu để giữ nhịp ổn định và ranh giới rõ ràng."},{"key":"D","text":"Điềm đạm hòa vào nếp sinh hoạt sẵn có, tạo sự tin cậy bền bỉ qua sự chu đáo và lắng nghe ít phô trương."}]},{"id":"Q07","tier":"T1","stem":"Trong một buổi thảo luận quan trọng, mọi người bắt đầu nói lệch khỏi mục tiêu ban đầu và bầu không khí hơi rối. Phản xạ tự nhiên của bạn là gì?","options":[{"key":"A","text":"Lên tiếng trực tiếp kéo cuộc thảo luận về đúng trọng tâm và chốt lại các đầu việc rõ ràng theo quan điểm độc lập của mình."},{"key":"B","text":"Giữ sắc mặt điềm tĩnh, âm thầm ghi chú lại các ý chính rồi nhẹ nhàng tóm tắt thành khung chung để mọi người cùng thấy được lắng nghe."},{"key":"C","text":"Cởi mở tung hứng theo những nhánh ý tưởng bất ngờ đang nảy ra, khích lệ mọi người cứ nói hết suy nghĩ để không khí thêm gắn kết."},{"key":"D","text":"Ngồi lùi lại quan sát dòng chảy câu chuyện tự xoay chuyển, giữ khoảng lặng riêng và chỉ lên tiếng khi thật sự thấy cần thiết."}]},{"id":"Q08","tier":"T1","stem":"Khi nhìn về kế hoạch sáu tháng sắp tới của mình, hình ảnh nào khiến lòng bạn thấy hào hứng và đúng nhịp nhất?","options":[{"key":"A","text":"Có một lộ trình rõ ràng để bứt phá sang cột mốc mới cùng những người đồng hành cùng chí hướng."},{"key":"B","text":"Mọi đầu việc cốt lõi do tự mình quản lý đều vào nếp vững vàng, kỷ luật và ổn định hơn từng ngày."},{"key":"C","text":"Giữ lịch trình đủ thoáng để bất cứ lúc nào gặp cơ hội thú vị là có thể tự do rẽ hướng khám phá ngay."},{"key":"D","text":"Trôi theo nhịp sống nhẹ nhàng, chăm chút sâu hơn cho những mối quan hệ và thói quen thân thuộc mà không tự ép mình bằng quá nhiều chỉ tiêu."}]},{"id":"Q09","tier":"T1","stem":"Bạn vừa đọc xong một cuốn sách hoặc xem một bộ phim để lại nhiều suy ngẫm sâu. Bạn thường tiêu hóa trải nghiệm đó ra sao?","options":[{"key":"A","text":"Mổ xẻ cấu trúc câu chuyện, đối chiếu với những giá trị mình vốn tâm đắc rồi hào hứng bàn luận phân tích với người hiểu chuyện."},{"key":"B","text":"Lặng lẽ ghi chép lại các ý tưởng sắc bén có thể áp dụng để đổi mới cách làm hiện tại của mình mà không cần kể ngay với ai."},{"key":"C","text":"Chia sẻ ngay những rung động mạnh mẽ vừa chạm tới mình và để cảm hứng đó thôi thúc thử một trải nghiệm mới mẻ."},{"key":"D","text":"Cất giữ dư vị ấy trong im lặng như một mảnh ký ức thân quen, thỉnh thoảng mở ra ngẫm lại mỗi khi lòng lắng xuống."}]},{"id":"Q10","tier":"T1","stem":"Một dự án cá nhân hoặc công việc chung đột ngột đổi yêu cầu ngay sát hạn chót. Cách xử lý giúp bạn thấy vững tay nhất là gì?","options":[{"key":"A","text":"Nhanh chóng họp lại với những người liên quan, dựng phương án mới táo bạo hơn và chia rõ từng bước để cả nhóm cùng xoay trục."},{"key":"B","text":"Điều chỉnh nhẹ nhàng trên nền công sức chung đã làm, cùng mọi người linh hoạt ứng biến cho trọn vẹn mà không gây xáo trộn lớn."},{"key":"C","text":"Tự khoanh vùng phần việc thuộc trách nhiệm mình, thiết lập lại trật tự chặt chẽ để bảo vệ chất lượng nền tảng đã chuẩn bị."},{"key":"D","text":"Coi thay đổi đột ngột này là cơ hội để tự mình thử một hướng tiếp cận khác lạ hơn, vừa làm vừa nương theo tình hình thực tế."}]},{"id":"Q11","tier":"T2","stem":"Một người bạn rất thân rủ bạn cùng bỏ ngang lối đi an toàn để bắt đầu một ý tưởng hoàn toàn mới. Trong đầu bạn, điều gì nặng ký nhất?","options":[{"key":"A","text":"Niềm tin vào sự đồng điệu giữa hai người và cảm giác rạo rực khi được cùng nhau mở ra một hành trình chưa từng có."},{"key":"B","text":"Trách nhiệm giữ gìn tình bạn lâu dài, nên cần tính toán thật kỹ để không vì bước đi mạo hiểm mà làm sứt mẻ mối quan hệ."},{"key":"C","text":"Sự tỉnh táo đánh giá tính khả thi của ý tưởng mới và quyền tự quyết độc lập xem mình có muốn đi con đường đó bằng chính sức mình không."},{"key":"D","text":"Cảm giác trực giác sâu bên trong rằng mình vẫn cần giữ lấy sự bình ổn riêng và đào sâu con đường hiện tại thay vì bị cuốn theo nhịp người khác."}]},{"id":"Q12","tier":"T2","stem":"Khi đứng trước một quyết định lớn ảnh hưởng cả tương lai của bạn lẫn kỳ vọng của gia đình, điều gì giúp bạn cảm thấy yên lòng với lựa chọn cuối cùng?","options":[{"key":"A","text":"Đã cân đo thấu đáo các yếu tố thực tế sao cho vẹn toàn nhất với sự ổn định chung và tình cảm gia đình."},{"key":"B","text":"Đã chứng minh bằng lập luận rõ ràng rằng bước ngoặt mới này là xứng đáng và mình hoàn toàn đủ sức tự chịu trách nhiệm."},{"key":"C","text":"Cảm nhận được sự ấm áp ủng hộ của người thân làm điểm tựa để mình mạnh dạn bước qua cánh cửa mới."},{"key":"D","text":"Tin vào tiếng nói tĩnh lặng từ bên trong rằng mình đang trung thành với nhịp sống sâu sắc và giá trị bền vững của riêng mình."}]},{"id":"Q13","tier":"T2","stem":"Công sức bạn bỏ ra suốt nhiều tuần bị đánh giá chưa đúng mức vì một sự hiểu lầm trong quy trình. Phản ứng thật của bạn trong ngày hôm đó là gì?","options":[{"key":"A","text":"Lên tiếng ngay bằng cảm xúc chân thật và chủ động sắp xếp lại buổi làm rõ để mọi chuyện đi đúng quỹ đạo mình mong muốn."},{"key":"B","text":"Chia sẻ thẳng thắn phần dữ kiện thực tế để mọi người biết rõ ngọn ngành, rồi nhẹ lòng để sự việc tự điều chỉnh theo thời gian."},{"key":"C","text":"Giữ bình tĩnh bên ngoài, âm thầm rà soát toàn bộ bằng chứng và thiết lập lại quy trình chặt chẽ hơn để chuyện này không lặp lại."},{"key":"D","text":"Lùi lại một bước trong im lặng, cảm nhận sự chùng xuống rồi tự cho phép mọi thứ lắng qua mà không muốn gồng lên tranh cãi."}]},{"id":"Q14","tier":"T2","stem":"Trong một mối quan hệ đã kéo dài nhiều năm, hai người dần rơi vào lịch trình lặp lại quen thuộc. Bạn thường nhìn nhận giai đoạn này thế nào?","options":[{"key":"A","text":"Nói thẳng mong muốn làm mới trải nghiệm và chủ động tạo ra những không gian khám phá mới cho chính mình để năng lượng không cũ đi."},{"key":"B","text":"Lặng lẽ tìm cách thổi luồng gió mới vào đời sống chung qua những thay đổi tinh tế để cả hai cùng thấy hào hứng trở lại."},{"key":"C","text":"Trân trọng sự thân thuộc hiện có và thích thường xuyên bày tỏ sự biết ơn, trò chuyện ấm áp để giữ lửa cho nếp sống bền lâu."},{"key":"D","text":"Thấy dễ chịu với nhịp bình yên ít sóng gió, mỗi người giữ được không gian tĩnh tại riêng mà không cần bày vẽ thêm điều mới mẻ."}]},{"id":"Q15","tier":"T2","stem":"Một rắc rối bất ngờ xảy ra ngay trước khi bạn chuẩn bị bước vào một buổi hẹn hoặc sự kiện quan trọng. Phản xạ trong 10 phút đầu tiên của bạn là gì?","options":[{"key":"A","text":"Bóc tách nhanh nguyên nhân cốt lõi, vừa nói ra suy nghĩ với người bên cạnh để xả bớt căng thẳng vừa linh hoạt điều chỉnh kịch bản."},{"key":"B","text":"Giữ vẻ ngoài thật điềm tĩnh, âm thầm tính phương án dự phòng B–C trong đầu và nhanh chóng nắm lại quyền kiểm soát tình hình."},{"key":"C","text":"Bắt nhịp ngay cảm giác cấp bách, bộc lộ rõ điều mình cần và quyết đoán xoay chuyển cục diện theo trực giác nhạy bén."},{"key":"D","text":"Hít sâu giữ lòng lắng lại, chấp nhận phần bất ngờ vừa xảy ra và nương theo diễn biến tự nhiên xem tình huống mở ra lối nào."}]},{"id":"Q16","tier":"T2","stem":"Một người bạn đang trải qua chuyện buồn lớn và tìm đến bạn giữa tuần khi công việc của bạn cũng đang chất đống. Bạn thường ứng xử ra sao?","options":[{"key":"A","text":"Sắp xếp lại toàn bộ lịch trong đầu thật gọn để dành hẳn một khung giờ nghiêm túc ngồi nghe và giúp bạn ấy gỡ từng đầu mối trong sự điềm tĩnh."},{"key":"B","text":"Gác lại công việc sang một bên theo dòng cảm xúc ngay lúc đó, bày tỏ sự thương cảm nồng ấm và ở bên bạn ấy bao lâu cũng được."},{"key":"C","text":"Nói rõ ràng nhưng chân thành về lịch bận hiện tại của mình và chủ động hẹn một khung giờ cụ thể để không bị vỡ nhịp của bản thân."},{"key":"D","text":"Gửi lời hỏi thăm nhẹ nhàng, giữ cho mình đủ khoảng trống tĩnh lặng và để tự nhiên khi nào cả hai đều rảnh thoáng mới gặp sâu hơn."}]},{"id":"Q17","tier":"T2","stem":"Khi phải học một kỹ năng phức tạp hoặc bắt đầu một công việc hoàn toàn mới, môi trường nào giúp bạn tiến bộ nhanh và vững nhất?","options":[{"key":"A","text":"Có giáo trình logic rõ từng bước, mốc đánh giá cụ thể và một nhóm học chung để trao đổi, giữ kỷ luật cùng nhau."},{"key":"B","text":"Tự mình đặt kỷ luật luyện tập hằng ngày, cảm nhận trực tiếp qua thực hành thực tế để tìm ra phong cách riêng không phụ thuộc ai."},{"key":"C","text":"Tự do nghiên cứu tài liệu chuyên sâu theo mạch tò mò riêng của bản thân mà không bị gò bó bởi lịch trình hay nhịp nhóm."},{"key":"D","text":"Được thả mình vào môi trường cởi mở nhiều cảm hứng, học lây qua tương tác tự nhiên với những người xung quanh."}]},{"id":"Q18","tier":"T2","stem":"Giữa bạn và một người rất quan trọng xảy ra bất đồng quan điểm khá căng. Con đường giải tỏa nào khiến bạn thấy mối quan hệ thực sự khỏe lên?","options":[{"key":"A","text":"Ngồi xuống nói hết những điều ấm ức trong lòng ngay khi có thể, cùng nhau đặt lại quy ước chung rõ ràng để hiểu nhau hơn."},{"key":"B","text":"Bày tỏ thật rành mạch cảm xúc và giới hạn của bản thân, rồi để không gian mở cho mỗi người tự ngẫm xem muốn bước tiếp thế nào."},{"key":"C","text":"Cho cả hai một khoảng lặng dịu lại thay vì đôi co lúc nóng, tin rằng sự quan tâm âm thầm và thời gian sẽ tự hàn gắn nhịp chung."},{"key":"D","text":"Tự mình lùi về giữ cân bằng bên trong, xác định rõ nguyên tắc riêng của mình rồi mới quay lại trao đổi gọn ghẽ khi mọi thứ đã nguôi."}]},{"id":"Q19","tier":"T2","stem":"Bạn nhận ra một đồng nghiệp hoặc người thân đang vô tình lặp lại một sai lầm ảnh hưởng trực tiếp tới kết quả chung. Bạn thường chọn cách góp ý nào?","options":[{"key":"A","text":"Phân tích kỹ nguyên nhân trong đầu rồi chọn lúc riêng tư, điềm đạm chỉ ra từng điểm cụ thể để bảo vệ thể diện cho họ và lợi ích chung."},{"key":"B","text":"Hỏi thăm cảm giác của họ trước, nói ra sự lo lắng chân thành của mình bằng giọng ấm áp để hai bên tự cảm thấy cần điều chỉnh."},{"key":"C","text":"Chỉ thẳng vào sự việc bằng dữ kiện rõ ràng và nói ngay tại chỗ để phần việc của mình lẫn của họ đều minh bạch, không vòng vo."},{"key":"D","text":"Âm thầm điều chỉnh phần liên quan đến mình và giữ im lặng quan sát xem họ có tự nhận ra tín hiệu từ thực tế hay không."}]},{"id":"Q20","tier":"T2","stem":"Có một giai đoạn bạn cảm thấy nhịp sống hằng ngày trở nên đều đều và hơi thiếu lửa. Bạn thường đánh thức bản thân bằng cách nào?","options":[{"key":"A","text":"Nói lớn mục tiêu mới với mọi người để tạo động lực, lập ngay thử thách 30 ngày mới mẻ và bám sát kỷ luật mỗi ngày."},{"key":"B","text":"Tâm sự thẳng nỗi chán ngán với người tin cậy rồi thả lỏng bản thân quay về chăm chút lại những thú vui quen thuộc từng làm mình vui."},{"key":"C","text":"Lặng lẽ siết lại thời gian biểu, cắt bớt những thứ gây nhiễu và tập trung đào sâu hoàn thiện một việc nền tảng quan trọng nhất."},{"key":"D","text":"Âm thầm cho mình một chuyến đi hoặc trải nghiệm lạ không báo trước, để sự ngẫu hứng tự đánh thức lại cảm giác tò mò."}]},{"id":"Q21","tier":"T2","stem":"Bạn nhận lời dẫn dắt một hoạt động mới chưa từng có tiền lệ và mọi người đang nhìn vào bước đi đầu tiên của bạn. Phong cách dẫn nhịp nào gần với bạn nhất?","options":[{"key":"A","text":"Truyền năng lượng hào hứng ra bên ngoài, đề xuất cách làm đột phá và dựng khung hành động nhanh để mọi người cùng chạy."},{"key":"B","text":"Giữ phong thái điềm tĩnh ít nói, mở ra những ý tưởng mới táo bạo nhưng để mọi người tự do xoay xở theo diễn biến thực tế."},{"key":"C","text":"Trò chuyện cởi mở để lắng nghe kinh nghiệm cũ của mọi người, gìn giữ những phần đã hiệu quả và linh hoạt ghép thêm cái mới từ từ."},{"key":"D","text":"Âm thầm kiểm soát chặt những phần cốt lõi đã được kiểm chứng, đi từng bước chắc chắn để không xảy ra rủi ro ngoài ý muốn."}]},{"id":"Q22","tier":"T2","stem":"Khi bạn thật sự say mê một dự định mới mẻ cho riêng mình, biểu hiện tự nhiên nhất của bạn trong vài tuần đầu tiên là gì?","options":[{"key":"A","text":"Hào hứng kể về tầm nhìn và cảm giác mới lạ ấy với người xung quanh, để sự hứng khởi lan tỏa và tự dẫn dắt bước tiếp theo."},{"key":"B","text":"Thảo luận kỹ lưỡng với người có kinh nghiệm về tính bền vững và những bài học nền tảng trước khi quyết định mở rộng."},{"key":"C","text":"Lặng lẽ nghiên cứu chuyên sâu, thử nghiệm âm thầm những cách làm đột phá đến khi có kết quả cụ thể mới công bố."},{"key":"D","text":"Giữ niềm say mê ấy trong khoảng tĩnh của riêng mình, chậm rãi nuôi dưỡng từng chút một như chăm một mầm cây lâu năm."}]},{"id":"Q23","tier":"T2","stem":"Bạn phát hiện một quan điểm mình từng tin suốt nhiều năm bỗng bị lung lay trước một trải nghiệm mới hoàn toàn khác biệt. Phản ứng của bạn thường là gì?","options":[{"key":"A","text":"Hào hứng đem vấn đề ra tranh luận logic với người khác, sẵn sàng cập nhật hệ tư duy mới nếu lập luận thuyết phục hơn."},{"key":"B","text":"Lặng lẽ kiểm chứng kỹ từng bằng chứng mới so với nền tảng cũ, chỉ điều chỉnh từng phần thật sự chắc chắn thay vì bỏ ngang tất cả."},{"key":"C","text":"Chia sẻ ngay cảm giác bối rối và trân trọng những ký ức gắn với niềm tin cũ để lòng kịp thích nghi mà không thấy hụt hẫng."},{"key":"D","text":"Để cảm giác mới mẻ ấy âm thầm thấm vào bên trong, mở lòng đón nhận một cách nhìn khác mà không cần giải thích hay chứng minh với ai."}]},{"id":"Q24","tier":"T2","stem":"Cuối tháng nhìn lại, bạn thấy mình tiêu hao nhiều năng lượng nhưng thành quả chưa rõ ràng như kỳ vọng. Bạn thường tự chỉnh nhịp theo hướng nào?","options":[{"key":"A","text":"Ngồi phân tích thẳng thắn từng khoản thời gian đã tốn, chia sẻ quyết tâm thay đổi với người thân và lập bảng kỷ luật mới ngay."},{"key":"B","text":"Lắng nghe cảm giác chệch nhịp sâu bên trong rồi âm thầm cắt bỏ những thói quen gây mệt, tự kéo bản thân về đúng quỹ đạo."},{"key":"C","text":"Rà soát nguyên nhân một cách khách quan trong im lặng, rút ra vài bài học cốt lõi rồi để tháng mới tự vận hành nhẹ nhàng hơn."},{"key":"D","text":"Nói ra cho nhẹ lòng với người hiểu mình rằng tháng này hơi đuối, sau đó cho phép bản thân thả lỏng nghỉ vài ngày chờ cảm hứng quay lại."}]},{"id":"Q25","tier":"T2","stem":"Nếu được chọn một môi trường sống và làm việc trong ba năm tới, bức tranh nào mang lại cho bạn cảm giác \"đây là nơi mình thuộc về\" rõ nhất?","options":[{"key":"A","text":"Nơi đề cao năng lực sắc bén, thử thách mới liên tục và trao cho mỗi cá nhân quyền tự do kiến tạo dấu ấn riêng."},{"key":"B","text":"Một cộng đồng sáng tạo đầy cảm hứng, nơi mọi người cùng cảm nhận và thử nghiệm những ý tưởng khác biệt không sợ cũ kỹ."},{"key":"C","text":"Một tổ chức minh bạch, quy chuẩn rõ ràng và gắn bó lâu dài, nơi mỗi người hiểu rõ vai trò và nương tựa bền vững vào nhau."},{"key":"D","text":"Một không gian riêng tư sâu lắng, nhịp sống chậm vừa đủ để mình tự do nuôi dưỡng chiều sâu nội tâm và sự ổn định lâu dài."}]},{"id":"Q26","tier":"T2","stem":"Một người có chuyên môn bạn rất nể đưa ra lời khuyên trái ngược hoàn toàn với hướng bạn đang định chọn. Cách bạn tiếp nhận lời khuyên đó là gì?","options":[{"key":"A","text":"Hỏi vặn lại từng lập luận để mở rộng góc nhìn mới, hào hứng trao đổi trực diện nhằm tìm ra giải pháp đột phá hơn cả hai phương án cũ."},{"key":"B","text":"Lặng lẽ ghi nhận cảm giác tò mò mà lời khuyên ấy gợi lên, tự mình thử một hướng hoàn toàn mới khác với lối mòn trước đây."},{"key":"C","text":"Im lặng đối chiếu lời khuyên đó với các dữ kiện nền tảng mình đã tích lũy, ưu tiên giữ phần giải pháp an toàn và hợp logic nhất."},{"key":"D","text":"Chia sẻ thật cảm nhận và lý do khiến mình vẫn gắn bó với hướng cũ, để giữ trọn cảm giác tin cậy quen thuộc của bản thân."}]},{"id":"Q27","tier":"T2","stem":"Trong một buổi tụ họp đông người mà bạn chỉ quen vài gương mặt, năng lượng của bạn thường chảy theo chiều nào?","options":[{"key":"A","text":"Chủ động trò chuyện cởi mở, bắt sóng nhanh với những người mới gặp và thích kéo mọi người vào chung một nhịp vui tươi."},{"key":"B","text":"Trò chuyện thẳng thắn, dí dỏm theo phong cách quen thuộc của mình với vài người hợp gu, còn lại vẫn giữ khoảng cách độc lập thoải mái."},{"key":"C","text":"Ngồi cạnh những người đã thân, lặng lẽ lắng nghe và chăm chút cho cảm giác dễ chịu của nhóm nhỏ quen thuộc."},{"key":"D","text":"Quan sát bầu không khí từ xa trong sự tĩnh lặng, chỉ đến bắt chuyện riêng nếu bắt gặp một nhân vật hay ý tưởng thật sự mới lạ."}]},{"id":"Q28","tier":"T2","stem":"Một cánh cửa cơ hội mới mở ra đúng lúc công việc cũ của bạn đang vào guồng khá êm. Khi đặt lên bàn cân, điều gì thường chốt quyết định của bạn?","options":[{"key":"A","text":"Tính toán xong lộ trình chuyển đổi bài bản, nhìn rõ dư địa tăng trưởng mới và chủ động cầm lái bước sang chương tiếp theo."},{"key":"B","text":"Phân tích kỹ thấy nền tảng hiện tại vẫn còn giá trị lớn, nên chọn giữ thế linh hoạt quan sát thêm chứ không vội thay đổi."},{"key":"C","text":"Cảm nhận sâu sắc rằng sự vững chắc mình đã dựng nên rất đáng bảo vệ, nên chủ động giữ chắc khung hiện tại và khép lại lời mời."},{"key":"D","text":"Nghe thấy một thôi thúc đổi mới rất rõ trong lòng nên chọn bước thử sang trải nghiệm mới, tin rằng đi rồi sẽ tìm ra cách thích nghi."}]},{"id":"Q29","tier":"T2","stem":"Khi bạn và người thương hoặc bạn cùng nhà có hai thói quen sinh hoạt trái ngược nhau, cách dàn xếp nào khiến bạn thấy dễ thở lâu dài?","options":[{"key":"A","text":"Cùng nhau ngồi xuống thống nhất một lịch sinh hoạt chung ổn định, để cả hai đều biết rõ nhịp của nhau và giữ nếp nhà yên ấm."},{"key":"B","text":"Khuyến khích cả hai thử đổi mới thói quen theo từng giai đoạn, linh hoạt chiều theo cảm hứng chung mà không cần quy định cứng."},{"key":"C","text":"Thiết kế lại không gian riêng cho từng người theo cách sáng tạo mới mẻ, mỗi người tự chủ lịch của mình không làm phiền nhau."},{"key":"D","text":"Tôn trọng thói quen cũ vốn có của mỗi người, cứ sống tự nhiên song song và tự thích nghi dần mà không cần đặt ra luật lệ."}]},{"id":"Q30","tier":"T2","stem":"Giữa năm, bạn nhìn thấy bạn bè đồng trang lứa ai cũng đang rẽ sang những hướng rất khác nhau. Cảm giác và bước đi của bạn thường nghiêng về đâu?","options":[{"key":"A","text":"Lấy cảm hứng từ câu chuyện của mọi người để mạnh dạn mở lòng thử thêm những trải nghiệm mới theo nhịp tự nhiên đầy hứng khởi."},{"key":"B","text":"Tập trung hoạch định một bước đột phá riêng biệt của bản thân, tự kiểm soát tốc độ đi của mình mà không so đo theo đám đông."},{"key":"C","text":"Càng thấy trân quý những người đồng hành gần gũi hiện tại và chủ động vun vén kế hoạch chung vững chắc hơn từng ngày."},{"key":"D","text":"Mỉm cười chúc mừng họ rồi nhẹ nhàng quay về nhịp sống điềm đạm của riêng mình, đào sâu những gì đã chọn mà không vội chạy theo ai."}]},{"id":"Q31","tier":"T2","stem":"Trong những bối cảnh dưới đây, kiểu môi trường nào khiến bạn nhanh hụt năng lượng và muốn rời đi sớm nhất?","options":[{"key":"A","text":"Một nơi ai làm việc nấy khép kín, mọi quy trình lặp lại lối mòn cũ kỹ và chẳng ai chịu chia sẻ thật suy nghĩ của mình."},{"key":"B","text":"Một nơi mạnh ai nấy chạy theo cái mới liên tục, ồn ào phô trương cảm xúc nhưng thiếu hẳn sự gắn bó bền lâu và bình yên."},{"key":"C","text":"Một nơi mọi thứ luôn gắn chặt vào nếp cũ của số đông, liên tục phải hòa đồng trò chuyện và không có chỗ cho thử nghiệm riêng."},{"key":"D","text":"Một nơi liên tục đòi hỏi phải thay đổi theo tập thể trong khi mọi góp ý thẳng thắn đều bị dè chừng, không ai giữ nổi ranh giới riêng."}]},{"id":"Q32","tier":"T2","stem":"Khi xem xét có nên đặt niềm tin sâu vào một người mới quen hay không, \"bộ lọc\" nào trong bạn hoạt động nhạy bén nhất?","options":[{"key":"A","text":"Đối thoại thẳng thắn, quan sát xem lời nói và cách lập luận của họ có nhất quán không, đồng thời giữ ranh giới tự chủ cho mình."},{"key":"B","text":"Lặng lẽ theo dõi cách họ hành xử thực tế với những người xung quanh qua thời gian để xem họ có đáng để gắn bó lâu dài không."},{"key":"C","text":"Tin vào cảm giác ấm áp và độ đồng điệu năng lượng khi hai người cởi mở chia sẻ câu chuyện đời tư cùng nhau."},{"key":"D","text":"Dựa vào linh cảm tinh tế từ những chi tiết rất nhỏ trong im lặng, giữ cho mình một khoảng cách an toàn cho tới khi thực sự thấy tin."}]},{"id":"Q33","tier":"T2","stem":"Khi trong lòng bạn có một nỗi băn khoăn kéo dài nhiều ngày chưa gỡ được, điều gì thường mang lại cảm giác nhẹ nhõm đầu tiên?","options":[{"key":"A","text":"Được kể hết dòng cảm xúc rối ren ấy với một người thật sự thấu hiểu, không cần phải nói gãy gọn mà chỉ cần thấy mình không đơn độc."},{"key":"B","text":"Nói thẳng ra điều đang vướng thành lời rõ ràng, tự phân tích xem nút thắt nằm ở đâu rồi tự mình quyết định bước tiếp theo."},{"key":"C","text":"Giữ bình tĩnh bên ngoài, âm thầm xâu chuỗi mọi chi tiết cho thật rõ ràng để không trút gánh nặng cảm xúc lên người thân thiết."},{"key":"D","text":"Rút vào một khoảng lặng hoàn toàn một mình, để những đợt sóng cảm nhận tự lắng xuống mà không cần phải diễn đạt thành lời."}]},{"id":"Q34","tier":"T2","stem":"Bạn phát hiện một người bạn rất quý đang chuẩn bị đưa ra một quyết định mà bạn thấy có nhiều rủi ro. Bạn sẽ đứng cạnh họ theo cách nào?","options":[{"key":"A","text":"Ngồi xuống phân tích rõ ràng từng nguy cơ một cách thẳng thắn và nhiệt thành vì thực sự lo cho chặng đường của họ."},{"key":"B","text":"Gửi gọn vài dữ kiện khách quan để họ tự cân nhắc, giữ thái độ điềm tĩnh và tôn trọng hoàn toàn quyền tự quyết của họ."},{"key":"C","text":"Nói thật cảm giác bất an mà trực giác mình đang thấy, chia sẻ góc nhìn riêng rồi để họ tự chọn con đường của mình."},{"key":"D","text":"Không vội can ngăn bằng lý lẽ, chỉ lặng lẽ ở gần lắng nghe và sẵn sàng làm chỗ dựa nếu họ cảm thấy chông chênh."}]},{"id":"Q35","tier":"T2","stem":"Nếu buộc phải đánh đổi giữa hai nhịp làm việc trong một dự án dài hạn, kiểu vận hành nào khiến bạn phát huy tốt nhất năng lực của mình?","options":[{"key":"A","text":"Được tự do thử nghiệm những giải pháp thông minh mới mẻ, liên tục phân tích phản hồi thực tế và xoay hướng nhanh không bị trói tay."},{"key":"B","text":"Được tự tay dẫn dắt một ý tưởng sáng tạo hoàn toàn mới theo cảm hứng nhạy bén, có lộ trình và mốc kiểm soát do mình cầm nhịp."},{"key":"C","text":"Nắm vững một hệ thống logic đã chuẩn hóa, tối ưu từng chi tiết nhỏ theo kế hoạch chặt chẽ để đạt độ chính xác cao nhất."},{"key":"D","text":"Chậm rãi đào sâu vào một mảng công việc giàu ý nghĩa quen thuộc, để cảm nhận nghề nghiệp tự chín dần theo thời gian."}]},{"id":"Q36","tier":"T2","stem":"Khi bạn muốn thay đổi một thói quen đã theo mình nhiều năm, cách tiếp cận nào thường giúp bạn đi đường dài hiệu quả nhất?","options":[{"key":"A","text":"Tìm hiểu cơ chế khoa học phía sau, đặt lộ trình thử nghiệm phương pháp mới và theo dõi tiến độ từng tuần một cách kỷ luật."},{"key":"B","text":"Thay đổi hẳn bối cảnh sống hoặc thử một cú hích mới đầy hứng khởi, rồi để cảm giác tươi mới tự cuốn mình bước qua nếp cũ."},{"key":"C","text":"Hiểu rõ vì sao thói quen cũ từng có ích, điều chỉnh từng chút thật nhẹ nhàng và linh hoạt để không gây sốc cho nhịp sống hiện tại."},{"key":"D","text":"Giữ chắc những thói quen nền tảng tốt mình vốn có, kiên nhẫn tự rèn lại nhịp sinh hoạt quen thuộc bằng cảm nhận bền bỉ mỗi ngày."}]},{"id":"Q37","tier":"T2","stem":"Khi trò chuyện sâu về tương lai với người bạn đồng hành, chủ đề nào thường làm đôi mắt bạn sáng lên nhiều nhất?","options":[{"key":"A","text":"Cùng nhau vẽ ra những mục tiêu mới đầy tham vọng, bàn xem cần học thêm kỹ năng và xây bước đệm thực tế nào để chạm tới."},{"key":"B","text":"Những vùng đất chưa từng đặt chân tới, những trải nghiệm phá vỡ giới hạn giúp cá nhân mình khám phá xem bản thân có thể đi xa tới đâu."},{"key":"C","text":"Cách củng cố tài chính, năng lực cốt lõi và sự tự chủ vững vàng để bản thân không bị chao đảo trước biến động bên ngoài."},{"key":"D","text":"Hình ảnh một cuộc sống bình yên sâu sắc, nơi những người mình yêu thương luôn được chăm chút và giữ trọn sự ấm áp dài lâu."}]},{"id":"Q38","tier":"T2","stem":"Một kế hoạch bạn ấp ủ rất kỹ đột nhiên bị hoãn vô thời hạn vì yếu tố khách quan ngoài tầm tay. Sau cú chững lại đầu tiên, bạn thường làm gì?","options":[{"key":"A","text":"Nói thẳng sự tiếc nuối cho nhẹ lòng, rồi nhanh chóng khoanh vùng những gì đang có để giữ nguyên thành quả đã chuẩn bị cho dịp sau."},{"key":"B","text":"Kể ra nỗi hụt hẫng với người thân thiết rồi xem đó là tín hiệu mở đường để hào hứng thử ngay một hướng mới khác hẳn."},{"key":"C","text":"Giữ nét điềm tĩnh, lặng lẽ chuyển toàn bộ kỷ luật và nguồn lực sang xây dựng một dự án đột phá khác do chính mình chủ động."},{"key":"D","text":"Im lặng chấp nhận nhịp dừng này, thu mình về chăm sóc lại sự ổn định vốn có và chờ thời điểm chín muồi tự nhiên."}]},{"id":"Q39","tier":"T2","stem":"Khi đứng trước một năm mới với nhiều ngã rẽ mở ra, cảm giác thành công đối với bạn nghiêng nhiều hơn về sắc thái nào?","options":[{"key":"A","text":"Đã chủ động kiến tạo và chạm tới một cột mốc hoàn toàn mới mẻ cùng những người đồng hành gắn bó."},{"key":"B","text":"Đã tự tay giữ vững trật tự, kỷ luật và chiều sâu ổn định cho cuộc sống cá nhân giữa muôn vàn xao động."},{"key":"C","text":"Đã cho phép bản thân tự do thử nghiệm, dịch chuyển qua những trải nghiệm mới lạ mà không bị trói buộc bởi kịch bản cố định."},{"key":"D","text":"Đã sống đủ chậm và thả lỏng để những kết nối thân thương cũ trở nên sâu đậm và an yên hơn."}]},{"id":"Q40","tier":"T2","stem":"Bạn nhận được hai lời mời cho cùng một kỳ nghỉ dài: một chuyến đi khám phá hoàn toàn mới và một kỳ nghỉ quen thuộc. Yếu tố nào dễ thuyết phục bạn nhất?","options":[{"key":"A","text":"Có nhóm bạn hoặc gia đình cùng hào hứng khám phá vùng đất mới, lại có lịch trình rõ ràng đáng đồng tiền bát gạo."},{"key":"B","text":"Được quay lại nơi thân quen đầy kỷ niệm ấm áp cùng những người mình thương để thực sự nạp lại cảm giác thuộc về."},{"key":"C","text":"Được tự mình xách ba lô tới một miền đất lạ, để bản thân hoàn toàn tự do cảm nhận thế giới mới không phải chiều nhịp ai."},{"key":"D","text":"Ở lại nơi quen yên tĩnh, tự sắp xếp thời gian nghỉ ngơi hợp lý để vừa hồi sức vừa trau dồi sâu hơn cho mục tiêu riêng của mình."}]},{"id":"Q41","tier":"T2","stem":"Khi hai người bạn của bạn có hiểu lầm và cả hai đều tìm đến bạn để tâm sự riêng, cách đứng giữa nào khiến bạn thấy đúng với mình nhất?","options":[{"key":"A","text":"Tách rạch ròi sự kiện đúng–sai, giữ ranh giới không để mình bị cuốn vào cảm xúc hai bên và đề xuất bước giải quyết gọn ghẽ."},{"key":"B","text":"Cảm nhận được nỗi tổn thương của cả hai nên chủ động đứng ra làm cầu nối, sắp xếp một cuộc hẹn nhẹ nhàng để họ tháo gỡ."},{"key":"C","text":"Lắng nghe cả hai bằng sự thấu cảm, giúp mỗi người nhìn rõ góc khuất logic của câu chuyện rồi để họ tự quyết định thời điểm làm hòa."},{"key":"D","text":"Nghe mỗi người một chút để tôn trọng cảm xúc của họ, nhưng giữ khoảng cách tự nhiên và tin chuyện của ai rồi người đó sẽ tự xoay xở."}]},{"id":"Q42","tier":"T2","stem":"Khi bạn đối diện với một bài toán khó mà cách làm quen thuộc không còn hiệu quả, dòng suy nghĩ tự nhiên của bạn vận hành thế nào?","options":[{"key":"A","text":"Hệ thống lại giả định cũ, chủ động thiết kế một hướng thử nghiệm mới đột phá và kiểm soát chặt từng bước triển khai."},{"key":"B","text":"Quay về bám sát những nguyên tắc cốt lõi mình cảm thấy chắc tay nhất, siết lại kỷ luật để giữ thế chủ động trước khi mạo hiểm."},{"key":"C","text":"Tạm bỏ hết khung cũ sang một bên, thả lỏng đầu óc đón nhận những liên tưởng bất ngờ để tìm ra một lối rẽ hoàn toàn khác lạ."},{"key":"D","text":"Bình tĩnh rà soát kỹ từng chi tiết nhỏ trong nền tảng hiện có, kiên nhẫn điều chỉnh dần theo thực tế mà không vội đập đi xây lại."}]},{"id":"Q43","tier":"T2","stem":"Bạn đang chuẩn bị góp sức vào một dự án thiện nguyện hoặc cộng đồng cùng nhiều người chưa từng làm chung. Vai trò nào khiến bạn thấy phát huy đúng sở trường nhất?","options":[{"key":"A","text":"Kết nối thông tin giữa các thành viên, làm rõ những điểm còn mơ hồ và linh hoạt lấp vào chỗ trống để cả nhóm chạy trơn tru."},{"key":"B","text":"Đảm nhận một mảng chuyên môn độc lập đòi hỏi tư duy phân tích cao và tự chịu trách nhiệm hoàn thành đúng chuẩn mình đặt ra."},{"key":"C","text":"Trực tiếp gắn kết tinh thần mọi người, nhạy bén nắm bắt cảm xúc tập thể và chủ động dẫn dắt nhịp chung luôn ấm áp, đúng tiến độ."},{"key":"D","text":"Lặng lẽ đóng góp phần sáng tạo hoặc hỗ trợ phía sau theo cảm hứng riêng, không cần nắm vai trò điều phối hay gắn chặt với quy trình cứng."}]},{"id":"Q44","tier":"T2","stem":"Bạn nhận được một lời khen rất nồng nhiệt trước mặt nhiều người về một thành quả bạn vừa đạt được. Bên trong bạn lúc đó thường diễn ra điều gì?","options":[{"key":"A","text":"Vui vẻ cảm ơn cởi mở, nhắc tên những người đã góp sức cùng mình và chia sẻ gọn cách làm thực tế giúp đạt kết quả ấy."},{"key":"B","text":"Mỉm cười khiêm tốn ít nói, thấy ấm lòng nhất ở cảm giác công sức của mình đã mang lại điều tốt đẹp cho mọi người."},{"key":"C","text":"Ghi nhận lời khen một cách điềm tĩnh, trong đầu đã tự rà xem điểm nào làm tốt và điểm nào bản thân có thể tối ưu thêm lần sau."},{"key":"D","text":"Thấy hào hứng chia sẻ câu chuyện cảm hứng đằng sau nỗ lực riêng của mình, tận hưởng trọn vẹn khoảnh khắc tự hào cá nhân đó."}]},{"id":"Q45","tier":"T2","stem":"Trong một kỳ làm việc cao điểm, cả nhóm cùng chịu áp lực lớn và bắt đầu có dấu hiệu mệt mỏi. Phản xạ nâng đỡ tự nhiên của bạn nghiêng về hướng nào?","options":[{"key":"A","text":"Cảm nhận nhanh độ căng của từng người, chủ động sắp xếp lại nhịp nghỉ và phân chia lại gánh nặng để cả nhóm giữ vững đội hình."},{"key":"B","text":"Cùng mọi người rà xem đầu việc nào thật sự quan trọng để cắt bớt phần rườm rà, nhẹ nhàng thả lỏng bớt tiêu chuẩn cho đỡ ngộp."},{"key":"C","text":"Tập trung giải quyết phần việc của mình thật nhanh và chuẩn xác bằng phương pháp tối ưu, giúp giảm tải gián tiếp mà không can thiệp sâu vào cách làm của người khác."},{"key":"D","text":"Giữ cho riêng mình một nhịp thở bình tĩnh không bị cuốn theo sự hoảng loạn chung, tự xoay xở phần việc cá nhân một cách nhẹ nhàng."}]},{"id":"Q46","tier":"T2","stem":"Khi bạn phải hợp tác chặt chẽ với một người có phong cách làm việc khác hẳn mình, điều gì giúp mối hợp tác đó vận hành êm nhất?","options":[{"key":"A","text":"Hai bên ngồi xuống thống nhất quy tắc làm việc rõ ràng ngay từ đầu, lấy mục tiêu chung và sự tôn trọng lẫn nhau làm trục chính."},{"key":"B","text":"Dành thời gian trò chuyện cho hiểu tính nết nhau, rồi cứ vừa làm vừa linh hoạt bù trừ tự nhiên mà không cần quá nhiều luật lệ."},{"key":"C","text":"Chia tách dứt khoát hai phần việc độc lập, mình chủ động nắm trọn nhịp của phần mình dựa trên kinh nghiệm cảm nhận thực tế."},{"key":"D","text":"Thống nhất kết quả đầu ra bằng vài tiêu chí ngắn gọn, còn cách thức thực hiện để mỗi người tự do sáng tạo theo logic riêng."}]},{"id":"Q47","tier":"T2","stem":"Khi nhìn lại một sai lầm cũ từng khiến bạn mất khá nhiều thời gian hoặc cơ hội, bài học nào ở lại lâu nhất trong bạn?","options":[{"key":"A","text":"Lần sau khi thấy cảm giác thôi thúc muốn bứt phá, mình sẽ tự tin nắm quyền quyết định sớm hơn thay vì chần chừ."},{"key":"B","text":"Sự chuẩn bị kỹ càng và giữ kỷ luật với các nguyên tắc nền tảng luôn là tấm khiên đáng tin cậy nhất trước rủi ro."},{"key":"C","text":"Không nên tự trói mình vào một giả định duy nhất; giữ đầu óc phân tích linh hoạt để sẵn sàng đổi chiến lược mới là điều quan trọng."},{"key":"D","text":"Có những chuyện không thể cưỡng cầu; lùi lại chậm một nhịp để lắng nghe cảm nhận sâu bên trong và trân trọng cái đang có sẽ đỡ vấp hơn."}]},{"id":"Q48","tier":"T2","stem":"Bạn đột nhiên có một ý tưởng táo bạo có thể thay đổi hẳn cách làm hiện tại, nhưng vẫn còn khoảng 30% yếu tố chưa chắc chắn. Bạn thường làm gì tiếp theo?","options":[{"key":"A","text":"Trình bày ngay ý tưởng đầy hào hứng, vạch sẵn lộ trình thử nghiệm có kiểm soát để biến điều mới mẻ ấy thành hiện thực sớm nhất."},{"key":"B","text":"Giữ ý tưởng đó lại trong im lặng, chủ động kiểm tra thật kỹ mọi rủi ro để bảo vệ sự ổn định hiện tại trước khi đụng vào."},{"key":"C","text":"Âm thầm thử một phiên bản nhỏ đầy ngẫu hứng ở hậu trường xem nó tự dẫn đi đâu, chưa vội nói ra cũng chưa vội đóng khung kế hoạch."},{"key":"D","text":"Chia sẻ ý tưởng như một câu chuyện thú vị cho vui với mọi người, nhưng vẫn ưu tiên nhịp sống cũ êm ả thay vì tự làm xáo trộn lịch hiện tại."}]},{"id":"Q49","tier":"T3","stem":"Đêm muộn sau một tuần dài quay cuồng, bạn nhận ra mình đã cố gắng đáp ứng rất nhiều kỳ vọng xung quanh. Khoảnh khắc thật lòng với chính mình, bạn thấy điều gì khó buông nhất?","options":[{"key":"A","text":"Muốn nói ra hết cho người thương hiểu nỗi vất vả của mình nhưng vẫn không yên tâm buông tay khỏi vai trò người đứng ra lo liệu mọi thứ."},{"key":"B","text":"Tự giữ hết áp lực trong im lặng vì tin chỉ khi tự tay mình kiểm soát mọi khâu thì mọi thứ mới thực sự an toàn."},{"key":"C","text":"Muốn được tự do bày tỏ cảm xúc thật và sống phóng khoáng không phải theo khuôn mẫu nào, dù biết đôi khi điều đó khiến mình thấy hơi chênh vênh."},{"key":"D","text":"Âm thầm chiều theo nhịp của những người mình thương để giữ sự êm ấm, dù sâu bên trong đôi lúc quên mất chính mình đang muốn gì."}]},{"id":"Q50","tier":"T3","stem":"Nếu tưởng tượng về một giai đoạn cuộc sống khiến bạn thấy lạc lõng với chính mình nhất, hình ảnh nào khiến bạn chùn lòng rõ rệt nhất?","options":[{"key":"A","text":"Phải chạy theo những đổi thay vội vàng thiếu căn cứ rõ ràng, lại phải cắt đứt những sợi dây gắn bó bền chặt với người thân quen."},{"key":"B","text":"Bị trói chặt trong những quy ước cảm tính quen thuộc của số đông, không còn quyền tự lập suy xét hay bước ra chân trời mới."},{"key":"C","text":"Sống khép kín một mình trong những nguyên tắc cũ kỹ, khô khan tính toán từng li từng tí mà mất đi hơi ấm đồng điệu và nguồn cảm hứng mới."},{"key":"D","text":"Bị cuốn vào guồng xoay chiều lòng người khác bằng những kế hoạch phô trương liên tục, không còn khoảng lặng sâu để nghe tiếng lòng riêng."}]},{"id":"Q51","tier":"T3","stem":"Khi đứng trước một sự thật khá chạnh lòng về một mối quan hệ hoặc một dự định không còn như xưa, cách bạn đi qua nỗi buồn đó thường mang dáng vẻ nào?","options":[{"key":"A","text":"Giữ bình tĩnh bên ngoài, âm thầm bóc tách nguyên nhân cho thật thông suốt rồi chủ động sắp đặt lại cuộc sống để khép chương cũ gọn gàng."},{"key":"B","text":"Cho phép mình nói ra nỗi đau một cách thành thật nhưng vẫn giữ thế chủ động quyết định ranh giới dứt khoát theo trực giác mách bảo."},{"key":"C","text":"Tâm sự rành mạch câu chuyện với một người tin cậy để nhìn mọi thứ sáng tỏ hơn, rồi để thời gian tự nhiên làm dịu vết xước."},{"key":"D","text":"Thu mình vào một góc yên tĩnh, lặng lẽ ở cùng nỗi buồn cho tới khi nó tự lắng xuống như một cơn mưa cuối ngày."}]},{"id":"Q52","tier":"T3","stem":"Giữa một biến cố bất ngờ làm đảo lộn kế hoạch quan trọng nhất trong năm, sức mạnh nội tâm nào trong bạn thường trỗi dậy trước tiên?","options":[{"key":"A","text":"Sự tỉnh táo gọi tên đúng vấn đề, nói ra thẳng thắn với người liên quan rồi mềm dẻo điều chỉnh bước đi theo thực tế mới."},{"key":"B","text":"Sự điềm tĩnh lạnh đầu, thu cảm xúc vào trong để nhanh chóng lập phương án thay thế và giữ chặt tay lái không để mọi thứ trượt khỏi tầm kiểm soát."},{"key":"C","text":"Bản năng nhạy bén bùng lên mạnh mẽ, bày tỏ rõ lập trường và quyết đoán xoay chuyển cục diện ngay lập tức."},{"key":"D","text":"Độ sâu tĩnh tại lạ thường; thay vì chống cự, mình lặng lẽ thở qua cơn sóng và cảm nhận xem dòng chảy mới đang đưa mình về đâu."}]},{"id":"Q53","tier":"T3","stem":"Nếu một người hiểu bạn rất sâu nói ra một điều về \"cách bạn yêu thương và bảo vệ bản thân\", câu nhận xét nào khiến bạn khẽ gật đầu nhất?","options":[{"key":"A","text":"Bạn luôn chân thành bày tỏ sự quan tâm và chủ động gánh vác phần sắp xếp để những người bên cạnh luôn thấy an toàn."},{"key":"B","text":"Bạn thương người khác bằng sự dịu dàng ít lời, sẵn sàng nương theo nhịp của họ miễn là bầu không khí được yên bình."},{"key":"C","text":"Bạn ít khi bộc lộ nỗi yếu lòng ra ngoài mà chọn tự mình đứng vững, giữ kỷ luật và ranh giới rõ để không phải dựa dẫm vào ai."},{"key":"D","text":"Bạn sống rất thật với cảm xúc tức thời, luôn cần một vùng trời tự do phóng khoáng và thích những mối quan hệ không ràng buộc cứng nhắc."}]},{"id":"Q54","tier":"T3","stem":"Khi nghĩ về những mối quan hệ bạn thực sự muốn giữ bên đời nhiều năm nữa, cảm giác nào khiến bạn muốn mở cửa trái tim mình lâu dài?","options":[{"key":"A","text":"Có thể thoải mái chia sẻ mọi chuyện vui buồn hằng ngày, cùng nhau giữ gìn một nếp gắn bó ấm áp và thủy chung qua năm tháng."},{"key":"B","text":"Được nói thật mọi ý tưởng táo bạo không sợ phán xét, tôn trọng bầu trời riêng của nhau và cùng truyền cảm hứng để mỗi người bứt phá."},{"key":"C","text":"Không cần nói quá nhiều lời hoa mỹ nhưng luôn âm thầm hiểu nhau và sẵn sàng đồng hành khi một trong hai muốn thử hướng đi mới."},{"key":"D","text":"Một sự tôn trọng tĩnh lặng và bền bỉ — có thể im lặng bên nhau hàng giờ, ai cũng giữ được không gian riêng nhưng chẳng bao giờ xa cách."}]},{"id":"Q55","tier":"T3","stem":"Trong một mối quan hệ gần gũi, kiểu ứng xử nào của đối phương khiến bạn thấy mệt mỏi và dễ đóng lòng nhất?","options":[{"key":"A","text":"Khi có chuyện lại chọn im lặng né tránh, tách biệt hoàn toàn và cứ để mọi thứ lửng lơ không chịu cùng nhau giải quyết rõ ràng."},{"key":"B","text":"Luôn kìm nén cảm xúc thật nhưng lại ngầm áp đặt kỳ vọng chung chặt chẽ khiến mình mất hết không gian thở tự nhiên."},{"key":"C","text":"Luôn phản ứng bùng nổ ngay lập tức, khăng khăng giữ ranh giới cái tôi cứng nhắc và ép mọi thứ vào đúng khuôn của riêng họ."},{"key":"D","text":"Lúc nào cũng đòi hỏi phải chia sẻ mọi cảm xúc tức thì, cuốn mình vào những cảm xúc thất thường khó lường mà không tôn trọng sự điềm tĩnh riêng."}]},{"id":"Q56","tier":"T3","stem":"Ở khoảnh khắc yên ắng nhìn lại chặng đường hai năm gần nhất, điều gì khiến bạn thấy tự hào âm ỉ nhất về phiên bản hiện tại của mình?","options":[{"key":"A","text":"Đã âm thầm tự rèn kỷ luật để tự tay mở ra một cánh cửa mới mà trước kia bản thân từng nghĩ mình chưa đủ sức."},{"key":"B","text":"Đã đủ thẳng thắn bảo vệ những giá trị cốt lõi của mình và giữ vững nếp sống ngăn nắp dù xung quanh nhiều biến động."},{"key":"C","text":"Đã dám sống cởi mở, nói ra điều mình muốn và cho phép bản thân linh hoạt trải nghiệm nhiều phiên bản mới mẻ của chính mình."},{"key":"D","text":"Đã học được cách lặng yên chấp nhận những nhịp trầm, giữ được chiều sâu bình thản mà không cần chứng minh điều gì ồn ào."}]},{"id":"Q57","tier":"T3","stem":"Nếu ngày mai bạn có quyền nhấn một nút \"làm nhẹ đi 50%\" cho một gánh nặng tinh thần bạn hay tự đặt lên vai mình, bạn muốn buông bớt điều nào nhất?","options":[{"key":"A","text":"Nỗi ngại ngần khi muốn bộc lộ hết khát khao thay đổi và bước vào một chương mới tự do mà không phải sợ mình làm lệch nhịp quen."},{"key":"B","text":"Cảm giác phải tự gồng một mình trong im lặng để kiểm soát hoàn hảo mọi bước tiến mới trước khi dám cho người khác nhìn thấy."},{"key":"C","text":"Áp lực phải luôn rõ lời, vẹn tròn và chu toàn từng chi tiết nhỏ để giữ mọi thứ xung quanh luôn vận hành đúng như cũ."},{"key":"D","text":"Thói quen lặng lẽ cất quá nhiều suy tư vào sâu bên trong, cứ để mặc chúng trôi âm ỉ mà khó tìm lúc đặt xuống thật sự."}]},{"id":"Q58","tier":"T3","stem":"Trong công việc hay đời sống tinh thần, cảm giác nào dưới đây là nỗi sợ ngầm khiến bạn dễ chùn bước hoặc cạn sức nhất?","options":[{"key":"A","text":"Cảm giác bị mắc kẹt mãi trong một khuôn mẫu khô khan, lặp đi lặp lại không có chút mới mẻ nào và chẳng có chỗ để bộc lộ cảm hứng thật."},{"key":"B","text":"Cảm giác phải chạy theo những trào lưu mơ hồ thiếu căn cứ, lại phải giấu kín suy nghĩ không được đối thoại thẳng để bảo vệ những giá trị bền lâu."},{"key":"C","text":"Cảm giác phải liên tục phô diễn cảm xúc bề mặt trong một môi trường cũ kỹ cảm tính, không có khoảng tĩnh để đào sâu lý trí và kiến tạo cái mới."},{"key":"D","text":"Cảm giác bị ép phải liên tục thay đổi ồn ào theo những bảng đo lý tính lạnh lẽo, mất đi sự tĩnh tại sâu lắng để chạm vào trực giác quen thuộc."}]},{"id":"Q59","tier":"T3","stem":"Giả sử có một tấm gương chỉ phản chiếu phần \"rất thật\" mà bạn ít khi cho thế giới bên ngoài thấy hết, bạn nghĩ tấm gương đó đang nhìn thấy điều gì?","options":[{"key":"A","text":"Một người rất muốn nói ra hết những suy tính rành mạch trong đầu nhưng đôi khi vẫn giữ chặt quyền cầm lái vì sợ mọi thứ đi chệch hướng."},{"key":"B","text":"Một trái tim nhạy cảm giàu rung động, chỉ mong được bộc lộ chân thật và thả mình nhẹ nhõm mà không phải tính toán thiệt hơn."},{"key":"C","text":"Một nội tâm rất giàu trực giác và sâu sắc nhưng luôn giữ lớp vỏ điềm tĩnh, tự đặt kỷ luật cao cho bản thân trong im lặng."},{"key":"D","text":"Một trí óc tỉnh táo quan sát mọi chuyện rõ như ban ngày nhưng chọn mỉm cười lùi lại trong yên tĩnh, để mọi thứ tự đến và tự đi."}]},{"id":"Q60","tier":"T3","stem":"Ngay trước khoảnh khắc lá bài đại diện cho nội tâm hiện tại của bạn được lật mở, câu nhắn gửi nào bạn muốn tặng cho chính mình lúc này nhất?","options":[{"key":"A","text":"\"Hãy tiếp tục bước tới những chân trời mới một cách chủ động, và đừng quên mang theo những người thật sự thương mình cùng đi.\""},{"key":"B","text":"\"Cứ tự do mở lối đi riêng và thử những điều trái tim mách bảo, không cần phải xin phép hay khớp vào bất kỳ khung mẫu nào.\""},{"key":"C","text":"\"Hãy cho phép mình chậm lại một nhịp, tựa vào hơi ấm của những kết nối bền lâu và để mọi điều đẹp đẽ tự chín dần.\""},{"key":"D","text":"\"Giữ vững ranh giới và chiều sâu mà bạn đã kiên nhẫn xây đắp — chính sự điềm tĩnh tự chủ này là ngọn đèn bền nhất của bạn.\""}]}],"catDialogues":{"milestones":{"1":["Meo~ Mình ngồi ngay đây nghe nhịp lòng bạn, không có đáp án đúng hay sai đâu nhé.","Thả lỏng vai một chút nha, cứ chọn câu nào nghe gần với phản xạ thật của bạn nhất."],"12":["Nhịp khởi động êm lắm rồi đó, đi tiếp từ từ cùng mình nha 🐾","Mười hai bước nhỏ đầu tiên đã qua nhẹ tênh, bạn cứ giữ tốc độ thoải mái này nhé."],"24":["Mỏi mắt chưa nè? Chớp mắt thả lỏng hai giây rồi mình đi tiếp đoạn giữa sâu hơn chút nha.","Mình vẫn ngồi yên trên góc này đợi bạn, không cần vội đâu nhé 🕯️"],"30":["Nửa chặng đường rồi! Bức phác thảo nội tâm của bạn bắt đầu lộ những nét mực đầu tiên rồi đó.","Vừa qua mốc giữa đường rồi nè, hít một hơi chậm rồi đi tiếp nửa sau nhé 🌙"],"42":["Sắp chạm đoạn lắng sâu nhất rồi, bạn đang đi rất vững nhịp luôn đó.","Hơn hai phần ba đường rồi nha, đèn trà của Now ấm lên dần rồi nè 🐾"],"52":["Chỉ còn tám câu cuối cùng thôi, nghe thật khẽ tiếng lòng mình ở đoạn này nhé.","Gần tới khoảnh khắc lật lá bài rồi, giữ nhịp thật chậm cho mấy câu lắng cuối nha ✨"],"58":["Hai bước nữa thôi là mình dùng chân lật lá bài cho bạn xem rồi đó!"]},"rapidNudge":["Khoan đã nào, bạn bấm nhanh quá chuông vàng trên cổ mình kêu leng keng chưa kịp đọc luôn đó 🔔 Chậm lại một nhịp nhé!","Ơ kìa, đi nhanh quá kẻo bỏ quên cảm giác thật ở phía sau đó bạn ơi. Đọc thêm hai giây cho bản đồ thật chuẩn nha 🐾","Mèo chạy theo không kịp tay bạn luôn nè! Thở chậm một chút rồi chọn lại thật thong thả nhé."],"resume":["A bạn quay lại rồi! Mình vẫn giữ nguyên dấu trang ở câu trước cho bạn nè."],"ritualSteps":["Sáu mươi nét mực đã chạm đủ trên giấy...","Thở chậm một nhịp nhé, mình lật lá bài đây...","Lá bài soi chiếu của bạn hôm nay hiện ra rồi ✨"],"lowAuthenticity":"Hình như hôm nay bạn đang hơi vội hoặc lướt khá nhanh nên những nét mực trên bản đồ còn hơi nhòe. Nếu có 5 phút yên tĩnh hơn, bạn làm lại một lượt chậm rãi cùng mình để tấm gương này phản chiếu thật chính xác nhé 🐾"}}
+  </script>
 
   <script>
   (() => {
     'use strict';
 
     /* =========================================================================
-       1. BOOTSTRAP & DECODE DATA PAYLOAD (JSON SCHEMA DRAFT 2020-12 COMPLIANT)
+       1. BOOTSTRAP, CLOUDFLARE EDGE CLIENT & UNIFIED DIGITAL FOOTPRINT
     ========================================================================= */
-    const rawData = JSON.parse(document.getElementById('testData').textContent);
-    (function hydrateWeights(data) {
-      if (!data._wp) return;
-      const bin = atob(data._wp);
-      let cursor = 0;
-      for (const q of data.questions) {
-        for (const o of q.options) {
-          const w = [];
-          for (let k = 0; k < 5; k++) {
-            w.push((bin.charCodeAt(cursor++) ^ 0x5A) - 2);
-          }
-          o.w = w;
-        }
-      }
-      delete data._wp;
-    })(rawData);
-
-    const DATA = rawData;
-    window.NOWNOW_INNER_TEST_DATA = DATA;
-
+    const NOWNOW_WORKER_API = 'https://nownow-lovewall.tienhung202204.workers.dev/';
+    const DATA = JSON.parse(document.getElementById('testData').textContent);
     const QUESTION_MAP = Object.fromEntries(DATA.questions.map(q => [q.id, q]));
-    const PAIR_TUPLES = DATA.validityPairs.map(p => [p.q1, p.q2]);
     const CFG = DATA.config;
 
-    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
-    /* =========================================================================
-       2. CONSTRAINED FISHER-YATES SHUFFLE & THURSTONIAN-LOGISTIC MAP ENGINE
-    ========================================================================= */
     function fisherYates(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -1611,241 +1705,191 @@
       return a;
     }
 
-    function buildConstrainedOrder(questions, pairs, minGap = 15, maxAttempts = 150) {
-      const t1Ids = questions.filter(q => q.tier === 'T1').map(q => q.id);
-      const t2Ids = questions.filter(q => q.tier === 'T2').map(q => q.id);
-      const t3Ids = questions.filter(q => q.tier === 'T3').map(q => q.id);
-
-      for (let attempt = 0; attempt < maxAttempts; attempt++) {
-        const order = [...fisherYates(t1Ids), ...fisherYates(t2Ids), ...fisherYates(t3Ids)];
-        const pos = Object.fromEntries(order.map((id, idx) => [id, idx]));
-        if (pairs.every(([a, b]) => Math.abs(pos[a] - pos[b]) >= minGap)) return order;
-      }
-      const t1Set = new Set(t1Ids), t3Set = new Set(t3Ids);
-      const t2Early = pairs.filter(([a, b]) => !t1Set.has(a) && t3Set.has(b)).map(([a]) => a);
-      const t2Late  = pairs.filter(([a, b]) => t1Set.has(a) && !t3Set.has(b)).map(([, b]) => b);
-      const locked  = new Set([...t2Early, ...t2Late]);
-      const t2Free  = t2Ids.filter(id => !locked.has(id));
-      return [...fisherYates(t1Ids), ...fisherYates(t2Early), ...fisherYates(t2Free), ...fisherYates(t2Late), ...fisherYates(t3Ids)];
+    function buildFallbackOrder(questions) {
+      const t1 = questions.filter(q => q.tier === 'T1').map(q => q.id);
+      const t2 = questions.filter(q => q.tier === 'T2').map(q => q.id);
+      const t3 = questions.filter(q => q.tier === 'T3').map(q => q.id);
+      return [...fisherYates(t1), ...fisherYates(t2), ...fisherYates(t3)];
     }
 
-    function solve5x5(A, b) {
-      const M = A.map((row, i) => [...row, b[i]]);
-      for (let col = 0; col < 5; col++) {
-        let piv = col;
-        for (let r = col + 1; r < 5; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
-        [M[col], M[piv]] = [M[piv], M[col]];
-        const diag = M[col][col] || 1e-9;
-        for (let j = col; j <= 5; j++) M[col][j] /= diag;
-        for (let r = 0; r < 5; r++) {
-          if (r === col) continue;
-          const f = M[r][col];
-          for (let j = col; j <= 5; j++) M[r][j] -= f * M[col][j];
-        }
-      }
-      return M.map(row => row[5]);
-    }
-
-    function estimateThetaMAP(responses, questionMap, alpha = 0.55, lambda = 1.0, maxIter = 8, tol = 1e-6) {
-      let theta = [0, 0, 0, 0, 0];
-      let lastH = null;
-      for (let iter = 0; iter < maxIter; iter++) {
-        const grad = theta.map(v => -lambda * v);
-        const H = Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => (r === c ? -lambda : 0)));
-        for (const r of responses) {
-          const opts = questionMap[r.qid].options;
-          const logits = opts.map(o => alpha * o.w.reduce((s, wk, k) => s + wk * theta[k], 0));
-          const maxL = Math.max(...logits);
-          const exps = logits.map(v => Math.exp(v - maxL));
-          const sumE = exps.reduce((a, b) => a + b, 0);
-          const probs = exps.map(e => e / sumE);
-          const meanW = [0, 0, 0, 0, 0];
-          for (let m = 0; m < 4; m++) for (let k = 0; k < 5; k++) meanW[k] += probs[m] * opts[m].w[k];
-          const chosenW = opts[r.optIdx].w;
-          for (let k = 0; k < 5; k++) grad[k] += alpha * (chosenW[k] - meanW[k]);
-          for (let m = 0; m < 4; m++) {
-            for (let a = 0; a < 5; a++) {
-              const da = opts[m].w[a] - meanW[a];
-              for (let b = 0; b < 5; b++) H[a][b] -= alpha * alpha * probs[m] * da * (opts[m].w[b] - meanW[b]);
-            }
+    async function fetchServerOrderWithFallback() {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 1400) : null;
+      try {
+        const res = await fetch(`${NOWNOW_WORKER_API}?action=test_order`, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.status === 'success' && Array.isArray(j.order) && j.order.length === DATA.questions.length) {
+            return j.order;
           }
         }
-        lastH = H;
-        const step = solve5x5(H, grad);
-        let norm = 0;
-        for (let k = 0; k < 5; k++) { theta[k] -= step[k]; norm += step[k] * step[k]; }
-        if (Math.sqrt(norm) < tol) break;
+      } catch (e) {
+        if (timer) clearTimeout(timer);
       }
-      // Posterior standard errors from diag((-H)^-1)
-      const negH = lastH.map(row => row.map(v => -v));
-      const se = [0, 0, 0, 0, 0];
-      for (let k = 0; k < 5; k++) {
-        const e = [0, 0, 0, 0, 0]; e[k] = 1;
-        const col = solve5x5(negH, e);
-        se[k] = Math.sqrt(Math.max(1e-6, col[k]));
-      }
-      return { theta, se };
+      return buildFallbackOrder(DATA.questions);
     }
 
-    function vecNorm(v) { return Math.sqrt(v.reduce((s, x) => s + x * x, 0)); }
-    function cosineSim(a, b) {
-      const na = vecNorm(a), nb = vecNorm(b);
-      if (na < 1e-9 || nb < 1e-9) return 0;
-      let dot = 0;
-      for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
-      return dot / (na * nb);
-    }
-    function euclidDist(a, b) {
-      let s = 0;
-      for (let i = 0; i < a.length; i++) s += (a[i] - b[i]) ** 2;
-      return Math.sqrt(s);
-    }
+    /* =========================================================================
+       2. UNIFIED DIGITAL FOOTPRINT (DÙNG CHUNG #NNT-XXXXXX VỚI INDEX.HTML)
+    ========================================================================= */
+    const nnTrack = (() => {
+      const FP_VID_KEY = 'nownow_fp_visitor_id_v1';
+      const FP_SES_KEY = 'nownow_fp_session_id_v1';
+      const FP_LAST_TS_KEY = 'nownow_fp_last_ts_v1';
+      const qs = new URLSearchParams(window.location.search);
 
-    function countSyllablesVi(q) {
-      const full = q.stem + ' ' + q.options.map(o => o.text).join(' ');
-      return full.trim().split(/\s+/).filter(Boolean).length;
-    }
+      let skipTrack = false;
+      try {
+        if (qs.get('admin') === '1') localStorage.setItem('nownow_admin_ignore', '1');
+        if (qs.get('admin') === '0') localStorage.removeItem('nownow_admin_ignore');
+        skipTrack = localStorage.getItem('nownow_admin_ignore') === '1';
+      } catch (e) {}
 
-    function minReadSecForQuestion(q) {
-      const v = CFG.validity;
-      const syl = countSyllablesVi(q);
-      return clamp(v.rtBaseSec + v.rtPerSyllableSec * syl, v.rtClampMinSec, v.rtClampMaxSec);
-    }
+      const genId6 = () => (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))
+        .replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6).padEnd(6, 'X');
 
-    function evaluateValidity(responses) {
-      const vCfg = CFG.validity;
-      const respMap = Object.fromEntries(responses.map(r => [r.qid, r]));
-
-      // 1. PCI (8 hidden pairs: 4 SYN + 4 ANT)
-      let pairSum = 0, pairCount = 0;
-      for (const p of DATA.validityPairs) {
-        const r1 = respMap[p.q1], r2 = respMap[p.q2];
-        if (!r1 || !r2) continue;
-        const w1 = QUESTION_MAP[p.q1].options[r1.optIdx].w;
-        const w2 = QUESTION_MAP[p.q2].options[r2.optIdx].w;
-        pairSum += cosineSim(w1, w2);
-        pairCount++;
-      }
-      const pciRaw = pairCount ? (pairSum / pairCount) : 0;
-
-      // 2. SHC (Split-half odd/even consistency)
-      const evenV = [0, 0, 0, 0, 0], oddV = [0, 0, 0, 0, 0];
-      responses.forEach((r, idx) => {
-        const w = QUESTION_MAP[r.qid].options[r.optIdx].w;
-        const target = (idx % 2 === 0) ? evenV : oddV;
-        for (let k = 0; k < 5; k++) target[k] += w[k];
-      });
-      const shcRaw = cosineSim(evenV, oddV);
-      const csRaw = 0.5 * pciRaw + 0.5 * shcRaw;
-      const csNorm = clamp((csRaw + 1) / 2, 0, 1);
-
-      // 3. RTE (Dynamic reading time effort)
-      let okRtCount = 0;
-      for (const r of responses) {
-        const tMinMs = minReadSecForQuestion(QUESTION_MAP[r.qid]) * 1000;
-        if (r.activeRtMs >= tMinMs) okRtCount++;
-      }
-      const rte = responses.length ? (okRtCount / responses.length) : 0;
-
-      // 4. LongString & Position Chi-Square on uiSlot (0..3)
-      let maxLS = 1, curLS = 1;
-      const slotCounts = [0, 0, 0, 0];
-      for (let i = 0; i < responses.length; i++) {
-        const slot = responses[i].uiSlot;
-        if (slot >= 0 && slot < 4) slotCounts[slot]++;
-        if (i > 0 && responses[i].uiSlot === responses[i - 1].uiSlot) {
-          curLS++;
-          if (curLS > maxLS) maxLS = curLS;
-        } else {
-          curLS = 1;
+      let visitorId = '';
+      let sessionId = '';
+      let isNewSession = false;
+      try {
+        visitorId = localStorage.getItem(FP_VID_KEY) || '';
+        if (!visitorId || !/^#NNT-[A-Z0-9]{4,8}$/.test(visitorId)) {
+          visitorId = '#NNT-' + genId6();
+          localStorage.setItem(FP_VID_KEY, visitorId);
         }
-      }
-      const expected = responses.length / 4;
-      const chi2 = expected > 0 ? slotCounts.reduce((s, c) => s + ((c - expected) ** 2) / expected, 0) : 0;
-
-      const fLS = maxLS <= 5 ? 1.0 : (maxLS === 6 ? 0.7 : (maxLS === 7 ? 0.3 : 0.0));
-      const fChi2 = chi2 < 11.34 ? 1.0 : (chi2 < vCfg.posChi2Hard ? 0.4 : 0.0);
-
-      // Composite Authenticity Score (0-100) + Two-Signal Gate
-      const cas = Math.round((0.35 * csNorm + 0.35 * rte + 0.15 * fLS + 0.15 * fChi2) * 1000) / 10;
-
-      const hardFail =
-        rte < vCfg.rteHardMin ||
-        maxLS >= vCfg.maxLongStringHard ||
-        chi2 >= vCfg.posChi2Hard ||
-        (csRaw < vCfg.csLowWithRteCutoff && rte < 0.95) ||
-        cas < vCfg.casLowMax;
-
-      let tier = 'valid';
-      if (hardFail) tier = 'low';
-      else if (cas < vCfg.casCautionMax) tier = 'caution';
-
-      return { pciRaw, shcRaw, csRaw, rte, maxLS, chi2, cas, tier };
-    }
-
-    function classifyArchetype(theta, se) {
-      const norm = vecNorm(theta);
-      const unitTheta = norm > 1e-9 ? theta.map(v => v / norm) : [0, 0, 0, 0, 0];
-
-      const scored = DATA.archetypes.map((arch, idx) => {
-        const cNorm = vecNorm(arch.centroid);
-        const uC = arch.centroid.map(v => v / (cNorm || 1));
-        const cos = norm > 1e-9 ? cosineSim(unitTheta, uC) : 0;
-        const dist = euclidDist(unitTheta, uC);
-        return { arch, idx, cos, dist };
-      });
-
-      const sharpestAxis = se.indexOf(Math.min(...se));
-      scored.sort((a, b) => {
-        if (Math.abs(b.cos - a.cos) > 1e-6) return b.cos - a.cos;
-        if (Math.abs(a.dist - b.dist) > 1e-6) return a.dist - b.dist;
-        const diffAxis = Math.abs(b.arch.centroid[sharpestAxis]) - Math.abs(a.arch.centroid[sharpestAxis]);
-        if (Math.abs(diffAxis) > 1e-6) return diffAxis;
-        return a.idx - b.idx;
-      });
-
-      const primary = scored[0].arch;
-      const secondary = scored[1].arch;
-
-      let intensityLabel = 'Dòng Chảy Đặc Trưng';
-      let intensityCode = 'characteristic';
-      if (norm < CFG.scoring.equanimityNormThreshold) {
-        intensityLabel = 'Giao Điểm Cân Bằng';
-        intensityCode = 'equanimity';
-      } else if (norm >= CFG.scoring.intenseNormThreshold) {
-        intensityLabel = 'Ấn Triện Nguyên Bản Sắc Nét';
-        intensityCode = 'sharp';
+        const nowTs = Date.now();
+        const prevTs = Number(localStorage.getItem(FP_LAST_TS_KEY) || '0');
+        const within30Min = prevTs > 0 && (nowTs - prevTs) < (30 * 60 * 1000);
+        sessionId = sessionStorage.getItem(FP_SES_KEY) || localStorage.getItem(FP_SES_KEY) || '';
+        if (!sessionId || !within30Min) {
+          sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+          sessionStorage.setItem(FP_SES_KEY, sessionId);
+          localStorage.setItem(FP_SES_KEY, sessionId);
+          isNewSession = true;
+        } else {
+          sessionStorage.setItem(FP_SES_KEY, sessionId);
+        }
+        localStorage.setItem(FP_LAST_TS_KEY, String(nowTs));
+      } catch (e) {
+        visitorId = '#NNT-' + genId6();
+        sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
       }
 
-      const scores = theta.map(t => clamp(Math.round(100 / (1 + Math.exp(-CFG.scoring.displaySlope * t))), 5, 95));
-      const meanT = theta.reduce((a, b) => a + b, 0) / 5;
-      const relZ = theta.map(t => t - meanT);
-      const topAxes = [0, 1, 2, 3, 4].sort((a, b) => Math.abs(relZ[b]) - Math.abs(relZ[a])).slice(0, 2);
+      const computeHwSig = () => {
+        try {
+          const raw = [
+            screen.width, screen.height, window.devicePixelRatio || 1,
+            navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0,
+            navigator.maxTouchPoints || 0, Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+          ].join('|');
+          let h = 2166136261;
+          for (let i = 0; i < raw.length; i++) {
+            h ^= raw.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return 'HW-' + (h >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+        } catch (e) {
+          return 'HW-000000';
+        }
+      };
 
-      return { primary, secondary, norm, intensityLabel, intensityCode, scores, relZ, topAxes, se };
-    }
+      const hwSignature = computeHwSig();
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const devBase = isIOS ? `📱 iPhone (${screen.width}x${screen.height})`
+        : (isAndroid ? `📱 Android (${screen.width}x${screen.height})` : `💻 Desktop (${screen.width}x${screen.height})`);
+      const hwTag = [navigator.deviceMemory ? `${navigator.deviceMemory}GB` : '', navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency}c` : ''].filter(Boolean).join('/');
+      const clientTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+      const deviceLang = `${devBase}${hwTag ? ` (${hwTag})` : ''} • 🌙 Dark • VI${clientTz ? ` • 🌐 [Tự động: ${clientTz}]` : ''} • [${hwSignature}]`;
 
-    function scoreFullSession(responses) {
-      const sCfg = CFG.scoring;
-      const { theta, se } = estimateThetaMAP(responses, QUESTION_MAP, sCfg.alpha, sCfg.lambda, sCfg.maxIter, sCfg.tol);
-      const profile = classifyArchetype(theta, se);
-      const validity = evaluateValidity(responses);
-      return { theta, se, profile, validity };
-    }
+      const utmSrc = (qs.get('utm_source') || qs.get('src') || '').toLowerCase();
+      const utmPost = qs.get('post') || qs.get('p') || qs.get('utm_content') || '';
+      const ref = (document.referrer || '').toLowerCase();
+      let source = '🌐 Direct / Trực tiếp';
+      if (utmSrc.includes('thread') || ref.includes('threads.net') || ref.includes('threads.com')) {
+        source = utmPost ? `🧵 App Threads [Bài #${utmPost}]` : '🧵 App Threads';
+      } else if (utmSrc.includes('ig') || utmSrc.includes('insta') || ref.includes('instagram.com')) {
+        source = '📸 App Instagram';
+      } else if (utmSrc.includes('fb') || utmSrc.includes('facebook') || ref.includes('facebook.com') || ref.includes('fb.com')) {
+        source = '📘 App Facebook';
+      } else if (utmSrc.includes('zalo') || /zalo/i.test(ua)) {
+        source = '💬 App Zalo';
+      } else if (utmSrc.includes('tiktok') || ref.includes('tiktok.com')) {
+        source = '🎵 App TikTok';
+      } else if (ref.includes('google.')) {
+        source = '🔍 Google Search';
+      } else if (ref.includes('nownowtarot.github.io')) {
+        source = '🔮 Từ Trang Chủ NowNow';
+      } else if (utmSrc) {
+        source = '🔗 ' + utmSrc;
+      }
 
-    // Expose pure engine for automated Monte Carlo & unit verification
-    window.__nnInnerTestEngine = {
-      fisherYates,
-      buildConstrainedOrder,
-      solve5x5,
-      estimateThetaMAP,
-      evaluateValidity,
-      classifyArchetype,
-      scoreFullSession,
-      minReadSecForQuestion,
-      encodeResumeHash: s => encodeResumeHash(s),
-      decodeResumeHash: s => decodeResumeHash(s)
-    };
+      const pageStartMs = Date.now();
+      let testSessionId = 'TST_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+      let catTouches = 0;
+      const sentMilestones = new Set();
+
+      function resetTestSession() {
+        testSessionId = 'TST_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        sentMilestones.clear();
+      }
+
+      function getMeta() {
+        return {
+          skipTrack,
+          visitorId,
+          hwSignature,
+          sessionId,
+          testSessionId,
+          isNewSession,
+          source,
+          deviceLang,
+          clientTimezone: clientTz,
+          durationSec: Math.max(1, Math.round((Date.now() - pageStartMs) / 1000)),
+          catTouches
+        };
+      }
+
+      function sendProgress(stage, extra = {}) {
+        if (skipTrack) return;
+        const dedupeKey = extra.force ? '' : `${stage}|${extra.exportCard || ''}|${extra.bookedFromTest ? '1' : '0'}`;
+        if (dedupeKey && sentMilestones.has(dedupeKey)) return;
+        if (dedupeKey) sentMilestones.add(dedupeKey);
+
+        const body = JSON.stringify({
+          action: 'log_inner_test_progress',
+          ...getMeta(),
+          stage,
+          ...extra
+        });
+        isNewSession = false;
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(NOWNOW_WORKER_API, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+            return;
+          }
+        } catch (e) {}
+        fetch(NOWNOW_WORKER_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body,
+          keepalive: true
+        }).catch(() => {});
+      }
+
+      return {
+        getMeta,
+        sendProgress,
+        resetTestSession,
+        incCatTouch: () => { catTouches++; }
+      };
+    })();
 
     /* =========================================================================
        3. ARTICULATED BLACK CAT RENDERER (FROM MAIN SITE INDEX.HTML)
@@ -2106,8 +2150,10 @@
     let whisperHideTimer = null;
     let lastDialogueIdx = {};
 
-    function createFreshSession() {
-      const order = buildConstrainedOrder(DATA.questions, PAIR_TUPLES, CFG.shuffle.minPairGap, CFG.shuffle.maxAttempts);
+    function createFreshSession(precomputedOrder) {
+      const order = Array.isArray(precomputedOrder) && precomputedOrder.length === DATA.questions.length
+        ? precomputedOrder
+        : buildFallbackOrder(DATA.questions);
       const optPerm = {};
       for (const qid of order) optPerm[qid] = fisherYates([0, 1, 2, 3]);
       return {
@@ -2279,10 +2325,48 @@
       return Math.round(activeAccumMs + Math.max(0, performance.now() - questionShownAt));
     }
 
+    function stripCatHtml(str) {
+      return String(str || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function getMainSiteCatPool(kind) {
+      const fallbackPet = [
+        'Gừ gừ... cứ thong thả lắng nghe nhịp lòng bạn nhé 🐾',
+        'Meo~ Ngồi ngay đây canh mạch cho bà nè, chọn câu nào thấy trúng tim đen nhất nha ✨',
+        'Vuốt nhẹ thôi kẻo rụng lông quý tộc của tui đó bà ơi 😼',
+        'Cứ chậm rãi thôi, không ai hối bà đâu nè 🕯️'
+      ];
+      try {
+        if (kind === 'spam' && typeof CAT_SPAM_CLICK_REACTIONS !== 'undefined' && Array.isArray(CAT_SPAM_CLICK_REACTIONS) && CAT_SPAM_CLICK_REACTIONS.length) {
+          return CAT_SPAM_CLICK_REACTIONS.map(stripCatHtml);
+        }
+        if (kind === 'return' && typeof CAT_RETURN_TAB_REACTIONS !== 'undefined' && Array.isArray(CAT_RETURN_TAB_REACTIONS) && CAT_RETURN_TAB_REACTIONS.length) {
+          return CAT_RETURN_TAB_REACTIONS.map(stripCatHtml);
+        }
+        const combined = [];
+        if (typeof CAT_POOL_CUTE_SASSY !== 'undefined' && Array.isArray(CAT_POOL_CUTE_SASSY)) combined.push(...CAT_POOL_CUTE_SASSY);
+        if (typeof CAT_POOL_CBT_JUNG !== 'undefined' && Array.isArray(CAT_POOL_CBT_JUNG)) combined.push(...CAT_POOL_CBT_JUNG);
+        if (typeof catPassiveDialogues !== 'undefined' && Array.isArray(catPassiveDialogues)) combined.push(...catPassiveDialogues);
+        if (typeof CAT_POOL_LOVE_DECODE !== 'undefined' && Array.isArray(CAT_POOL_LOVE_DECODE)) combined.push(...CAT_POOL_LOVE_DECODE);
+        if (typeof CAT_POOL_CAREER_LIFE !== 'undefined' && Array.isArray(CAT_POOL_CAREER_LIFE)) combined.push(...CAT_POOL_CAREER_LIFE);
+        if (combined.length) return combined.map(stripCatHtml).filter(Boolean);
+      } catch (e) {}
+      return fallbackPet;
+    }
+
+    let recentPetTimes = [];
     document.addEventListener('visibilitychange', () => {
       if (activeView === 'viewQuiz') {
-        if (document.hidden) freezeRtClock();
-        else resumeRtClock();
+        if (document.hidden) {
+          freezeRtClock();
+        } else {
+          resumeRtClock();
+          const retPool = getMainSiteCatPool('return');
+          if (retPool.length) {
+            const line = retPool[Math.floor(Math.random() * retPool.length)];
+            triggerCatWhisper(line, 'milestone_glow', 4200);
+          }
+        }
       }
     });
 
@@ -2327,12 +2411,21 @@
     }
 
     function petCatSafely() {
+      nnTrack.incCatTouch();
       // Freeze RTE clock briefly while interacting with cat so petting never skews reading time
       freezeRtClock();
-      catRig.state = 'love';
-      catRig.bellGlow = 0.85;
-      playLazyCatClip('cat-purr-cozy.mp3');
-      triggerCatWhisper('Gừ gừ... cứ thong thả lắng nghe nhịp lòng bạn nhé 🐾', 'love', 2600);
+      const now = Date.now();
+      recentPetTimes = recentPetTimes.filter(t => now - t < 8000);
+      recentPetTimes.push(now);
+      const isSpamPet = recentPetTimes.length >= 5;
+
+      catRig.state = isSpamPet ? 'curious' : 'love';
+      catRig.bellGlow = 0.9;
+      playLazyCatClip(isSpamPet ? 'cat-soft.mp3' : 'cat-purr-cozy.mp3');
+
+      const pool = getMainSiteCatPool(isSpamPet ? 'spam' : 'pet');
+      const line = pool[Math.floor(Math.random() * pool.length)];
+      triggerCatWhisper(line, isSpamPet ? 'pace_nudge' : 'love', 3800);
       setTimeout(() => {
         if (activeView === 'viewQuiz' && !document.hidden) resumeRtClock();
       }, 900);
@@ -2379,6 +2472,10 @@
       const grid = $('optionsGrid');
 
       const fillContent = () => {
+        const stageEl = $('quizStage');
+        if (stageEl) stageEl.scrollTop = 0;
+        const kickerEl = $('questionKicker');
+        if (kickerEl) kickerEl.textContent = `Câu ${String(idx + 1).padStart(2, '0')} / 60`;
         $('questionStem').textContent = q.stem;
         grid.innerHTML = '';
         const labels = ['1', '2', '3', '4'];
@@ -2459,11 +2556,12 @@
       };
       session.consecutiveBacktracks = 0;
 
-      // Rapid response streak check (neutral pace nudge >= 3 fast answers)
-      const tMinMs = minReadSecForQuestion(q) * 1000;
+      // Gentle reading pace nudge for the black cat companion
+      const qWords = (q.stem + ' ' + q.options.map(o => o.text).join(' ')).trim().split(/\s+/).filter(Boolean).length;
+      const tMinMs = clamp(1.2 + 0.032 * qWords, 2.0, 4.8) * 1000;
       if (rtMs < tMinMs) {
         session.rapidStreakCount = (session.rapidStreakCount || 0) + 1;
-        if (session.rapidStreakCount >= CFG.validity.rapidNudgeStreak) {
+        if (session.rapidStreakCount >= 3) {
           session.rapidStreakCount = 0;
           triggerCatWhisper(pickLine('rapid', DATA.catDialogues.rapidNudge), 'pace_nudge', 4800);
         }
@@ -2473,6 +2571,11 @@
 
       session.currentIndex = idx + 1;
       persistSession();
+
+      const answeredNow = session.responses.length;
+      if (answeredNow === 15 || answeredNow === 30 || answeredNow === 45) {
+        nnTrack.sendProgress(`${answeredNow}/60`);
+      }
 
       setTimeout(() => {
         isAnimatingQuestion = false;
@@ -2496,10 +2599,58 @@
     /* =========================================================================
        8. FINISH FLOW, Q60 RITUAL & RESULT RENDERER
     ========================================================================= */
-    function finishQuizFlow() {
-      currentResult = scoreFullSession(session.responses);
-      isDraftMode = false;
+    async function requestWorkerScore(responses) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+      try {
+        const res = await fetch(NOWNOW_WORKER_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'score_inner_test',
+            responses,
+            ...nnTrack.getMeta()
+          }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || data.status !== 'success' || !data.result) {
+          throw new Error(data && data.message ? data.message : 'Invalid response');
+        }
+        return data.result;
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      }
+    }
 
+    async function finishQuizFlow() {
+      isDraftMode = false;
+      const steps = DATA.catDialogues.ritualSteps;
+      $('ritualRetryBox').style.display = 'none';
+      $('ritualCard').classList.remove('flipped');
+      const sparkC = $('ritualSparkCanvas');
+      if (sparkC) sparkC.getContext('2d')?.clearRect(0, 0, sparkC.width, sparkC.height);
+      $('ritualCaption').textContent = steps[0];
+      catRig.state = 'jump';
+      catRig.jumpTime = 0.01;
+      playLazyCatClip('cat-soft.mp3');
+      showView('viewRitual');
+
+      const startedAt = performance.now();
+      let result = null;
+      try {
+        result = await requestWorkerScore(session.responses);
+      } catch (err) {
+        catRig.state = 'curious';
+        $('ritualCaption').textContent = 'Mạng vừa chập chờn một nhịp. 60 câu trả lời của bạn vẫn được lưu nguyên vẹn — chạm nút bên dưới để mở bản đồ ngay nha.';
+        $('ritualRetryBox').style.display = 'block';
+        return;
+      }
+
+      currentResult = result;
       if (currentResult.validity.tier === 'low') {
         $('lowAuthText').textContent = DATA.catDialogues.lowAuthenticity;
         catRig.state = 'curious';
@@ -2507,10 +2658,33 @@
         return;
       }
 
-      runCardRitual(currentResult.profile.primary, () => {
+      const arch = currentResult.profile.primary;
+      $('ritualRoman').textContent = arch.romanNumeral;
+      $('ritualArchName').textContent = arch.nameVi;
+      $('ritualArchSub').textContent = arch.tarotTitle;
+
+      const elapsed = performance.now() - startedAt;
+      const waitBeforeFlip = Math.max(0, 800 - elapsed);
+
+      setTimeout(() => {
+        $('ritualCaption').textContent = steps[1];
+        catRig.state = 'jump';
+        catRig.jumpTime = 0.01;
+        $('ritualCard').classList.add('flipped');
+        burstRitualGoldParticles();
+        playGentleChime(659, 0.35);
+      }, waitBeforeFlip);
+
+      setTimeout(() => {
+        $('ritualCaption').textContent = steps[2];
+        catRig.state = 'love';
+      }, waitBeforeFlip + 800);
+
+      setTimeout(() => {
+        catRig.state = 'sit';
         renderResultView(currentResult, false);
         showView('viewResult');
-      });
+      }, waitBeforeFlip + 1450);
     }
 
     let ritualSparkRaf = 0;
@@ -3040,16 +3214,26 @@
       $('btnToggleCat').title = visible ? 'Ẩn bé mèo NowNow' : 'Hiện bé mèo NowNow';
     }
 
-    function startQuiz(useSaved) {
-      if (!useSaved || !session) {
-        session = createFreshSession();
-        persistSession();
-      }
-      applyCatVisibilityUI();
-      showView('viewQuiz');
-      renderCurrentQuestion(false);
-      if (useSaved && session.currentIndex > 0) {
-        triggerCatWhisper(pickLine('resume', DATA.catDialogues.resume), 'milestone_glow', 4500);
+    let isStartingQuiz = false;
+    async function startQuiz(useSaved) {
+      if (isStartingQuiz) return;
+      isStartingQuiz = true;
+      try {
+        if (!useSaved || !session) {
+          nnTrack.resetTestSession();
+          const order = await fetchServerOrderWithFallback();
+          session = createFreshSession(order);
+          persistSession();
+        }
+        applyCatVisibilityUI();
+        nnTrack.sendProgress(useSaved && session.currentIndex > 0 ? `${session.responses.length}/60` : 'Bắt đầu');
+        showView('viewQuiz');
+        renderCurrentQuestion(false);
+        if (useSaved && session.currentIndex > 0) {
+          triggerCatWhisper(pickLine('resume', DATA.catDialogues.resume), 'milestone_glow', 4500);
+        }
+      } finally {
+        isStartingQuiz = false;
       }
     }
 
@@ -3077,7 +3261,9 @@
       $('btnToggleSound').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         if (session) { session.soundEnabled = soundEnabled; persistSession(); }
-        $('btnToggleSound').textContent = soundEnabled ? '🔔' : '🔕';
+        $('btnToggleSound').innerHTML = soundEnabled
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
         $('btnToggleSound').classList.toggle('is-active', soundEnabled);
         if (soundEnabled) playGentleChime(528, 0.22);
       });
@@ -3141,8 +3327,23 @@
       });
 
       // Export & CTA buttons
-      $('btnExport916').addEventListener('click', () => exportCard('story916'));
-      $('btnExport45').addEventListener('click', () => exportCard('feed45'));
+      $('btnExport916').addEventListener('click', () => {
+        nnTrack.sendProgress('60/60 Hoàn thành', { exportCard: '9:16', force: true });
+        exportCard('story916');
+      });
+      $('btnExport45').addEventListener('click', () => {
+        nnTrack.sendProgress('60/60 Hoàn thành', { exportCard: '4:5', force: true });
+        exportCard('feed45');
+      });
+      const retryBtn = $('btnRetryScore');
+      if (retryBtn) retryBtn.addEventListener('click', () => finishQuizFlow());
+      const bookBtn = $('btnBookNow');
+      if (bookBtn) {
+        bookBtn.addEventListener('click', () => {
+          nnTrack.sendProgress('60/60 Hoàn thành', { bookedFromTest: true, force: true });
+        });
+      }
+      setTimeout(() => nnTrack.sendProgress('Mở trang'), 2500);
       $('btnCloseModal').addEventListener('click', () => $('exportModal').classList.remove('open'));
       $('exportModal').addEventListener('click', e => {
         if (e.target === $('exportModal')) $('exportModal').classList.remove('open');

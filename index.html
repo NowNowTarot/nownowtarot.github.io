@@ -399,10 +399,11 @@
     .top-nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: clamp(14px, 1.6vw, 22px);
       list-style: none;
     }
-    .top-nav button {
+    .top-nav button,
+    .top-nav a.top-nav-link {
       background: none;
       border: none;
       color: var(--text-muted);
@@ -413,10 +414,28 @@
       cursor: pointer;
       padding: 8px 2px;
       position: relative;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: color 0.22s var(--ease-silk);
     }
+    .top-nav a.top-nav-link {
+      color: var(--gold);
+    }
+    .top-nav a.top-nav-link::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 8px rgba(179, 42, 52, 0.75);
+      flex-shrink: 0;
+    }
     .top-nav button:hover,
-    .top-nav button.active { color: var(--text-primary); }
+    .top-nav button.active,
+    .top-nav a.top-nav-link:hover { color: var(--text-primary); }
     .top-nav button.active::after {
       content: '';
       position: absolute;
@@ -3079,6 +3098,96 @@
       color: var(--text-primary);
       line-height: 1.5;
     }
+    .hero-test-sublink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(219, 192, 142, 0.36);
+      padding-bottom: 2px;
+      transition: color 0.22s var(--ease-silk), border-color 0.22s var(--ease-silk), transform 0.22s var(--ease-silk);
+    }
+    .hero-test-sublink:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--gold);
+      transform: translateX(2px);
+    }
+    .hero-test-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(219, 192, 142, 0.65);
+      flex-shrink: 0;
+    }
+    .inner-test-soft-cta {
+      border-color: rgba(219, 192, 142, 0.26);
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.16), rgba(21, 17, 16, 0.9) 62%, rgba(219, 192, 142, 0.08));
+    }
+    .inner-test-soft-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .inner-test-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .inner-test-cta-btn {
+      border-color: rgba(219, 192, 142, 0.48);
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .inner-test-cta-btn:hover {
+      background: rgba(219, 192, 142, 0.12);
+      border-color: var(--gold);
+      color: var(--text-primary);
+    }
+    .booking-arch-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.18), rgba(219, 192, 142, 0.08));
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .booking-arch-pill.is-visible {
+      display: flex;
+    }
+    .booking-arch-pill strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .booking-arch-clear {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .booking-arch-clear:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
 
     /* P2-2: Chapter Dividers, Coverflow Lacquer & Zoom Badge, Mobile Swipe Hint, Laptop Journal Clamp, Footer Trust */
     .chapter-sec + .chapter-sec {
@@ -3366,6 +3475,7 @@
       <li><button type="button" data-sec="sec-booking" onclick="scrollToSection('sec-booking')" data-i18n="nav_booking">Đặt Lịch</button></li>
       <li><button type="button" data-sec="sec-feedback" onclick="scrollToSection('sec-feedback')" data-i18n="nav_feedback">Kho Hồi Âm</button></li>
       <li><button type="button" data-sec="sec-journal" onclick="scrollToSection('sec-journal')" data-i18n="nav_journal">Tạp Chí</button></li>
+      <li class="top-nav-test-item"><a href="test-noi-tam.html" class="top-nav-link" data-i18n="nav_inner_test">Test Nội Tâm</a></li>
       <li><button type="button" data-sec="sec-faq" onclick="scrollToSection('sec-faq')" data-i18n="nav_faq">Q&amp;A</button></li>
     </ul>
     <div class="top-actions">
@@ -3415,6 +3525,10 @@
             <button type="button" class="btn-primary" onclick="scrollToSection('sec-booking')" data-i18n="hero_cta_primary">Đặt Lịch · 0đ Đặt Cọc</button>
             <button type="button" class="btn-secondary" onclick="scrollToSection('sec-feedback')" data-i18n="hero_cta_secondary">Đọc Thư Khách Đã Trải Bài</button>
           </div>
+          <a href="test-noi-tam.html" class="hero-test-sublink" id="heroTestSublink">
+            <span class="hero-test-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_test_link">Chưa rõ mình đang rối điều gì? Thử bài Trắc Nghiệm Nội Tâm 60 câu (miễn phí) ↗</span>
+          </a>
         </div>
 
         <div class="hero-cat-stage">
@@ -3511,6 +3625,14 @@
         <button type="button" class="m-promise-dot active" onclick="scrollToPromiseCard(0)" aria-label="Lời hứa 1"></button>
         <button type="button" class="m-promise-dot" onclick="scrollToPromiseCard(1)" aria-label="Lời hứa 2"></button>
         <button type="button" class="m-promise-dot" onclick="scrollToPromiseCard(2)" aria-label="Lời hứa 3"></button>
+      </div>
+
+      <div class="chapter-soft-cta inner-test-soft-cta ink-reveal" id="innerTestBanner">
+        <div class="inner-test-soft-copy">
+          <div class="inner-test-kicker" data-i18n="test_banner_kicker">✦ GƯƠNG SOI NỘI TÂM · MIỄN PHÍ · 0 LƯU DỮ LIỆU</div>
+          <div class="chapter-soft-cta-text" data-i18n="test_banner_text">Chưa biết bắt đầu gỡ từ đâu? Thử 60 câu soi chiếu 12 nguyên mẫu Carl Jung × Tarot cùng Hoàng Thượng Mèo Đen trước khi đặt lịch.</div>
+        </div>
+        <a href="test-noi-tam.html" class="pill-ghost inner-test-cta-btn" data-i18n="test_banner_btn">Làm Test Nội Tâm (5–8 phút) ↗</a>
       </div>
     </section>
 
@@ -3630,6 +3752,10 @@
               <button type="button" id="copyBookingOnlyBtn" class="copy-letter-icon-btn" onclick="copyBookingOnly()" title="Sao chép nội dung bức thư" data-i18n-aria="aria_copy_letter" aria-label="Sao chép nội dung bức thư">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
+              <div class="booking-arch-pill" id="bookingArchPill" aria-live="polite">
+                <span id="bookingArchText"></span>
+                <button type="button" class="booking-arch-clear" onclick="clearInnerTestArchetype()" aria-label="Bỏ nguyên mẫu đã đính kèm" title="Bỏ đính kèm">×</button>
+              </div>
               <div class="summary-preview-box" id="bookingPreviewBox"></div>
               <div class="letter-wax-seal" aria-hidden="true"><img src="image_403e9a.png" alt="" width="34" height="34" decoding="async"></div>
             </div>
@@ -4177,7 +4303,12 @@
         nav_feedback: 'Kho Hồi Âm',
         nav_companion: 'Mèo & Tạp Chí',
         nav_journal: 'Tạp Chí',
+        nav_inner_test: 'Test Nội Tâm',
         nav_faq: 'Q&A',
+        hero_test_link: 'Chưa rõ mình đang rối điều gì? Thử bài Trắc Nghiệm Nội Tâm 60 câu (miễn phí) ↗',
+        test_banner_kicker: '✦ GƯƠNG SOI NỘI TÂM · MIỄN PHÍ · 0 LƯU DỮ LIỆU',
+        test_banner_text: 'Chưa biết bắt đầu gỡ từ đâu? Thử 60 câu soi chiếu 12 nguyên mẫu Carl Jung × Tarot cùng Hoàng Thượng Mèo Đen trước khi đặt lịch.',
+        test_banner_btn: 'Làm Test Nội Tâm (5–8 phút) ↗',
         hero_cat_title: 'Nhà nhỏ của NowNow',
         aria_top_cat: 'Đi xuống Góc Mèo Đen',
         nav_cta: 'Đặt lịch 0đ',
@@ -4374,7 +4505,12 @@
       },
       en: {
         nav_journal: 'Journal',
+        nav_inner_test: 'Inner Test',
         nav_faq: 'Q&A',
+        hero_test_link: 'Not sure where to start? Try the free 60-question Inner Reflection Test ↗',
+        test_banner_kicker: '✦ INNER REFLECTION MIRROR · FREE · ZERO DATA STORED',
+        test_banner_text: 'Unsure what to untangle first? Explore 60 questions mapping 12 Carl Jung × Tarot archetypes with the Black Cat before booking.',
+        test_banner_btn: 'Take Inner Test (5–8 min) ↗',
         hero_cat_title: 'NowNow\'s Little Sanctuary',
         lightbox_hint: 'Swipe left/right or use arrows to browse · Tap outside or press ESC to close',
         aria_top_cat: 'Back to Moon Temple & Black Cat',
@@ -5492,11 +5628,88 @@
       updateBookingPreview();
     }
 
+    const INNER_TEST_ARCHETYPES = {
+      A01: { vi: 'Người Dẫn Lửa (The Magician · I)', en: 'The Firebearer (The Magician · I)' },
+      A02: { vi: 'Nữ Tư Tế Tĩnh Mặc (The High Priestess · II)', en: 'The Still Priestess (The High Priestess · II)' },
+      A03: { vi: 'Kẻ Lữ Hành Vô Định (The Fool · 0)', en: 'The Unbound Wanderer (The Fool · 0)' },
+      A04: { vi: 'Người Dựng Thành (The Emperor · IV)', en: 'The Citadel Builder (The Emperor · IV)' },
+      A05: { vi: 'Ngọn Đèn Ẩn Sĩ (The Hermit · IX)', en: 'The Hermit Lantern (The Hermit · IX)' },
+      A06: { vi: 'Người Gieo Vườn (The Empress · III)', en: 'The Garden Sower (The Empress · III)' },
+      A07: { vi: 'Kẻ Phá Xiềng (The Chariot · VII)', en: 'The Chainbreaker (The Chariot · VII)' },
+      A08: { vi: 'Người Giữ Cán Cân (Justice · XI)', en: 'The Scale Keeper (Justice · XI)' },
+      A09: { vi: 'Người Đọc Sóng Ngầm (The Moon · XVIII)', en: 'The Undertow Reader (The Moon · XVIII)' },
+      A10: { vi: 'Ngọn Nến Đồng Cảm (The Star · XVII)', en: 'The Candle of Empathy (The Star · XVII)' },
+      A11: { vi: 'Người Đứng Trong Bão (Strength · VIII)', en: 'The Storm-Steadfast (Strength · VIII)' },
+      A12: { vi: 'Người Dệt Giao Lộ (Temperance · XIV)', en: 'The Crossroad Weaver (Temperance · XIV)' }
+    };
+    let innerTestArchetypeId = '';
+
+    function getInnerTestArchetypeLabel(archId, targetLang) {
+      const meta = INNER_TEST_ARCHETYPES[archId];
+      if (!meta) return '';
+      return targetLang === 'en' ? meta.en : meta.vi;
+    }
+
+    function syncInnerTestArchetypeUI() {
+      const pill = document.getElementById('bookingArchPill');
+      const textEl = document.getElementById('bookingArchText');
+      if (!pill || !textEl) return;
+      const label = getInnerTestArchetypeLabel(innerTestArchetypeId, lang);
+      if (!label) {
+        pill.classList.remove('is-visible');
+        textEl.textContent = '';
+        return;
+      }
+      pill.classList.add('is-visible');
+      textEl.innerHTML = lang === 'en'
+        ? `✦ Attached from Inner Test: <strong>${escapeHtml(label)}</strong>`
+        : `✦ Đã đính kèm từ bài Test Nội Tâm: <strong>${escapeHtml(label)}</strong>`;
+    }
+
+    function clearInnerTestArchetype() {
+      innerTestArchetypeId = '';
+      syncInnerTestArchetypeUI();
+      updateBookingPreview();
+    }
+
+    function checkUrlForInnerTestParam() {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      let from = searchParams.get('from') || '';
+      let arch = searchParams.get('arch') || '';
+      let wantsBookingHash = false;
+
+      const rawHash = window.location.hash || '';
+      if (rawHash) {
+        const cleanHash = rawHash.replace(/^#/, '');
+        const qIdx = cleanHash.indexOf('?');
+        const hashTarget = qIdx >= 0 ? cleanHash.slice(0, qIdx) : cleanHash;
+        if (hashTarget === 'sec-booking') wantsBookingHash = true;
+        if (qIdx >= 0) {
+          const hashParams = new URLSearchParams(cleanHash.slice(qIdx + 1));
+          if (!from) from = hashParams.get('from') || '';
+          if (!arch) arch = hashParams.get('arch') || '';
+        }
+      }
+
+      const normArch = String(arch || '').trim().toUpperCase();
+      if (INNER_TEST_ARCHETYPES[normArch]) {
+        innerTestArchetypeId = normArch;
+      }
+      syncInnerTestArchetypeUI();
+      updateBookingPreview();
+
+      if ((from === 'test' || innerTestArchetypeId || wantsBookingHash) && rawHash.includes('?')) {
+        setTimeout(() => { scrollToSection('sec-booking'); }, 180);
+      }
+      return Boolean(innerTestArchetypeId);
+    }
+
     function buildBookingMessage() {
       const tzMeta = getClientTimezoneMeta(window.currentClientTimezone);
       const priceStr = formatPriceK(currentMinutes, currentTimeframe);
       const selectedTags = Array.from(document.querySelectorAll('.topic-chip.selected')).map(el => el.textContent.trim());
       const customNote = (document.getElementById('bookingTopicInput')?.value || '').trim();
+      const archLabel = getInnerTestArchetypeLabel(innerTestArchetypeId, lang);
       if (lang === 'en') {
         const tfLabelEn = tzMeta.isVN
           ? (currentTimeframe === 'day' ? 'Daytime (9:00 AM to 12:00 AM VN)' : 'Night Owl (12:00 AM to 4:00 AM VN)')
@@ -5510,6 +5723,7 @@
           `• Estimated duration: ~${currentMinutes} mins (~${priceStr} VND, billed by actual time)`,
           `• Format: ${chEn}`
         ];
+        if (archLabel) lines.push(`• Inner Reflection Test archetype: ${archLabel}`);
         if (lastPickedCardTitle) lines.push(`• Card drawn with Traveler Cat: ${lastPickedCardTitle}`);
         if (selectedTags.length) lines.push(`• Topics: ${selectedTags.join(', ')}`);
         if (customNote) lines.push(`• Note: ${customNote}`);
@@ -5526,6 +5740,7 @@
         `• Thời lượng dự kiến: Khoảng ${currentMinutes} phút (~${priceStr}, tính theo đồng hồ thực tế)`,
         `• Hình thức: ${currentChannelType}`
       ];
+      if (archLabel) lines.push(`• Nguyên mẫu từ bài Test Nội Tâm: ${archLabel}`);
       if (lastPickedCardTitle) lines.push(`• Lá bài vừa rút với Mèo Lữ Hành: ${lastPickedCardTitle}`);
       if (selectedTags.length) lines.push(`• Chủ đề: ${selectedTags.join(', ')}`);
       if (customNote) lines.push(`• Ghi chú thêm: ${customNote}`);
@@ -5533,6 +5748,7 @@
     }
 
     function updateBookingPreview() {
+      syncInnerTestArchetypeUI();
       const box = document.getElementById('bookingPreviewBox');
       if (box) box.textContent = buildBookingMessage();
     }
@@ -9482,6 +9698,7 @@
       initRoamingCatSystem();
       fetchLiveWebReviews();
       checkUrlForSessionParam();
+      checkUrlForInnerTestParam();
       initClarityAndDigitalFootprint();
       flushPendingFeedbackOutbox();
       window.addEventListener('online', () => { flushPendingFeedbackOutbox(); });

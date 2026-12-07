@@ -486,10 +486,10 @@
       color: var(--gold);
     }
 
-    /* Part 3: Floating Whisper Pill on Mobile (0px wasted space when hidden) */
+    /* Part 3: Floating Bottom Whisper Pill on Mobile (never covers question, tap to dismiss) */
     .whisper-strip {
       position: fixed;
-      top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+      bottom: calc(max(8px, env(safe-area-inset-bottom)) + 48px);
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
@@ -501,25 +501,27 @@
     }
     .whisper-pill {
       width: 100%;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
       background: rgba(20, 15, 13, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(219, 192, 142, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(219, 192, 142, 0.32);
       border-left: 2.5px solid var(--gold);
       color: var(--text-question);
-      font-size: 12.8px;
-      line-height: 1.48;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62);
+      font-size: 12.5px;
+      line-height: 1.42;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68);
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.28s var(--ease-ink), transform 0.28s var(--ease-ink);
+      transition: opacity 0.24s var(--ease-ink), transform 0.24s var(--ease-ink);
     }
     .whisper-pill.show {
       opacity: 1;
       transform: translateY(0);
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     /* Part 4 & 5: Seamless Editorial Reading Canvas (Question-First on Mobile & Desktop) */
@@ -634,7 +636,7 @@
       line-height: 1.52;
       text-align: left;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       position: relative;
       overflow: hidden;
@@ -679,11 +681,14 @@
       color: var(--gold);
       font-size: 11.5px;
       font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding-top: 1px;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 0;
       transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
     .opt-card.selected .opt-badge {
@@ -862,10 +867,58 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .intro-shell { padding: 26px 18px 22px; }
-      .question-stem { font-size: 17px; line-height: 1.52; }
-      .opt-card { font-size: 15.5px; padding: 12px 14px; min-height: 54px; }
+      .quiz-topbar {
+        min-height: 46px;
+        padding: max(6px, env(safe-area-inset-top)) 14px 4px;
+      }
+      .quiz-brand-mini img { width: 24px; height: 24px; }
+      .quiz-progress-label { font-size: 10.5px; }
+      .quiz-progress-sub { font-size: 11.8px; }
+      .mobile-cat-dock { width: 40px; height: 38px; }
+      .icon-btn { width: 38px; height: 38px; }
+      .quiz-stage {
+        padding: 4px 14px 12px;
+        gap: 10px;
+        scrollbar-width: none;
+      }
+      .quiz-stage::-webkit-scrollbar { display: none; }
+      .question-kicker { display: none; }
+      .question-wrap { padding: 2px 2px 9px; }
+      .question-stem {
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.42;
+        color: #f7f1e6;
+      }
+      .options-grid { gap: 7px; padding-bottom: 6px; }
+      .opt-card {
+        min-height: 44px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-size: 13.8px;
+        line-height: 1.38;
+        gap: 10px;
+        border-color: rgba(219, 192, 142, 0.11);
+        color: #ded5c7;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      }
+      .opt-badge {
+        width: 20px;
+        height: 20px;
+        font-size: 10.5px;
+        margin-top: 0;
+      }
+      .quiz-bottombar {
+        padding: 4px 14px max(6px, env(safe-area-inset-bottom));
+      }
+      .quiz-bottombar::before { top: -14px; height: 14px; }
+      .btn-back, .btn-save-code {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 12.8px;
+      }
     }
 
     /* =====================================================================
@@ -2451,7 +2504,7 @@
       if (index >= 48) phaseText = 'Chặng lắng sâu';
       else if (index >= 30) phaseText = 'Nửa sau hành trình';
       else if (index >= 10) phaseText = 'Đang chạm chiều sâu';
-      $('progressSoftLabel').textContent = `${phaseText} · ${Math.round(pct)}%`;
+      $('progressSoftLabel').textContent = `Câu ${String(Math.min(60, index + 1)).padStart(2, '0')}/60 · ${phaseText} · ${Math.round(pct)}%`;
     }
 
     function renderCurrentQuestion(animate = false) {
@@ -2599,7 +2652,10 @@
     /* =========================================================================
        8. FINISH FLOW, Q60 RITUAL & RESULT RENDERER
     ========================================================================= */
-    async function requestWorkerScore(responses) {
+    let isScoringInFlight = false;
+    let waitingForOnlineReconnect = false;
+
+    async function requestWorkerScoreOnce(responses) {
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
       try {
@@ -2614,7 +2670,11 @@
           signal: ctrl ? ctrl.signal : undefined
         });
         if (timer) clearTimeout(timer);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+          const httpErr = new Error('HTTP ' + res.status);
+          httpErr.httpStatus = res.status;
+          throw httpErr;
+        }
         const data = await res.json();
         if (!data || data.status !== 'success' || !data.result) {
           throw new Error(data && data.message ? data.message : 'Invalid response');
@@ -2626,7 +2686,54 @@
       }
     }
 
+    async function requestWorkerScore(responses, onRetryNotice) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        const offlineErr = new Error('OFFLINE');
+        offlineErr.isOffline = true;
+        throw offlineErr;
+      }
+      const backoffMs = [0, 1400, 2800];
+      let lastErr = null;
+      for (let attempt = 0; attempt < backoffMs.length; attempt++) {
+        if (backoffMs[attempt] > 0) {
+          if (typeof onRetryNotice === 'function') onRetryNotice(attempt + 1, backoffMs.length);
+          await new Promise(resolve => setTimeout(resolve, backoffMs[attempt]));
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            const offlineErr = new Error('OFFLINE');
+            offlineErr.isOffline = true;
+            throw offlineErr;
+          }
+        }
+        try {
+          return await requestWorkerScoreOnce(responses);
+        } catch (err) {
+          lastErr = err;
+          if (err && err.httpStatus >= 400 && err.httpStatus < 500) {
+            throw err;
+          }
+        }
+      }
+      throw lastErr || new Error('Network error');
+    }
+
+    function handleOnlineReconnectForScore() {
+      if (!waitingForOnlineReconnect || isScoringInFlight) return;
+      const ritualEl = $('viewRitual');
+      if (!ritualEl || !ritualEl.classList.contains('active')) {
+        waitingForOnlineReconnect = false;
+        return;
+      }
+      finishQuizFlow();
+    }
+
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('online', handleOnlineReconnectForScore);
+    }
+
     async function finishQuizFlow() {
+      if (isScoringInFlight) return;
+      isScoringInFlight = true;
+      waitingForOnlineReconnect = false;
       isDraftMode = false;
       const steps = DATA.catDialogues.ritualSteps;
       $('ritualRetryBox').style.display = 'none';
@@ -2642,13 +2749,23 @@
       const startedAt = performance.now();
       let result = null;
       try {
-        result = await requestWorkerScore(session.responses);
+        result = await requestWorkerScore(session.responses, (attemptNum, total) => {
+          $('ritualCaption').textContent = `Mạng hơi chậm một nhịp, Mèo Đen đang thử kết nối lại (${attemptNum}/${total})...`;
+        });
       } catch (err) {
+        isScoringInFlight = false;
+        waitingForOnlineReconnect = true;
         catRig.state = 'curious';
-        $('ritualCaption').textContent = 'Mạng vừa chập chờn một nhịp. 60 câu trả lời của bạn vẫn được lưu nguyên vẹn — chạm nút bên dưới để mở bản đồ ngay nha.';
+        const isOfflineNow = (err && err.isOffline) || (typeof navigator !== 'undefined' && navigator.onLine === false);
+        $('ritualCaption').textContent = isOfflineNow
+          ? 'Thiết bị đang mất kết nối mạng. 60 câu trả lời của bạn đã được lưu an toàn, ngay khi có 4G hoặc Wi-Fi lại hệ thống sẽ tự động mở bản đồ ngay nha.'
+          : 'Mạng vừa chập chờn một nhịp. 60 câu trả lời của bạn đã được lưu an toàn, hệ thống sẽ tự mở khi sóng ổn định hoặc bạn có thể chạm nút bên dưới nha.';
         $('ritualRetryBox').style.display = 'block';
         return;
       }
+
+      isScoringInFlight = false;
+      waitingForOnlineReconnect = false;
 
       currentResult = result;
       if (currentResult.validity.tier === 'low') {
@@ -3279,6 +3396,12 @@
 
       $('mobileCatDock').addEventListener('click', petCatSafely);
       $('desktopCatHit').addEventListener('click', petCatSafely);
+      $('mobileWhisper').addEventListener('click', () => {
+        clearTimeout(whisperHideTimer);
+        $('mobileWhisper').classList.remove('show');
+        $('desktopWhisper').classList.remove('show');
+        if (catRig.state !== 'jump') catRig.state = 'sit';
+      });
 
       $('btnSaveCode').addEventListener('click', async () => {
         if (!session) return;

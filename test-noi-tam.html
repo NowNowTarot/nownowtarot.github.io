@@ -524,22 +524,27 @@
       cursor: pointer;
     }
 
-    /* Part 4 & 5: Seamless Editorial Reading Canvas (Question-First on Mobile & Desktop) */
+    /* Part 4 & 5: Seamless Editorial Reading Canvas (Overflow-Safe Optical Centering) */
     .quiz-stage {
       flex: 1;
       width: 100%;
       max-width: 690px;
       margin: 0 auto;
-      padding: 4px 18px 28px;
+      padding: 16px 18px 22px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 14px;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: rgba(219, 192, 142, 0.22) transparent;
+    }
+    .quiz-inner {
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
     .quiz-stage::-webkit-scrollbar {
       width: 5px;
@@ -771,6 +776,56 @@
       width: 15px;
       height: 15px;
     }
+    .btn-zen-mode {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(219, 192, 142, 0.16);
+      background: rgba(23, 18, 16, 0.65);
+      color: var(--text-muted);
+      font-size: 12.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .btn-zen-mode svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      flex-shrink: 0;
+    }
+    .btn-zen-mode:hover,
+    .btn-zen-mode.is-active {
+      color: var(--gold);
+      border-color: rgba(219, 192, 142, 0.42);
+      background: rgba(219, 192, 142, 0.08);
+    }
+
+    /* Distraction-Free Zen Mode: ONLY thin progress thread + question + 4 options */
+    body.zen-mode .quiz-topbar,
+    body.zen-mode .whisper-strip,
+    body.zen-mode .desktop-cat-dock,
+    body.zen-mode #btnSaveCode,
+    body.zen-mode .progress-dot {
+      display: none !important;
+    }
+    body.zen-mode .progress-rail {
+      height: 2px;
+      opacity: 0.65;
+    }
+    body.zen-mode .quiz-bottombar {
+      border-top-color: transparent;
+      background: transparent;
+    }
+    body.zen-mode .quiz-bottombar::before {
+      display: none;
+    }
+    body.zen-mode .quiz-stage {
+      padding-top: max(22px, env(safe-area-inset-top));
+    }
 
     .kbd-hint,
     .bottom-auto-hint {
@@ -785,9 +840,10 @@
     @media (min-width: 861px) {
       .quiz-topbar { min-height: 58px; padding-top: 12px; }
       .quiz-stage {
-        justify-content: center;
+        padding: 16px 24px 20px;
+      }
+      .quiz-inner {
         gap: 18px;
-        padding: 8px 24px 16px;
       }
       .question-wrap {
         padding: 8px 4px 18px;
@@ -879,45 +935,53 @@
       .mobile-cat-dock { width: 40px; height: 38px; }
       .icon-btn { width: 38px; height: 38px; }
       .quiz-stage {
-        padding: 4px 14px 12px;
-        gap: 10px;
+        padding: 14px 16px 18px;
         scrollbar-width: none;
       }
       .quiz-stage::-webkit-scrollbar { display: none; }
+      .quiz-inner {
+        gap: 14px;
+      }
       .question-kicker { display: none; }
-      .question-wrap { padding: 2px 2px 9px; }
+      .question-wrap { padding: 4px 2px 12px; }
       .question-stem {
-        font-size: 15.5px;
+        font-size: 16.5px;
         font-weight: 600;
-        line-height: 1.42;
+        line-height: 1.46;
         color: #f7f1e6;
       }
-      .options-grid { gap: 7px; padding-bottom: 6px; }
+      .options-grid { gap: 9px; padding-bottom: 4px; }
       .opt-card {
-        min-height: 44px;
-        padding: 9px 12px;
-        border-radius: 12px;
-        font-size: 13.8px;
-        line-height: 1.38;
-        gap: 10px;
-        border-color: rgba(219, 192, 142, 0.11);
-        color: #ded5c7;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+        min-height: 50px;
+        padding: 11px 14px;
+        border-radius: 13px;
+        font-size: 14.2px;
+        line-height: 1.42;
+        gap: 11px;
+        border-color: rgba(219, 192, 142, 0.13);
+        color: #e4dccf;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
       }
       .opt-badge {
-        width: 20px;
-        height: 20px;
-        font-size: 10.5px;
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
         margin-top: 0;
       }
       .quiz-bottombar {
-        padding: 4px 14px max(6px, env(safe-area-inset-bottom));
+        padding: 6px 14px max(8px, env(safe-area-inset-bottom));
+        gap: 6px;
       }
       .quiz-bottombar::before { top: -14px; height: 14px; }
       .btn-back, .btn-save-code {
-        min-height: 36px;
-        padding: 6px 10px;
-        font-size: 12.8px;
+        min-height: 38px;
+        padding: 6px 8px;
+        font-size: 12.5px;
+      }
+      .btn-zen-mode {
+        min-height: 34px;
+        padding: 5px 10px;
+        font-size: 11.8px;
       }
     }
 
@@ -1563,19 +1627,21 @@
       <div class="whisper-pill" id="mobileWhisper"></div>
     </div>
 
-    <!-- 4 & 5. Reading Zone + Lower Thumb Zone -->
+    <!-- 4 & 5. Reading Zone + Lower Thumb Zone (Safe Vertically Centered) -->
     <div class="quiz-stage" id="quizStage">
-      <div class="question-wrap" id="questionWrap">
-        <div class="question-kicker" id="questionKicker">Câu 01 / 60</div>
-        <h2 class="question-stem" id="questionStem"></h2>
+      <div class="quiz-inner" id="quizInner">
+        <div class="question-wrap" id="questionWrap">
+          <div class="question-kicker" id="questionKicker">Câu 01 / 60</div>
+          <h2 class="question-stem" id="questionStem"></h2>
+        </div>
+        <div class="options-grid" id="optionsGrid" role="radiogroup" aria-label="Bốn lựa chọn phản xạ"></div>
       </div>
-      <div class="options-grid" id="optionsGrid" role="radiogroup" aria-label="Bốn lựa chọn phản xạ"></div>
     </div>
 
     <!-- 6. Bottom Control Bar -->
     <footer class="quiz-bottombar">
       <button type="button" class="btn-back" id="btnBack" disabled aria-label="Quay lại câu trước">← Câu trước <span class="kbd-hint">(← / Backspace)</span></button>
-      <span class="bottom-auto-hint" aria-hidden="true">Phím 1–4 chọn nhanh · Tự động giữ mạch</span>
+      <button type="button" class="btn-zen-mode" id="btnZenMode" aria-pressed="false" title="Ẩn mọi yếu tố gây nhiễu, chỉ giữ câu hỏi và đáp án"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span id="zenModeLabel">Tập trung</span></button>
       <button type="button" class="btn-save-code" id="btnSaveCode" title="Sao chép đường dẫn lưu mạch làm tiếp trên Safari/Chrome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg><span>Lưu mạch</span></button>
     </footer>
 
@@ -2431,8 +2497,26 @@
       return list[idx];
     }
 
+    let zenMode = false;
+    function applyZenModeUI() {
+      document.body.classList.toggle('zen-mode', zenMode);
+      const btn = $('btnZenMode');
+      const lbl = $('zenModeLabel');
+      if (btn) {
+        btn.classList.toggle('is-active', zenMode);
+        btn.setAttribute('aria-pressed', String(zenMode));
+      }
+      if (lbl) lbl.textContent = zenMode ? 'Hiện lại đầy đủ' : 'Tập trung';
+      if (zenMode) {
+        clearTimeout(whisperHideTimer);
+        $('mobileWhisper')?.classList.remove('show');
+        $('desktopWhisper')?.classList.remove('show');
+      }
+    }
+
     function triggerCatWhisper(text, catMood = 'sit', durationMs = 4500) {
       if (!text) return;
+      if (zenMode) return;
       if (session && !session.catVisible) return;
 
       if (catMood === 'milestone_glow') {
@@ -3374,6 +3458,18 @@
       });
 
       $('btnBack').addEventListener('click', handleBack);
+
+      zenMode = Boolean(loadPref('zenMode', false));
+      applyZenModeUI();
+      const zenBtn = $('btnZenMode');
+      if (zenBtn) {
+        zenBtn.addEventListener('click', () => {
+          zenMode = !zenMode;
+          savePref('zenMode', zenMode);
+          applyZenModeUI();
+          showToast(zenMode ? 'Đã bật chế độ Tập trung — chỉ giữ câu hỏi và đáp án.' : 'Đã hiện lại đầy đủ thanh tiến độ và bé mèo.');
+        });
+      }
 
       $('btnToggleSound').addEventListener('click', () => {
         soundEnabled = !soundEnabled;

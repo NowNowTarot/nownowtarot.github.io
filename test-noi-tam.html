@@ -665,14 +665,17 @@
       background: rgba(219, 192, 142, 0.08);
     }
 
-    /* Desktop Cat Anchor (Bottom-Left outside 680px column) */
+    .kbd-hint,
+    .bottom-auto-hint {
+      display: none;
+    }
+
+    /* Desktop Cat Anchor (Bottom-Left outside 680px column, strictly >=32px gap) */
     .desktop-cat-dock {
       display: none;
     }
 
     @media (min-width: 861px) {
-      .mobile-cat-dock { display: none !important; }
-      .whisper-strip { display: none; }
       .quiz-topbar { min-height: 60px; padding-top: 14px; }
       .quiz-stage {
         justify-content: center;
@@ -698,22 +701,44 @@
         padding: 16px 20px;
         font-size: 16px;
       }
+      .kbd-hint {
+        display: inline;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-left: 4px;
+      }
+      .bottom-auto-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.01em;
+      }
+    }
+
+    /* Wide Desktop (>=1024px): guaranteed >=32px gap from 680px column & zero bubble overlap */
+    @media (min-width: 1024px) {
+      .mobile-cat-dock { display: none !important; }
+      .whisper-strip { display: none; }
       .desktop-cat-dock {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: flex-end;
         position: fixed;
-        left: max(18px, calc(50vw - 470px));
+        left: 16px;
+        right: calc(50vw + 372px);
         bottom: 24px;
         z-index: 30;
-        pointer-events: auto;
+        pointer-events: none;
       }
       .desktop-cat-dock.hidden-cat { display: none; }
       .desktop-cat-bubble {
-        max-width: 230px;
+        width: max-content;
+        max-width: min(230px, 100%);
         padding: 10px 13px;
         margin-bottom: 8px;
-        border-radius: 14px 14px 14px 4px;
+        border-radius: 14px 14px 4px 14px;
         background: rgba(23, 18, 16, 0.96);
         border: 1px solid var(--border-strong);
         color: var(--text-question);
@@ -734,6 +759,7 @@
         height: 80px;
         cursor: pointer;
         border-radius: var(--r-md);
+        pointer-events: auto;
       }
     }
 
@@ -761,6 +787,16 @@
       width: 190px;
       height: 300px;
       position: relative;
+    }
+    .ritual-spark-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 380px;
+      height: 420px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 6;
     }
     .ritual-moon-ring {
       position: absolute;
@@ -1374,7 +1410,8 @@
 
     <!-- 6. Bottom Control Bar -->
     <footer class="quiz-bottombar">
-      <button type="button" class="btn-back" id="btnBack" disabled aria-label="Quay lại câu trước">← Câu trước</button>
+      <button type="button" class="btn-back" id="btnBack" disabled aria-label="Quay lại câu trước">← Câu trước <span class="kbd-hint">(← / Backspace)</span></button>
+      <span class="bottom-auto-hint" aria-hidden="true">Phím 1–4 chọn nhanh · Tự động lưu cục bộ</span>
       <button type="button" class="btn-save-code" id="btnSaveCode" title="Sao chép đường dẫn lưu mạch làm tiếp trên Safari/Chrome">🔖 Lưu mạch</button>
     </footer>
 
@@ -1392,6 +1429,7 @@
   ===================================================================== -->
   <section id="viewRitual" class="view" aria-label="Nghi thức lật lá bài Nguyên mẫu">
     <div class="ritual-scene">
+      <canvas id="ritualSparkCanvas" class="ritual-spark-canvas" width="380" height="420" aria-hidden="true"></canvas>
       <div class="ritual-moon-ring"></div>
       <div class="ritual-card" id="ritualCard">
         <div class="ritual-face ritual-back">
@@ -1804,7 +1842,9 @@
       evaluateValidity,
       classifyArchetype,
       scoreFullSession,
-      minReadSecForQuestion
+      minReadSecForQuestion,
+      encodeResumeHash: s => encodeResumeHash(s),
+      decodeResumeHash: s => decodeResumeHash(s)
     };
 
     /* =========================================================================
@@ -2144,7 +2184,8 @@
       bytes[60] = nResp;
       for (let i = 0; i < nResp; i++) {
         const r = sess.responses[i];
-        const rtBucket = clamp(Math.round(r.activeRtMs / 1000), 1, 15);
+        // 0.5s step with Math.ceil (0.5s..7.5s) so valid 3.2s answers never round down below t_min while fast clicks stay caught
+        const rtBucket = clamp(Math.ceil(r.activeRtMs / 500), 1, 15);
         bytes[61 + i] = ((r.optIdx & 3) << 6) | ((r.uiSlot & 3) << 4) | (rtBucket & 15);
       }
       let bin = '';
@@ -2174,7 +2215,7 @@
         const byte = bin.charCodeAt(61 + i);
         const optIdx = (byte >> 6) & 3;
         const uiSlot = (byte >> 4) & 3;
-        const rtMs = (byte & 15) * 1000;
+        const rtMs = (byte & 15) * 500;
         const qid = order[i];
         // Align optPerm so uiSlot maps back to optIdx
         const perm = optPerm[qid];
@@ -2472,11 +2513,75 @@
       });
     }
 
+    let ritualSparkRaf = 0;
+    function burstRitualGoldParticles() {
+      const c = $('ritualSparkCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+      if (ritualSparkRaf) cancelAnimationFrame(ritualSparkRaf);
+      ctx.clearRect(0, 0, c.width, c.height);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const cx = c.width / 2, cy = c.height / 2;
+      const palette = ['#dbc08e', '#f5dca0', '#fff4d4', '#c99c58', '#b32a34'];
+      const particles = Array.from({ length: 34 }, (_, i) => {
+        const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
+        const speed = 75 + Math.random() * 115;
+        return {
+          x: cx + (Math.random() - 0.5) * 26,
+          y: cy + (Math.random() - 0.5) * 36,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 18,
+          r: 1.6 + Math.random() * 2.8,
+          color: palette[i % palette.length],
+          life: 0,
+          maxLife: 0.9 + Math.random() * 0.45
+        };
+      });
+
+      let lastT = performance.now();
+      const step = now => {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        ctx.clearRect(0, 0, c.width, c.height);
+        let alive = 0;
+        for (const p of particles) {
+          p.life += dt;
+          if (p.life >= p.maxLife) continue;
+          alive++;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.96;
+          p.vy = p.vy * 0.96 + 42 * dt;
+          const alpha = Math.max(0, 1 - p.life / p.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = '#dbc08e';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (0.65 + 0.35 * alpha), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (alive > 0 && activeView === 'viewRitual') {
+          ritualSparkRaf = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ritualSparkRaf = 0;
+        }
+      };
+      ritualSparkRaf = requestAnimationFrame(step);
+    }
+
     function runCardRitual(arch, onDone) {
       $('ritualRoman').textContent = arch.romanNumeral;
       $('ritualArchName').textContent = arch.nameVi;
       $('ritualArchSub').textContent = arch.tarotTitle;
       $('ritualCard').classList.remove('flipped');
+      const sparkC = $('ritualSparkCanvas');
+      if (sparkC) sparkC.getContext('2d')?.clearRect(0, 0, sparkC.width, sparkC.height);
       const steps = DATA.catDialogues.ritualSteps;
       $('ritualCaption').textContent = steps[0];
       catRig.state = 'jump';
@@ -2489,6 +2594,7 @@
         catRig.state = 'jump';
         catRig.jumpTime = 0.01;
         $('ritualCard').classList.add('flipped');
+        burstRitualGoldParticles();
         playGentleChime(659, 0.35);
       }, 800);
 
@@ -2542,8 +2648,8 @@
       DATA.axes.forEach((ax, idx) => {
         const score = p.scores[idx];
         const isTop = p.topAxes.includes(idx);
-        const isPos = score >= 55;
-        const isNeg = score <= 45;
+        const isPos = score > 55;
+        const isNeg = score < 45;
         const leftPct = Math.min(50, score);
         const widthPct = Math.abs(score - 50);
 
@@ -2585,7 +2691,8 @@
 
       // Soft CTA
       $('resSoftCtaPrompt').textContent = arch.softCtaPromptVi;
-      $('btnBookNow').href = `${DATA.meta.bookingUrl}?from=test&arch=${arch.id}`;
+      const [bookBase, bookHash] = DATA.meta.bookingUrl.split('#');
+      $('btnBookNow').href = `${bookBase}?from=test&arch=${arch.id}${bookHash ? '#' + bookHash : ''}`;
       $('resLegalNote').textContent = DATA.meta.disclaimerVi + ' Nếu bạn đang trải qua khủng hoảng tinh thần nghiêm trọng, hãy tìm đến chuyên gia tâm lý lâm sàng hoặc bác sĩ có giấy phép hành nghề.';
     }
 
@@ -2684,7 +2791,7 @@
 
       // Archetype Title
       ctx.fillStyle = '#f5eee3';
-      ctx.font = `700 ${isStory ? 78 : 64}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `700 ${isStory ? 78 : 66}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText(arch.nameVi, W / 2, y);
       y += isStory ? 42 : 34;
 
@@ -2695,28 +2802,28 @@
 
       // 1-line tagline
       ctx.fillStyle = '#e8dfd0';
-      ctx.font = `400 ${isStory ? 29 : 24}px "Be Vietnam Pro", sans-serif`;
+      ctx.font = `400 ${isStory ? 30 : 26}px "Be Vietnam Pro", sans-serif`;
       const tagLines = wrapCanvasText(ctx, arch.tagline, safeW - 80);
       for (const line of tagLines) {
         ctx.fillText(line, W / 2, y);
-        y += isStory ? 40 : 33;
+        y += isStory ? 41 : 35;
       }
-      y += isStory ? 28 : 16;
+      y += isStory ? 28 : 18;
 
       // 5-Axis Bipolar Spectrum Bars
       const barW = isStory ? 820 : 760;
       const barX = (W - barW) / 2;
-      const rowStep = isStory ? 86 : 64;
+      const rowStep = isStory ? 86 : 54;
 
       DATA.axes.forEach((ax, i) => {
         const sc = scores[i];
         ctx.textAlign = 'left';
-        ctx.fillStyle = sc <= 45 ? '#dbc08e' : '#9c9080';
+        ctx.fillStyle = sc < 45 ? '#dbc08e' : '#9c9080';
         ctx.font = `500 ${isStory ? 21 : 18}px "Be Vietnam Pro", sans-serif`;
         ctx.fillText(ax.negLabel, barX, y);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = sc >= 55 ? '#dbc08e' : '#9c9080';
+        ctx.fillStyle = sc > 55 ? '#dbc08e' : '#9c9080';
         ctx.fillText(ax.posLabel, barX + barW, y);
 
         const trackY = y + (isStory ? 18 : 14);
@@ -2752,7 +2859,7 @@
       y += isStory ? 18 : 10;
 
       // 3 Keyword Pills
-      ctx.font = `500 ${isStory ? 23 : 20}px "Be Vietnam Pro", sans-serif`;
+      ctx.font = `500 ${isStory ? 24 : 20}px "Be Vietnam Pro", sans-serif`;
       const pillPadX = 24, pillH = isStory ? 44 : 38, gap = 16;
       const widths = arch.keywords.map(k => ctx.measureText(k).width + pillPadX * 2);
       const totalKW = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
@@ -2794,8 +2901,8 @@
         qy += qLineH;
       }
 
-      // Footer Brand Signature + Minimalist Black Cat Vector inside safe zone
-      const footY = H - spec.safeBottom - (isStory ? 24 : 18);
+      // Footer Brand Signature + Minimalist Black Cat Vector inside safe zone (4:5 exact y=1070px)
+      const footY = H - spec.safeBottom - (isStory ? 24 : 30);
       drawArticulatedBlackCat(ctx, barX + 34, footY + 10, isStory ? 0.85 : 0.72, 0.5, {
         state: 'sit', facing: 1, blinkProgress: 0, earTwitch: 0, jumpTime: 0, bellGlow: 0.4
       });

@@ -2282,133 +2282,379 @@
       .lightbox-nav-btn.next { right: 8px; }
     }
 
-    /* Session Feedback Modal */
-    .session-card {
-      width: min(590px, calc(100% - 12px));
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px 22px;
+    /* Session Feedback Modal (Sumi-e Messenger Style) */
+    #sessionFeedbackModal {
+      padding: 16px;
     }
-    .sess-stamp-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: linear-gradient(145deg, var(--crimson-bright), var(--crimson));
-      color: var(--text-primary);
-      font-family: var(--font-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-    .sess-hero-intro { text-align: center; margin-bottom: 16px; }
-    .sess-for-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .sess-hero-intro h3 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 3.6vw, 1.85rem);
-      font-weight: 600;
-      font-style: italic;
-      color: var(--text-primary);
-      margin: 6px 0 4px;
-      line-height: 1.2;
-    }
-    .sess-step-block {
-      margin-bottom: 14px;
-      padding: 14px 15px;
-      border-radius: var(--r-md);
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-    }
-    .sess-step-label {
+    .session-card.msg-shell {
+      width: min(500px, 100%);
+      height: min(680px, calc(var(--vvh, 92dvh) - 32px));
+      max-height: calc(var(--vvh, 92dvh) - 32px);
+      padding: 0;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-      font-weight: 600;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #161110 0%, #100c0b 100%);
+      border: 1px solid rgba(219, 192, 142, 0.24);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(143, 31, 39, 0.2);
+      position: relative;
     }
-    .sess-step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--crimson-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .msg-header {
       flex-shrink: 0;
-    }
-    .sess-chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .sess-choice-chip {
-      min-height: 40px;
-      padding: 8px 13px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: border-color 0.18s, background 0.18s, color 0.18s;
-    }
-    .sess-choice-chip:hover { border-color: var(--gold); color: var(--text-primary); }
-    .sess-choice-chip.selected {
-      background: var(--crimson-soft);
-      border-color: var(--crimson-bright);
-      color: var(--text-primary);
-    }
-    .sess-upload-card {
-      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 14px;
-      border-radius: var(--r-sm);
-      background: var(--bg-elevated);
-      border: 1px dashed var(--border-strong);
-      cursor: pointer;
+      padding: 14px 16px;
+      background: rgba(24, 19, 17, 0.94);
+      border-bottom: 1px solid rgba(219, 192, 142, 0.14);
+      z-index: 2;
     }
-    .sess-upload-orb {
-      width: 36px;
-      height: 36px;
+    .msg-header-peer {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .msg-avatar-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .msg-avatar-img {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--crimson-soft);
-      border: 1px solid var(--border-strong);
+      object-fit: cover;
+      border: 1.5px solid rgba(219, 192, 142, 0.5);
+      background: #1b1412;
+      display: block;
+    }
+    .msg-online-dot {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d9b87c;
+      border: 2px solid #181311;
+      box-shadow: 0 0 8px rgba(219, 192, 142, 0.7);
+    }
+    .msg-peer-meta {
+      min-width: 0;
+    }
+    .msg-peer-name {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
       color: var(--gold);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .msg-peer-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .msg-peer-sub strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .msg-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(219, 192, 142, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       flex-shrink: 0;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
-    .sess-upload-pill {
-      padding: 5px 12px;
-      border-radius: var(--r-pill);
-      background: var(--bg-card-solid);
-      border: 1px solid var(--gold-soft);
+    .msg-close-btn:hover {
+      background: rgba(143, 31, 39, 0.35);
+      border-color: var(--crimson-bright);
+      color: var(--text-primary);
+    }
+    .msg-loading-pane,
+    .msg-notice-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .msg-chat-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .msg-thread {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(143, 31, 39, 0.08), transparent 46%),
+        radial-gradient(circle at 86% 84%, rgba(219, 192, 142, 0.05), transparent 42%);
+    }
+    .msg-date-pill {
+      align-self: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(219, 192, 142, 0.08);
+      border: 1px solid rgba(219, 192, 142, 0.14);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 88%;
+      animation: msgPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes msgPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-row.in { align-self: flex-start; }
+    .msg-row.out {
+      align-self: flex-end;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .msg-mini-av {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(219, 192, 142, 0.38);
+      flex-shrink: 0;
+      margin-bottom: 2px;
+    }
+    .msg-mini-av.ghost { visibility: hidden; }
+    .msg-bubble {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      line-height: 1.52;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .msg-row.in .msg-bubble {
+      background: #1f1917;
+      border: 1px solid rgba(219, 192, 142, 0.16);
+      color: var(--text-primary);
+      border-radius: 18px 18px 18px 6px;
+    }
+    .msg-row.in.is-reply .msg-bubble {
+      background: linear-gradient(155deg, #261c18 0%, #1d1513 100%);
+      border: 1px solid rgba(219, 192, 142, 0.38);
+    }
+    .msg-reply-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .msg-row.out .msg-bubble {
+      background: linear-gradient(135deg, #98232c 0%, #741820 100%);
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      color: #fbf5ee;
+      border-radius: 18px 18px 6px 18px;
+      box-shadow: 0 4px 16px rgba(143, 31, 39, 0.25);
+    }
+    .msg-photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .msg-photo-grid.only-photos { margin-top: 0; }
+    .msg-photo-item {
+      width: 126px;
+      height: 126px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(219, 192, 142, 0.28);
+      cursor: pointer;
+      display: block;
+      background: #120e0d;
+      transition: transform 0.16s ease;
+    }
+    .msg-photo-item:hover { transform: scale(1.02); }
+    .msg-status-line {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      padding-right: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .msg-status-line.sent { color: rgba(219, 192, 142, 0.85); }
+    .msg-status-line.queued { color: #f0c27b; }
+    .msg-typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+    .msg-typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.35;
+      animation: msgDotBounce 1.1s infinite ease-in-out;
+    }
+    .msg-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .msg-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes msgDotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .msg-tarot-card {
+      align-self: flex-start;
+      max-width: 90%;
+      margin-left: 34px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(44, 30, 26, 0.95), rgba(24, 17, 15, 0.98));
+      border: 1px solid rgba(219, 192, 142, 0.36);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      animation: msgPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .msg-tarot-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .msg-tarot-body {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      line-height: 1.58;
+    }
+    .msg-sealed-banner {
+      align-self: center;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(219, 192, 142, 0.08);
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      color: var(--gold);
+      font-size: 0.76rem;
+      text-align: center;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+    .msg-composer {
+      flex-shrink: 0;
+      background: rgba(21, 16, 15, 0.98);
+      border-top: 1px solid rgba(219, 192, 142, 0.14);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg-quick-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .msg-quick-strip::-webkit-scrollbar { display: none; }
+    .msg-quick-chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.77rem;
+      cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.16s, background 0.16s, color 0.16s;
+    }
+    .msg-quick-chip:hover {
+      border-color: var(--gold);
+      background: rgba(219, 192, 142, 0.1);
+      color: var(--text-primary);
+    }
+    .msg-seal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px 7px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.22), rgba(219, 192, 142, 0.1));
+      border: 1px solid rgba(219, 192, 142, 0.28);
+      animation: msgPopIn 0.22s ease both;
+    }
+    .msg-seal-hint {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+    .msg-seal-btn {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(219, 192, 142, 0.45);
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff8f0;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .msg-seal-btn:hover { transform: translateY(-1px); }
+    .msg-seal-btn:disabled { opacity: 0.6; cursor: wait; }
+    .msg-pending-photos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 2px 2px 0;
     }
     .fb-thumb-wrap {
       position: relative;
-      width: 64px;
-      height: 64px;
-      border-radius: var(--r-sm);
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
       background: var(--bg-canvas);
@@ -2417,37 +2663,179 @@
     .fb-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
     .fb-thumb-remove {
       position: absolute;
-      top: 3px; right: 3px;
-      width: 22px; height: 22px;
+      top: 2px; right: 2px;
+      width: 20px; height: 20px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      background: rgba(12, 10, 9, 0.9);
+      background: rgba(12, 10, 9, 0.92);
       color: var(--text-primary);
-      font-size: 11px;
+      font-size: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    .sess-wax-submit-btn {
+    .msg-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .msg-photo-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(219, 192, 142, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.16s, border-color 0.16s, opacity 0.16s;
+    }
+    .msg-photo-btn:hover {
+      background: rgba(219, 192, 142, 0.12);
+      border-color: var(--gold);
+    }
+    .msg-photo-btn.is-full {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .msg-photo-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--crimson-bright);
+      border: 1px solid rgba(219, 192, 142, 0.6);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .msg-input-pill {
+      flex: 1;
+      min-width: 0;
+      background: #1d1715;
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      border-radius: 22px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      transition: border-color 0.16s;
+    }
+    .msg-input-pill:focus-within {
+      border-color: rgba(219, 192, 142, 0.55);
+    }
+    #fbMessageText.msg-textarea {
       width: 100%;
-      min-height: 50px;
-      border-radius: var(--r-sm);
+      min-height: 40px;
+      max-height: 112px;
+      padding: 9px 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.38;
+      resize: none;
+      overflow-y: auto;
+    }
+    #fbMessageText.msg-textarea::placeholder {
+      color: var(--text-muted);
+    }
+    .msg-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(219, 192, 142, 0.34);
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(143, 31, 39, 0.38);
+      transition: transform 0.14s, opacity 0.16s;
+    }
+    .msg-send-btn:hover:not(:disabled) { transform: scale(1.05); }
+    .msg-send-btn:active:not(:disabled) { transform: scale(0.95); }
+    .msg-send-btn.is-idle {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+    .msg-send-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .msg-share-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+      user-select: none;
+    }
+    .msg-share-row input {
+      accent-color: #8f1f27;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .msg-sealed-footer {
+      flex-shrink: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: rgba(21, 16, 15, 0.96);
+      border-top: 1px solid rgba(219, 192, 142, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .sess-stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 6px;
       border: 1px solid var(--border-strong);
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+      background: linear-gradient(145deg, var(--crimson-bright), var(--crimson));
       color: var(--text-primary);
       font-family: var(--font-serif);
-      font-size: 1.08rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: var(--shadow-cta);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
     }
-    .sess-wax-submit-btn:disabled { opacity: 0.65; cursor: wait; }
+    @media (max-width: 640px) {
+      #sessionFeedbackModal {
+        padding: 0;
+      }
+      .session-card.msg-shell {
+        width: 100%;
+        height: var(--vvh, 100dvh);
+        max-height: var(--vvh, 100dvh);
+        border-radius: 0;
+        border: none;
+      }
+      .msg-photo-item {
+        width: 110px;
+        height: 110px;
+      }
+    }
 
     .silk-toast {
       position: fixed;
@@ -4076,105 +4464,83 @@
     </div>
   </div>
 
-  <!-- 4. Session Feedback Modal (?session=NNT-...) -->
-  <div class="sumie-overlay" id="sessionFeedbackModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeSessionModal()">
-    <div class="session-card">
-      <button type="button" class="sumie-modal-close" onclick="closeSessionModal()" aria-label="Đóng hộp thư">✕</button>
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px; padding-right:48px;">
-        <span class="sess-stamp-badge">NOWNOW</span>
-        <div>
-          <div style="font-family:var(--font-serif); font-size:1.3rem; color:var(--gold); line-height:1.15;" data-i18n="sess_title">Phong Thư Khép Lại Phiên Trải Bài</div>
-          <div style="font-size:0.72rem; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:2px;" data-i18n="sess_sub">NowNow Tarot Sanctuary</div>
+  <!-- 4. Session Feedback Modal (?session=NNT-...) - Sumi-e Messenger -->
+  <div class="sumie-overlay" id="sessionFeedbackModal" role="dialog" aria-modal="true" aria-label="Hộp thư trò chuyện cùng NowNow Tarot" onclick="if(event.target===this) closeSessionModal()">
+    <div class="session-card msg-shell">
+      <div class="msg-header">
+        <div class="msg-header-peer">
+          <div class="msg-avatar-wrap">
+            <img class="msg-avatar-img" src="image_403e9a.png" alt="NowNow Tarot">
+            <span class="msg-online-dot" aria-hidden="true"></span>
+          </div>
+          <div class="msg-peer-meta">
+            <div class="msg-peer-name">NowNow Tarot</div>
+            <div class="msg-peer-sub"><span data-i18n="sess_for">Dành riêng cho</span> <strong id="fbFormClientName">bạn</strong></div>
+          </div>
+        </div>
+        <button type="button" class="msg-close-btn" onclick="closeSessionModal()" aria-label="Đóng hộp thư">✕</button>
+      </div>
+
+      <div id="fbLoadingState" class="msg-loading-pane">
+        <span class="sess-stamp-badge" style="margin-bottom:14px;">NOWNOW</span>
+        <div style="font-size:0.9rem; color:var(--text-secondary);">
+          <span data-i18n="sess_loading">Đang mở hộp thư riêng của</span> <span id="fbClientNameSpan" style="color:var(--gold); font-weight:600;">bạn</span>...
         </div>
       </div>
 
-      <div id="fbLoadingState" style="padding:28px 0; text-align:center; color:var(--text-secondary);">
-        <span data-i18n="sess_loading">Đang mở dấu triện phong thư của</span> <span id="fbClientNameSpan" style="color:var(--gold); font-weight:600;">bạn</span>...
-      </div>
+      <div id="fbChatState" class="msg-chat-wrap hidden">
+        <div id="fbChatThread" class="msg-thread" aria-live="polite"></div>
 
-      <div id="fbFormState" class="hidden">
-        <div class="sess-hero-intro">
-          <div class="sess-for-tag"><span data-i18n="sess_for">Dành riêng cho</span> <span id="fbFormClientName" style="color:var(--text-primary); font-weight:600;">bạn</span></div>
-          <div role="heading" aria-level="2" style="font-family:var(--font-serif); font-size:1.55rem; font-weight:600; color:var(--text-primary); margin:4px 0 6px;" data-i18n="sess_welcome_title">Cùng Now Nhìn Lại Buổi Trò Chuyện</div>
-          <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="sess_welcome_sub">Chọn nhanh vài cảm nhận rồi gửi đôi dòng cho Now để khép lại phiên hôm nay nhé.</p>
-        </div>
-
-        <div class="sess-step-block">
-          <div class="sess-step-label"><span class="sess-step-num">1</span> <span data-i18n="sess_s1_q">Trước buổi trò chuyện, lòng bạn thế nào?</span></div>
-          <div class="sess-chip-group" id="fbStateBeforeGroup">
-            <button type="button" class="sess-choice-chip" data-group="before" data-val="Rối bời & Overthinking" data-i18n="sb_1" onclick="selectFbChip(this, 'before')">Rối bời &amp; Overthinking</button>
-            <button type="button" class="sess-choice-chip" data-group="before" data-val="Mất phương hướng" data-i18n="sb_2" onclick="selectFbChip(this, 'before')">Mất phương hướng</button>
-            <button type="button" class="sess-choice-chip" data-group="before" data-val="Nặng lòng chuyện tình cảm" data-i18n="sb_3" onclick="selectFbChip(this, 'before')">Nặng lòng chuyện tình cảm</button>
-            <button type="button" class="sess-choice-chip" data-group="before" data-val="Áp lực công việc" data-i18n="sb_4" onclick="selectFbChip(this, 'before')">Áp lực công việc</button>
-            <button type="button" class="sess-choice-chip" data-group="before" data-val="Cần một góc nhìn tỉnh táo" data-i18n="sb_5" onclick="selectFbChip(this, 'before')">Cần một góc nhìn tỉnh táo</button>
-          </div>
-        </div>
-
-        <div class="sess-step-block">
-          <div class="sess-step-label"><span class="sess-step-num">2</span> <span data-i18n="sess_s2_q">Ngay lúc này sau khi trải bài, bạn thấy sao?</span></div>
-          <div class="sess-chip-group" id="fbStateAfterGroup">
-            <button type="button" class="sess-choice-chip" data-group="after" data-val="Nhẹ lòng hẳn ra" data-i18n="sa_1" onclick="selectFbChip(this, 'after')">Nhẹ lòng hẳn ra</button>
-            <button type="button" class="sess-choice-chip" data-group="after" data-val="Thấy rõ hướng đi" data-i18n="sa_2" onclick="selectFbChip(this, 'after')">Thấy rõ hướng đi</button>
-            <button type="button" class="sess-choice-chip" data-group="after" data-val="Được lắng nghe trọn vẹn" data-i18n="sa_3" onclick="selectFbChip(this, 'after')">Được lắng nghe trọn vẹn</button>
-            <button type="button" class="sess-choice-chip" data-group="after" data-val="Bình tĩnh và vững tâm hơn" data-i18n="sa_4" onclick="selectFbChip(this, 'after')">Bình tĩnh và vững tâm hơn</button>
-          </div>
-        </div>
-
-        <div class="sess-step-block">
-          <div class="sess-step-label"><span class="sess-step-num">3</span> <span data-i18n="sess_s3_q">Điều gì chạm đến bạn nhất trong phiên?</span></div>
-          <div class="sess-chip-group" id="fbTouchpointsGroup">
-            <button type="button" class="sess-choice-chip" data-group="touch" data-val="Đọc đúng tâm lý" data-i18n="tp_1" onclick="selectFbChip(this, 'touch')">Đọc đúng tâm lý</button>
-            <button type="button" class="sess-choice-chip" data-group="touch" data-val="Không phán xét" data-i18n="tp_2" onclick="selectFbChip(this, 'touch')">Không phán xét</button>
-            <button type="button" class="sess-choice-chip" data-group="touch" data-val="Lời khuyên thực tế" data-i18n="tp_3" onclick="selectFbChip(this, 'touch')">Lời khuyên thực tế</button>
-            <button type="button" class="sess-choice-chip" data-group="touch" data-val="Không gian ấm áp" data-i18n="tp_4" onclick="selectFbChip(this, 'touch')">Không gian ấm áp</button>
-            <button type="button" class="sess-choice-chip" data-group="touch" data-val="Rất đáng tin cậy" data-i18n="tp_5" onclick="selectFbChip(this, 'touch')">Rất đáng tin cậy</button>
-          </div>
-        </div>
-
-        <div class="sess-step-block">
-          <div class="sess-step-label" style="justify-content:space-between;">
-            <span style="display:flex; align-items:center; gap:8px;"><span class="sess-step-num">4</span> <span data-i18n="sess_s4_q">Đôi dòng nhắn gửi cho Now</span></span>
-            <span id="fbCharCounter" style="font-family:var(--font-sans); font-size:0.75rem; color:var(--text-muted);">0</span>
+        <div id="fbComposerWrap" class="msg-composer">
+          <div id="fbQuickStrip" class="msg-quick-strip" aria-label="Gợi ý nhắn nhanh">
+            <button type="button" class="msg-quick-chip" data-i18n="msg_q1" onclick="useFbQuickReply(this)">Nhẹ lòng hẳn ra luôn á Now ơi ✨</button>
+            <button type="button" class="msg-quick-chip" data-i18n="msg_q2" onclick="useFbQuickReply(this)">Đọc đúng tâm lý mình quá trời 🥺</button>
+            <button type="button" class="msg-quick-chip" data-i18n="msg_q3" onclick="useFbQuickReply(this)">Cảm ơn Now vì đã lắng nghe hôm nay 🤍</button>
           </div>
 
-          <textarea id="fbMessageText" class="silk-textarea" style="min-height:104px;" data-i18n-placeholder="sess_placeholder" placeholder="Kể cho Now nghe cảm giác của bạn sau buổi trải bài hôm nay nhé..."></textarea>
+          <div id="fbSealBar" class="msg-seal-bar hidden">
+            <span class="msg-seal-hint" data-i18n="msg_seal_hint">Nhắn xong hết rồi?</span>
+            <button type="button" id="fbSealBtn" class="msg-seal-btn" onclick="sealClientFeedbackSession()">
+              <span id="fbSealBtnText" data-i18n="msg_seal_btn">Khép phong thư &amp; Nhận lá bài ✨</span>
+            </button>
+          </div>
 
-          <label class="sess-upload-card">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <span class="sess-upload-orb" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-              </span>
-              <div style="min-width:0;">
-                <div style="font-size:0.82rem; font-weight:700; color:var(--gold);" data-i18n="sess_photo_title">Đính kèm ảnh kỷ niệm cùng Now</div>
-                <div style="font-size:0.74rem; color:var(--text-muted);" data-i18n="sess_photo_sub">Tối đa 2 ảnh · Tự động nén gọn dưới 550KB</div>
-              </div>
+          <div id="fbPhotoErrorNotice" class="hidden" style="font-size:0.76rem; color:#ff9b9b; padding:0 4px;"></div>
+          <div id="fbPendingPhotos" class="msg-pending-photos hidden"></div>
+
+          <div class="msg-input-row">
+            <label id="fbPhotoBtn" class="msg-photo-btn" title="Đính kèm ảnh kỷ niệm (tối đa 2 ảnh)" aria-label="Đính kèm ảnh kỷ niệm">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-4.5-4.5L6 19"/></svg>
+              <span id="fbPhotoBadge" class="msg-photo-badge hidden">0</span>
+              <input type="file" id="fbImageInput" accept="image/*" multiple style="display:none;">
+            </label>
+
+            <div class="msg-input-pill">
+              <textarea id="fbMessageText" class="msg-textarea" rows="1" data-i18n-placeholder="sess_placeholder" placeholder="Nhắn đôi dòng cho Now nha..."></textarea>
             </div>
-            <span class="sess-upload-pill" id="fbPhotoCountBadge">+ Chọn ảnh</span>
-            <input type="file" id="fbImageInput" accept="image/*" multiple style="display:none;">
-          </label>
-          <div id="fbPhotoErrorNotice" class="hidden" style="margin-top:8px; font-size:0.78rem; color:#ff9b9b;"></div>
-          <div id="fbImagePreviewRow" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;"></div>
 
-          <label style="display:flex; align-items:flex-start; gap:10px; margin-top:14px; cursor:pointer; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;">
-            <input type="checkbox" id="fbAllowShare" checked style="margin-top:3px; accent-color:#8f1f27; width:17px; height:17px;">
-            <span data-i18n="sess_share_label">Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tên của bạn luôn được che ký tự tự động để bảo mật).</span>
+            <button type="button" id="fbSendBtn" class="msg-send-btn is-idle" onclick="sendClientChatMessage()" aria-label="Gửi tin nhắn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+
+          <label class="msg-share-row">
+            <input type="checkbox" id="fbAllowShare" checked>
+            <span data-i18n="sess_share_label">Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)</span>
           </label>
         </div>
 
-        <button type="button" id="fbSubmitBtn" class="sess-wax-submit-btn" onclick="submitClientFeedback()">
-          <span id="fbSubmitTitle" data-i18n="sess_submit">Niêm Phong &amp; Gửi Thư</span>
-        </button>
+        <div id="fbSealedFooter" class="msg-sealed-footer hidden">
+          <span data-i18n="msg_sealed_footer">Phong thư đã niêm phong ✨ Cảm ơn bạn thật nhiều!</span>
+          <button type="button" class="pill-ghost" style="padding:5px 12px; font-size:0.74rem;" onclick="closeSessionModal()" data-i18n="msg_close_btn">Đóng</button>
+        </div>
       </div>
 
-      <div id="fbNoticeState" class="hidden" style="padding:24px 8px; text-align:center;">
-        <div style="margin-bottom:14px;"><span class="sess-stamp-badge" style="font-size:0.9rem; padding:8px 16px;">NOWNOW</span></div>
+      <div id="fbNoticeState" class="msg-notice-pane hidden">
+        <div style="margin-bottom:14px;"><span class="sess-stamp-badge" style="font-size:0.88rem; padding:7px 15px;">NOWNOW</span></div>
         <div role="heading" aria-level="2" id="fbNoticeTitle" style="font-family:var(--font-serif); font-size:1.45rem; color:var(--gold); margin-bottom:10px;"></div>
-        <p id="fbNoticeBody" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.65; max-width:44ch; margin:0 auto 18px;"></p>
-        <div id="fbBonusTarotBox" class="hidden" style="margin:14px auto; padding:14px; border-radius:var(--r-sm); border:1px solid var(--border-subtle); background:var(--bg-input); text-align:left;">
-          <div style="font-size:0.74rem; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;" data-i18n="sess_bonus_label">Thông điệp nhỏ tặng riêng bạn</div>
-          <div id="fbBonusTarotText" style="font-size:0.86rem; color:var(--text-primary); line-height:1.6;"></div>
-        </div>
-        <button type="button" id="fbRetryEditBtn" class="pill-ghost hidden" onclick="retrySessionForm()" data-i18n="sess_retry">Quay lại chỉnh sửa &amp; gửi lại</button>
+        <p id="fbNoticeBody" style="font-size:0.88rem; color:var(--text-secondary); line-height:1.65; max-width:38ch; margin:0 auto 18px;"></p>
+        <button type="button" id="fbRetryEditBtn" class="pill-ghost hidden" onclick="retrySessionForm()" data-i18n="sess_retry">Quay lại khung chat</button>
       </div>
     </div>
   </div>
@@ -4461,47 +4827,27 @@
         warp_msg: 'Đang kết nối sang Messenger NowNow Tarot...',
         warp_sub: 'ĐÃ SAO CHÉP BỨC THƯ ĐẶT LỊCH · CHỈ CẦN DÁN VÀ GỬI',
         lightbox_hint: 'Vuốt trái/phải hoặc bấm mũi tên để đổi ảnh · Chạm nền ngoài hoặc nhấn ESC để đóng',
-        sess_title: 'Phong Thư Khép Lại Phiên Trải Bài',
+        sess_title: 'NowNow Tarot',
         sess_sub: 'NowNow Tarot Sanctuary',
-        sess_loading: 'Đang mở dấu triện phong thư của',
+        sess_loading: 'Đang mở hộp thư riêng của',
         sess_for: 'Dành riêng cho',
-        sess_welcome_title: 'Cùng Now Nhìn Lại Buổi Trò Chuyện',
-        sess_welcome_sub: 'Chọn nhanh vài cảm nhận rồi gửi đôi dòng cho Now để khép lại phiên hôm nay nhé.',
-        sess_s1_q: 'Trước buổi trò chuyện, lòng bạn thế nào?',
-        sb_1: 'Rối bời & Overthinking',
-        sb_2: 'Mất phương hướng',
-        sb_3: 'Nặng lòng chuyện tình cảm',
-        sb_4: 'Áp lực công việc',
-        sb_5: 'Cần một góc nhìn tỉnh táo',
-        sess_s2_q: 'Ngay lúc này sau khi trải bài, bạn thấy sao?',
-        sa_1: 'Nhẹ lòng hẳn ra',
-        sa_2: 'Thấy rõ hướng đi',
-        sa_3: 'Được lắng nghe trọn vẹn',
-        sa_4: 'Bình tĩnh và vững tâm hơn',
-        sess_s3_q: 'Điều gì chạm đến bạn nhất trong phiên?',
-        tp_1: 'Đọc đúng tâm lý',
-        tp_2: 'Không phán xét',
-        tp_3: 'Lời khuyên thực tế',
-        tp_4: 'Không gian ấm áp',
-        tp_5: 'Rất đáng tin cậy',
-        sess_s4_q: 'Đôi dòng nhắn gửi cho Now',
-        sess_placeholder: 'Kể cho Now nghe cảm giác của bạn sau buổi trải bài hôm nay nhé...',
-        sess_photo_title: 'Đính kèm ảnh kỷ niệm cùng Now',
-        sess_photo_sub: 'Tối đa 2 ảnh · Tự động nén gọn dưới 550KB',
-        sess_photo_add: '+ Chọn ảnh',
-        sess_photo_count: 'Đã chọn {n}/2 ảnh ✨',
-        sess_share_label: 'Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tên của bạn luôn được che ký tự tự động để bảo mật).',
-        sess_submit: 'Niêm Phong & Gửi Thư',
-        sess_sending: 'Đang niêm phong & gửi thư...',
+        sess_placeholder: 'Nhắn đôi dòng cho Now nha...',
+        sess_share_label: 'Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)',
         sess_bonus_label: 'Thông điệp nhỏ tặng riêng bạn',
-        sess_retry: 'Quay lại chỉnh sửa & gửi lại',
+        sess_retry: 'Quay lại khung chat',
         sess_invalid_title: 'Mã phiên chưa hợp lệ',
         sess_invalid_body: 'Liên kết hồi âm này chưa đúng định dạng. Bạn kiểm tra lại tin nhắn từ NowNow giúp mình nhé.',
         sess_notfound_title: 'Liên kết chưa hợp lệ',
         sess_notfound_body: 'Mã phiên trải bài này không tồn tại hoặc đã bị thu hồi. Bạn nhắn NowNow kiểm tra lại nhé!',
         sess_done_title: 'Phong Thư Đã Được Niêm Phong ✨',
         sess_done_body: 'Cảm ơn bạn đã gửi hồi âm cho phiên trải bài này rồi nhé!',
-        sess_char_unit: 'ký tự',
+        msg_q1: 'Nhẹ lòng hẳn ra luôn á Now ơi ✨',
+        msg_q2: 'Đọc đúng tâm lý mình quá trời 🥺',
+        msg_q3: 'Cảm ơn Now vì đã lắng nghe hôm nay 🤍',
+        msg_seal_hint: 'Nhắn xong hết rồi?',
+        msg_seal_btn: 'Khép phong thư & Nhận lá bài ✨',
+        msg_sealed_footer: 'Phong thư đã niêm phong ✨ Cảm ơn bạn thật nhiều!',
+        msg_close_btn: 'Đóng',
         doc_title: 'NowNow Tarot | Thấu Cảm Lý Trí (@nownowtarot)',
         p_swipe_hint: '← Vuốt xem 3 lời hứa →',
         b_quick_consult: 'Chưa rõ cần mấy phút? Nhắn thẳng Now tư vấn trước ↗',
@@ -8474,10 +8820,20 @@
     let fbCurrentOpenToken = '';
     let fbTrackSent = false;
     let fbTrackTimer = null;
-    let fbStateBeforeVal = '';
-    let fbStateAfterVal = '';
-    let fbTouchpointsSet = new Set();
     let lastNoticeKeys = null;
+
+    // Messenger Chat Session State
+    let fbChatMessages = []; // { id, role: 'in'|'out', text, images:[], status:'sending'|'sent'|'queued', isReply?:bool }
+    let fbIsSealed = false;
+    let fbTotalSentImages = 0;
+    let fbHasSentAnyMessage = false;
+    let fbIsSendingNow = false;
+    let fbBonusCardRendered = false;
+    let fbMsgIdCounter = 0;
+
+    function msgTextI18n(vi, en) {
+      return lang === 'en' ? en : vi;
+    }
 
     function isAdminTrackingBypass() {
       try {
@@ -8487,8 +8843,6 @@
         return localStorage.getItem('nownow_admin_ignore') === '1';
       } catch (e) { return false; }
     }
-
-    /* isLikelyBotClient() hoisted to top of script for timezone & SEO guard */
 
     function getSubmittedSessionsCache() {
       try { return JSON.parse(localStorage.getItem(FB_SUBMITTED_CACHE_KEY) || '{}') || {}; }
@@ -8527,7 +8881,7 @@
     function showSessionNotice(title, body, allowRetry = false, keyPair = null) {
       lastNoticeKeys = keyPair;
       document.getElementById('fbLoadingState')?.classList.add('hidden');
-      document.getElementById('fbFormState')?.classList.add('hidden');
+      document.getElementById('fbChatState')?.classList.add('hidden');
       const tEl = document.getElementById('fbNoticeTitle');
       const bEl = document.getElementById('fbNoticeBody');
       if (tEl) tEl.textContent = title;
@@ -8537,26 +8891,286 @@
     }
 
     function updateSessionNoticeLang() {
-      if (!lastNoticeKeys) return;
-      const stateEl = document.getElementById('fbNoticeState');
-      if (!stateEl || stateEl.classList.contains('hidden')) return;
-      const tEl = document.getElementById('fbNoticeTitle');
-      const bEl = document.getElementById('fbNoticeBody');
-      if (tEl && lastNoticeKeys.titleKey) tEl.textContent = t(lastNoticeKeys.titleKey);
-      if (bEl && lastNoticeKeys.bodyKey) bEl.textContent = t(lastNoticeKeys.bodyKey);
+      // Refresh notice screen if visible
+      if (lastNoticeKeys) {
+        const stateEl = document.getElementById('fbNoticeState');
+        if (stateEl && !stateEl.classList.contains('hidden')) {
+          const tEl = document.getElementById('fbNoticeTitle');
+          const bEl = document.getElementById('fbNoticeBody');
+          if (tEl && lastNoticeKeys.titleKey) tEl.textContent = t(lastNoticeKeys.titleKey);
+          if (bEl && lastNoticeKeys.bodyKey) bEl.textContent = t(lastNoticeKeys.bodyKey);
+        }
+      }
+      // Refresh EN translations for Messenger controls when lang === 'en'
+      const qChips = document.querySelectorAll('#fbQuickStrip .msg-quick-chip');
+      if (qChips.length >= 3) {
+        qChips[0].textContent = msgTextI18n('Nhẹ lòng hẳn ra luôn á Now ơi ✨', 'I feel so much lighter now ✨');
+        qChips[1].textContent = msgTextI18n('Đọc đúng tâm lý mình quá trời 🥺', 'You read my mind so accurately 🥺');
+        qChips[2].textContent = msgTextI18n('Cảm ơn Now vì đã lắng nghe hôm nay 🤍', 'Thank you for listening today 🤍');
+      }
+      const sealHint = document.querySelector('.msg-seal-hint');
+      if (sealHint) sealHint.textContent = msgTextI18n('Nhắn xong hết rồi?', 'All done sharing?');
+      const sealBtnText = document.getElementById('fbSealBtnText');
+      if (sealBtnText && !document.getElementById('fbSealBtn')?.disabled) {
+        sealBtnText.textContent = msgTextI18n('Khép phong thư & Nhận lá bài ✨', 'Seal Letter & Draw Card ✨');
+      }
+      const sealedFoot = document.querySelector('#fbSealedFooter span');
+      if (sealedFoot) sealedFoot.textContent = msgTextI18n('Phong thư đã niêm phong ✨ Cảm ơn bạn thật nhiều!', 'Letter sealed ✨ Thank you so much!');
+      const ta = document.getElementById('fbMessageText');
+      if (ta) ta.placeholder = msgTextI18n('Nhắn đôi dòng cho Now nha...', 'Write a quick message to Now...');
+      const shareSpan = document.querySelector('.msg-share-row span');
+      if (shareSpan) shareSpan.textContent = msgTextI18n('Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)', 'Allow anonymous sharing on the Love Wall (name auto-masked)');
     }
 
     function retrySessionForm() {
       lastNoticeKeys = null;
       document.getElementById('fbNoticeState')?.classList.add('hidden');
-      document.getElementById('fbFormState')?.classList.remove('hidden');
+      document.getElementById('fbChatState')?.classList.remove('hidden');
+      scrollFbThreadToBottom();
     }
 
-    function setFbSubmitBtnState(isSending) {
-      const btn = document.getElementById('fbSubmitBtn');
-      const titleEl = document.getElementById('fbSubmitTitle');
-      if (btn) btn.disabled = !!isSending;
-      if (titleEl) titleEl.textContent = isSending ? t('sess_sending') : t('sess_submit');
+    function scrollFbThreadToBottom() {
+      const th = document.getElementById('fbChatThread');
+      if (!th) return;
+      requestAnimationFrame(() => { th.scrollTop = th.scrollHeight; });
+    }
+
+    function updateFbComposerState() {
+      const ta = document.getElementById('fbMessageText');
+      const sendBtn = document.getElementById('fbSendBtn');
+      const quickStrip = document.getElementById('fbQuickStrip');
+      const sealBar = document.getElementById('fbSealBar');
+      const composerWrap = document.getElementById('fbComposerWrap');
+      const sealedFooter = document.getElementById('fbSealedFooter');
+      const photoBtn = document.getElementById('fbPhotoBtn');
+      const photoBadge = document.getElementById('fbPhotoBadge');
+
+      const hasText = !!((ta && ta.value.trim().length > 0));
+      const hasPendingImgs = Array.isArray(fbSelectedImagesBase64) && fbSelectedImagesBase64.length > 0;
+
+      if (sendBtn) {
+        sendBtn.classList.toggle('is-idle', !hasText && !hasPendingImgs);
+        sendBtn.disabled = fbIsSendingNow;
+      }
+      if (quickStrip) {
+        quickStrip.classList.toggle('hidden', fbHasSentAnyMessage || fbIsSealed);
+      }
+      if (sealBar) {
+        sealBar.classList.toggle('hidden', !fbHasSentAnyMessage || fbIsSealed);
+      }
+      if (composerWrap) {
+        composerWrap.classList.toggle('hidden', fbIsSealed);
+      }
+      if (sealedFooter) {
+        sealedFooter.classList.toggle('hidden', !fbIsSealed);
+      }
+
+      const usedPhotos = Math.min(2, fbTotalSentImages + fbSelectedImagesBase64.length);
+      if (photoBtn) {
+        photoBtn.classList.toggle('is-full', usedPhotos >= 2);
+      }
+      if (photoBadge) {
+        if (fbSelectedImagesBase64.length > 0) {
+          photoBadge.textContent = String(fbSelectedImagesBase64.length);
+          photoBadge.classList.remove('hidden');
+        } else {
+          photoBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function autoGrowFbTextarea() {
+      const ta = document.getElementById('fbMessageText');
+      if (!ta) return;
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(112, Math.max(40, ta.scrollHeight)) + 'px';
+    }
+
+    function buildBonusTarotHtml() {
+      const deck = (typeof catTarotMiniCards !== 'undefined' && Array.isArray(catTarotMiniCards) && catTarotMiniCards.length) ? catTarotMiniCards : [];
+      if (deck.length && lang !== 'en') {
+        const raw = deck[Math.floor(Math.random() * deck.length)];
+        return typeof raw === 'string' ? raw : `🎴 <b>${escapeHtml(raw.name || 'The Star')}:</b> ${escapeHtml(raw.msg || '')}`;
+      }
+      return lang === 'en'
+        ? '🎴 <b>The Star:</b> Every knot loosens at its right pace. Be gentle with yourself tonight ✨'
+        : '🎴 <b>Ngôi Sao (The Star):</b> Mọi nút thắt rồi sẽ giãn ra đúng lúc, hãy dịu dàng với chính mình tối nay nhé ✨';
+    }
+
+    function renderFbChatThread(options = {}) {
+      const thread = document.getElementById('fbChatThread');
+      if (!thread) return;
+      const clientLabel = activeClientName || msgTextI18n('bạn', 'friend');
+
+      const parts = [];
+      parts.push(`<div class="msg-date-pill">${escapeHtml(msgTextI18n('Hôm nay · Phong thư phiên trải bài', 'Today · Post-session reflection'))}</div>`);
+
+      // Now's opening welcome bubbles (always warm & natural)
+      const greet1 = msgTextI18n(
+        `Chào ${clientLabel} nè ✨ Buổi trải bài hôm nay của bạn thế nào rồi?`,
+        `Hi ${clientLabel} ✨ How did today's reading feel for you?`
+      );
+      const greet2 = msgTextI18n(
+        'Bạn cứ nhắn vài dòng cảm nhận hoặc gửi ảnh kỷ niệm ngay bên dưới nha, nhắn bao nhiêu tin cũng được, bấm mũi tên là tới Now liền luôn 💌',
+        'Feel free to drop a few thoughts or up to 2 photos below. Send as many bubbles as you like and they reach Now right away 💌'
+      );
+
+      parts.push(`
+        <div class="msg-row in">
+          <img class="msg-mini-av ghost" src="image_403e9a.png" alt="" aria-hidden="true">
+          <div class="msg-bubble">${escapeHtml(greet1)}</div>
+        </div>
+        <div class="msg-row in">
+          <img class="msg-mini-av" src="image_403e9a.png" alt="NowNow">
+          <div class="msg-bubble">${escapeHtml(greet2)}</div>
+        </div>
+      `);
+
+      // Render all conversation messages (client bubbles & Now's replies)
+      const lastOutIdx = (() => {
+        for (let i = fbChatMessages.length - 1; i >= 0; i--) {
+          if (fbChatMessages[i].role === 'out') return i;
+        }
+        return -1;
+      })();
+
+      fbChatMessages.forEach((m, idx) => {
+        if (m.role === 'out') {
+          let inner = '';
+          if (m.text) inner += `<div>${escapeHtml(m.text)}</div>`;
+          if (Array.isArray(m.images) && m.images.length) {
+            const imgsHtml = m.images.map((src, imgIdx) => {
+              const safeUrl = escapeHtml(src);
+              return `<img class="msg-photo-item" src="${safeUrl}" alt="${escapeHtml(msgTextI18n('Ảnh kỷ niệm', 'Memory photo'))}" data-msg-id="${escapeHtml(m.id)}" data-img-idx="${imgIdx}" onclick="openFbChatPhoto('${escapeHtml(m.id)}', ${imgIdx})">`;
+            }).join('');
+            inner += `<div class="msg-photo-grid${m.text ? '' : ' only-photos'}">${imgsHtml}</div>`;
+          }
+
+          let statusHtml = '';
+          if (idx === lastOutIdx || m.status === 'sending' || m.status === 'queued') {
+            if (m.status === 'sending') {
+              statusHtml = `<div class="msg-status-line">${escapeHtml(msgTextI18n('Đang gửi tới Now...', 'Sending to Now...'))}</div>`;
+            } else if (m.status === 'queued') {
+              statusHtml = `<div class="msg-status-line queued">${escapeHtml(msgTextI18n('Đã lưu tạm · Tự gửi khi có mạng ⏳', 'Saved offline · Auto-sending when online ⏳'))}</div>`;
+            } else {
+              statusHtml = `<div class="msg-status-line sent">${escapeHtml(msgTextI18n('Đã gửi tới Now ✓', 'Delivered to Now ✓'))}</div>`;
+            }
+          }
+
+          parts.push(`
+            <div class="msg-row out" data-msg-id="${escapeHtml(m.id)}">
+              <div class="msg-bubble">${inner}</div>
+              ${statusHtml}
+            </div>
+          `);
+        } else if (m.role === 'in') {
+          const replyTag = m.isReply ? `<div class="msg-reply-tag">${escapeHtml(msgTextI18n('Phản hồi từ Now 💌', 'Reply from Now 💌'))}</div>` : '';
+          parts.push(`
+            <div class="msg-row in${m.isReply ? ' is-reply' : ''}" data-msg-id="${escapeHtml(m.id)}">
+              <img class="msg-mini-av" src="image_403e9a.png" alt="NowNow">
+              <div class="msg-bubble">${replyTag}${escapeHtml(m.text)}</div>
+            </div>
+          `);
+        }
+      });
+
+      // Optional typing indicator right before sealed reply arrives
+      if (options.showTyping) {
+        parts.push(`
+          <div class="msg-row in" id="fbTypingRow">
+            <img class="msg-mini-av" src="image_403e9a.png" alt="NowNow">
+            <div class="msg-bubble"><span class="msg-typing-dots"><span></span><span></span><span></span></span></div>
+          </div>
+        `);
+      }
+
+      // Bonus Tarot Card bubble if unlocked
+      if (fbBonusCardRendered && window.__fbLastBonusHtml) {
+        parts.push(`
+          <div class="msg-tarot-card">
+            <div class="msg-tarot-eyebrow">${escapeHtml(t('sess_bonus_label'))}</div>
+            <div class="msg-tarot-body">${window.__fbLastBonusHtml}</div>
+          </div>
+        `);
+      }
+
+      // Sealed banner at bottom when session is sealed
+      if (fbIsSealed && !options.showTyping) {
+        parts.push(`
+          <div class="msg-sealed-banner">${escapeHtml(msgTextI18n(
+            'Phong thư đã được niêm phong an toàn · Đặc quyền Tâm sự 0đ trọn đời đã mở khóa ✨',
+            'Letter safely sealed · Free Lifelong Check-Ins unlocked ✨'
+          ))}</div>
+        `);
+      }
+
+      thread.innerHTML = parts.join('');
+      updateFbComposerState();
+      scrollFbThreadToBottom();
+    }
+
+    function openFbChatPhoto(msgId, imgIdx) {
+      const m = fbChatMessages.find(item => item.id === msgId);
+      if (!m || !Array.isArray(m.images) || !m.images[imgIdx]) return;
+      if (typeof openLightbox === 'function') openLightbox(m.images[imgIdx]);
+    }
+
+    function useFbQuickReply(btn) {
+      if (!btn || fbIsSealed) return;
+      const ta = document.getElementById('fbMessageText');
+      if (!ta) return;
+      ta.value = btn.textContent.trim();
+      autoGrowFbTextarea();
+      updateFbComposerState();
+      ta.focus();
+      onFbDraftInput();
+    }
+
+    function hydrateChatFromServerData(data, isSealedFlag) {
+      fbChatMessages = [];
+      const rawMsgs = Array.isArray(data.messages) ? data.messages.filter(Boolean) : [];
+      const rawImgs = Array.isArray(data.images) ? data.images.filter(Boolean) : [];
+      fbTotalSentImages = Math.min(2, rawImgs.length);
+
+      rawMsgs.forEach((line, i) => {
+        const attachImgs = (i === rawMsgs.length - 1 && rawImgs.length > 0) ? rawImgs : [];
+        fbChatMessages.push({
+          id: 'srv_' + (++fbMsgIdCounter),
+          role: 'out',
+          text: String(line),
+          images: attachImgs,
+          status: 'sent'
+        });
+      });
+
+      if (rawMsgs.length === 0 && rawImgs.length > 0) {
+        fbChatMessages.push({
+          id: 'srv_' + (++fbMsgIdCounter),
+          role: 'out',
+          text: '',
+          images: rawImgs,
+          status: 'sent'
+        });
+      }
+
+      fbHasSentAnyMessage = fbChatMessages.length > 0;
+      fbIsSealed = !!isSealedFlag;
+
+      if (typeof data.allowShare === 'boolean') {
+        const cb = document.getElementById('fbAllowShare');
+        if (cb) cb.checked = data.allowShare;
+      }
+
+      if (data.shopReply && String(data.shopReply).trim()) {
+        fbChatMessages.push({
+          id: 'reply_' + (++fbMsgIdCounter),
+          role: 'in',
+          text: String(data.shopReply).trim(),
+          images: [],
+          status: 'sent',
+          isReply: true
+        });
+      }
     }
 
     function checkUrlForSessionParam() {
@@ -8576,6 +9190,13 @@
       fbLastSentDraftSig = '';
       fbTrackSent = false;
       fbSelectedImagesBase64 = [];
+      fbChatMessages = [];
+      fbIsSealed = false;
+      fbTotalSentImages = 0;
+      fbHasSentAnyMessage = false;
+      fbIsSendingNow = false;
+      fbBonusCardRendered = false;
+      window.__fbLastBonusHtml = '';
       renderFbPhotoPreviews();
 
       const s1 = document.getElementById('fbClientNameSpan');
@@ -8586,6 +9207,7 @@
       document.getElementById('sessionFeedbackModal')?.classList.add('open');
       syncBodyModalLock();
       syncModalViewport();
+      updateSessionNoticeLang();
 
       if (!/^NNT-[A-Z0-9]{4,12}$/i.test(activeClientSessionId)) {
         showSessionNotice(t('sess_invalid_title'), t('sess_invalid_body'), false, { titleKey: 'sess_invalid_title', bodyKey: 'sess_invalid_body' });
@@ -8594,37 +9216,43 @@
 
       const submittedCache = getSubmittedSessionsCache();
       if (submittedCache[activeClientSessionId]) {
-        showSessionNotice(t('sess_done_title'), t('sess_done_body'), false, { titleKey: 'sess_done_title', bodyKey: 'sess_done_body' });
-      } else {
-        document.getElementById('fbLoadingState')?.classList.add('hidden');
-        document.getElementById('fbFormState')?.classList.remove('hidden');
+        fbIsSealed = true;
       }
+      document.getElementById('fbLoadingState')?.classList.add('hidden');
+      document.getElementById('fbNoticeState')?.classList.add('hidden');
+      document.getElementById('fbChatState')?.classList.remove('hidden');
+      renderFbChatThread();
 
       const sessCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const sessTimeout = setTimeout(() => { if (sessCtrl) sessCtrl.abort(); }, 5000);
+      const sessTimeout = setTimeout(() => { if (sessCtrl) sessCtrl.abort(); }, 6000);
 
       fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`, sessCtrl ? { signal: sessCtrl.signal } : {})
         .then(r => r.json())
         .then(data => {
           clearTimeout(sessTimeout);
           if (!data) return;
+          if (data.clientName) {
+            activeClientName = data.clientName;
+            if (s1) s1.textContent = activeClientName;
+            if (s2) s2.textContent = activeClientName;
+          }
           if (data.status === 'completed' || data.status === 'already_submitted' || data.submitted) {
             markSessionSubmittedLocal(activeClientSessionId);
-            showSessionNotice(t('sess_done_title'), t('sess_done_body'), false, { titleKey: 'sess_done_title', bodyKey: 'sess_done_body' });
+            hydrateChatFromServerData(data, true);
+            document.getElementById('fbLoadingState')?.classList.add('hidden');
+            document.getElementById('fbNoticeState')?.classList.add('hidden');
+            document.getElementById('fbChatState')?.classList.remove('hidden');
+            renderFbChatThread();
           } else if (data.status === 'invalid') {
             showSessionNotice(t('sess_notfound_title'), data.message || t('sess_notfound_body'), false, { titleKey: 'sess_notfound_title', bodyKey: 'sess_notfound_body' });
           } else if (data.status === 'valid') {
-            if (data.clientName) {
-              activeClientName = data.clientName;
-              if (s1) s1.textContent = activeClientName;
-              if (s2) s2.textContent = activeClientName;
+            if (!fbHasSentAnyMessage) {
+              hydrateChatFromServerData(data, false);
             }
-            const userStartedTyping = ((document.getElementById('fbMessageText')?.value || '').trim().length > 0) || !!fbStateBeforeVal || !!fbStateAfterVal || fbTouchpointsSet.size > 0;
-            if (!userStartedTyping) {
-              document.getElementById('fbLoadingState')?.classList.add('hidden');
-              document.getElementById('fbNoticeState')?.classList.add('hidden');
-              document.getElementById('fbFormState')?.classList.remove('hidden');
-            }
+            document.getElementById('fbLoadingState')?.classList.add('hidden');
+            document.getElementById('fbNoticeState')?.classList.add('hidden');
+            document.getElementById('fbChatState')?.classList.remove('hidden');
+            renderFbChatThread();
             armHumanSessionTrack(activeClientSessionId);
           }
         })
@@ -8632,26 +9260,10 @@
       return true;
     }
 
-    function showBonusTarotGift() {
-      const box = document.getElementById('fbBonusTarotBox');
-      const txt = document.getElementById('fbBonusTarotText');
-      if (!box || !txt) return;
-      const deck = (typeof catTarotMiniCards !== 'undefined' && Array.isArray(catTarotMiniCards) && catTarotMiniCards.length) ? catTarotMiniCards : [];
-      if (deck.length && lang !== 'en') {
-        const raw = deck[Math.floor(Math.random() * deck.length)];
-        txt.innerHTML = typeof raw === 'string' ? raw : `🎴 <b>${escapeHtml(raw.name || 'The Star')}:</b> ${escapeHtml(raw.msg || '')}`;
-      } else {
-        txt.innerHTML = lang === 'en'
-          ? '🎴 <b>The Star:</b> Every knot loosens at its right pace. Be gentle with yourself tonight ✨'
-          : '🎴 <b>Ngôi Sao (The Star):</b> Mọi nút thắt rồi sẽ giãn ra đúng lúc, hãy dịu dàng với chính mình tối nay nhé ✨';
-      }
-      box.classList.remove('hidden');
-    }
-
     function closeSessionModal() {
       const modal = document.getElementById('sessionFeedbackModal');
       const wasOpen = modal && modal.classList.contains('open');
-      if (wasOpen) sendFeedbackDraftToSheets(true);
+      if (wasOpen && !fbHasSentAnyMessage && !fbIsSealed) sendFeedbackDraftToSheets(true);
       modal?.classList.remove('open');
       syncBodyModalLock();
       if (wasOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
@@ -8675,20 +9287,19 @@
     }
 
     function sendFeedbackDraftToSheets(useBeacon = false) {
-      if (!activeClientSessionId || isAdminTrackingBypass()) return;
-      const formEl = document.getElementById('fbFormState');
-      if (!formEl || formEl.classList.contains('hidden')) return;
+      if (!activeClientSessionId || isAdminTrackingBypass() || fbHasSentAnyMessage || fbIsSealed) return;
+      const chatEl = document.getElementById('fbChatState');
+      if (!chatEl || chatEl.classList.contains('hidden')) return;
       const ta = document.getElementById('fbMessageText');
       const draftText = ta ? cleanFbDraftText(ta.value) : '';
       if (draftText.length >= fbPeakDraftInThisOpen.length && draftText.length > 0) {
         fbPeakDraftInThisOpen = draftText;
       }
-      const draftTags = [fbStateBeforeVal, fbStateAfterVal, ...Array.from(fbTouchpointsSet)].filter(Boolean).join(' | ');
       const isCleared = !draftText && fbPeakDraftInThisOpen.length > 0;
-      if (!draftText && !draftTags && !isCleared) return;
+      if (!draftText && !isCleared) return;
 
       const payloadDraftText = isCleared ? fbPeakDraftInThisOpen : draftText;
-      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText + '||' + draftTags;
+      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText;
       if (sig === fbLastSentDraftSig) return;
       fbLastSentDraftSig = sig;
 
@@ -8698,7 +9309,6 @@
         session: activeClientSessionId,
         openToken: fbCurrentOpenToken,
         draftText: payloadDraftText,
-        draftTags: draftTags,
         cleared: isCleared
       });
       if (useBeacon && navigator.sendBeacon) {
@@ -8714,13 +9324,10 @@
       }).catch(() => {});
     }
 
-    function onFbCharCountUpdate() {
-      const ta = document.getElementById('fbMessageText');
-      const cnt = document.getElementById('fbCharCounter');
-      if (ta && cnt) cnt.textContent = `${ta.value.length} ${t('sess_char_unit')}`;
-    }
-
     function onFbDraftInput() {
+      autoGrowFbTextarea();
+      updateFbComposerState();
+      if (fbHasSentAnyMessage || fbIsSealed) return;
       const ta = document.getElementById('fbMessageText');
       if (ta) {
         const cleaned = cleanFbDraftText(ta.value);
@@ -8728,9 +9335,18 @@
           fbPeakDraftInThisOpen = cleaned;
         }
       }
-      onFbCharCountUpdate();
       clearTimeout(fbDraftTimer);
       fbDraftTimer = setTimeout(() => sendFeedbackDraftToSheets(false), 1200);
+    }
+
+    function onFbTextareaKeydown(e) {
+      if (!e || e.key !== 'Enter') return;
+      const isTouchDevice = (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
+      if (isTouchDevice) return; // Mobile Enter = newline
+      if (!e.shiftKey) {
+        e.preventDefault();
+        sendClientChatMessage();
+      }
     }
 
     function recompressDataUrlToBudget(dataUrl, maxChars = 21500) {
@@ -8794,23 +9410,25 @@
     function removeFbPhoto(idx) {
       fbSelectedImagesBase64.splice(idx, 1);
       renderFbPhotoPreviews();
+      updateFbComposerState();
     }
 
     function renderFbPhotoPreviews() {
-      const row = document.getElementById('fbImagePreviewRow');
-      const badge = document.getElementById('fbPhotoCountBadge');
-      if (badge) {
-        badge.textContent = fbSelectedImagesBase64.length > 0
-          ? t('sess_photo_count').replace('{n}', String(fbSelectedImagesBase64.length))
-          : t('sess_photo_add');
-      }
+      const row = document.getElementById('fbPendingPhotos');
       if (!row) return;
-      if (!fbSelectedImagesBase64.length) { row.innerHTML = ''; return; }
+      if (!fbSelectedImagesBase64.length) {
+        row.innerHTML = '';
+        row.classList.add('hidden');
+        updateFbComposerState();
+        return;
+      }
+      row.classList.remove('hidden');
       row.innerHTML = fbSelectedImagesBase64.map((src, i) => `
         <div class="fb-thumb-wrap">
-          <img src="${src}" alt="Ảnh kỷ niệm khách gửi" onclick="openLightbox(fbSelectedImagesBase64[${i}])">
+          <img src="${src}" alt="${escapeHtml(msgTextI18n('Ảnh kỷ niệm', 'Memory photo'))}" onclick="openLightbox(fbSelectedImagesBase64[${i}])">
           <button type="button" class="fb-thumb-remove" onclick="removeFbPhoto(${i})" title="Xóa ảnh" aria-label="Xóa ảnh">✕</button>
         </div>`).join('');
+      updateFbComposerState();
     }
 
     async function handleFbPhotoChange(inputEl) {
@@ -8818,9 +9436,9 @@
       const errBox = document.getElementById('fbPhotoErrorNotice');
       if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
 
-      const remain = Math.max(0, 2 - fbSelectedImagesBase64.length);
+      const remain = Math.max(0, 2 - fbTotalSentImages - fbSelectedImagesBase64.length);
       if (remain === 0) {
-        showToast(lang === 'en' ? 'You have already selected the maximum of 2 photos.' : 'Bạn đã chọn đủ tối đa 2 ảnh kỷ niệm rồi nhé!');
+        showToast(msgTextI18n('Bạn đã đính kèm đủ tối đa 2 ảnh kỷ niệm cho phiên này rồi nhé!', 'You have already attached the maximum of 2 photos for this session.'));
         inputEl.value = '';
         return;
       }
@@ -8848,39 +9466,14 @@
       }
 
       if (failedCount > 0 && errBox) {
-        errBox.textContent = lang === 'en'
-          ? '⚠️ Some image formats (like older HEIC) could not be read. Please choose JPG or PNG images.'
-          : '⚠️ Có ảnh định dạng lạ (như HEIC đời cũ) trình duyệt không đọc được. Bạn chọn ảnh JPG/PNG giúp Now nhé!';
+        errBox.textContent = msgTextI18n(
+          '⚠️ Có ảnh định dạng lạ (như HEIC đời cũ) trình duyệt không đọc được. Bạn chọn ảnh JPG/PNG giúp Now nhé!',
+          '⚠️ Some image formats (like older HEIC) could not be read. Please choose JPG or PNG images.'
+        );
         errBox.classList.remove('hidden');
       }
       inputEl.value = '';
       renderFbPhotoPreviews();
-    }
-
-    function selectFbChip(btn, group) {
-      if (!btn) return;
-      const val = btn.getAttribute('data-val') || btn.textContent.trim();
-      if (group === 'before') {
-        const wasSel = btn.classList.contains('selected');
-        document.querySelectorAll('#fbStateBeforeGroup .sess-choice-chip').forEach(b => b.classList.remove('selected'));
-        fbStateBeforeVal = wasSel ? '' : val;
-        if (!wasSel) btn.classList.add('selected');
-      } else if (group === 'after') {
-        const wasSel = btn.classList.contains('selected');
-        document.querySelectorAll('#fbStateAfterGroup .sess-choice-chip').forEach(b => b.classList.remove('selected'));
-        fbStateAfterVal = wasSel ? '' : val;
-        if (!wasSel) btn.classList.add('selected');
-      } else if (group === 'touch') {
-        if (btn.classList.contains('selected')) {
-          btn.classList.remove('selected');
-          fbTouchpointsSet.delete(val);
-        } else {
-          btn.classList.add('selected');
-          fbTouchpointsSet.add(val);
-        }
-      }
-      clearTimeout(fbDraftTimer);
-      fbDraftTimer = setTimeout(() => sendFeedbackDraftToSheets(false), 900);
     }
 
     function isWeakNetworkConnection() {
@@ -8905,29 +9498,28 @@
       }
     }
 
-    function saveFeedbackToOutbox(payload) {
-      if (!payload || !payload.session) return;
+    function saveFeedbackToOutbox(queueKey, payload) {
+      if (!queueKey || !payload || !payload.session) return;
       try {
         const box = getFeedbackOutbox();
-        box[payload.session] = { savedAt: Date.now(), payload };
+        box[queueKey] = { savedAt: Date.now(), payload };
         localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
       } catch (e) {
-        // Fallback if images exceed localStorage quota: still preserve text + chips
         try {
           const box = getFeedbackOutbox();
           const slimPayload = Object.assign({}, payload, { images: [] });
-          box[payload.session] = { savedAt: Date.now(), payload: slimPayload };
+          box[queueKey] = { savedAt: Date.now(), payload: slimPayload };
           localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
         } catch (e2) {}
       }
     }
 
-    function removeFeedbackFromOutbox(sessionId) {
-      if (!sessionId) return;
+    function removeFeedbackFromOutbox(queueKey) {
+      if (!queueKey) return;
       try {
         const box = getFeedbackOutbox();
-        if (box[sessionId]) {
-          delete box[sessionId];
+        if (box[queueKey]) {
+          delete box[queueKey];
           if (Object.keys(box).length === 0) localStorage.removeItem(NN_FB_OUTBOX_KEY);
           else localStorage.setItem(NN_FB_OUTBOX_KEY, JSON.stringify(box));
         }
@@ -8937,7 +9529,7 @@
     async function postFeedbackWithRetry(payload, maxRetries = 2) {
       const bodyStr = JSON.stringify(payload);
       const canKeepAlive = bodyStr.length < 60000;
-      const backoffMs = [1500, 3000];
+      const backoffMs = [1200, 2600];
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -8956,18 +9548,19 @@
           let data = null;
           try { data = await r.json(); } catch (e) {}
 
-          if (r.ok && data && (data.status === 'success' || data.status === 'denied' || data.status === 'empty')) {
+          const terminalStatuses = ['success', 'sealed', 'updated', 'denied', 'empty'];
+          if (r.ok && data && terminalStatuses.includes(data.status)) {
             return { ok: true, data };
           }
           if (attempt < maxRetries) {
-            await new Promise(res => setTimeout(res, backoffMs[attempt] || 3000));
+            await new Promise(res => setTimeout(res, backoffMs[attempt] || 2600));
             continue;
           }
           return { ok: r.ok, data };
         } catch (err) {
           clearTimeout(timeoutId);
           if (attempt < maxRetries) {
-            await new Promise(res => setTimeout(res, backoffMs[attempt] || 3000));
+            await new Promise(res => setTimeout(res, backoffMs[attempt] || 2600));
             continue;
           }
           return { ok: false, data: null };
@@ -8981,28 +9574,28 @@
       if (fbOutboxFlushing) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       const box = getFeedbackOutbox();
-      const keys = Object.keys(box);
+      const keys = Object.keys(box).sort((a, b) => (box[a]?.savedAt || 0) - (box[b]?.savedAt || 0));
       if (!keys.length) return;
       fbOutboxFlushing = true;
       const maxAgeMs = 7 * 24 * 60 * 60 * 1000;
       try {
-        for (const sessKey of keys) {
-          const entry = box[sessKey];
+        for (const qKey of keys) {
+          const entry = box[qKey];
           if (!entry || !entry.payload || (Date.now() - (entry.savedAt || 0)) > maxAgeMs) {
-            removeFeedbackFromOutbox(sessKey);
+            removeFeedbackFromOutbox(qKey);
             continue;
           }
           const { ok, data } = await postFeedbackWithRetry(entry.payload, 1);
-          if (ok && data && (data.status === 'success' || data.status === 'denied' || data.status === 'empty')) {
-            removeFeedbackFromOutbox(sessKey);
-            if (data.status === 'success' || data.status === 'denied') {
-              markSessionSubmittedLocal(sessKey);
-              if (data.status === 'success') {
-                try {
-                  sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
-                  sessionStorage.removeItem('nn_reviews_v1');
-                } catch (e) {}
-              }
+          if (ok && data && ['success', 'sealed', 'updated', 'denied', 'empty'].includes(data.status)) {
+            removeFeedbackFromOutbox(qKey);
+            if (data.status === 'sealed' || data.status === 'denied') {
+              markSessionSubmittedLocal(entry.payload.session);
+            }
+            if (data.status === 'success' || data.status === 'sealed') {
+              try {
+                sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
+                sessionStorage.removeItem('nn_reviews_v1');
+              } catch (e) {}
             }
           }
         }
@@ -9011,80 +9604,178 @@
       }
     }
 
-    async function submitClientFeedback() {
-      const msgText = (document.getElementById('fbMessageText')?.value || '').trim();
-      const hasImgs = Array.isArray(fbSelectedImagesBase64) && fbSelectedImagesBase64.length > 0;
-      const touchStr = Array.from(fbTouchpointsSet).join(', ');
-      if (!msgText && !hasImgs && !fbStateBeforeVal && !fbStateAfterVal && !touchStr) {
-        showToast(lang === 'en' ? 'Please select a feeling or write a short note before sending.' : 'Bạn chọn cảm nhận hoặc viết đôi dòng trước khi gửi nhé!');
-        return;
-      }
-      const safeImages = (fbSelectedImagesBase64 || []).slice(0, 2);
+    async function syncFbShareToggle() {
+      if (!activeClientSessionId || !fbHasSentAnyMessage || fbIsSealed) return;
+      const allowShare = !!document.getElementById('fbAllowShare')?.checked;
+      fetch(NOWNOW_FEEDBACK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'update_feedback_share',
+          session: activeClientSessionId,
+          allowShare
+        })
+      }).catch(() => {});
+    }
+
+    async function sendClientChatMessage() {
+      if (fbIsSealed || fbIsSendingNow) return;
+      const ta = document.getElementById('fbMessageText');
+      const msgText = (ta ? ta.value : '').trim();
+      const safeImages = (fbSelectedImagesBase64 || []).slice(0, Math.max(0, 2 - fbTotalSentImages));
+      const hasImgs = safeImages.length > 0;
+
+      if (!msgText && !hasImgs) return;
+
       const totalImgBytes = safeImages.reduce((acc, s) => acc + (s ? s.length : 0), 0);
       if (totalImgBytes > 563200) {
-        showToast(lang === 'en' ? 'Attached photos exceed 550KB total. Please remove one or choose a smaller photo.' : 'Tổng dung lượng ảnh vượt mức 550KB. Bạn bỏ bớt hoặc chọn ảnh nhẹ hơn nhé!');
+        showToast(msgTextI18n('Tổng dung lượng ảnh vượt mức 550KB. Bạn bỏ bớt hoặc chọn ảnh nhẹ hơn nhé!', 'Attached photos exceed 550KB total. Please remove one or choose a smaller photo.'));
         return;
       }
 
       clearTimeout(fbDraftTimer);
-      setFbSubmitBtnState(true);
+      fbIsSendingNow = true;
+
+      // Optimistic Messenger bubble immediately on screen
+      const localId = 'msg_' + Date.now() + '_' + (++fbMsgIdCounter);
+      const bubbleObj = {
+        id: localId,
+        role: 'out',
+        text: msgText,
+        images: safeImages.slice(),
+        status: 'sending'
+      };
+      fbChatMessages.push(bubbleObj);
+      fbHasSentAnyMessage = true;
+      fbTotalSentImages = Math.min(2, fbTotalSentImages + safeImages.length);
+
+      // Clear input & pending thumbnails right away for snappy Messenger feel
+      if (ta) { ta.value = ''; autoGrowFbTextarea(); }
+      fbSelectedImagesBase64 = [];
+      renderFbPhotoPreviews();
+      renderFbChatThread();
+      playChime(740, 0.14);
 
       const payload = {
         session: activeClientSessionId,
         clientName: activeClientName,
         platform: 'Website',
         clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
-        stateBefore: fbStateBeforeVal,
-        stateAfter: fbStateAfterVal,
-        touchpoints: touchStr,
         message: msgText,
         allowShare: !!document.getElementById('fbAllowShare')?.checked,
         images: safeImages
       };
-
-      saveFeedbackToOutbox(payload);
+      const queueKey = activeClientSessionId + '::' + localId;
+      saveFeedbackToOutbox(queueKey, payload);
 
       const { ok, data } = await postFeedbackWithRetry(payload, 2);
+      fbIsSendingNow = false;
 
-      if (ok && data && data.status === 'success') {
-        removeFeedbackFromOutbox(activeClientSessionId);
+      if (ok && data && (data.status === 'success' || data.status === 'sealed')) {
+        removeFeedbackFromOutbox(queueKey);
+        bubbleObj.status = 'sent';
+        if (typeof data.totalImages === 'number') {
+          fbTotalSentImages = Math.min(2, data.totalImages);
+        }
         try {
           sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
           sessionStorage.removeItem('nn_reviews_v1');
         } catch (e) {}
         if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_submit');
-        markSessionSubmittedLocal(activeClientSessionId);
-        playChime(880, 0.32);
-        showSessionNotice(
-          lang === 'en' ? 'Letter Sealed & Delivered ✨' : 'Thư Đã Được Niêm Phong ✨',
-          lang === 'en'
-            ? 'NowNow has received your warm note and unlocked your Free Lifelong Check-Ins perk. Thank you so much!'
-            : 'NowNow đã nhận được lời nhắn ấm áp của bạn và mở khóa đặc quyền Tâm sự 0đ trọn đời. Cảm ơn bạn thật nhiều!'
-        );
-        showBonusTarotGift();
       } else if (data && data.status === 'denied') {
-        removeFeedbackFromOutbox(activeClientSessionId);
+        removeFeedbackFromOutbox(queueKey);
         markSessionSubmittedLocal(activeClientSessionId);
-        setFbSubmitBtnState(false);
-        showSessionNotice(
-          t('sess_done_title'),
-          data.message || t('sess_done_body'),
-          false,
-          { titleKey: 'sess_done_title', bodyKey: 'sess_done_body' }
-        );
-      } else if (data && data.status === 'empty') {
-        removeFeedbackFromOutbox(activeClientSessionId);
-        setFbSubmitBtnState(false);
-        showToast(data.message || (lang === 'en' ? 'Please write a short note or attach a photo first.' : 'Bạn viết đôi dòng cảm nhận hoặc đính kèm ảnh kỷ niệm trước khi gửi nhé!'));
+        bubbleObj.status = 'sent';
+        fbIsSealed = true;
+        showToast(data.message || t('sess_done_body'));
       } else {
-        setFbSubmitBtnState(false);
-        showSessionNotice(
-          lang === 'en' ? 'Connection hiccup' : 'Kết nối hơi chập chờn',
-          (data && data.message) || (lang === 'en'
-            ? 'Your letter and photos are safely saved on your device and will auto-send when your connection returns, or you can tap Send again now.'
-            : 'Mạng đang yếu nhưng thư và ảnh đã được lưu an toàn trên máy bạn. Hệ thống sẽ tự gửi lại ngay khi có mạng, hoặc bạn có thể bấm gửi lại ngay nhé!'),
-          true
-        );
+        bubbleObj.status = 'queued';
+        showToast(msgTextI18n('Mạng hơi yếu, tin nhắn đã lưu tạm và sẽ tự gửi tới Now ngay khi có mạng!', 'Connection is weak. Your message is saved and will auto-send once back online!'));
+      }
+      renderFbChatThread();
+    }
+
+    async function sealClientFeedbackSession() {
+      if (fbIsSealed || fbIsSendingNow) return;
+      const ta = document.getElementById('fbMessageText');
+      const extraText = (ta ? ta.value : '').trim();
+      const extraImgs = (fbSelectedImagesBase64 || []).slice(0, Math.max(0, 2 - fbTotalSentImages));
+
+      if (!fbHasSentAnyMessage && !extraText && extraImgs.length === 0) {
+        showToast(msgTextI18n('Bạn nhắn ít nhất 1 dòng cho Now trước khi khép phong thư nha!', 'Please send at least one note to Now before sealing!'));
+        return;
+      }
+
+      const sealBtn = document.getElementById('fbSealBtn');
+      const sealBtnText = document.getElementById('fbSealBtnText');
+      if (sealBtn) sealBtn.disabled = true;
+      if (sealBtnText) sealBtnText.textContent = msgTextI18n('Đang niêm phong...', 'Sealing...');
+      fbIsSendingNow = true;
+
+      if (extraText || extraImgs.length > 0) {
+        fbChatMessages.push({
+          id: 'seal_extra_' + (++fbMsgIdCounter),
+          role: 'out',
+          text: extraText,
+          images: extraImgs.slice(),
+          status: 'sending'
+        });
+        fbHasSentAnyMessage = true;
+        fbTotalSentImages = Math.min(2, fbTotalSentImages + extraImgs.length);
+        if (ta) { ta.value = ''; autoGrowFbTextarea(); }
+        fbSelectedImagesBase64 = [];
+        renderFbPhotoPreviews();
+      }
+
+      renderFbChatThread({ showTyping: true });
+
+      const payload = {
+        action: 'seal_feedback_session',
+        session: activeClientSessionId,
+        clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
+        message: extraText,
+        images: extraImgs,
+        allowShare: !!document.getElementById('fbAllowShare')?.checked
+      };
+      const queueKey = activeClientSessionId + '::seal';
+      saveFeedbackToOutbox(queueKey, payload);
+
+      const { ok, data } = await postFeedbackWithRetry(payload, 2);
+      fbIsSendingNow = false;
+
+      if (ok && data && (data.status === 'sealed' || data.status === 'success')) {
+        removeFeedbackFromOutbox(queueKey);
+        markSessionSubmittedLocal(activeClientSessionId);
+        fbChatMessages.forEach(m => { if (m.role === 'out' && m.status === 'sending') m.status = 'sent'; });
+        fbIsSealed = true;
+        try {
+          sessionStorage.setItem(NN_FB_JUST_SUBMITTED_KEY, '1');
+          sessionStorage.removeItem('nn_reviews_v1');
+        } catch (e) {}
+        if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_seal');
+        playChime(880, 0.3);
+
+        // Brief Sumi-e typing pause before Now's thank-you & Bonus Tarot card appear
+        setTimeout(() => {
+          fbChatMessages.push({
+            id: 'now_thanks_' + (++fbMsgIdCounter),
+            role: 'in',
+            text: msgTextI18n(
+              `Now nhận được trọn vẹn lời nhắn của ${activeClientName || 'bạn'} rồi nè 🤍 Cảm ơn bạn thật nhiều vì đã chia sẻ! Tặng bạn một thông điệp nhỏ trước khi khép lại phiên hôm nay nhé:`,
+              `Now has received your warm notes, ${activeClientName || 'friend'} 🤍 Thank you so much for sharing! Here is a little Tarot message for you tonight:`
+            ),
+            images: [],
+            status: 'sent'
+          });
+          window.__fbLastBonusHtml = buildBonusTarotHtml();
+          fbBonusCardRendered = true;
+          renderFbChatThread();
+        }, 480);
+      } else {
+        if (sealBtn) sealBtn.disabled = false;
+        if (sealBtnText) sealBtnText.textContent = msgTextI18n('Khép phong thư & Nhận lá bài ✨', 'Seal Letter & Draw Card ✨');
+        renderFbChatThread();
+        showToast(msgTextI18n('Mạng đang hơi chập chờn, bạn bấm khép lại một lần nữa nhé!', 'Connection hiccup. Please tap Seal once more!'));
       }
     }
 
@@ -9688,9 +10379,11 @@
       document.getElementById('bookingTopicInput')?.addEventListener('input', updateBookingPreview);
       document.getElementById('fbImageInput')?.addEventListener('change', e => handleFbPhotoChange(e.target));
       document.getElementById('fbMessageText')?.addEventListener('input', onFbDraftInput);
-      document.getElementById('fbMessageText')?.addEventListener('focus', e => {
-        setTimeout(() => { try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {} }, 260);
+      document.getElementById('fbMessageText')?.addEventListener('keydown', onFbTextareaKeydown);
+      document.getElementById('fbMessageText')?.addEventListener('focus', () => {
+        setTimeout(() => { syncModalViewport(); scrollFbThreadToBottom(); }, 220);
       });
+      document.getElementById('fbAllowShare')?.addEventListener('change', syncFbShareToggle);
       document.addEventListener('visibilitychange', () => { if (document.hidden) sendFeedbackDraftToSheets(true); });
       window.addEventListener('pagehide', () => sendFeedbackDraftToSheets(true));
 

@@ -4984,7 +4984,6 @@
       if (typeof syncCatRoamToggleUI === 'function') syncCatRoamToggleUI();
       renderFbPhotoPreviews();
       updateSessionNoticeLang();
-      onFbCharCountUpdate();
     }
 
     function toggleLang() {
@@ -8920,6 +8919,8 @@
       if (ta) ta.placeholder = msgTextI18n('Nhắn đôi dòng cho Now nha...', 'Write a quick message to Now...');
       const shareSpan = document.querySelector('.msg-share-row span');
       if (shareSpan) shareSpan.textContent = msgTextI18n('Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)', 'Allow anonymous sharing on the Love Wall (name auto-masked)');
+      const chatEl = document.getElementById('fbChatState');
+      if (chatEl && !chatEl.classList.contains('hidden')) renderFbChatThread();
     }
 
     function retrySessionForm() {

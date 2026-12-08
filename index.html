@@ -4230,7 +4230,7 @@
           <span data-i18n="fb_tab_web">Hồi âm trên Web</span> <span id="webReviewCountBadge"></span>
         </button>
         <button type="button" class="tab-btn" id="tabBtnPhotos" role="tab" aria-selected="false" aria-controls="panePhotos" onclick="switchFeedbackTab('photos')">
-          <span data-i18n="fb_tab_photos">Ảnh tin nhắn gốc (52)</span>
+          <span data-i18n="fb_tab_photos">Ảnh tin nhắn gốc (62)</span>
         </button>
       </div>
 
@@ -4258,11 +4258,11 @@
           </div>
           <div class="cf-controls-bar">
             <div style="font-size:0.78rem; color:var(--text-muted); text-align:center;" data-i18n="fb_scrub_hint">
-              Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to
+              Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 62 ảnh gốc · Chạm ảnh giữa để phóng to
             </div>
             <div class="fb-scrubber-row">
               <button type="button" class="fb-scrub-btn" data-i18n-aria="aria_prev_photo" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
-              <input type="range" id="fbPhotoScrubber" class="fb-scrub-range" min="0" max="51" step="1" value="0" data-i18n-aria="aria_scrubber" aria-label="Thanh trượt chọn 52 ảnh hồi âm" oninput="selectFeedbackPhoto(Number(this.value), true)" onchange="selectFeedbackPhoto(Number(this.value), true)">
+              <input type="range" id="fbPhotoScrubber" class="fb-scrub-range" min="0" max="61" step="1" value="0" data-i18n-aria="aria_scrubber" aria-label="Thanh trượt chọn 62 ảnh hồi âm" oninput="selectFeedbackPhoto(Number(this.value), true)" onchange="selectFeedbackPhoto(Number(this.value), true)">
               <button type="button" class="fb-scrub-btn" data-i18n-aria="aria_next_photo" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
             </div>
           </div>
@@ -4292,7 +4292,7 @@
       </div>
       <div class="journal-grid" id="journalGrid"></div>
       <div style="text-align:center; margin-top:24px;" class="ink-reveal">
-        <button type="button" class="pill-ghost" id="toggleJournalBtn" onclick="toggleAllJournalPosts()" data-i18n="j_expand">Mở rộng xem đủ 19 bài viết Threads ↓</button>
+        <button type="button" class="pill-ghost" id="toggleJournalBtn" onclick="toggleAllJournalPosts()" data-i18n="j_expand">Mở rộng xem đủ 21 bài viết Threads ↓</button>
       </div>
     </section>
 
@@ -4560,6 +4560,7 @@
     const NOWNOW_CLARITY_ID = 'zlt6vho938';
 
     const FEEDBACK_LIST = [
+      'fb63','fb62','fb61','fb60','fb59','fb58','fb57','fb56','fb55','fb54',
       'fb53','fb52','fb51','fb50','fb49','fb48','fb47','fb46','fb45','fb44','fb43','fb42','fb41','fb40','fb39','fb38',
       'fb36','fb35','fb34','fb33','fb32','fb31','fb30','fb29','fb28','fb27','fb26','fb25','fb24','fb23','fb22','fb21',
       'fb20','fb19','fb18','fb17','fb16','fb15','fb14','fb13','fb12','fb11','fb10','fb9','fb8','fb7','fb6','fb5','fb4','fb3','fb2','fb1'
@@ -4767,13 +4768,13 @@
         fb_heading_html: 'Hồi Âm Web &amp; <em>Ảnh Tin Nhắn Gốc</em>',
         fb_sub: '100% hồi âm thật đồng bộ trực tiếp từ khách hàng đã trải bài cùng NowNow Tarot.',
         fb_tab_web: 'Hồi âm trên Web',
-        fb_tab_photos: 'Ảnh tin nhắn gốc (52)',
+        fb_tab_photos: 'Ảnh tin nhắn gốc (62)',
         fb_loading: 'Đang đồng bộ hồi âm mới nhất từ hệ thống NowNow...',
         fb_load_more: 'Xem thêm hồi âm ↓',
         fb_verified: '✨ Đã trải bài 1:1',
         fb_replied: 'NowNow Tarot phản hồi',
         fb_recent: 'Gần đây',
-        fb_scrub_hint: 'Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 52 ảnh gốc · Chạm ảnh giữa để phóng to',
+        fb_scrub_hint: 'Vuốt ảnh, bấm mũi tên hoặc kéo thanh trượt để lướt nhanh 62 ảnh gốc · Chạm ảnh giữa để phóng to',
         cat_eyebrow: 'Chương V · Thư Giãn & Giải Đáp',
         cat_heading_html: 'Góc Nhỏ <em>Đền Trăng</em> &amp; Hoàng Thượng Mèo Đen',
         cat_sub: 'Chạm lên sàn gỗ gọi bé mèo chạy tới, chạm lò sưởi cho bé ngủ ấm, chạm bàn Tarot hoặc nựng trực tiếp bé mèo.',
@@ -4802,7 +4803,7 @@
         j_filter_all: 'Tất cả',
         j_filter_love: 'Tình yêu & Mâu thuẫn',
         j_filter_mind: 'Tâm lý & Ranh giới',
-        j_expand: 'Mở rộng xem đủ 19 bài viết Threads ↓',
+        j_expand: 'Mở rộng xem đủ 21 bài viết Threads ↓',
         j_collapse: 'Thu gọn danh sách ↑',
         j_read_orig: 'Đọc bài gốc ↗',
         j_cat_note: '🐾 Mèo bình',
@@ -4879,7 +4880,7 @@
         aria_copy_letter: 'Sao chép nội dung bức thư',
         aria_prev_photo: 'Ảnh trước',
         aria_next_photo: 'Ảnh tiếp theo',
-        aria_scrubber: 'Thanh trượt chọn 52 ảnh hồi âm',
+        aria_scrubber: 'Thanh trượt chọn 62 ảnh hồi âm',
         aria_cat_arena: 'Ngôi nhà Đền Trăng của Now và Hoàng Thượng Mèo Đen',
         aria_cat_toolbar: 'Tương tác với Hoàng Thượng Mèo Đen',
         aria_close: 'Đóng'
@@ -8714,7 +8715,7 @@
     }
 
     /* =========================================================================
-       7. THREADS JOURNAL (19 POSTS + FILTER + PRESERVED EXPAND STATE)
+       7. THREADS JOURNAL (21 POSTS + FILTER + PRESERVED EXPAND STATE)
     ========================================================================= */
     let journalExpanded = false;
     let activeJournalFilter = 'all';
@@ -10102,7 +10103,7 @@
         }
         if (fpState.fbViewedPhotos.size > 0 || fpState.fbWebTabOpened) {
           const fbBits = [];
-          if (fpState.fbViewedPhotos.size > 0) fbBits.push(`Xem ${fpState.fbViewedPhotos.size}/52 ảnh`);
+          if (fpState.fbViewedPhotos.size > 0) fbBits.push(`Xem ${fpState.fbViewedPhotos.size}/62 ảnh`);
           if (fpState.fbWebTabOpened) fbBits.push('Tab Web');
           expParts.push(`Feedback (${fbBits.join(' + ')})`);
         }

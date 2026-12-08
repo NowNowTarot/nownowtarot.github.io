@@ -343,78 +343,86 @@ const CAT_POOL_EN_CLICK = [
 
 const THREADS_POST_COMMENTARY = {
   "0": [
+    "Chuẩn đét luôn bà ơi! Lúc rảnh rỗi vui vẻ ai chả ngọt ngào được, đụng lúc áp lực hay cãi vã mà vẫn giữ được tử tế mới đáng đi đường dài 🛡️💖",
+    "Người thật lòng thương bà sẽ tự dọn sạch vùng xám trước khi bà kịp tủi thân, không bao giờ để bà phải đoán già đoán non đâu ✨🐾"
+  ],
+  "1": [
     "Đọc tới đoạn một người im lặng bỏ mặc, một người cuống lên... thấy nhói ghê ha bà 💔🧊",
     "Lúc vui đi ăn đi chơi hợp nhau dễ òm, đụng chuyện coi có chịu ngồi xuống nói tử tế không mới biết bền hay không 🛑⚡"
   ],
-  "1": [
+  "2": [
     "Chí mạng luôn! Bà đi tìm người yêu chứ có mở trung tâm cải tạo nhân phẩm đâu mà ôm tiềm năng về nuôi 😹🚫",
     "Yêu con người thật trước mắt thôi bà ơi, đừng đầu tư vô lời hứa 'sau này anh sẽ đổi' nữa nha 💸🛑"
   ],
-  "2": [
+  "3": [
+    "Tay còn đang ôm chặt đồ hết hạn thì vũ trụ muốn ship quà xịn tới cũng hết chỗ đặt đó bà ơi 📦✨",
+    "Đôi khi chia tay không phải mất đi một người, mà là dọn lại không gian cho phiên bản rực rỡ hơn của chính bà tỏa sáng đó 🌙💛"
+  ],
+  "4": [
     "Thấm câu này xỉu! Người tử tế thật sự chẳng bao giờ dìm người khác xuống để chứng tỏ mình đúng 🌿✨",
     "Ở cạnh ai mà mình không phải gồng lên cho giống cái khuôn của họ mới gọi là an toàn á bà 🛋️💖"
   ],
-  "3": [
+  "5": [
     "Thôi đừng lấy bản thân tỉnh táo bây giờ đi mắng cái đứa khờ dại hồi xưa nữa bà, tội nó lắm 🥺🫂",
     "Cầm đáp án trên tay rồi quay lại trách sao hồi đó không làm bài tốt hơn... nghe mà thấy thương mình ghê 😞💖"
   ],
-  "4": [
+  "6": [
     "Chuẩn không cần chỉnh! Cứ chăm cho mình thơm tho rạng rỡ trước đi rồi bướm tự bay tới à 🌺🦋",
     "Hết coi chuyện có bồ là KPI cái tự nhiên thần thái bà sang hẳn lên liền luôn đó 👑💅"
   ],
-  "5": [
+  "7": [
     "Lịch sự là cho tất cả mọi người, còn ngoại lệ là chỉ dành cho bà thôi — trộn hai cái đó vô là toang liền 🚩⚖️",
     "Chưa cần người thứ ba chen vô, chỉ cần đối phương không biết giữ ranh giới là tự làm rẻ mối quan hệ rồi 🧊"
   ],
-  "6": [
+  "8": [
     "Hèn gì mấy hôm tụt mood tự dưng thèm trà sữa với bánh ngọt điên đảo... hóa ra tại mấy con vi khuẩn trong bụng xúi 🍰😹",
     "Buồn quá cứ ăn tô gì nóng nóng cho ấm bụng trước nha bà, đỡ bị tụi vi khuẩn đường ruột dắt mũi 🍲🐾"
   ],
-  "7": [
+  "9": [
     "Đi mãi đúng 1 cung đường cũ thì thuật toán vũ trụ tưởng bà đủ người rồi nó khỏi đề xuất thêm đó 🛵😹",
     "Cuối tuần thử ngồi quán cafe lạ hoặc đi đường vòng xíu coi, biết đâu thuật toán lại đẩy duyên mới tới ☕✨"
   ],
-  "8": [
+  "10": [
     "Nghe khoa học ghê ha bà! Khi bà thật sự tin mình xứng đáng, tự nhiên mắt bà cũng chỉ quét trúng cơ hội ngon thôi 🧠✨",
     "Không phải vũ trụ ship hàng không công đâu, là cái niềm tin của bà nó âm thầm cày cuốc mỗi ngày đó 🚀🐾"
   ],
-  "9": [
+  "11": [
     "Vừa thèm được thương mà vừa dựng hàng rào cao ba mét... đọc mà thấy bóng dáng mình trong đó đúng hơm bà 🥺🦔",
     "Bà không có ế đâu, tại lòng bà đặt chế độ bảo vệ cao quá để không ai làm đau thêm lần nữa thôi 🛡️💖"
   ],
-  "10": [
+  "12": [
     "Bí quyết biết mình hợp nghề nào: coi cái nào chán muốn xỉu mà bà vẫn chịu lì đòn làm tiếp được á 🔨🔥",
     "Ngồi trong phòng đoán hoài không ra đâu, cứ thử va đập vài phát là lộ ngay điểm mạnh liền 💪🐾"
   ],
-  "11": [
+  "13": [
     "Cắm 220V vô bóng 110V nổ bùm liền! Đôi khi bị cản lại là trời đang phanh gấp cho bà kịp nâng cấp bản thân á ⚡🛡️",
     "Chuyện gì chưa tới liền khoan vội buồn, biết đâu là phước lớn đang đợi bà vững tay hơn mới giao 🕯️🌟"
   ],
-  "12": [
+  "14": [
     "Trời ơi tui nghe xong muốn thành mèo Plasma phát sáng ban đêm luôn á bà! Vũ trụ rộng ghê ha 🌌😹",
     "Đọc mấy góc nhìn giao thoa khoa học với tâm linh kiểu này cuốn xỉu, mở mang đầu óc ghê ✨🔭"
   ],
-  "13": [
+  "15": [
     "Thời điểm chín muồi = bên trong đã sẵn sàng + bên ngoài chịu bước ra khỏi phòng đó bà ơi 📡🌸",
     "Trùm chăn ở lì trong nhà đợi duyên tự gõ cửa thì hơi khó cho anh shipper vũ trụ nha 🏹😹"
   ],
-  "14": [
+  "16": [
     "Cực thích câu này! Ngồi im chờ người khác tự hiểu giá trị của mình thì đợi tới mùa quýt luôn bà ơi 💼🔥",
     "Muốn lương cao hay muốn được tôn trọng đều phải biết tự định giá và deal thẳng với cuộc đời nha 👑⚡"
   ],
-  "15": [
+  "17": [
     "Đúng chuẩn! Hàng đại trà mới sợ ế chứ phiên bản giới hạn như bà chỉ đợi đúng nhà đầu tư gu mặn thôi 😹💎",
     "Cổ phiếu độc lạ có biên độ dao động hơi cao xíu nhưng ai đủ bản lĩnh nắm là lời đậm luôn 📈✨"
   ],
-  "16": [
+  "18": [
     "Tới tầng 3 mổ xẻ suy nghĩ tới mức muốn tiền đình luôn... đúng bệnh chung của team suy nghĩ nhiều 😵‍💫🌀",
     "Thấy đầu bắt đầu chạy qua tầng 3 thì phanh gấp, hít sâu 3 cái rồi nhắn Now gỡ chung cho lẹ nha 🧘‍♀️✨"
   ],
-  "17": [
+  "19": [
     "Thấy mình lơ lửng không phải vì vô cảm đâu, là lòng bà mệt quá nên tự sập cầu dao bảo vệ đó 🥺🔋",
     "Đừng tự trách mình lạnh nhạt nha bà, cho tâm hồn nghỉ phép vài hôm đi rồi nó ấm lại à 🕊️💖"
   ],
-  "18": [
+  "20": [
     "Ưng cái bụng thiệt sự! Ở trọ nhỏ chỉ là điểm xuất phát, bà vẫn hoàn toàn có quyền tự thương mình như công chúa 👑🌷",
     "Sống tử tế, gọn gàng và biết chăm bản thân thì ở đâu cũng toát ra cái khí chất sang hết á ✨💎"
   ]

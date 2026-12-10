@@ -3950,7 +3950,7 @@
           </div>
           <a href="test-noi-tam.html" class="hero-test-sublink" id="heroTestSublink">
             <span class="hero-test-dot" aria-hidden="true"></span>
-            <span data-i18n="hero_test_link">Thử bài Test Nội Tâm 60 câu miễn phí ↗</span>
+            <span data-i18n="hero_test_link">Thử Test Nội Tâm &amp; Bản Đồ Nghề (2 phút) ↗</span>
           </a>
         </div>
 
@@ -4053,9 +4053,9 @@
       <div class="chapter-soft-cta inner-test-soft-cta ink-reveal" id="innerTestBanner">
         <div class="inner-test-soft-copy">
           <div class="inner-test-kicker" data-i18n="test_banner_kicker">✦ GƯƠNG SOI NỘI TÂM · MIỄN PHÍ</div>
-          <div class="chapter-soft-cta-text" data-i18n="test_banner_text">Thử 60 câu soi chiếu 12 nguyên mẫu Carl Jung × Tarot cùng Mèo Đen trước khi đặt lịch.</div>
+          <div class="chapter-soft-cta-text" data-i18n="test_banner_text">Chỉ 2 phút soi 24 sắc thái Nguyên mẫu Jung × Tarot, mở Bản Đồ Nghề chuẩn Holland &amp; so hợp cạ cùng Mèo Đen.</div>
         </div>
-        <a href="test-noi-tam.html" class="pill-ghost inner-test-cta-btn" data-i18n="test_banner_btn">Làm Test Nội Tâm (5–8 phút) ↗</a>
+        <a href="test-noi-tam.html" class="pill-ghost inner-test-cta-btn" data-i18n="test_banner_btn">Làm Test Nội Tâm (2 phút) ↗</a>
       </div>
     </section>
 
@@ -4707,10 +4707,10 @@
         nav_journal: 'Tạp Chí',
         nav_inner_test: 'Test Nội Tâm',
         nav_faq: 'Q&A',
-        hero_test_link: 'Thử bài Test Nội Tâm 60 câu miễn phí ↗',
+        hero_test_link: 'Thử Test Nội Tâm &amp; Bản Đồ Nghề (2 phút) ↗',
         test_banner_kicker: '✦ GƯƠNG SOI NỘI TÂM · MIỄN PHÍ',
-        test_banner_text: 'Thử 60 câu soi chiếu 12 nguyên mẫu Carl Jung × Tarot cùng Mèo Đen trước khi đặt lịch.',
-        test_banner_btn: 'Làm Test Nội Tâm (5–8 phút) ↗',
+        test_banner_text: 'Chỉ 2 phút soi 24 sắc thái Nguyên mẫu Jung × Tarot, mở Bản Đồ Nghề chuẩn Holland &amp; so hợp cạ cùng Mèo Đen.',
+        test_banner_btn: 'Làm Test Nội Tâm (2 phút) ↗',
         hero_cat_title: 'Nhà nhỏ của NowNow',
         aria_top_cat: 'Đi xuống Góc Mèo Đen',
         nav_cta: 'Đặt lịch 0đ',
@@ -4889,10 +4889,10 @@
         nav_journal: 'Journal',
         nav_inner_test: 'Inner Test',
         nav_faq: 'Q&A',
-        hero_test_link: 'Try the free 60-question Inner Test ↗',
+        hero_test_link: 'Try the free 2-min Inner & Career Test ↗',
         test_banner_kicker: '✦ INNER REFLECTION · FREE',
-        test_banner_text: 'Try 60 questions mapping 12 Carl Jung × Tarot archetypes with the Black Cat before booking.',
-        test_banner_btn: 'Take Inner Test (5–8 min) ↗',
+        test_banner_text: 'Take a 2-min 2-tier reflection mapping 24 Jung × Tarot shades & Holland career fit with the Black Cat.',
+        test_banner_btn: 'Take Inner Test (2 min) ↗',
         hero_cat_title: 'NowNow\'s Little Sanctuary',
         lightbox_hint: 'Swipe left/right or use arrows to browse · Tap outside or press ESC to close',
         aria_top_cat: 'Back to Moon Temple & Black Cat',
@@ -6024,11 +6024,18 @@
       A12: { vi: 'Người Dệt Giao Lộ (Temperance · XIV)', en: 'The Crossroad Weaver (Temperance · XIV)' }
     };
     let innerTestArchetypeId = '';
+    let innerTestWaveCode = '';
+    let innerTestRiasecCode = '';
 
     function getInnerTestArchetypeLabel(archId, targetLang) {
       const meta = INNER_TEST_ARCHETYPES[archId];
       if (!meta) return '';
-      return targetLang === 'en' ? meta.en : meta.vi;
+      const base = targetLang === 'en' ? meta.en : meta.vi;
+      const extras = [];
+      if (innerTestWaveCode === 'S') extras.push(targetLang === 'en' ? 'Steady' : 'Vững Tâm');
+      else if (innerTestWaveCode === 'W') extras.push(targetLang === 'en' ? 'Wave' : 'Nhạy Sóng');
+      if (innerTestRiasecCode) extras.push(`Holland ${innerTestRiasecCode}`);
+      return extras.length ? `${base} · ${extras.join(' · ')}` : base;
     }
 
     function syncInnerTestArchetypeUI() {
@@ -6049,6 +6056,8 @@
 
     function clearInnerTestArchetype() {
       innerTestArchetypeId = '';
+      innerTestWaveCode = '';
+      innerTestRiasecCode = '';
       syncInnerTestArchetypeUI();
       updateBookingPreview();
     }
@@ -6057,6 +6066,9 @@
       const searchParams = new URLSearchParams(window.location.search || '');
       let from = searchParams.get('from') || '';
       let arch = searchParams.get('arch') || '';
+      let wave = searchParams.get('wave') || '';
+      let riasec = searchParams.get('riasec') || '';
+      let topic = searchParams.get('topic') || '';
       let wantsBookingHash = false;
 
       const rawHash = window.location.hash || '';
@@ -6069,12 +6081,29 @@
           const hashParams = new URLSearchParams(cleanHash.slice(qIdx + 1));
           if (!from) from = hashParams.get('from') || '';
           if (!arch) arch = hashParams.get('arch') || '';
+          if (!wave) wave = hashParams.get('wave') || '';
+          if (!riasec) riasec = hashParams.get('riasec') || '';
+          if (!topic) topic = hashParams.get('topic') || '';
         }
       }
 
       const normArch = String(arch || '').trim().toUpperCase();
       if (INNER_TEST_ARCHETYPES[normArch]) {
         innerTestArchetypeId = normArch;
+      }
+      const normWave = String(wave || '').trim().toUpperCase();
+      if (normWave === 'S' || normWave === 'W') innerTestWaveCode = normWave;
+      const normRiasec = String(riasec || '').trim().toUpperCase();
+      if (/^[RIASEC]{2}$/.test(normRiasec)) innerTestRiasecCode = normRiasec;
+
+      const normTopic = String(topic || '').trim().toLowerCase();
+      if (normTopic === 'career' || normTopic === 'love') {
+        const chips = document.querySelectorAll('.topic-chip');
+        chips.forEach(ch => {
+          const key = ch.getAttribute('data-i18n');
+          if (normTopic === 'career') ch.classList.toggle('selected', key === 'b_topic2');
+          if (normTopic === 'love') ch.classList.toggle('selected', key === 'b_topic1');
+        });
       }
       syncInnerTestArchetypeUI();
       updateBookingPreview();

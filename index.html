@@ -3926,25 +3926,7 @@
     .site-footer  { content-visibility: auto; contain-intrinsic-size: auto 260px; }
     #webReviewsGrid { min-height: 220px; }
     .cat-slider-fill { transform-origin: left center; will-change: transform; }
-    .cat-slider-runner { will-change: transform; }
-    .nn-mobile-sticky-cta {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 88;
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      min-height: 52px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
-      background: rgba(16, 12, 10, 0.94); border-top: 1px solid rgba(219, 192, 142, 0.24);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      transform: translateY(110%); transition: transform 0.24s ease;
-    }
-    .nn-mobile-sticky-cta.is-visible { transform: translateY(0); }
-    .nn-sticky-price { font-size: 0.78rem; color: #e8dfd0; line-height: 1.25; }
-    .nn-sticky-price strong { color: #dbc08e; font-weight: 600; display: block; }
-    .nn-sticky-btn {
-      padding: 9px 16px; border-radius: 999px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #b32a34, #8f1f27); color: #fff8f0;
-      font-size: 0.82rem; font-weight: 600; white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(179, 42, 52, 0.35);
-    }
-    @media (max-width: 820px) { .nn-mobile-sticky-cta { display: flex; } }
+    .cat-slider-runner { will-change: left, transform; }
   </style>
 </head>
 <body>
@@ -6068,8 +6050,8 @@
         fill.style.transform = `scaleX(${(Math.max(2.5, pct) / 100).toFixed(4)})`;
       }
       if (runner) {
-        runner.style.left = '0%';
-        runner.style.transform = `translate3d(calc(${pct.toFixed(2)}% - 50%), -50%, 0)`;
+        runner.style.left = `${pct.toFixed(2)}%`;
+        runner.style.transform = 'translate3d(-50%, -50%, 0)';
         if (currentMinutes !== _lastSliderMin) {
           runner.classList.add('is-running');
           clearTimeout(_catRunTimer);
@@ -10572,21 +10554,6 @@
       } else {
         fetchLiveWebReviews();
       }
-      // V17 Max-Ping: Mobile Sticky Conversion Bar (visible only after Hero & outside #sec-booking)
-      const stickyBar = document.getElementById('nnMobileStickyCta');
-      const heroSec = document.getElementById('sec-hero');
-      const bookSec = document.getElementById('sec-booking');
-      if (stickyBar && heroSec && bookSec && 'IntersectionObserver' in window) {
-        let heroVisible = true, bookVisible = false;
-        const syncSticky = () => {
-          const modalOpen = Boolean(document.querySelector('.sumie-overlay.open, #warpScreen.firing'));
-          const show = !heroVisible && !bookVisible && !modalOpen;
-          stickyBar.classList.toggle('is-visible', show);
-          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
-        };
-        new IntersectionObserver(e => { heroVisible = Boolean(e[0] && e[0].isIntersecting); syncSticky(); }, { threshold: 0.08 }).observe(heroSec);
-        new IntersectionObserver(e => { bookVisible = Boolean(e[0] && e[0].isIntersecting); syncSticky(); }, { threshold: 0.12 }).observe(bookSec);
-      }
       checkUrlForSessionParam();
       checkUrlForInnerTestParam();
       runWhenActivated(() => { initClarityAndDigitalFootprint(); });
@@ -10594,9 +10561,5 @@
       window.addEventListener('online', () => { flushPendingFeedbackOutbox(); });
     });
   </script>
-  <div class="nn-mobile-sticky-cta" id="nnMobileStickyCta" aria-hidden="true">
-    <div class="nn-sticky-price"><strong>Từ 59K · 0đ Đặt Cọc</strong><span>Nhẹ lòng mới tính phí</span></div>
-    <button type="button" class="nn-sticky-btn" onclick="document.getElementById('sec-booking')?.scrollIntoView({behavior:'smooth'})">Đặt lịch ngay →</button>
-  </div>
 </body>
 </html>

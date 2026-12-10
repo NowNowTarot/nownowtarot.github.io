@@ -1269,6 +1269,7 @@
       if (idx === 8) showWhisper(DATA.catDialogues.act2);
       if (idx === 14) showWhisper(DATA.catDialogues.act3);
 
+      t1Lock = true;
       const stage = $('quizStage');
       stage.classList.add('fading');
       setTimeout(() => {
@@ -1289,27 +1290,31 @@
         });
         $('btnBack').disabled = idx === 0 || session.consecutiveBacktracks >= 3;
         stage.classList.remove('fading');
+        t1Lock = false;
         startItemClock();
       }, 110);
     }
 
     let t1Lock = false;
     function handleTier1Pick(qid, optIdx, uiSlot, btnEl) {
-      if (t1Lock) return;
+      if (t1Lock || !session) return;
+      const idx = session.t1Index;
+      if (idx < 0 || idx >= 18 || qid !== session.order.tier1Order[idx]) return;
       t1Lock = true;
       playSoftChime();
-      Array.from($('qOptions').children).forEach(c => c.classList.remove('selected'));
+      Array.from($('qOptions').children).forEach(c => {
+        c.classList.remove('selected');
+        c.disabled = true;
+      });
       btnEl.classList.add('selected');
 
       const rtMs = readActiveRtMs();
-      const idx = session.t1Index;
       session.t1Responses[idx] = { qid, optIdx, uiSlot, activeRtMs: rtMs };
       session.consecutiveBacktracks = 0;
 
       if (idx === 8) nnTrack.sendProgress('V2 Tầng 1 · 9/18');
 
       setTimeout(() => {
-        t1Lock = false;
         if (idx + 1 < 18) {
           session.t1Index = idx + 1;
           saveSession();
@@ -1319,7 +1324,7 @@
           saveSession();
           submitTier1();
         }
-      }, 250);
+      }, 180);
     }
 
     async function submitTier1() {
@@ -1364,8 +1369,18 @@
         }, wait1);
       } catch (err) {
         catRig.state = 'sit';
-        pendingRetryFn = submitTier1;
-        $('retryMsg').textContent = 'Mạng hơi chập chờn nên chưa nhận được bản đồ Tầng 1. Toàn bộ 18 câu của bạn vẫn được giữ nguyên, bấm thử lại nhé!';
+        t1Lock = false;
+        const msg = (err && err.message) ? err.message : '';
+        const isDataErr = /thiếu|trùng lặp|không hợp lệ|18 câu/i.test(msg);
+        if (isDataErr) {
+          pendingRetryFn = startNewJourney;
+          $('btnRetrySubmit').textContent = 'Làm mới lượt 18 câu →';
+          $('retryMsg').textContent = 'Phiên làm bài vừa bị lệch thứ tự câu do bấm chồng nhịp (' + msg + '). Bấm bên dưới để làm mới sạch sẽ nhé!';
+        } else {
+          pendingRetryFn = submitTier1;
+          $('btnRetrySubmit').textContent = 'Thử mở kết quả lại →';
+          $('retryMsg').textContent = 'Mạng hơi chập chờn nên chưa nhận được bản đồ Tầng 1. Toàn bộ 18 câu của bạn vẫn được giữ nguyên, bấm thử lại nhé!';
+        }
         $('retryModal').classList.add('open');
       }
     }
@@ -1393,6 +1408,7 @@
       $('t2StepLabel').textContent = `Tầng 2 · Thẻ ${idx + 1} / 14`;
       $('btnT2Back').disabled = idx === 0;
 
+      t2Lock = true;
       const stage = $('t2Stage');
       stage.classList.add('fading');
       setTimeout(() => {
@@ -1448,6 +1464,7 @@
           });
         }
         stage.classList.remove('fading');
+        t2Lock = false;
       }, 100);
     }
 
@@ -1487,7 +1504,7 @@
     }
 
     function handleMaxDiffTap(mid, code) {
-      if (t2Lock) return;
+      if (t2Lock || !session || session.t2Index >= 8 || mid !== session.order.maxdiffOrder[session.t2Index]) return;
       playSoftChime();
       if (mdCurBest === code) {
         mdCurBest = null;
@@ -1505,27 +1522,30 @@
         t2Lock = true;
         session.t2MaxdiffResponses[session.t2Index] = { mid, bestCode: mdCurBest, worstCode: mdCurWorst };
         saveSession();
+        Array.from($('t2Options').children).forEach(c => { c.disabled = true; });
         setTimeout(() => {
-          t2Lock = false;
           session.t2Index++;
           renderTier2Step();
-        }, 290);
+        }, 220);
       }
     }
 
     function handleRelPick(rid, optIdx, btnEl) {
-      if (t2Lock) return;
+      if (t2Lock || !session || session.t2Index < 8 || session.t2Index >= 14) return;
+      const rIdx = session.t2Index - 8;
+      if (rid !== session.order.relOrder[rIdx]) return;
       t2Lock = true;
       playSoftChime();
-      Array.from($('t2Options').children).forEach(c => c.classList.remove('selected'));
+      Array.from($('t2Options').children).forEach(c => {
+        c.classList.remove('selected');
+        c.disabled = true;
+      });
       btnEl.classList.add('selected');
 
-      const rIdx = session.t2Index - 8;
       session.t2RelResponses[rIdx] = { rid, optIdx };
       saveSession();
 
       setTimeout(() => {
-        t2Lock = false;
         if (session.t2Index + 1 < 14) {
           session.t2Index++;
           renderTier2Step();
@@ -1533,7 +1553,7 @@
           session.t2Index = 14;
           submitTier2();
         }
-      }, 250);
+      }, 180);
     }
 
     async function submitTier2() {
@@ -1693,7 +1713,7 @@
 
     async function exportViralCard(mode) {
       if (!t1Result) return;
-      nnTrack.sendProgress(`Xuất thẻ ${mode}`, { Export_Format: mode });
+      nnTrack.sendProgress(`Xuất thẻ ${mode}`, { exportCard: mode, Export_Format: mode });
       try {
         await Promise.all([
           document.fonts.load('700 68px "Cormorant Garamond"', 'ÁÂĐÊÔƠƯ'),
@@ -2010,8 +2030,8 @@
         if (session.t2Index > 0) { session.t2Index--; renderTier2Step(); }
       });
 
-      $('btnBookCareer').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Công việc', { Booked_From_Test: true }));
-      $('btnBookLove').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Tình cảm', { Booked_From_Test: true }));
+      $('btnBookCareer').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Công việc', { bookedFromTest: true, Booked_From_Test: true }));
+      $('btnBookLove').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Tình cảm', { bookedFromTest: true, Booked_From_Test: true }));
       $('btnRetake').addEventListener('click', startNewJourney);
       $('btnClearData').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}

@@ -6021,22 +6021,73 @@
       const hintEl = document.getElementById('sliderValueHint');
       if (hintEl) {
         let hint = '';
-        if (currentTimeframe === 'day' && currentMinutes === 60) {
+        if (currentMinutes <= 15) {
           hint = lang === 'en'
-            ? '✨ Save 19K VND vs two 30m sessions (99K instead of 118K)'
-            : '✨ Tiết kiệm 19K so với 2 lần 30p (99K thay vì 118K)';
+            ? '✨ Quick check-in for 1 core question, light and easy to start'
+            : '✨ Gói hỏi nhanh 1 vấn đề cốt lõi, nhẹ nhàng dễ bắt đầu';
+        } else if (currentMinutes <= 30) {
+          hint = lang === 'en'
+            ? '✨ Ideal to explore 1 clear topic deeply with the full NowNow vibe'
+            : '✨ Vừa đủ đào sâu 1 chủ đề rõ ràng, trải nghiệm trọn vibe NowNow';
         } else if (currentTimeframe === 'day' && currentMinutes === 55) {
           hint = lang === 'en'
             ? '✨ Just +2K VND more for the full 60m package (99K)'
             : '✨ Chỉ thêm 2K nữa để nâng trọn gói 60p (99K)';
         } else if (currentTimeframe === 'night' && (currentMinutes === 50 || currentMinutes === 55)) {
           hint = lang === 'en'
-            ? '✨ Reached 60m cap (169K VND) — extra minutes up to 60m included free'
-            : '✨ Đã chạm trần ưu đãi 60p (169K) — tặng thêm phút tới 60p không đổi giá';
-        } else if (currentTimeframe === 'night' && currentMinutes === 60) {
+            ? '✨ Reached 60m cap (169K VND) · extra minutes up to 60m included free'
+            : '✨ Đã chạm trần ưu đãi 60p (169K) · tặng thêm phút tới 60p không đổi giá';
+        } else if (currentMinutes < 60) {
+          const base30 = currentTimeframe === 'day' ? 59 : 119;
+          const curP = calculatePriceK(currentMinutes, currentTimeframe);
+          const cap60 = currentTimeframe === 'day' ? 99 : 169;
+          const saveLinear = Math.max(0, Math.round(((currentMinutes / 30) * base30 - curP) * 10) / 10);
+          const diff60 = Math.max(0, cap60 - curP);
           hint = lang === 'en'
-            ? '✨ Full 60m Night Owl rate (save 69K VND vs two 30m sessions)'
-            : '✨ Mức ưu đãi trọn 60p (tiết kiệm 69K so với 2 lần 30p)';
+            ? `✨ Save ${saveLinear}K VND vs standard rate · Only +${diff60}K for full 60m`
+            : `✨ Tiết kiệm ${saveLinear}K so với tính lẻ · Chỉ thêm ${diff60}K là lên trọn gói 60p`;
+        } else if (currentMinutes === 60) {
+          hint = currentTimeframe === 'day'
+            ? (lang === 'en'
+                ? '✨ Full 60m rate (save 19K VND vs two 30m sessions)'
+                : '✨ Mức ưu đãi trọn 60p (tiết kiệm 19K so với 2 lần 30p)')
+            : (lang === 'en'
+                ? '✨ Full 60m Night Owl rate (save 69K VND vs two 30m sessions)'
+                : '✨ Mức ưu đãi trọn 60p (tiết kiệm 69K so với 2 lần 30p)');
+        } else if (currentMinutes <= 90) {
+          const base30 = currentTimeframe === 'day' ? 59 : 119;
+          const curP = calculatePriceK(currentMinutes, currentTimeframe);
+          const save30 = Math.round((currentMinutes / 30) * base30 - curP);
+          hint = currentTimeframe === 'day'
+            ? (lang === 'en'
+                ? `✨ Save ${save30}K VND vs 30m rate · ~1.6K/min for multi-angle clarity`
+                : `✨ Tiết kiệm ${save30}K so với đặt lẻ 30p · Chỉ còn ~1.6K/phút để gỡ rối đa chiều`)
+            : (lang === 'en'
+                ? `✨ Save ${save30}K VND vs 30m rate · Deep multi-topic Night Owl session`
+                : `✨ Tiết kiệm ${save30}K so với đặt lẻ 30p · Gỡ sâu nhiều nút thắt trong một phiên`);
+        } else if (currentMinutes <= 120) {
+          const base30 = currentTimeframe === 'day' ? 59 : 119;
+          const curP = calculatePriceK(currentMinutes, currentTimeframe);
+          const save30 = Math.round((currentMinutes / 30) * base30 - curP);
+          hint = currentTimeframe === 'day'
+            ? (lang === 'en'
+                ? `✨ Save ${save30}K VND vs 30m rate · Dedicated deep dive across multiple life areas`
+                : `✨ Tiết kiệm ${save30}K so với đặt lẻ 30p · Phiên chuyên sâu cho nhiều nhánh câu hỏi`)
+            : (lang === 'en'
+                ? `✨ Save ${save30}K VND vs 30m rate · Unhurried space to unpack everything`
+                : `✨ Tiết kiệm ${save30}K so với đặt lẻ 30p · Đủ không gian tâm sự và soi chiếu trọn vẹn`);
+        } else {
+          const base30 = currentTimeframe === 'day' ? 59 : 119;
+          const curP = calculatePriceK(currentMinutes, currentTimeframe);
+          const save30 = Math.round((currentMinutes / 30) * base30 - curP);
+          const perMin = (curP / currentMinutes).toFixed(2);
+          hint = currentTimeframe === 'day'
+            ? (lang === 'en'
+                ? `✨ Best value (~${perMin}K/min) · Save ${save30}K VND for a full overview`
+                : `✨ Mức giá hời nhất (~${perMin}K/phút) · Tiết kiệm tới ${save30}K so với đặt lẻ`)
+            : (lang === 'en'
+                ? `✨ Best Night Owl value (~${perMin}K/min) · Save ${save30}K VND for a full deep read`
+                : `✨ Mức giá hời nhất (~${perMin}K/phút) · Tiết kiệm tới ${save30}K cho phiên tổng quan sâu`);
         }
         hintEl.textContent = hint;
       }

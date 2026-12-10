@@ -8940,8 +8940,9 @@
             ${longQuote ? `<button type="button" class="journal-expand-inline is-visible" onclick="toggleJournalQuote(this)">${readMoreTxt}</button>` : ''}
           </div>
           <div class="journal-cat-note"></div>
-          <div class="journal-foot">
+          <div class="journal-foot" style="flex-wrap:wrap;gap:8px;">
             <a href="${p.link}" target="_blank" rel="noopener" class="journal-link">${readOrig}</a>
+            ${({"1": "ho-so-01-hai-dau-hieu-kho-dien-nhat.html", "2": "ho-so-02-hop-nhau-cach-giai-quyet-mau-thuan.html", "3": "ho-so-03-dung-yeu-vi-tiem-nang.html", "4": "ho-so-04-dam-buong-thu-het-han.html", "5": "ho-so-05-tam-quan-vung-vang.html"}[p.num] ? `<a href="${{"1": "ho-so-01-hai-dau-hieu-kho-dien-nhat.html", "2": "ho-so-02-hop-nhau-cach-giai-quyet-mau-thuan.html", "3": "ho-so-03-dung-yeu-vi-tiem-nang.html", "4": "ho-so-04-dam-buong-thu-het-han.html", "5": "ho-so-05-tam-quan-vung-vang.html"}[p.num]}" class="journal-link" style="color:var(--gold);font-weight:600;">Đọc Hồ Sơ + Lật bài →</a>` : '')}
             <button type="button" class="journal-cat-btn" onclick="showThreadsCatComment(${p.num}, this.closest('.journal-card'), true)">${catNote}</button>
           </div>
         </article>`;

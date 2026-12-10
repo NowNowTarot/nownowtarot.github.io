@@ -1,26 +1,15 @@
 # NowNow Tarot
 
-> Tarot kết hợp Tâm lý học Nhận thức (CBT) & Phân tâm học Carl Jung — không mê tín, không phán xét, không dùng AI trả lời thay người.
+> Dịch vụ trải bài Tarot 1:1 trực tuyến kết hợp góc nhìn tâm lý nhận thức phổ thông và biểu tượng học Carl Jung dành cho người từ 18+, chính sách 0đ đặt cọc, nhẹ lòng mới tính phí theo phút thực tế và đặc quyền làm bạn tâm sự 0đ trọn đời.
 
-- Website: https://nownowtarot.github.io/
-- Handle: @nownowtarot
-- Ngôn ngữ hỗ trợ: Tiếng Việt (chính), English
-- Phục vụ: Việt Nam và khách Việt kiều/quốc tế toàn cầu (tự động quy đổi múi giờ)
+NowNow Tarot không bói toán mê tín dị đoan, không phán định số mệnh tuyệt đối, không bán bùa chú và không dùng AI trả lời thay người. Phiên trò chuyện không thay thế chẩn đoán y khoa, trị liệu tâm lý lâm sàng, tư vấn pháp lý hay tài chính.
 
-## Phương pháp & Cam kết cốt lõi
-- **Thấu cảm lý trí (CBT & Carl Jung)**: Dùng 78 lá Tarot như tấm gương phản chiếu nhận thức, gỡ overthinking, ranh giới cảm xúc, tình cảm và định hướng sự nghiệp.
-- **0đ đặt cọc & 100% bảo mật**: Không thu cọc trước, không yêu cầu tên thật, ngày sinh hay ảnh mặt. Trò chuyện tới khi nhẹ lòng mới dừng đồng hồ tính phí.
-- **Làm bạn tâm sự 0đ trọn đời**: Sau 1 phiên xem bài, khách có đặc quyền nhắn tâm sự miễn phí bất cứ khi nào cần người lắng nghe.
+## Core Pages
 
-## Bảng giá & Khung giờ (VNĐ, giờ Việt Nam GMT+7)
-- **Ca Ban Ngày (9h00 – 00:00 VN)**: 29.5K / 15 phút · 59K / 30 phút · 99K / 60 phút (cộng thêm +1.5K/phút).
-- **Ca Cú Đêm (00:00 – 4h00 VN)**: 60K / 15 phút · 119K / 30 phút · 169K / 60 phút (cộng thêm +2.5K/phút, chạm trần ưu đãi 169K cho mốc 50–60 phút).
-- **Hình thức**: Voice Note 2 chiều riêng tư hoặc Gọi Google Meet 1:1 (có gửi ảnh trải bài và ghi âm/video xem lại).
+- [Trang chủ & Đặt lịch 1:1](https://nownowtarot.github.io/index.md): Giới thiệu triết lý, bảng giá Ban Ngày (59K/30p, 99K/60p) và Cú Đêm (169K/60p), hình thức Voice Note 2 chiều hoặc Google Meet 1:1, và quy đổi múi giờ quốc tế.
+- [Trắc nghiệm Nội tâm & Bản đồ Nghề nghiệp (Miễn phí)](https://nownowtarot.github.io/test-noi-tam.md): Bài trắc nghiệm 2 tầng kết hợp 12 Nguyên mẫu Jung × Tarot, 24 sắc thái Vững Tâm/Nhạy Sóng, định hướng nghề Holland RIASEC và so sánh hợp cạ Duo Compare.
+- [Bảng giá, Chính sách 18+ & Câu hỏi thường gặp (FAQ)](https://nownowtarot.github.io/pricing-faq.md): Chính sách 0đ đặt cọc, bảo mật danh tính (không cần tên thật/ngày sinh), quyền xóa file ghi âm và miễn trừ trách nhiệm.
 
-## Kênh đặt lịch & Mạng xã hội chính thức
-- Messenger DM: https://m.me/NowNowTarot
-- Instagram DM: https://ig.me/m/nownowtarot
-- Threads: https://www.threads.com/@nownowtarot
-- Instagram: https://www.instagram.com/nownowtarot/
-- Facebook: https://www.facebook.com/NowNowTarot
-- TikTok: https://www.tiktok.com/@nownowtarot
+## Optional
+
+- [Kho Hồi Âm Thật & Nhật ký Threads](https://nownowtarot.github.io/#sec-feedback): Hồi âm ẩn danh từ khách đã trải bài và tuyển tập 21 bài viết góc nhìn tâm lý từ @nownowtarot.

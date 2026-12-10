@@ -46,6 +46,29 @@
   <link rel="preload" as="image" href="assets/cat-room-bg.webp" fetchpriority="high" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
+    <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/test-noi-tam(.html)?" },
+            { "not": { "href_matches": "/*\\?*session=*" } },
+            { "not": { "href_matches": "/api/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ],
+    "prefetch": [
+      {
+        "where": { "href_matches": "/test-noi-tam(.html)?" },
+        "eagerness": "conservative"
+      }
+    ]
+  }
+  </script>
   <!-- Unified JSON-LD @graph -->
   <script type="application/ld+json">
   {
@@ -60,6 +83,22 @@
         "inLanguage": ["vi-VN", "en"],
         "publisher": {
           "@id": "https://nownowtarot.github.io/#organization"
+        },
+        "hasPart": {
+          "@id": "https://nownowtarot.github.io/test-noi-tam.html#webapp"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nownowtarot.github.io/#webpage",
+        "url": "https://nownowtarot.github.io/",
+        "name": "NowNow Tarot · Trải Bài Tarot 1:1 Online · 0đ Đặt Cọc",
+        "isPartOf": { "@id": "https://nownowtarot.github.io/#website" },
+        "about": { "@id": "https://nownowtarot.github.io/#organization" },
+        "audience": { "@type": "PeopleAudience", "suggestedMinAge": 18 },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".hero-h1", ".hero-sub", ".faq-answer"]
         }
       },
       {
@@ -3867,6 +3906,45 @@
       border-radius: 50%;
       display: block;
     }
+
+    /* === V17 MAX-PING: ZERO-CLS FONT FALLBACK + CONTENT-VISIBILITY + STICKY BAR === */
+    @font-face {
+      font-family: 'Be Vietnam Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 116.90%; ascent-override: 86.40%; descent-override: 21.81%; line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'Cormorant Fallback';
+      src: local('Georgia'), local('Times New Roman');
+      size-adjust: 86.27%; ascent-override: 109.07%; descent-override: 31.30%; line-gap-override: 0%;
+    }
+    #sec-promises { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+    #sec-booking  { content-visibility: auto; contain-intrinsic-size: auto 880px; }
+    #sec-feedback { content-visibility: auto; contain-intrinsic-size: auto 820px; }
+    #sec-journal  { content-visibility: auto; contain-intrinsic-size: auto 920px; }
+    #sec-faq      { content-visibility: auto; contain-intrinsic-size: auto 680px; }
+    .site-footer  { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+    #webReviewsGrid { min-height: 220px; }
+    .cat-slider-fill { transform-origin: left center; will-change: transform; }
+    .cat-slider-runner { will-change: transform; }
+    .nn-mobile-sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 88;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 52px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(16, 12, 10, 0.94); border-top: 1px solid rgba(219, 192, 142, 0.24);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transform: translateY(110%); transition: transform 0.24s ease;
+    }
+    .nn-mobile-sticky-cta.is-visible { transform: translateY(0); }
+    .nn-sticky-price { font-size: 0.78rem; color: #e8dfd0; line-height: 1.25; }
+    .nn-sticky-price strong { color: #dbc08e; font-weight: 600; display: block; }
+    .nn-sticky-btn {
+      padding: 9px 16px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #b32a34, #8f1f27); color: #fff8f0;
+      font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(179, 42, 52, 0.35);
+    }
+    @media (max-width: 820px) { .nn-mobile-sticky-cta { display: flex; } }
   </style>
 </head>
 <body>
@@ -4254,7 +4332,7 @@
             <div class="cf-card pos-p2" id="cfCardP2" onclick="stepFeedbackPhoto(2)"><img alt="Hồi âm kế tiếp" loading="lazy" decoding="async"></div>
             <button type="button" class="fb-nav-btn fb-prev" data-i18n-aria="aria_prev_photo" aria-label="Ảnh trước" onclick="stepFeedbackPhoto(-1)">‹</button>
             <button type="button" class="fb-nav-btn fb-next" data-i18n-aria="aria_next_photo" aria-label="Ảnh tiếp theo" onclick="stepFeedbackPhoto(1)">›</button>
-            <div class="fb-counter-pill" id="fbCounterPill">01 / 52</div>
+            <div class="fb-counter-pill" id="fbCounterPill">01 / 62</div>
           </div>
           <div class="cf-controls-bar">
             <div style="font-size:0.78rem; color:var(--text-muted); text-align:center;" data-i18n="fb_scrub_hint">
@@ -4458,7 +4536,7 @@
     <div id="lightboxStage" class="lightbox-stage" onclick="event.stopPropagation()">
       <img id="lightboxImg" alt="Ảnh hồi âm" class="lightbox-img" draggable="false">
       <div class="lightbox-meta-row">
-        <div id="lightboxCounter" class="lightbox-counter is-hidden">01 / 52</div>
+        <div id="lightboxCounter" class="lightbox-counter is-hidden">01 / 62</div>
         <div class="lightbox-caption" data-i18n="lightbox_hint">Vuốt trái/phải hoặc bấm mũi tên để đổi ảnh · Chạm nền ngoài hoặc nhấn ESC để đóng</div>
       </div>
     </div>
@@ -5296,41 +5374,30 @@
       }
     }
 
+    // V17 Max-Ping: yieldToMain() & runWhenActivated() helpers (iOS WebKit & Speculation Rules safe)
+    function yieldToMain() {
+      if (typeof scheduler !== 'undefined' && typeof scheduler.yield === 'function') {
+        return scheduler.yield();
+      }
+      return new Promise(resolve => setTimeout(resolve, 0));
+    }
+    function runWhenActivated(fn) {
+      if (document.prerendering) {
+        document.addEventListener('prerenderingchange', fn, { once: true });
+      } else {
+        fn();
+      }
+    }
+
     function initWelcomeAndInteractionCatAudio() {
       if (isLikelyBotClient()) return;
-      try {
-        if (sessionStorage.getItem(WELCOME_CAT_SESSION_KEY) === '1') {
-          welcomeCatPlayed = true;
-        }
-      } catch (e) {}
-
-      // Tier 1: Try autoplay welcome meow immediately on entry
-      if (!welcomeCatPlayed && soundOn) {
-        playRandomCatAudio({ force: true, markWelcome: true, isAutoplayAttempt: true });
-      }
-
-      // Tier 2: Unlock audio on first user gesture and play welcome meow once if autoplay was blocked
-      const unlockEvents = ['pointerdown', 'keydown', 'click'];
-      const onFirstGesture = (e) => {
+      // V17 Max-Ping: Zero autoplay & zero global button click audio; only unlock & play when petting cat or toggling sound
+      const unlockEvents = ['pointerdown', 'keydown'];
+      const onFirstGesture = () => {
         audioUnlocked = true;
         unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
-        if (!welcomeCatPlayed && soundOn) {
-          const target = e && e.target && e.target.closest ? e.target.closest('#soundBtn, #catSoundMiniBtn, #footerSoundBtn') : null;
-          if (!target) {
-            playRandomCatAudio({ force: true, markWelcome: true });
-          }
-        }
       };
       unlockEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
-
-      // Global interaction meow for links, popups & interactive buttons with anti-spam cooldown
-      document.addEventListener('click', (e) => {
-        if (!soundOn || !e.target || !e.target.closest) return;
-        const el = e.target.closest('a, button, summary, [role="button"], [role="tab"], .rv-photo-frame, .cf-card');
-        if (!el) return;
-        if (el.closest('#soundBtn, #catSoundMiniBtn, #footerSoundBtn, #roamingCatHitbox')) return;
-        playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
-      }, { passive: true });
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopAllCatAudio();
@@ -5996,9 +6063,13 @@
       const pct = clamp(((currentMinutes - 15) / (180 - 15)) * 100, 0, 100);
       const fill = document.getElementById('catSliderFill');
       const runner = document.getElementById('catSliderRunner');
-      if (fill) fill.style.width = Math.max(2.5, pct).toFixed(2) + '%';
+      if (fill) {
+        fill.style.width = '100%';
+        fill.style.transform = `scaleX(${(Math.max(2.5, pct) / 100).toFixed(4)})`;
+      }
       if (runner) {
-        runner.style.left = pct.toFixed(2) + '%';
+        runner.style.left = '0%';
+        runner.style.transform = `translate3d(calc(${pct.toFixed(2)}% - 50%), -50%, 0)`;
         if (currentMinutes !== _lastSliderMin) {
           runner.classList.add('is-running');
           clearTimeout(_catRunTimer);
@@ -6006,7 +6077,8 @@
           _lastSliderMin = currentMinutes;
         }
       }
-      updateBookingPreview();
+      clearTimeout(window.__nnPreviewRaf);
+      window.__nnPreviewRaf = setTimeout(() => { updateBookingPreview(); }, 55);
     }
 
     const INNER_TEST_ARCHETYPES = {
@@ -7734,19 +7806,40 @@
 
       window.__nnRedrawRoomOnce = () => renderRoomFrame(performance.now(), true);
 
+      let roomRafId = 0;
+      let roomInView = true;
+      function stopRoomLoop() {
+        if (roomRafId) { cancelAnimationFrame(roomRafId); roomRafId = 0; }
+      }
+      function startRoomLoop() {
+        if (roomRafId || isReducedMotion() || document.hidden || !roomInView) return;
+        roomRafId = requestAnimationFrame(frame);
+      }
       function frame(now) {
+        roomRafId = 0;
         if (isReducedMotion()) {
           renderRoomFrame(now, true);
           return;
         }
+        if (document.hidden || !roomInView) return;
         renderRoomFrame(now, false);
-        requestAnimationFrame(frame);
+        roomRafId = requestAnimationFrame(frame);
       }
+      if ('IntersectionObserver' in window) {
+        const roomObs = new IntersectionObserver(entries => {
+          roomInView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (roomInView) startRoomLoop(); else stopRoomLoop();
+        }, { threshold: 0.02 });
+        roomObs.observe(arena);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopRoomLoop(); else startRoomLoop();
+      });
 
       if (isReducedMotion()) {
         renderRoomFrame(performance.now(), true);
       } else {
-        requestAnimationFrame(frame);
+        startRoomLoop();
       }
     }
 
@@ -10244,16 +10337,20 @@
         }, 1500);
       }
 
-      setTimeout(() => { if (!document.hidden) syncFootprint(false); }, 2500);
-      setInterval(() => {
-        if (!document.hidden) {
-          try { localStorage.setItem(FP_LAST_TS_KEY, String(Date.now())); } catch (e) {}
-          flushVisibleDwell();
-          if (fpState.activeSec > fpState.lastSentActiveSec) syncFootprint(false);
-        }
-      }, 15000);
-      document.addEventListener('visibilitychange', () => { if (document.hidden) syncFootprint(true); });
-      window.addEventListener('pagehide', () => syncFootprint(true));
+      // V17 Max-Ping: Eliminated 15s polling (8 -> ~1.15 POST/visit) to survive 38k+ viral visits/day on Free Tier
+      const fpEntryTs = Date.now();
+      function syncFootprintOnExit() {
+        try { localStorage.setItem(FP_LAST_TS_KEY, String(Date.now())); } catch (e) {}
+        flushVisibleDwell();
+        const dwellMs = Date.now() - fpEntryTs;
+        const hasIntent = fpState.catPokes > 0 || fpState.catDrags > 0 || fpState.sliderStops.length > 0 ||
+          fpState.fbWebTabOpened || fpState.threadsReadNums.size > 0 || fpState.visitedSocials.size > 0 ||
+          Boolean(fpState.finalAction && fpState.finalAction !== 'Đang xem trang');
+        if (dwellMs < 5000 && !hasIntent) return;
+        syncFootprint(true);
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) syncFootprintOnExit(); });
+      window.addEventListener('pagehide', () => syncFootprintOnExit());
     }
 
     /* =========================================================================
@@ -10447,21 +10544,59 @@
           el.style.setProperty('--px', e.clientX.toFixed(1) + 'px');
           el.style.setProperty('--py', e.clientY.toFixed(1) + 'px');
           el.style.setProperty('--pr', rot);
-          el.classList.remove('is-pop');
-          void el.offsetWidth;
-          el.classList.add('is-pop');
+          if (typeof el.animate === 'function') {
+            el.style.opacity = '1';
+            el.animate([
+              { transform: `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.55) rotate(${rot})`, opacity: 0.92 },
+              { transform: `translate3d(${e.clientX.toFixed(1)}px, ${(e.clientY - 18).toFixed(1)}px, 0) translate(-50%, -50%) scale(1.18) rotate(${rot})`, opacity: 0 }
+            ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          } else {
+            el.classList.remove('is-pop');
+            requestAnimationFrame(() => el.classList.add('is-pop'));
+          }
         }, { passive: true });
       })();
 
       initCatPlayground();
       initRoamingCatSystem();
-      fetchLiveWebReviews();
+      // V17 Max-Ping: Lazy-load Love Wall 400px before #sec-feedback
+      const fbSec = document.getElementById('sec-feedback');
+      if (fbSec && 'IntersectionObserver' in window) {
+        const lwObs = new IntersectionObserver(entries => {
+          if (entries[0] && entries[0].isIntersecting) {
+            lwObs.disconnect();
+            fetchLiveWebReviews();
+          }
+        }, { rootMargin: '400px 0px' });
+        lwObs.observe(fbSec);
+      } else {
+        fetchLiveWebReviews();
+      }
+      // V17 Max-Ping: Mobile Sticky Conversion Bar (visible only after Hero & outside #sec-booking)
+      const stickyBar = document.getElementById('nnMobileStickyCta');
+      const heroSec = document.getElementById('sec-hero');
+      const bookSec = document.getElementById('sec-booking');
+      if (stickyBar && heroSec && bookSec && 'IntersectionObserver' in window) {
+        let heroVisible = true, bookVisible = false;
+        const syncSticky = () => {
+          const modalOpen = Boolean(document.querySelector('.sumie-overlay.open, #warpScreen.firing'));
+          const show = !heroVisible && !bookVisible && !modalOpen;
+          stickyBar.classList.toggle('is-visible', show);
+          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        };
+        new IntersectionObserver(e => { heroVisible = Boolean(e[0] && e[0].isIntersecting); syncSticky(); }, { threshold: 0.08 }).observe(heroSec);
+        new IntersectionObserver(e => { bookVisible = Boolean(e[0] && e[0].isIntersecting); syncSticky(); }, { threshold: 0.12 }).observe(bookSec);
+      }
       checkUrlForSessionParam();
       checkUrlForInnerTestParam();
-      initClarityAndDigitalFootprint();
+      runWhenActivated(() => { initClarityAndDigitalFootprint(); });
       flushPendingFeedbackOutbox();
       window.addEventListener('online', () => { flushPendingFeedbackOutbox(); });
     });
   </script>
+  <div class="nn-mobile-sticky-cta" id="nnMobileStickyCta" aria-hidden="true">
+    <div class="nn-sticky-price"><strong>Từ 59K · 0đ Đặt Cọc</strong><span>Nhẹ lòng mới tính phí</span></div>
+    <button type="button" class="nn-sticky-btn" onclick="document.getElementById('sec-booking')?.scrollIntoView({behavior:'smooth'})">Đặt lịch ngay →</button>
+  </div>
 </body>
 </html>

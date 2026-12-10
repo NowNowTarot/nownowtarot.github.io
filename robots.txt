@@ -1,19 +1,40 @@
-User-agent: *
-Allow: /
-
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
-User-agent: GPTBot
+User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
-User-agent: ClaudeBot
+User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
 
 Sitemap: https://nownowtarot.github.io/sitemap.xml

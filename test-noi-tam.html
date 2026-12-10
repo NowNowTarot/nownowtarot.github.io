@@ -484,6 +484,28 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "Quiz"],
+    "@id": "https://nownowtarot.github.io/test-noi-tam.html#webapp",
+    "name": "Trắc Nghiệm Nội Tâm & Bản Đồ Nghề Nghiệp NowNow Tarot",
+    "url": "https://nownowtarot.github.io/test-noi-tam.html",
+    "inLanguage": "vi-VN",
+    "applicationCategory": "LifestyleApplication",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "VND",
+      "availability": "https://schema.org/InStock"
+    },
+    "audience": { "@type": "PeopleAudience", "suggestedMinAge": 18 },
+    "about": ["Carl Jung Archetypes", "Holland RIASEC", "Tarot Symbolism", "Non-clinical Self-Reflection"],
+    "provider": { "@id": "https://nownowtarot.github.io/#organization" }
+  }
+  </script>
 </head>
 <body class="act-1">
   <div class="silk-progress-wrap"><div class="silk-progress-bar" id="progressBar"></div></div>
@@ -1714,6 +1736,7 @@
     async function exportViralCard(mode) {
       if (!t1Result) return;
       nnTrack.sendProgress(`Xuất thẻ ${mode}`, { exportCard: mode, Export_Format: mode });
+      await (typeof scheduler !== 'undefined' && typeof scheduler.yield === 'function' ? scheduler.yield() : new Promise(r => setTimeout(r, 0)));
       try {
         await Promise.all([
           document.fonts.load('700 68px "Cormorant Garamond"', 'ÁÂĐÊÔƠƯ'),
@@ -1936,7 +1959,8 @@
 
     function init() {
       $('introCatBubble').textContent = DATA.catDialogues.intro;
-      nnTrack.sendProgress('V2 Mở trang');
+      const runWhenActivated = (fn) => document.prerendering ? document.addEventListener('prerenderingchange', fn, { once: true }) : fn();
+      runWhenActivated(() => nnTrack.sendProgress('V2 Mở trang'));
 
       if (incomingFriend) {
         const fInfo = DATA.archetypeNames[incomingFriend.archId];

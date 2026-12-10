@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Test Nội Tâm &amp; Bản Đồ Nghề Nghiệp | NowNow Tarot</title>
-  <meta name="description" content="Hành Trình Mèo Đen 2 Tầng: 18 câu chạm nhẹ trong 2 phút mở 24 Sắc thái Nguyên mẫu Jung × Tarot, mở khóa thêm 14 thẻ định hướng nghề nghiệp Holland &amp; nhịp quan hệ. 18+, phi lâm sàng, ẩn danh.">
+  <meta name="description" content="Hành Trình Mèo Đen 32 bước liền mạch (~3 phút): mở trọn vẹn 24 Sắc thái Nguyên mẫu Jung × Tarot, Bản Đồ Nghề Nghiệp Sạc Pin chuẩn Holland, Vùng Kỵ Burnout và Nhịp Quan Hệ. 18+, miễn phí, ẩn danh.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0c0a09">
   <link rel="canonical" href="https://nownowtarot.github.io/test-noi-tam.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NowNow Tarot">
   <meta property="og:url" content="https://nownowtarot.github.io/test-noi-tam.html">
-  <meta property="og:title" content="Test Nội Tâm 2 Tầng · Bản Sắc &amp; Nghề Nghiệp | NowNow Tarot">
-  <meta property="og:description" content="2 phút khám phá Nguyên mẫu Jung × Tarot, thẻ viral 9:16 &amp; 4:5, so độ hợp cạ với bạn bè và bản đồ nghề sạc pin chuẩn Holland.">
+  <meta property="og:title" content="Test Nội Tâm &amp; Bản Đồ Nghề Nghiệp | NowNow Tarot">
+  <meta property="og:description" content="32 bước liền mạch mở trọn Bản Đồ Nguyên Mẫu Jung × Tarot, Nghề Sạc Pin Holland, Nhịp Quan Hệ và Thẻ Story 9:16.">
   <meta property="og:image" content="https://nownowtarot.github.io/banner.jpg">
   <meta property="og:locale" content="vi_VN">
   <link rel="icon" type="image/png" href="image_403e9a.png">
@@ -22,19 +22,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #0c0a09;
-      --bg-elev: #151110;
+      --bg-base: #0b0908;
+      --bg-elev: #14100e;
       --bg-card: #171210;
       --bg-card-hover: #211916;
-      --text-main: #e8dfd0;
+      --text-main: #ede5d8;
       --text-opt: #dfd5c6;
-      --text-muted: #9c9080;
+      --text-muted: #9b8f7f;
       --gold: #dbc08e;
-      --gold-soft: rgba(219, 192, 142, 0.16);
+      --gold-dim: rgba(219, 192, 142, 0.55);
+      --gold-soft: rgba(219, 192, 142, 0.14);
       --crimson: #8f1f27;
-      --crimson-bright: #b32a34;
+      --crimson-bright: #b62d37;
       --crimson-soft: rgba(143, 31, 39, 0.24);
-      --border: rgba(219, 192, 142, 0.18);
+      --border: rgba(219, 192, 142, 0.17);
       --border-strong: rgba(219, 192, 142, 0.36);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -46,13 +47,14 @@
       color: var(--text-main);
       font-family: var(--font-sans);
       min-height: 100svh;
-      line-height: 1.58;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    body.act-1 { background: radial-gradient(circle at 50% 0%, #1c1512 0%, #0c0a09 70%); }
-    body.act-2 { background: radial-gradient(circle at 50% 0%, #1d1316 0%, #0c0a09 72%); }
-    body.act-3 { background: radial-gradient(circle at 50% 0%, #15131b 0%, #0c0a09 74%); }
+    body.act-1 { background: radial-gradient(ellipse at 50% 0%, #1c1512 0%, #0b0908 68%); }
+    body.act-2 { background: radial-gradient(ellipse at 50% 0%, #1d1316 0%, #0b0908 70%); }
+    body.act-3 { background: radial-gradient(ellipse at 50% 0%, #16141d 0%, #0b0908 72%); }
+    body.act-4 { background: radial-gradient(ellipse at 50% 0%, #1c1317 0%, #0b0908 72%); }
 
     .view { display: none; width: 100%; }
     .view.active { display: flex; flex-direction: column; }
@@ -63,27 +65,29 @@
       background: rgba(219, 192, 142, 0.1); z-index: 60;
     }
     .silk-progress-bar {
-      height: 100%; width: 4%;
+      height: 100%; width: 3%;
       background: linear-gradient(90deg, var(--crimson), var(--gold));
       transition: width 280ms var(--ease);
-      box-shadow: 0 0 10px rgba(219, 192, 142, 0.5);
+      box-shadow: 0 0 10px rgba(219, 192, 142, 0.45);
     }
 
-    /* INTRO VIEW */
+    /* =========================================================================
+       INTRO VIEW
+    ========================================================================= */
     #viewIntro {
       min-height: 100svh;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px calc(28px + env(safe-area-inset-bottom));
+      padding: 28px 16px calc(32px + env(safe-area-inset-bottom));
     }
     .intro-card {
-      width: 100%; max-width: 560px;
-      background: linear-gradient(180deg, rgba(23, 18, 16, 0.96), rgba(14, 11, 10, 0.98));
+      width: 100%; max-width: 580px;
+      background: linear-gradient(180deg, rgba(24, 19, 17, 0.96), rgba(13, 10, 9, 0.98));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 22px 24px;
+      padding: 32px 24px 26px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58);
     }
     .brand-row {
       display: inline-flex; align-items: center; gap: 10px;
@@ -94,65 +98,75 @@
       border: 1px solid var(--border-strong); object-fit: cover;
     }
     .brand-kicker {
-      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--gold); font-weight: 600;
     }
     .intro-title {
       font-family: var(--font-serif);
-      font-size: clamp(30px, 7vw, 42px);
-      font-weight: 600; line-height: 1.15;
-      color: #f5eee3; margin-bottom: 10px;
+      font-size: clamp(32px, 7.2vw, 44px);
+      font-weight: 600; line-height: 1.14;
+      color: #f6efe4; margin-bottom: 10px;
     }
     .intro-sub {
       font-size: 14.5px; color: var(--text-opt);
-      max-width: 440px; margin: 0 auto 18px;
+      max-width: 450px; margin: 0 auto 16px;
     }
     .intro-cat-stage {
       display: flex; flex-direction: column; align-items: center;
-      margin: 6px auto 16px;
+      margin: 4px auto 18px;
     }
-    #introCatCanvas { width: 112px; height: 96px; cursor: pointer; }
+    #introCatCanvas { width: 116px; height: 98px; cursor: pointer; }
     .intro-cat-bubble {
-      margin-top: 6px; padding: 9px 14px;
-      background: rgba(219, 192, 142, 0.08);
+      margin-top: 6px; padding: 10px 15px;
+      background: rgba(219, 192, 142, 0.07);
       border: 1px solid var(--border);
       border-radius: 14px; font-size: 13px; color: var(--text-main);
-      max-width: 430px;
+      max-width: 440px; line-height: 1.55;
     }
     .duo-invite-banner {
-      display: none; margin: 0 auto 16px; padding: 12px 14px;
+      display: none; margin: 0 auto 16px; padding: 12px 15px;
       background: linear-gradient(135deg, rgba(143, 31, 39, 0.28), rgba(219, 192, 142, 0.12));
       border: 1px solid var(--gold); border-radius: 14px;
-      font-size: 13.5px; color: #f5eee3; text-align: left;
+      font-size: 13.5px; color: #f6efe4; text-align: left;
     }
     .duo-invite-banner.visible { display: block; }
-    .tier-badges {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      margin: 0 0 18px; text-align: left;
+
+    .journey-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 0 0 20px; text-align: left;
     }
-    .tier-badge {
-      padding: 11px 12px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.025);
+    .journey-pill {
+      padding: 10px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.024);
       border: 1px solid var(--border);
     }
-    .tier-badge strong { display: block; font-size: 12.5px; color: var(--gold); margin-bottom: 2px; }
-    .tier-badge span { font-size: 12px; color: var(--text-muted); line-height: 1.4; display: block; }
+    .journey-pill small {
+      display: block; font-size: 10.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 2px;
+    }
+    .journey-pill span { font-size: 12px; color: var(--text-opt); line-height: 1.35; display: block; }
+    @media (max-width: 540px) {
+      .journey-strip { grid-template-columns: 1fr 1fr; }
+      .intro-card { padding: 26px 18px 22px; }
+    }
+
     .btn-primary {
-      width: 100%; min-height: 52px; padding: 14px 20px;
+      width: 100%; min-height: 50px; padding: 13px 20px;
       border-radius: 999px; border: 1px solid var(--gold);
-      background: linear-gradient(135deg, var(--crimson), #6e151c);
-      color: #f5eee3; font-family: var(--font-sans);
-      font-size: 15.5px; font-weight: 600; cursor: pointer;
-      transition: transform 180ms var(--ease), box-shadow 200ms var(--ease);
-      box-shadow: 0 10px 28px rgba(143, 31, 39, 0.35);
+      background: linear-gradient(135deg, var(--crimson), #6c141b);
+      color: #f6efe4; font-family: var(--font-sans);
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: transform 180ms var(--ease), box-shadow 200ms var(--ease), filter 180ms;
+      box-shadow: 0 10px 28px rgba(143, 31, 39, 0.34);
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-primary:hover { filter: brightness(1.07); }
     .btn-primary:active { transform: scale(0.985); }
     .btn-ghost {
-      width: 100%; min-height: 46px; padding: 11px 16px;
+      width: 100%; min-height: 46px; padding: 10px 16px;
       border-radius: 999px; border: 1px solid var(--border-strong);
-      background: rgba(219, 192, 142, 0.06); color: var(--text-main);
-      font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+      background: rgba(219, 192, 142, 0.05); color: var(--text-main);
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
       cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: background 180ms, border-color 180ms;
@@ -168,24 +182,28 @@
       font-size: 12.5px; color: var(--gold); text-decoration: none; opacity: 0.85;
     }
 
-    /* QUIZ VIEW (100dvh MOBILE-FIRST SINGLE-CARD) */
-    #viewQuiz, #viewTier2 {
-      height: 100dvh; min-height: 100svh;
+    /* =========================================================================
+       UNIFIED 32-STEP QUIZ VIEW (SAFE SCROLL ON SMALL SCREENS)
+    ========================================================================= */
+    #viewQuiz {
+      min-height: 100svh;
       max-width: 680px; margin: 0 auto;
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom));
       justify-content: space-between;
-      overflow: hidden;
+      gap: 10px;
     }
     .quiz-topbar {
       display: flex; align-items: center; justify-content: space-between;
-      height: 54px; flex-shrink: 0; gap: 8px;
+      min-height: 54px; flex-shrink: 0; gap: 8px;
+      border-bottom: 1px solid rgba(219, 192, 142, 0.1);
+      padding-bottom: 8px;
     }
-    .quiz-top-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .quiz-seal { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); }
+    .quiz-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .quiz-seal { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; }
     .quiz-progress-label { font-size: 12.5px; color: var(--gold); font-weight: 600; white-space: nowrap; }
     .quiz-act-label { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .quiz-top-right { display: flex; align-items: center; gap: 6px; }
-    #quizCatCanvas { width: 48px; height: 44px; cursor: pointer; flex-shrink: 0; }
+    .quiz-top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    #quizCatCanvas { width: 50px; height: 44px; cursor: pointer; flex-shrink: 0; }
     .icon-btn {
       width: 40px; height: 40px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--bg-elev);
@@ -195,99 +213,109 @@
     .icon-btn.active-on { border-color: var(--gold); background: var(--gold-soft); }
 
     .whisper-strip {
-      min-height: 0; max-height: 0; opacity: 0; overflow: hidden;
-      transition: max-height 240ms var(--ease), opacity 220ms var(--ease), margin 220ms;
-      background: rgba(219, 192, 142, 0.09);
-      border: 1px solid var(--border);
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height 240ms var(--ease), opacity 220ms var(--ease), padding 220ms;
+      background: rgba(219, 192, 142, 0.08);
+      border: 1px solid transparent;
       border-radius: 12px; font-size: 12.5px; color: var(--gold);
-      padding: 0 12px; display: flex; align-items: center; flex-shrink: 0;
+      padding: 0 12px; flex-shrink: 0;
     }
-    .whisper-strip.open { max-height: 52px; opacity: 1; padding: 8px 12px; margin: 4px 0 6px; }
+    .whisper-strip.open {
+      max-height: 72px; opacity: 1; padding: 9px 13px;
+      border-color: var(--border);
+    }
 
     .quiz-stage {
       flex: 1; display: flex; flex-direction: column;
-      justify-content: center; gap: 14px; min-height: 0;
-      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      justify-content: center; gap: 14px;
+      padding: 8px 0;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
     }
-    .quiz-stage.fading { opacity: 0; transform: translateX(-10px); }
+    .quiz-stage.fading { opacity: 0; transform: translateX(-8px); }
+    .q-chapter-tag {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-dim); font-weight: 600;
+    }
     .q-stem {
-      font-size: clamp(17px, 4.4vw, 20px);
-      font-weight: 500; line-height: 1.5;
-      color: var(--text-main);
-      padding: 2px 2px 4px;
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 5.4vw, 28px);
+      font-weight: 600; line-height: 1.32;
+      color: #f6efe4;
     }
     .opts-stack { display: flex; flex-direction: column; gap: 10px; }
     .opt-card {
-      width: 100%; min-height: 56px; padding: 13px 16px;
+      width: 100%; min-height: 54px; padding: 13px 15px;
       text-align: left; border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-opt);
-      font-family: var(--font-sans); font-size: 15px; line-height: 1.48;
+      font-family: var(--font-sans); font-size: 14.5px; line-height: 1.5;
       cursor: pointer; position: relative;
       transition: transform 140ms var(--ease), border-color 160ms, background 160ms;
       display: flex; align-items: center; gap: 12px;
     }
     .opt-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
     .opt-card.selected {
-      transform: scale(0.985);
+      transform: scale(0.988);
       border-color: var(--gold);
       background: var(--crimson-soft);
-      color: #f5eee3;
+      color: #f6efe4;
       box-shadow: inset 3px 0 0 var(--crimson-bright);
     }
     .opt-key {
-      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
       border: 1px solid var(--border-strong); color: var(--gold);
       font-size: 11.5px; font-weight: 600;
       display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* MaxDiff Step Banner & Tags */
+    /* MaxDiff Step Banner & Tags (Steps 19-26) */
     .md-step-banner {
       padding: 10px 14px; border-radius: 12px;
-      font-size: 13.5px; font-weight: 600; text-align: center;
+      font-size: 13px; font-weight: 600; text-align: center;
       border: 1px solid var(--gold);
-      background: rgba(219, 192, 142, 0.12); color: var(--gold);
-      transition: background 200ms, border-color 200ms, color 200ms;
+      background: rgba(219, 192, 142, 0.11); color: var(--gold);
+      transition: background 180ms, border-color 180ms, color 180ms;
     }
     .md-step-banner.step-worst {
       border-color: var(--crimson-bright);
-      background: rgba(179, 42, 52, 0.22); color: #ffd4d7;
+      background: rgba(182, 45, 55, 0.22); color: #ffd7da;
     }
     .opt-card.md-best {
-      border-color: #7ee2a8; background: rgba(46, 139, 87, 0.22); color: #f5eee3;
+      border-color: #7ee2a8; background: rgba(46, 139, 87, 0.22); color: #f6efe4;
     }
     .opt-card.md-worst {
-      border-color: var(--crimson-bright); background: rgba(179, 42, 52, 0.26); color: #f5eee3;
+      border-color: var(--crimson-bright); background: rgba(182, 45, 55, 0.24); color: #f6efe4;
     }
     .md-badge {
-      margin-left: auto; font-size: 11.5px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
     .md-badge.best { background: #2e8b57; color: #fff; }
     .md-badge.worst { background: var(--crimson-bright); color: #fff; }
 
     .quiz-footer {
       display: flex; align-items: center; justify-content: space-between;
-      height: 46px; flex-shrink: 0; gap: 10px;
+      min-height: 46px; flex-shrink: 0; gap: 10px;
+      padding-top: 6px;
     }
     .btn-foot {
-      min-height: 42px; padding: 8px 13px; border-radius: 12px;
+      min-height: 42px; padding: 8px 14px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--bg-elev);
       color: var(--text-opt); font-size: 13px; font-family: var(--font-sans);
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-foot:disabled { opacity: 0.35; cursor: not-allowed; }
-
     body.zen-mode #quizCatCanvas,
     body.zen-mode .quiz-act-label { display: none !important; }
 
-    /* RITUAL VIEW (1.6s CARD FLIP) */
+    /* =========================================================================
+       RITUAL VIEW (1.6s CARD FLIP)
+    ========================================================================= */
     #viewRitual {
       min-height: 100svh; align-items: center; justify-content: center;
       padding: 24px; text-align: center; gap: 18px;
     }
-    .ritual-card-scene { width: 170px; height: 260px; perspective: 900px; }
+    .ritual-card-scene { width: 176px; height: 268px; perspective: 900px; }
     .ritual-card {
       width: 100%; height: 100%; position: relative;
       transform-style: preserve-3d;
@@ -298,7 +326,7 @@
       position: absolute; inset: 0; backface-visibility: hidden;
       border-radius: 18px; border: 1.5px solid var(--gold);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px;
+      padding: 18px;
     }
     .ritual-back {
       background: radial-gradient(circle at 50% 35%, #2b1619, #120d0c);
@@ -308,21 +336,41 @@
       transform: rotateY(180deg);
       background: linear-gradient(160deg, #1d1613, #0f0c0b);
     }
-    .ritual-text { font-family: var(--font-serif); font-size: 22px; color: var(--gold); }
+    .ritual-text { font-family: var(--font-serif); font-size: 22px; color: var(--gold); max-width: 420px; }
     #ritualCatCanvas { width: 96px; height: 84px; }
 
-    /* RESULT VIEW */
+    /* =========================================================================
+       GRAND SUMI-E EDITORIAL RESULT VIEW (2-COL LAPTOP / 1-COL MOBILE)
+    ========================================================================= */
     #viewResult {
-      max-width: 720px; margin: 0 auto;
-      padding: 22px 16px calc(48px + env(safe-area-inset-bottom));
-      gap: 16px;
+      width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 28px 18px calc(56px + env(safe-area-inset-bottom));
+      gap: 20px;
     }
+    .res-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-topbar-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--gold);
+      font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    }
+    .res-topbar-actions { display: flex; align-items: center; gap: 14px; }
+    .res-text-btn {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 12.5px; font-family: var(--font-sans); cursor: pointer;
+      text-decoration: none; transition: color 160ms;
+    }
+    .res-text-btn:hover { color: var(--gold); }
+
     .soft-speed-banner {
-      display: none; padding: 12px 14px; border-radius: 14px;
-      background: rgba(219, 192, 142, 0.1);
+      display: none; padding: 12px 16px; border-radius: 14px;
+      background: rgba(219, 192, 142, 0.08);
       border: 1px solid var(--border-strong);
       font-size: 13px; color: var(--text-main);
-      align-items: flex-start; justify-content: space-between; gap: 10px;
+      align-items: flex-start; justify-content: space-between; gap: 12px;
     }
     .soft-speed-banner.visible { display: flex; }
     .soft-speed-close {
@@ -330,139 +378,251 @@
       font-size: 18px; cursor: pointer; line-height: 1; padding: 2px 4px;
     }
 
-    .res-block {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 18px;
+    /* Duo Compare Banner */
+    #duoResultBlock {
+      display: none;
+      padding: 22px 22px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(143, 31, 39, 0.22), rgba(23, 18, 16, 0.96));
+      border: 1px solid var(--gold);
     }
-    .res-hero {
+    #duoResultBlock.visible { display: block; }
+    .duo-score-big {
+      font-family: var(--font-serif); font-size: 48px; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+
+    /* Editorial 2-Column Layout on Laptop (>= 960px) */
+    .res-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      #viewResult { padding: 34px 28px 64px; }
+      .res-editorial-grid {
+        grid-template-columns: 380px minmax(0, 1fr);
+        gap: 36px;
+      }
+      .res-left-rail {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    /* Left Rail: Archetype Plaque + Viral Export Actions */
+    .res-left-rail { display: flex; flex-direction: column; gap: 16px; }
+    .archetype-plaque {
+      position: relative;
+      padding: 28px 22px 24px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(143, 31, 39, 0.2) 0%, rgba(22, 17, 15, 0.98) 58%);
+      border: 1px solid var(--border-strong);
       text-align: center;
-      background: linear-gradient(180deg, rgba(143, 31, 39, 0.18), rgba(23, 18, 16, 0.98) 65%);
-      border-color: var(--border-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    }
+    .archetype-plaque::before {
+      content: "";
+      position: absolute; inset: 8px;
+      border: 1px solid rgba(219, 192, 142, 0.14);
+      border-radius: 14px; pointer-events: none;
     }
     .res-roman {
-      font-family: var(--font-serif); font-size: 16px;
-      letter-spacing: 0.28em; color: var(--gold); margin-bottom: 6px;
+      font-family: var(--font-serif); font-size: 14px;
+      letter-spacing: 0.26em; color: var(--gold); text-transform: uppercase;
+      margin-bottom: 8px;
     }
     .res-name {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 7.5vw, 44px);
-      font-weight: 700; color: #f5eee3; line-height: 1.12;
+      font-size: clamp(30px, 6.2vw, 40px);
+      font-weight: 700; color: #f6efe4; line-height: 1.14;
     }
-    .res-tarot { font-size: 13.5px; color: var(--gold); margin: 4px 0 12px; }
-    .res-pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+    .res-tarot {
+      font-size: 13px; color: var(--gold); margin: 6px 0 14px;
+      letter-spacing: 0.04em;
+    }
+    .res-pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 14px; }
     .res-pill {
-      padding: 5px 12px; border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(219, 192, 142, 0.08);
-      font-size: 12px; color: var(--gold); font-weight: 500;
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(219, 192, 142, 0.3);
+      background: rgba(219, 192, 142, 0.07);
+      font-size: 11.5px; color: var(--gold); font-weight: 500;
     }
+    .res-tagline { font-size: 14px; color: var(--text-opt); line-height: 1.58; }
     .res-roast {
-      margin: 12px auto 0; padding: 12px 14px; border-radius: 14px;
-      background: rgba(12, 10, 9, 0.55); border-left: 3px solid var(--crimson-bright);
-      font-size: 14px; color: #f5eee3; text-align: left; font-style: italic;
+      margin-top: 16px; padding: 13px 15px; border-radius: 12px;
+      background: rgba(11, 9, 8, 0.6); border-left: 2.5px solid var(--crimson-bright);
+      font-size: 13.5px; color: #f6efe4; text-align: left; font-style: italic;
+      line-height: 1.55;
     }
-    .sec-h3 {
-      font-family: var(--font-serif); font-size: 24px; color: #f5eee3;
-      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+
+    .export-panel {
+      padding: 18px; border-radius: 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
     }
-    .axis-row { margin-bottom: 13px; }
-    .axis-labels {
-      display: flex; justify-content: space-between;
-      font-size: 12px; color: var(--text-muted); margin-bottom: 5px;
+    .export-kicker {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 12px;
     }
-    .axis-labels strong { color: var(--gold); font-weight: 600; }
+    .viral-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .viral-stack .span-2 { grid-column: 1 / -1; }
+    @media (max-width: 400px) { .viral-stack { grid-template-columns: 1fr; } }
+
+    /* Right Column: Magazine Editorial Chapters (Hairline Dividers, Zero AI Box Clutter) */
+    .res-editorial-body { display: flex; flex-direction: column; gap: 0; }
+    .ed-section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ed-section:first-child { padding-top: 4px; }
+    .ed-section:last-child { border-bottom: none; padding-bottom: 8px; }
+    .ed-kicker {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 6px;
+    }
+    .ed-title {
+      font-family: var(--font-serif);
+      font-size: clamp(25px, 5vw, 31px);
+      font-weight: 600; color: #f6efe4; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    /* 2-ROW ZERO-OVERLAP SPECTRUM AXES (PERFECT AT 375px & 1366px) */
+    .axes-list { display: flex; flex-direction: column; gap: 16px; }
+    .axis-row { display: flex; flex-direction: column; gap: 6px; }
+    .axis-top {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px;
+    }
+    .axis-name { font-size: 13.5px; font-weight: 600; color: #f6efe4; }
+    .axis-val { font-size: 12.5px; font-weight: 600; color: var(--gold); white-space: nowrap; }
     .axis-track {
-      height: 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); position: relative;
+      height: 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+    .axis-track-mid {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: rgba(219, 192, 142, 0.24);
     }
     .axis-dot {
       position: absolute; top: 50%; width: 14px; height: 14px;
       border-radius: 50%; transform: translate(-50%, -50%);
       background: radial-gradient(circle, #fff2d6, var(--gold));
       border: 2px solid var(--crimson-bright);
-      box-shadow: 0 0 10px rgba(219, 192, 142, 0.7);
+      box-shadow: 0 0 10px rgba(219, 192, 142, 0.65);
     }
+    .axis-poles {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 11.5px; color: var(--text-muted);
+    }
+    .axis-poles span:last-child { text-align: right; }
+
+    .ed-prose {
+      font-size: 14.5px; color: var(--text-opt); line-height: 1.7;
+      margin-top: 18px;
+    }
+
     .shadow-box {
-      margin-top: 14px; padding: 15px; border-radius: 14px;
-      background: rgba(143, 31, 39, 0.12); border: 1px solid rgba(179, 42, 52, 0.35);
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      background: rgba(143, 31, 39, 0.11);
+      border: 1px solid rgba(182, 45, 55, 0.3);
     }
     .shadow-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 8px;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .shadow-title {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
     }
     .toggle-gentle {
-      padding: 5px 10px; border-radius: 999px; font-size: 11.5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px;
       border: 1px solid var(--border-strong); background: var(--bg-elev);
       color: var(--gold); cursor: pointer; font-family: var(--font-sans);
     }
+
     .compat-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
     }
+    @media (max-width: 520px) { .compat-grid { grid-template-columns: 1fr; } }
     .compat-card {
-      padding: 12px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      font-size: 13px;
+      padding: 13px 15px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      font-size: 13.5px; line-height: 1.5;
     }
-    .compat-card small { display: block; color: var(--gold); font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
-
-    /* Viral Hub */
-    .viral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .viral-grid, .compat-grid, .tier-badges { grid-template-columns: 1fr; } }
-
-    /* Tier 2 Unlock Card (Zeigarnik) */
-    .tier2-unlock-card {
-      background: linear-gradient(145deg, rgba(143, 31, 39, 0.24), rgba(23, 18, 16, 0.98));
-      border: 1.5px solid var(--gold);
-      border-radius: 20px; padding: 22px 18px;
-    }
-    .t2-preview-list {
-      list-style: none; margin: 12px 0 16px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .t2-preview-list li {
-      padding: 9px 12px; border-radius: 10px;
-      background: rgba(12, 10, 9, 0.5); border: 1px dashed var(--border-strong);
-      font-size: 13.5px; color: var(--text-opt);
+    .compat-card small {
+      display: block; color: var(--gold); font-size: 10.5px;
+      margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.12em;
     }
 
-    /* Tier 2 Unlocked Results */
-    #tier2ResultWrap { display: none; flex-direction: column; gap: 16px; }
-    #tier2ResultWrap.visible { display: flex; }
-    .role-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    /* Career Holland & Relationship */
+    .riasec-badge-line {
+      font-size: 14.5px; color: var(--gold); font-weight: 600; margin-bottom: 14px;
+    }
+    .riasec-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) { .riasec-grid { grid-template-columns: 1fr; } }
+    .riasec-item { display: flex; flex-direction: column; gap: 5px; }
+    .riasec-item-top {
+      display: flex; justify-content: space-between; font-size: 12.5px;
+      color: var(--text-opt);
+    }
+    .riasec-item-top strong { color: #f6efe4; font-weight: 600; }
+    .riasec-bar-bg {
+      height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .riasec-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+    }
+
+    .role-group-label {
+      font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin: 14px 0 8px;
+    }
+    .role-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .role-pill {
-      padding: 6px 11px; border-radius: 10px; font-size: 12.5px;
-      background: rgba(219, 192, 142, 0.1); border: 1px solid var(--border-strong);
-      color: #f5eee3;
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px;
+      background: rgba(219, 192, 142, 0.08); border: 1px solid var(--border-strong);
+      color: #f6efe4;
     }
-    .burnout-box {
-      margin-top: 12px; padding: 13px 14px; border-radius: 14px;
-      background: rgba(179, 42, 52, 0.16); border-left: 3px solid var(--crimson-bright);
-      font-size: 13.5px;
+    .role-pill.alt {
+      background: rgba(255, 255, 255, 0.03); border-color: var(--border);
+      color: var(--text-opt);
     }
-    .bridge-box {
-      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
-      background: rgba(219, 192, 142, 0.08); border: 1px solid var(--border);
-      font-size: 13.5px; color: var(--text-main);
+    .callout-note {
+      margin-top: 14px; padding: 13px 15px; border-radius: 12px;
+      background: rgba(219, 192, 142, 0.06); border: 1px solid var(--border);
+      font-size: 13.5px; color: var(--text-main); line-height: 1.6;
+    }
+    .callout-burnout {
+      margin-top: 12px; padding: 13px 15px; border-radius: 12px;
+      background: rgba(182, 45, 55, 0.14); border-left: 3px solid var(--crimson-bright);
+      font-size: 13.5px; color: #f6efe4; line-height: 1.6;
     }
     .action-list {
-      padding-left: 18px; display: flex; flex-direction: column; gap: 8px;
-      font-size: 14px; color: var(--text-opt);
+      padding-left: 20px; display: flex; flex-direction: column; gap: 9px;
+      font-size: 14px; color: var(--text-opt); line-height: 1.6;
     }
 
-    /* Duo Compare Result */
-    #duoResultBlock {
-      display: none;
-      background: linear-gradient(135deg, rgba(143, 31, 39, 0.24), rgba(23, 18, 16, 0.96));
-      border: 1.5px solid var(--gold);
+    /* Soft Booking Handoff */
+    .booking-band {
+      padding: 24px 20px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(143, 31, 39, 0.16), rgba(20, 16, 14, 0.96));
+      border: 1px solid var(--border-strong);
+      text-align: center;
     }
-    #duoResultBlock.visible { display: block; }
-    .duo-score-big {
-      font-family: var(--font-serif); font-size: 46px; font-weight: 700;
-      color: var(--gold); line-height: 1;
+    .booking-cta-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 16px 0 12px;
     }
+    @media (max-width: 540px) { .booking-cta-row { grid-template-columns: 1fr; } }
 
-    /* Modal (IAB Image Save & Error Retry) */
+    /* Modal & Toast */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 100;
       background: rgba(0, 0, 0, 0.84); padding: 18px;
@@ -477,7 +637,7 @@
     .modal-box img { width: 100%; border-radius: 12px; margin: 10px 0; border: 1px solid var(--border); }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #1f1917; border: 1px solid var(--gold); color: #f5eee3;
+      background: #1f1917; border: 1px solid var(--gold); color: #f6efe4;
       padding: 10px 18px; border-radius: 999px; font-size: 13px;
       opacity: 0; pointer-events: none; transition: opacity 220ms, transform 220ms; z-index: 120;
       white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
@@ -517,53 +677,49 @@
     <div class="intro-card">
       <div class="brand-row">
         <img src="image_403e9a.png" alt="NowNow Tarot" class="brand-seal">
-        <span class="brand-kicker">NowNow Tarot · Bản Đồ Nội Tâm V2</span>
+        <span class="brand-kicker">NowNow Tarot · Bản Đồ Nội Tâm</span>
       </div>
       <h1 class="intro-title">Đêm Dạo Phố Cùng Mèo Đen</h1>
-      <p class="intro-sub">Chỉ 2 phút để mở khóa 24 Sắc thái Nguyên mẫu Jung × Tarot, so độ hợp cạ với bạn bè và khám phá Bản Đồ Nghề Nghiệp Sạc Pin.</p>
+      <p class="intro-sub">Một hành trình liền mạch 32 bước trong khoảng 3 phút để mở trọn 24 Sắc thái Nguyên mẫu Jung × Tarot, Bản Đồ Nghề Sạc Pin và Nhịp Quan Hệ của riêng bạn.</p>
 
       <div id="duoInviteBanner" class="duo-invite-banner"></div>
 
       <div class="intro-cat-stage">
-        <canvas id="introCatCanvas" width="224" height="192" aria-label="Bé Mèo Đen NowNow"></canvas>
+        <canvas id="introCatCanvas" width="232" height="196" aria-label="Bé Mèo Đen NowNow"></canvas>
         <div class="intro-cat-bubble" id="introCatBubble"></div>
       </div>
 
-      <div class="tier-badges">
-        <div class="tier-badge">
-          <strong>✦ Tầng 1 · 18 câu (2 phút)</strong>
-          <span>Mở ngay 24 Sắc thái Nguyên mẫu, thẻ Story 9:16, 4:5 và Link Hợp Cạ.</span>
-        </div>
-        <div class="tier-badge">
-          <strong>⚡ Tầng 2 · +14 thẻ (90 giây)</strong>
-          <span>Tự nguyện mở thêm Nghề Sạc Pin chuẩn Holland, Vùng kỵ Burnout &amp; Nhịp Yêu.</span>
-        </div>
+      <div class="journey-strip">
+        <div class="journey-pill"><small>Chặng I</small><span>Phản xạ đời thường</span></div>
+        <div class="journey-pill"><small>Chặng II</small><span>Ngã rẽ &amp; Áp lực</span></div>
+        <div class="journey-pill"><small>Chặng III</small><span>Nghề Sạc Pin</span></div>
+        <div class="journey-pill"><small>Chặng IV</small><span>Nhịp Quan Hệ</span></div>
       </div>
 
-      <button type="button" id="btnStart" class="btn-primary">Bắt đầu hành trình 2 phút →</button>
+      <button type="button" id="btnStart" class="btn-primary">Bắt đầu hành trình 32 bước →</button>
       <div id="resumeBox" class="resume-box">
         <button type="button" id="btnResume" class="btn-ghost">Tiếp tục lượt đang làm dở 🐾</button>
       </div>
 
-      <p class="intro-meta">Miễn phí · Ẩn danh · 18+ phi lâm sàng · Không cần đăng nhập hay để lại email.</p>
+      <p class="intro-meta">Miễn phí 100% · Ẩn danh · 18+ phi lâm sàng · Mở trọn kết quả trong 1 lượt duy nhất.</p>
       <a href="index.html" class="back-home-link">← Quay lại trang chính NowNow Tarot</a>
     </div>
   </section>
 
   <!-- =========================================================================
-       2. TIER 1 QUIZ VIEW (18 QUESTIONS, 100dvh)
+       2. UNIFIED 32-STEP QUIZ VIEW (18 CORE/WAVE + 8 MAXDIFF + 6 RELATIONSHIP)
   ========================================================================= -->
   <section id="viewQuiz" class="view">
     <header class="quiz-topbar">
       <div class="quiz-top-left">
         <img src="image_403e9a.png" alt="NowNow" class="quiz-seal">
-        <div>
-          <div class="quiz-progress-label" id="quizStepLabel">Câu 1 / 18</div>
-          <div class="quiz-act-label" id="quizActLabel">Hồi 1 · Đêm Dạo Phố</div>
+        <div style="min-width:0;">
+          <div class="quiz-progress-label" id="quizStepLabel">Bước 1 / 32</div>
+          <div class="quiz-act-label" id="quizActLabel">Chặng I · Nhịp Đời Thường</div>
         </div>
       </div>
       <div class="quiz-top-right">
-        <canvas id="quizCatCanvas" width="96" height="88" title="Nựng Mèo Đen"></canvas>
+        <canvas id="quizCatCanvas" width="100" height="88" title="Nựng Mèo Đen"></canvas>
         <button type="button" id="btnSound" class="icon-btn" aria-label="Bật tắt âm thanh">🔕</button>
         <button type="button" id="btnZen" class="icon-btn" aria-label="Chế độ tập trung">🌙</button>
       </div>
@@ -572,18 +728,20 @@
     <div class="whisper-strip" id="whisperStrip" aria-live="polite"></div>
 
     <main class="quiz-stage" id="quizStage">
+      <div class="q-chapter-tag" id="qChapterTag">CHẶNG I · ĐÊM DẠO PHỐ</div>
+      <div id="mdStepBanner" class="md-step-banner" style="display:none;"></div>
       <div class="q-stem" id="qStem"></div>
       <div class="opts-stack" id="qOptions"></div>
     </main>
 
     <footer class="quiz-footer">
-      <button type="button" id="btnBack" class="btn-foot">← Câu trước</button>
-      <span style="font-size:11.5px;color:var(--text-muted);" id="quizSaveHint">Đã lưu tự động</span>
+      <button type="button" id="btnBack" class="btn-foot">← Bước trước</button>
+      <span style="font-size:11.5px;color:var(--text-muted);" id="quizSaveHint">Tự động lưu từng bước</span>
     </footer>
   </section>
 
   <!-- =========================================================================
-       3. RITUAL VIEW (1.6s CARD FLIP — ZERO BLOCKING)
+       3. RITUAL VIEW (1.6s CARD FLIP)
   ========================================================================= -->
   <section id="viewRitual" class="view">
     <canvas id="ritualCatCanvas" width="192" height="168"></canvas>
@@ -591,178 +749,153 @@
       <div class="ritual-card" id="ritualCard">
         <div class="ritual-face ritual-back">
           <img src="image_403e9a.png" alt="NowNow" style="width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);margin-bottom:12px;">
-          <div style="font-family:var(--font-serif);font-size:16px;color:var(--gold);letter-spacing:0.16em;">NOWNOW TAROT</div>
+          <div style="font-family:var(--font-serif);font-size:15px;color:var(--gold);letter-spacing:0.18em;">NOWNOW TAROT</div>
         </div>
         <div class="ritual-face ritual-front">
           <div id="ritualRoman" style="font-family:var(--font-serif);font-size:20px;color:var(--gold);letter-spacing:0.2em;">I</div>
-          <div id="ritualArchName" style="font-family:var(--font-serif);font-size:24px;color:#f5eee3;margin-top:8px;font-weight:700;"></div>
+          <div id="ritualArchName" style="font-family:var(--font-serif);font-size:24px;color:#f6efe4;margin-top:8px;font-weight:700;"></div>
         </div>
       </div>
     </div>
-    <div class="ritual-text" id="ritualText">18 nét mực đã chạm đủ trên giấy...</div>
+    <div class="ritual-text" id="ritualText">32 nét mực đã chạm đủ trên mặt giấy...</div>
   </section>
 
   <!-- =========================================================================
-       4. TIER 2 INTERACTIVE VIEW (8 MAXDIFF + 6 RELATIONSHIP)
+       4. GRAND SUMI-E EDITORIAL RESULT VIEW (ALL-IN-ONE UNIFIED REPORT)
   ========================================================================= -->
-  <section id="viewTier2" class="view">
-    <header class="quiz-topbar">
-      <div class="quiz-top-left">
+  <section id="viewResult" class="view">
+    <header class="res-topbar">
+      <a href="index.html" class="res-topbar-brand">
         <img src="image_403e9a.png" alt="NowNow" class="quiz-seal">
-        <div>
-          <div class="quiz-progress-label" id="t2StepLabel">Tầng 2 · Thẻ 1 / 14</div>
-          <div class="quiz-act-label" id="t2SubLabel">Bản Đồ Nghề Nghiệp Holland</div>
-        </div>
-      </div>
-      <div class="quiz-top-right">
-        <button type="button" id="btnExitTier2" class="btn-foot">✕ Về kết quả</button>
+        <span>NowNow Tarot · Hồ Sơ Nội Tâm</span>
+      </a>
+      <div class="res-topbar-actions">
+        <button type="button" id="btnRetake" class="res-text-btn">Làm lại</button>
+        <button type="button" id="btnClearData" class="res-text-btn">Xóa lượt này</button>
       </div>
     </header>
 
-    <main class="quiz-stage" id="t2Stage">
-      <div id="mdStepBanner" class="md-step-banner" style="display:none;"></div>
-      <div class="q-stem" id="t2Stem"></div>
-      <div class="opts-stack" id="t2Options"></div>
-    </main>
-
-    <footer class="quiz-footer">
-      <button type="button" id="btnT2Back" class="btn-foot">← Thẻ trước</button>
-      <span style="font-size:11.5px;color:var(--text-muted);" id="t2Hint">Chạm lại để đổi lựa chọn</span>
-    </footer>
-  </section>
-
-  <!-- =========================================================================
-       5. RESULT VIEW (TIER 1 ALWAYS UNLOCKED + TIER 2 EXPANDABLE)
-  ========================================================================= -->
-  <section id="viewResult" class="view">
-    <!-- Dismissible soft banner ONLY for speed_test (NEVER blocks!) -->
     <div id="softSpeedBanner" class="soft-speed-banner">
       <span id="softSpeedText"></span>
       <button type="button" class="soft-speed-close" id="btnCloseSpeedNote" aria-label="Đóng ghi chú">×</button>
     </div>
 
-    <!-- Duo Compare Result (visible when opened via ?compare= or #c=) -->
-    <div id="duoResultBlock" class="res-block">
-      <div style="font-size:11.5px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">✦ Kết Quả So Độ Hợp Cạ Đôi</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+    <div id="duoResultBlock">
+      <div style="font-size:11px;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">So Độ Hợp Cạ Đôi</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
-          <div id="duoPairNames" style="font-family:var(--font-serif);font-size:24px;color:#f5eee3;font-weight:700;"></div>
-          <div id="duoVerdict" style="font-size:13.5px;color:var(--gold);"></div>
+          <div id="duoPairNames" style="font-family:var(--font-serif);font-size:26px;color:#f6efe4;font-weight:700;"></div>
+          <div id="duoVerdict" style="font-size:13.5px;color:var(--gold);margin-top:2px;"></div>
         </div>
         <div class="duo-score-big" id="duoScorePct">88%</div>
       </div>
-      <p id="duoDetail" style="font-size:13.5px;color:var(--text-opt);margin-bottom:12px;"></p>
-      <button type="button" id="btnExportDuo" class="btn-primary">Tải Thẻ Hợp Cạ Đôi 9:16 🐾</button>
+      <p id="duoDetail" style="font-size:13.5px;color:var(--text-opt);margin-bottom:14px;"></p>
+      <button type="button" id="btnExportDuo" class="btn-primary" style="max-width:300px;">Tải Thẻ Hợp Cạ Đôi 9:16</button>
     </div>
 
-    <!-- Block 1: Hero Archetype & 24 Shades -->
-    <div class="res-block res-hero">
-      <div class="res-roman" id="resRoman">I</div>
-      <h2 class="res-name" id="resName"></h2>
-      <div class="res-tarot" id="resTarot"></div>
-      <div class="res-pill-row" id="resPills"></div>
-      <p id="resTagline" style="font-size:15px;color:var(--text-main);max-width:520px;margin:0 auto;"></p>
-      <div class="res-roast" id="resRoast"></div>
-    </div>
-
-    <!-- Block 2: Viral Hub (100% ALWAYS UNLOCKED!) -->
-    <div class="res-block" id="exportPanel">
-      <h3 class="sec-h3">✨ Lưu Thẻ &amp; Rủ Bạn So Hợp Cạ</h3>
-      <div class="viral-grid">
-        <button type="button" id="btnExport916" class="btn-primary">Tải Thẻ Story 9:16</button>
-        <button type="button" id="btnExport45" class="btn-ghost">Tải Thẻ Threads 4:5</button>
-        <button type="button" id="btnCopyCompare" class="btn-ghost">🔗 Tạo Link Hợp Cạ</button>
-        <button type="button" id="btnCopyThreads" class="btn-ghost">📋 Copy mở bài Threads</button>
-      </div>
-    </div>
-
-    <!-- Block 3: 5 Axes + Portrait + Shadow -->
-    <div class="res-block">
-      <h3 class="sec-h3">🧭 Phổ 5 Trục Nội Tâm &amp; Phản Xạ Áp Lực</h3>
-      <div id="axesChart"></div>
-      <p id="resPortrait" style="font-size:14.5px;color:var(--text-opt);margin-top:14px;"></p>
-
-      <div class="shadow-box">
-        <div class="shadow-head">
-          <strong style="color:var(--gold);font-size:14px;">🌑 Bóng Tối Nghịch Lý</strong>
-          <button type="button" id="btnGentleMode" class="toggle-gentle">Đọc dịu nhẹ: Tắt</button>
+    <div class="res-editorial-grid">
+      <!-- LEFT RAIL: STICKY ARCHETYPE PLAQUE + EXPORT HUB -->
+      <aside class="res-left-rail">
+        <div class="archetype-plaque">
+          <div class="res-roman" id="resRoman">I</div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-tarot" id="resTarot"></div>
+          <div class="res-pill-row" id="resPills"></div>
+          <p class="res-tagline" id="resTagline"></p>
+          <div class="res-roast" id="resRoast"></div>
         </div>
-        <p id="resShadow" style="font-size:14px;color:var(--text-main);"></p>
-      </div>
 
-      <div class="compat-grid">
-        <div class="compat-card">
-          <small>💛 Hợp cạ sạc pin</small>
-          <div id="resBestMatch"></div>
+        <div class="export-panel" id="exportPanel">
+          <div class="export-kicker">Lưu Thẻ &amp; So Hợp Cạ</div>
+          <div class="viral-stack">
+            <button type="button" id="btnExport916" class="btn-primary span-2">Tải Thẻ Story 9:16</button>
+            <button type="button" id="btnExport45" class="btn-ghost">Thẻ Threads 4:5</button>
+            <button type="button" id="btnCopyCompare" class="btn-ghost">Link Hợp Cạ</button>
+            <button type="button" id="btnCopyThreads" class="btn-ghost span-2">Copy mở bài đăng Threads</button>
+          </div>
         </div>
-        <div class="compat-card">
-          <small>⚡ Dễ cấn nhưng giúp lớn</small>
-          <div id="resGrowthMatch"></div>
-        </div>
-      </div>
-    </div>
+      </aside>
 
-    <!-- Block 4A: Tier 2 1-Tap Free Unlock CTA -->
-    <div class="tier2-unlock-card" id="tier2UnlockCard">
-      <div style="font-size:11.5px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;">⚡ Mở Khóa Tầng 2 · Miễn Phí 0đ · ~90 Giây</div>
-      <h3 class="sec-h3" style="margin-bottom:6px;">Mở Bản Đồ Nghề Nghiệp &amp; Mối Quan Hệ</h3>
-      <p style="font-size:14px;color:var(--text-opt);">Tầng 1 mới soi ra bạn là ai. Thêm 14 thẻ chạm siêu tốc để mở khóa 576 tổ hợp định hướng thực tế:</p>
-      <ul class="t2-preview-list">
-        <li>🔒 <strong>Nghề nghiệp &amp; Cách kiếm tiền chuẩn Holland:</strong> Top 6 vị trí cực hợp tại Việt Nam + Môi trường nuôi pin.</li>
-        <li>🔒 <strong>Vùng kỵ Burnout:</strong> Chỉ đích danh kiểu công việc càng làm càng kiệt sức.</li>
-        <li>🔒 <strong>Nhịp Yêu &amp; Hành Động 7 Ngày:</strong> Cách bạn phản xạ khi xung đột + 3 việc làm ngay tuần này.</li>
-      </ul>
-      <button type="button" id="btnStartTier2" class="btn-primary">Mở khóa Tầng 2 ngay (+14 thẻ) →</button>
-    </div>
+      <!-- RIGHT EDITORIAL BODY -->
+      <div class="res-editorial-body">
+        <!-- CHAPTER I -->
+        <article class="ed-section">
+          <div class="ed-kicker">I · Phổ Nội Tâm &amp; Phản Xạ Áp Lực</div>
+          <h3 class="ed-title">Cấu Trúc Năng Lượng Của Bạn</h3>
+          <div class="axes-list" id="axesChart"></div>
+          <p class="ed-prose" id="resPortrait"></p>
 
-    <!-- Block 4B: Tier 2 Unlocked Results -->
-    <div id="tier2ResultWrap">
-      <div class="res-block">
-        <h3 class="sec-h3">💼 Bản Đồ Nghề Nghiệp Chuẩn Holland</h3>
-        <div style="font-size:14px;color:var(--gold);font-weight:600;margin-bottom:6px;" id="resRiasecTitle"></div>
-        <div id="riasecBars" style="margin:10px 0 14px;"></div>
-        <p id="resCareerCharge" style="font-size:14px;color:var(--text-main);margin-bottom:8px;"></p>
-        <p id="resCareerEnv" style="font-size:13.5px;color:var(--text-opt);margin-bottom:10px;"></p>
-        <div style="font-size:12.5px;color:var(--gold);font-weight:600;">Sở trường kiếm tiền tại Việt Nam:</div>
-        <div class="role-pills" id="resCoreRoles"></div>
-        <div style="font-size:12.5px;color:var(--text-muted);font-weight:600;">Nhánh rẽ tiềm năng:</div>
-        <div class="role-pills" id="resAltRoles"></div>
-        <div class="bridge-box" id="resParadoxBridge"></div>
-        <div class="burnout-box" id="resBurnout"></div>
-      </div>
+          <div class="shadow-box">
+            <div class="shadow-head">
+              <span class="shadow-title">Bóng Tối Nghịch Lý</span>
+              <button type="button" id="btnGentleMode" class="toggle-gentle">Đọc dịu nhẹ: Tắt</button>
+            </div>
+            <p id="resShadow" style="font-size:14px;color:var(--text-main);line-height:1.65;"></p>
+          </div>
 
-      <div class="res-block">
-        <h3 class="sec-h3">💞 Nhịp Quan Hệ &amp; La Bàn 7 Ngày</h3>
-        <div style="font-size:14px;color:var(--gold);font-weight:600;margin-bottom:6px;" id="resRelName"></div>
-        <p id="resRelLove" style="font-size:14px;color:var(--text-main);margin-bottom:8px;"></p>
-        <p id="resRelConflict" style="font-size:13.5px;color:var(--text-opt);margin-bottom:8px;"></p>
-        <p id="resRelPartner" style="font-size:13.5px;color:var(--text-opt);margin-bottom:14px;"></p>
-        <div style="font-size:13px;color:var(--gold);font-weight:600;margin-bottom:8px;">✦ 3 Hành động cụ thể trong 7 ngày tới:</div>
-        <ol class="action-list" id="resActions7"></ol>
-      </div>
-    </div>
+          <div class="compat-grid">
+            <div class="compat-card">
+              <small>Hợp cạ sạc pin</small>
+              <div id="resBestMatch"></div>
+            </div>
+            <div class="compat-card">
+              <small>Dễ cấn nhưng giúp lớn</small>
+              <div id="resGrowthMatch"></div>
+            </div>
+          </div>
+        </article>
 
-    <!-- Block 5: Soft CTA to NowNow Tarot 1-on-1 -->
-    <div class="res-block" style="text-align:center;border-color:var(--border-strong);">
-      <div style="font-size:11.5px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">🕯️ Bàn Trà 1:1 NowNow Tarot</div>
-      <p id="resCtaPrompt" style="font-size:14.5px;color:var(--text-main);margin-bottom:14px;"></p>
-      <div class="viral-grid" style="margin-bottom:10px;">
-        <a id="btnBookCareer" href="index.html#sec-booking" class="btn-primary">Soi Công Việc cùng Now (0đ cọc) →</a>
-        <a id="btnBookLove" href="index.html#sec-booking" class="btn-ghost">Soi Tình Cảm cùng Now →</a>
+        <!-- CHAPTER II: CAREER HOLLAND -->
+        <article class="ed-section" id="secCareer">
+          <div class="ed-kicker">II · Bản Đồ Nghề Nghiệp Holland</div>
+          <h3 class="ed-title">Nghề Sạc Pin &amp; Vùng Kỵ Burnout</h3>
+          <div class="riasec-badge-line" id="resRiasecTitle"></div>
+          <div class="riasec-grid" id="riasecBars"></div>
+          <p id="resCareerCharge" style="font-size:14px;color:var(--text-main);margin-bottom:8px;line-height:1.65;"></p>
+          <p id="resCareerEnv" style="font-size:13.5px;color:var(--text-opt);line-height:1.65;"></p>
+
+          <div class="role-group-label">Sở trường kiếm tiền tại Việt Nam</div>
+          <div class="role-pills" id="resCoreRoles"></div>
+          <div class="role-group-label" style="color:var(--text-muted);">Nhánh rẽ tiềm năng</div>
+          <div class="role-pills" id="resAltRoles"></div>
+
+          <div class="callout-note" id="resParadoxBridge"></div>
+          <div class="callout-burnout" id="resBurnout"></div>
+        </article>
+
+        <!-- CHAPTER III: RELATIONSHIP & 7-DAY COMPASS -->
+        <article class="ed-section" id="secRel">
+          <div class="ed-kicker">III · Nhịp Quan Hệ &amp; La Bàn 7 Ngày</div>
+          <h3 class="ed-title" id="resRelName">Cách Bạn Yêu &amp; Giữ Nhịp</h3>
+          <p id="resRelLove" style="font-size:14px;color:var(--text-main);margin-bottom:10px;line-height:1.65;"></p>
+          <p id="resRelConflict" style="font-size:13.5px;color:var(--text-opt);margin-bottom:10px;line-height:1.65;"></p>
+          <p id="resRelPartner" style="font-size:13.5px;color:var(--text-opt);margin-bottom:16px;line-height:1.65;"></p>
+
+          <div class="role-group-label">3 Hành động nhỏ cho 7 ngày tới</div>
+          <ol class="action-list" id="resActions7"></ol>
+        </article>
+
+        <!-- CHAPTER IV: SOFT BOOKING HANDOFF -->
+        <article class="ed-section">
+          <div class="booking-band">
+            <div class="ed-kicker" style="margin-bottom:6px;">IV · Bàn Trà 1:1 NowNow Tarot</div>
+            <p id="resCtaPrompt" style="font-size:14.5px;color:var(--text-main);max-width:540px;margin:0 auto;"></p>
+            <div class="booking-cta-row">
+              <a id="btnBookCareer" href="index.html#sec-booking" class="btn-primary">Soi Công Việc cùng Now (0đ cọc) →</a>
+              <a id="btnBookLove" href="index.html#sec-booking" class="btn-ghost">Soi Tình Cảm cùng Now →</a>
+            </div>
+            <a href="index.html#sec-journal" style="font-size:12.5px;color:var(--gold);text-decoration:none;">Ghé đọc Tạp chí Threads ↗</a>
+            <p id="resLegalNote" style="margin-top:14px;font-size:11.5px;color:var(--text-muted);line-height:1.6;text-align:left;"></p>
+          </div>
+        </article>
       </div>
-      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px;">
-        <a href="index.html#sec-journal" style="font-size:12.5px;color:var(--gold);text-decoration:none;">Ghé đọc Tạp chí Threads ↗</a>
-        <button type="button" id="btnRetake" style="background:none;border:none;color:var(--text-muted);font-size:12.5px;cursor:pointer;text-decoration:underline;">Làm lại từ đầu</button>
-        <button type="button" id="btnClearData" style="background:none;border:none;color:var(--text-muted);font-size:12.5px;cursor:pointer;text-decoration:underline;">Xóa dữ liệu lượt này</button>
-      </div>
-      <p id="resLegalNote" style="margin-top:14px;font-size:11.5px;color:var(--text-muted);line-height:1.55;"></p>
     </div>
   </section>
 
   <!-- Image Save Modal for In-App Browsers -->
   <div id="imgModal" class="modal-backdrop">
     <div class="modal-box">
-      <div style="font-family:var(--font-serif);font-size:22px;color:var(--gold);">Thẻ Kết Quả Của Bạn ✨</div>
+      <div style="font-family:var(--font-serif);font-size:22px;color:var(--gold);">Thẻ Kết Quả Của Bạn</div>
       <p style="font-size:12.5px;color:var(--text-opt);margin-top:4px;">Nhấn giữ vào ảnh bên dưới → Lưu vào Ảnh (hoặc mở bằng Safari/Chrome).</p>
       <img id="modalPreviewImg" alt="Thẻ kết quả NowNow Tarot">
       <button type="button" id="btnCloseImgModal" class="btn-ghost">Đóng lại</button>
@@ -773,7 +906,7 @@
   <div id="retryModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="font-family:var(--font-serif);font-size:22px;color:var(--gold);">Mạng hơi chập chờn 🐾</div>
-      <p id="retryMsg" style="font-size:13.5px;color:var(--text-opt);margin:10px 0 16px;">Mèo Đen vẫn giữ nguyên toàn bộ câu trả lời của bạn. Bấm thử lại để mở kết quả nhé!</p>
+      <p id="retryMsg" style="font-size:13.5px;color:var(--text-opt);margin:10px 0 16px;">Mèo Đen vẫn giữ nguyên toàn bộ 32 bước của bạn. Bấm thử lại để mở kết quả nhé!</p>
       <button type="button" id="btnRetrySubmit" class="btn-primary" style="margin-bottom:8px;">Thử mở kết quả lại →</button>
       <button type="button" id="btnCloseRetry" class="btn-ghost">Đóng</button>
     </div>
@@ -781,20 +914,22 @@
 
   <div id="toast" class="toast"></div>
 
-  <script id="testV2Data" type="application/json">{"meta":{"version":"2.0.0","locale":"vi-VN","brand":"NowNow Tarot","canonicalUrl":"https://nownowtarot.github.io/test-noi-tam.html","bookingUrl":"https://nownowtarot.github.io/#sec-booking","journalUrl":"https://nownowtarot.github.io/#sec-journal","minAge":18,"disclaimerVi":"Công cụ tự soi chiếu tâm lý nhận thức phổ thông kết hợp biểu tượng học Carl Jung, Tarot và khung định hướng nghề nghiệp Holland dành cho người từ 18+. Hoàn toàn không mang tính chẩn đoán y khoa, tâm lý lâm sàng hay bói toán mê tín dị đoan; kết quả được xử lý ẩn danh và không thu thập thông tin định danh cá nhân."},"axes":[{"code":"L","index":0,"nameVi":"Lăng kính Nhận thức","negLabel":"Trực giác Tổng thể","posLabel":"Phân tích Cấu trúc"},{"code":"R","index":1,"nameVi":"Nhịp điệu Cảm xúc","negLabel":"Chứa đựng Tĩnh lặng","posLabel":"Bộc lộ Lan tỏa"},{"code":"B","index":2,"nameVi":"Biên độ Ranh giới","negLabel":"Tự chủ Độc lập","posLabel":"Gắn kết Cộng hưởng"},{"code":"C","index":3,"nameVi":"Trục Điều hướng","negLabel":"Thuận dòng Ứng biến","posLabel":"Kiến tạo Chủ động"},{"code":"D","index":4,"nameVi":"Động lực Chuyển hóa","negLabel":"Gìn giữ Đào sâu","posLabel":"Khai mở Bứt phá"}],"tier1Questions":[{"id":"T1_01","kind":"core","act":1,"stem":"Sếp giao kèo gấp sáng mai chưa có mẫu sẵn. Bạn làm gì?","options":[{"key":"A","text":"Gạch ngay ba mốc việc rõ rồi bắt đầu."},{"key":"B","text":"Xem nhanh mẫu cũ rồi vừa làm vừa chỉnh."},{"key":"C","text":"Chốt ý theo linh cảm rồi tự dựng khung."},{"key":"D","text":"Làm nháp luôn, tới đâu nảy ý xoay đó."}]},{"id":"T1_02","kind":"core","act":1,"stem":"Tối muộn mệt rã rời vì chuyện công sở. Bạn xả kiểu nào?","options":[{"key":"A","text":"Gọi người thân kể tuột ra cho nhẹ đầu."},{"key":"B","text":"Viết vài dòng xả bực ra ghi chú riêng."},{"key":"C","text":"Nằm cạnh người thương xem phim khỏi nói việc."},{"key":"D","text":"Tắt thông báo, ở yên một mình hồi pin."}]},{"id":"T1_03","kind":"core","act":1,"stem":"Cuối tuần bất ngờ trống trọn buổi chiều. Điều gì hút bạn?","options":[{"key":"A","text":"Rủ bạn thân đi thử quán mới lạ ngay."},{"key":"B","text":"Tự xách xe dạo một con phố mới lạ."},{"key":"C","text":"Hẹn nhóm quen ngồi quán cũ tám chuyện."},{"key":"D","text":"Ở phòng chăm chút sở thích quen của mình."}]},{"id":"T1_04","kind":"core","act":1,"stem":"Tin nhắn việc báo sửa gấp lúc mười giờ đêm. Phản xạ đầu?","options":[{"key":"A","text":"Nhắn thẳng nhóm hỏi rõ lý do rồi sửa."},{"key":"B","text":"Im lặng gạch nhanh đầu việc cho đỡ rối."},{"key":"C","text":"Chụp màn hình than bạn thân cho hạ hỏa."},{"key":"D","text":"Úp máy đợi nguôi bực rồi mai tính tiếp."}]},{"id":"T1_05","kind":"core","act":1,"stem":"Nhìn về sáu tháng tới, hình ảnh nào đúng nhịp bạn nhất?","options":[{"key":"A","text":"Có lộ trình rõ để bứt sang mốc mới."},{"key":"B","text":"Giữ kỷ luật vững cho mọi đầu việc lõi."},{"key":"C","text":"Để lịch thoáng, gặp kèo hay là thử ngay."},{"key":"D","text":"Sống chậm, đào sâu những thói quen thân thuộc."}]},{"id":"T1_06","kind":"core","act":1,"stem":"Nhóm bạn định đi chơi hai ngày nhưng chưa ai chốt. Bạn góp?","options":[{"key":"A","text":"Gom lịch rảnh và ngân sách cho dễ chốt."},{"key":"B","text":"Báo rõ giờ mình đi, ai khớp thì ghép."},{"key":"C","text":"Hỏi nhóm thèm không khí gì rồi chọn gu."},{"key":"D","text":"Giữ khoảng chơi riêng nhưng đi chung khung ngày."}]},{"id":"T1_07","kind":"core","act":2,"stem":"Buổi họp bắt đầu đi lạc đề và hơi rối. Bạn xử lý sao?","options":[{"key":"A","text":"Lên tiếng kéo về trọng tâm và chốt việc."},{"key":"B","text":"Ghi ý chính rồi tóm gọn thành khung chung."},{"key":"C","text":"Tung hứng ý mới cho không khí mở hơn."},{"key":"D","text":"Quan sát dòng chuyện, chỉ nói khi thật cần."}]},{"id":"T1_08","kind":"core","act":2,"stem":"Bạn thân gọi khóc chuyện tình cảm đúng lúc bạn chạy deadline.","options":[{"key":"A","text":"Sắp nhanh lịch rồi dành khung giờ gỡ cùng."},{"key":"B","text":"Gác việc nghe bạn xả trước, đêm làm bù."},{"key":"C","text":"Báo rõ giờ bận rồi hẹn tối gọi kỹ."},{"key":"D","text":"Nhắn vài lời ấm, đợi cả hai rảnh gặp."}]},{"id":"T1_09","kind":"core","act":2,"stem":"Có kèo nhảy sang lĩnh vực mới toanh. Điều gì chốt bạn?","options":[{"key":"A","text":"Thấy rõ dư địa tăng và lộ trình học."},{"key":"B","text":"Lòng bật hứng khởi mạnh nên muốn bước thử."},{"key":"C","text":"Cân kỹ rủi ro để giữ nền tảng cũ."},{"key":"D","text":"Cảm giác vững vàng hiện tại vẫn đáng giữ."}]},{"id":"T1_10","kind":"core","act":2,"stem":"Bạn vừa ấp ủ một ý tưởng dự án phụ. Bạn làm gì trước?","options":[{"key":"A","text":"Kể hào hứng với vài người lấy thêm lửa."},{"key":"B","text":"Âm thầm thử một mình tới khi ra kết quả."},{"key":"C","text":"Bàn kỹ với người giỏi về độ bền lâu."},{"key":"D","text":"Lặng lẽ nuôi ý tưởng chậm rãi mỗi tuần."}]},{"id":"T1_11","kind":"core","act":2,"stem":"Công sức nhiều tuần bị đánh giá sai vì hiểu lầm. Bạn làm gì?","options":[{"key":"A","text":"Đưa thẳng dữ kiện rõ để làm sáng tỏ."},{"key":"B","text":"Giữ đầu lạnh, rà chứng cứ rồi siết lại."},{"key":"C","text":"Nói thật cảm giác hụt hẫng cho mọi người."},{"key":"D","text":"Lùi một nhịp im lặng cho mọi thứ lắng."}]},{"id":"T1_12","kind":"core","act":2,"stem":"Làm chung với đồng nghiệp khác hẳn phong cách. Cách nào êm?","options":[{"key":"A","text":"Thống nhất quy tắc chung rõ ngay ngày đầu."},{"key":"B","text":"Trò chuyện hiểu tính nhau rồi vừa làm vừa bù."},{"key":"C","text":"Chia đôi mảng độc lập, ai nấy cầm nhịp."},{"key":"D","text":"Chốt kết quả đầu ra, cách làm tự do."}]},{"id":"T1_13","kind":"core","act":3,"stem":"Đêm khuya nhìn lại hai năm qua, điều gì làm bạn tự hào?","options":[{"key":"A","text":"Tự rèn kỷ luật để mở cánh cửa mới."},{"key":"B","text":"Giữ nếp sống vững vàng giữa nhiều biến động."},{"key":"C","text":"Dám thả lỏng thử nhiều phiên bản mới mẻ."},{"key":"D","text":"Học cách bình thản đi sâu điều trân quý."}]},{"id":"T1_14","kind":"core","act":3,"stem":"Trong lòng có nỗi băn khoăn nhiều ngày chưa gỡ. Cách nào nhẹ?","options":[{"key":"A","text":"Kể hết cảm xúc rối với người thật hiểu."},{"key":"B","text":"Nói thành lời cho rõ rồi tự quyết định."},{"key":"C","text":"Giữ bình tĩnh để không trút nặng người thương."},{"key":"D","text":"Rút vào góc lặng đợi sóng lòng tự dịu."}]},{"id":"T1_15","kind":"core","act":3,"stem":"Chọn môi trường sống ba năm tới, bức tranh nào kéo bạn nhất?","options":[{"key":"A","text":"Nơi thử thách liên tục, trọng tư duy sắc."},{"key":"B","text":"Cộng đồng sáng tạo thoải mái thử điều lạ."},{"key":"C","text":"Tổ chức minh bạch, quy chuẩn và gắn lâu."},{"key":"D","text":"Không gian riêng sâu lắng nuôi chiều sâu mình."}]},{"id":"W01","kind":"wave","act":1,"stem":"Vừa phát biểu khá thẳng trong cuộc họp. Một tiếng sau bạn sao?","options":[{"key":"A","text":"Nói rõ phần cần rồi, chuyển sang việc kế."},{"key":"B","text":"Tua lại từng câu, lo nãy giọng hơi gắt."},{"key":"C","text":"Rút một điểm lần sau mượt hơn rồi thôi."},{"key":"D","text":"Để ý nét mặt xem ai khó chịu không."}]},{"id":"W02","kind":"wave","act":2,"stem":"Lướt mạng thấy bạn bằng tuổi khoe thành tựu lớn. Năm giây đầu?","options":[{"key":"A","text":"Vui giùm bạn, tiện ngó xem học được gì."},{"key":"B","text":"Mừng thật nhưng lòng chùng sợ mình đi chậm."},{"key":"C","text":"Thả tim rồi lướt, mỗi người một tốc độ."},{"key":"D","text":"Tự rà kế hoạch xem mình tụt chỗ nào."}]},{"id":"W03","kind":"wave","act":3,"stem":"Trước một quyết định lớn còn vài điểm mơ hồ, đêm đó bạn ngủ?","options":[{"key":"A","text":"Ngủ ngon bình thường, mai tỉnh táo tính tiếp."},{"key":"B","text":"Trằn trọc nghĩ đủ kịch bản xấu chưa xảy."},{"key":"C","text":"Ghi nhanh vài ý ra giấy là ngủ êm."},{"key":"D","text":"Hơi căng ngực, mở máy rà lại chi tiết."}]}],"tier2Maxdiff":[{"id":"M01","items":[{"code":"R","text":"Lắp ráp, chỉnh máy hoặc công cụ chạy thật"},{"code":"I","text":"Mổ xẻ dữ liệu tìm gốc chỉ số giảm"},{"code":"A","text":"Thiết kế hình ảnh thương hiệu thật có gu"}]},{"id":"M02","items":[{"code":"S","text":"Lắng nghe, hướng dẫn gỡ rối người mới"},{"code":"E","text":"Đàm phán chốt kèo và kéo team doanh số"},{"code":"C","text":"Dò lỗi bảng tính, chuẩn hóa quy trình"}]},{"id":"M03","items":[{"code":"R","text":"Ra hiện trường vận hành thiết bị thực tế"},{"code":"S","text":"Kết nối cộng đồng, tạo không gian ấm áp"},{"code":"E","text":"Dẫn chiến dịch mới, thuyết phục duyệt ngân sách"}]},{"id":"M04","items":[{"code":"I","text":"Nghiên cứu sâu hành vi khách và thị trường"},{"code":"A","text":"Viết sáng tạo, dựng video mang dấu riêng"},{"code":"C","text":"Sắp hồ sơ, kiểm soát ngân sách và lịch"}]},{"id":"M05","items":[{"code":"R","text":"Sửa chữa, tối ưu hệ thống kỹ thuật thật"},{"code":"A","text":"Thử ý tưởng thẩm mỹ phá khuôn mẫu cũ"},{"code":"C","text":"Lập bảng theo dõi tiến độ từng đầu mục"}]},{"id":"M06","items":[{"code":"I","text":"Giải bài toán logic khó bằng suy luận sâu"},{"code":"S","text":"Đào tạo giúp người khác thấy điểm mạnh riêng"},{"code":"E","text":"Mở mô hình kinh doanh mới, chiếm thị phần"}]},{"id":"M07","items":[{"code":"R","text":"Làm trực tiếp với vật liệu hoặc sản xuất"},{"code":"I","text":"Đọc tài liệu sâu kiểm chứng giả thuyết mới"},{"code":"S","text":"Chăm sóc, giữ tinh thần gắn kết cả đội"}]},{"id":"M08","items":[{"code":"A","text":"Định hình phong cách nghệ thuật và ngôn từ"},{"code":"E","text":"Ra quyết định nhanh, thương lượng cho tập thể"},{"code":"C","text":"Giữ thủ tục, số liệu và báo cáo chuẩn"}]}],"tier2Rel":[{"id":"R01","stem":"Người thương hai hôm nay nhắn cộc lốc hơn mọi khi. Bạn phản ứng?","options":[{"key":"A","text":"Hỏi thăm nhẹ xem họ có mệt không."},{"key":"B","text":"Lòng bứt rứt, muốn hỏi rõ ngay kẻo lo."},{"key":"C","text":"Nghĩ họ bận việc, mình cứ thoải mái làm."},{"key":"D","text":"Chột dạ nhưng lùi lại nhắn gọn y chang."}]},{"id":"R02","stem":"Hai người bắt đầu thân sâu, chia sẻ gần hết chuyện mỗi ngày.","options":[{"key":"A","text":"Ấm áp tự nhiên, gần gũi mà tôn trọng."},{"key":"B","text":"Rất thích, hôm nào quên nhắn lại dễ lo."},{"key":"C","text":"Vẫn quý nhưng cần rõ vài khung giờ riêng."},{"key":"D","text":"Muốn thương sâu nhưng hơi ngộp mất tự chủ."}]},{"id":"R03","stem":"Giữa hai người xảy ra bất đồng khá căng. Phản xạ thật của bạn?","options":[{"key":"A","text":"Giữ giọng bình tĩnh nói rõ điều cấn."},{"key":"B","text":"Muốn gỡ ngay tối đó, để đêm khó chịu."},{"key":"C","text":"Xin dừng vài tiếng cho nguôi rồi mới nói."},{"key":"D","text":"Sợ rạn nứt nên im nhưng lòng rất nặng."}]},{"id":"R04","stem":"Lúc bạn trải qua tuần làm việc kiệt sức và tụt mood nhất.","options":[{"key":"A","text":"Nói thẳng mình mệt để được ôm một cái."},{"key":"B","text":"Rất cần họ tự nhận ra và ở sát."},{"key":"C","text":"Tự xử lý xong cơn mệt rồi mới gặp."},{"key":"D","text":"Muốn được vỗ về nhưng ngại thành gánh nặng."}]},{"id":"R05","stem":"Người thương muốn dành trọn cuối tuần đi chơi riêng cùng hội bạn.","options":[{"key":"A","text":"Ủng hộ thoải mái, tiện làm việc mình thích."},{"key":"B","text":"Đồng ý nhưng mong nhắn cập nhật vài lần."},{"key":"C","text":"Rất dễ chịu vì ai cũng có trời riêng."},{"key":"D","text":"Hơi hụt nhẹ nhưng nhất quyết không nói ra."}]},{"id":"R06","stem":"Điều gì làm bạn thấy an toàn nhất trong mối quan hệ lâu dài?","options":[{"key":"A","text":"Nói thật mọi suy nghĩ mà vẫn nghe nhau."},{"key":"B","text":"Hiện diện đều đặn và lời khẳng định rõ."},{"key":"C","text":"Không gian độc lập, không ai kiểm soát ai."},{"key":"D","text":"Đi chậm từng bước cho chắc khỏi tổn thương."}]}],"archetypeNames":{"A01":{"nameVi":"Người Dẫn Lửa","tarotTitle":"The Magician","romanNumeral":"I"},"A02":{"nameVi":"Nữ Tư Tế Tĩnh Mặc","tarotTitle":"The High Priestess","romanNumeral":"II"},"A03":{"nameVi":"Kẻ Lữ Hành Vô Định","tarotTitle":"The Fool","romanNumeral":"0"},"A04":{"nameVi":"Người Dựng Thành","tarotTitle":"The Emperor","romanNumeral":"IV"},"A05":{"nameVi":"Ngọn Đèn Ẩn Sĩ","tarotTitle":"The Hermit","romanNumeral":"IX"},"A06":{"nameVi":"Người Gieo Vườn","tarotTitle":"The Empress","romanNumeral":"III"},"A07":{"nameVi":"Kẻ Phá Xiềng","tarotTitle":"The Chariot","romanNumeral":"VII"},"A08":{"nameVi":"Người Giữ Cán Cân","tarotTitle":"Justice","romanNumeral":"XI"},"A09":{"nameVi":"Người Đọc Sóng Ngầm","tarotTitle":"The Moon","romanNumeral":"XVIII"},"A10":{"nameVi":"Ngọn Nến Đồng Cảm","tarotTitle":"The Star","romanNumeral":"XVII"},"A11":{"nameVi":"Người Đứng Trong Bão","tarotTitle":"Strength","romanNumeral":"VIII"},"A12":{"nameVi":"Người Dệt Giao Lộ","tarotTitle":"Temperance","romanNumeral":"XIV"}},"catDialogues":{"intro":"Meo~ Đêm nay dạo một vòng ngắn cùng mình nha. Chỉ 18 câu chạm nhẹ trong 2 phút, chọn theo phản xạ thật nhất của bạn thôi 🐾","act2":"Đi được nửa vòng phố rồi đó! Đoạn này chạm nhẹ qua chuyện công việc và mấy ngã rẽ thú vị nha 🌙","act3":"Sắp tới ga cuối rồi nè, giữ nhịp thật thoải mái cho mấy câu lắng cuối cùng nhé ✨","ritual":["18 nét mực đã chạm đủ trên giấy...","Thở nhẹ một nhịp, mình lật lá bài cho bạn đây ✨"],"tier2Intro":"Mở khóa thêm 14 thẻ siêu tốc khoảng 90 giây để soi rõ nghề sạc pin, vùng kỵ burnout và nhịp yêu của bạn nha 🐾","speedNote":"Nhịp bấm vừa rồi khá nhanh (chế độ xem thử). Bạn cứ tải thẻ ảnh thoải mái nhé — khi nào có 3 phút thư thả, làm chậm lại một lượt để tấm gương đọc vị sát từng góc khuất nhất 🐾"}}</script>
+  <script id="testV2Data" type="application/json">{"meta":{"version":"3.0.0","locale":"vi-VN","brand":"NowNow Tarot","canonicalUrl":"https://nownowtarot.github.io/test-noi-tam.html","bookingUrl":"https://nownowtarot.github.io/#sec-booking","journalUrl":"https://nownowtarot.github.io/#sec-journal","minAge":18,"disclaimerVi":"Công cụ tự soi chiếu tâm lý nhận thức phổ thông kết hợp biểu tượng học Carl Jung, Tarot và khung định hướng nghề nghiệp Holland dành cho người từ 18+. Không mang tính chẩn đoán y khoa, trị liệu lâm sàng hay bói toán mê tín; dữ liệu được xử lý ẩn danh và không thu thập thông tin định danh cá nhân."},"axes":[{"code":"L","index":0,"nameVi":"Lăng kính Nhận thức","negLabel":"Trực giác Tổng thể","posLabel":"Phân tích Cấu trúc"},{"code":"R","index":1,"nameVi":"Nhịp điệu Cảm xúc","negLabel":"Chứa đựng Tĩnh lặng","posLabel":"Bộc lộ Lan tỏa"},{"code":"B","index":2,"nameVi":"Biên độ Ranh giới","negLabel":"Tự chủ Độc lập","posLabel":"Gắn kết Cộng hưởng"},{"code":"C","index":3,"nameVi":"Trục Điều hướng","negLabel":"Thuận dòng Ứng biến","posLabel":"Kiến tạo Chủ động"},{"code":"D","index":4,"nameVi":"Động lực Chuyển hóa","negLabel":"Gìn giữ Đào sâu","posLabel":"Khai mở Bứt phá"}],"tier1Questions":[{"id":"T1_01","kind":"core","act":1,"stem":"Khi phải tự xoay xở một việc gấp cho sáng mai mà chưa có khuôn mẫu sẵn, bạn thường mở đầu thế nào?","options":[{"key":"A","text":"Gạch ngay ba mốc việc cốt lõi rồi bám theo từng bước."},{"key":"B","text":"Tìm nhanh một bản cũ gần giống rồi vừa làm vừa chỉnh."},{"key":"C","text":"Lắng theo linh cảm tổng thể trước rồi tự dựng khung riêng."},{"key":"D","text":"Bắt tay làm nháp luôn, đi tới đâu nảy ý thì xoay tới đó."}]},{"id":"T1_02","kind":"core","act":1,"stem":"Cuối một ngày dài mệt rã rời vì quá nhiều chuyện dồn nén, cách nào giúp lòng bạn dịu xuống nhanh nhất?","options":[{"key":"A","text":"Gọi cho người thân kể hết một mạch cho nhẹ đầu."},{"key":"B","text":"Mở sổ tay viết vài dòng xả hết nỗi bực ra cho riêng mình."},{"key":"C","text":"Ngồi cạnh người thương xem một bộ phim nhẹ, khỏi nhắc chuyện mệt."},{"key":"D","text":"Tắt hết thông báo, thu mình vào góc yên tĩnh để tự hồi pin."}]},{"id":"T1_03","kind":"core","act":1,"stem":"Chiều cuối tuần bất ngờ trống trọn vẹn không vướng lịch hẹn nào. Điều gì kéo chân bạn ra khỏi ghế trước tiên?","options":[{"key":"A","text":"Rủ bạn thân ghé thử một quán mới mở xem không khí ra sao."},{"key":"B","text":"Tự xách xe dạo một con phố lạ để ngắm nhịp sống xung quanh."},{"key":"C","text":"Hẹn nhóm quen ra góc quán cũ ngồi trò chuyện tới tối."},{"key":"D","text":"Ở lại phòng, pha ly nước ấm rồi chăm chút sở thích quen thuộc."}]},{"id":"T1_04","kind":"core","act":1,"stem":"Mười giờ đêm điện thoại bất ngờ báo có việc gấp phải sửa ngay. Phản xạ đầu tiên của bạn là gì?","options":[{"key":"A","text":"Nhắn thẳng vào nhóm hỏi rõ đầu đuôi rồi bắt tay xử lý."},{"key":"B","text":"Im lặng gạch nhanh các đầu việc cần sửa cho đỡ rối tâm."},{"key":"C","text":"Chụp màn hình nhắn than với bạn thân vài câu cho hạ hỏa."},{"key":"D","text":"Úp điện thoại xuống thở một nhịp, đợi dịu bực rồi mai tính."}]},{"id":"T1_05","kind":"core","act":1,"stem":"Nếu nhìn về sáu tháng sắp tới như một lá bài đang mở, bức tranh nào khớp với nhịp sống bạn mong nhất?","options":[{"key":"A","text":"Có một lộ trình rõ ràng để bứt sang một cột mốc mới."},{"key":"B","text":"Giữ vững kỷ luật và sự ổn định cho những điều cốt lõi."},{"key":"C","text":"Để lịch sống đủ thoáng, gặp cơ hội hay là bước thử ngay."},{"key":"D","text":"Sống chậm lại, đào sâu những thói quen và mối duyên thân thuộc."}]},{"id":"T1_06","kind":"core","act":1,"stem":"Cả nhóm bạn định đi chơi xa hai ngày nhưng bàn mãi vẫn chưa ai chốt. Bạn thường mở lời theo hướng nào?","options":[{"key":"A","text":"Gom lịch rảnh và mức chi phí của mọi người để chốt gọn."},{"key":"B","text":"Báo rõ khung giờ mình đi được, ai hợp nhịp thì ghép chung."},{"key":"C","text":"Hỏi xem cả nhóm đang thèm không khí gì rồi chọn nơi đúng gu."},{"key":"D","text":"Đi chung khung ngày với nhóm nhưng vẫn giữ khoảng dạo riêng."}]},{"id":"T1_07","kind":"core","act":2,"stem":"Khi một cuộc bàn bạc chung bắt đầu đi lạc hướng và ai cũng nói một kiểu, bạn thường xoay cục diện thế nào?","options":[{"key":"A","text":"Lên tiếng kéo câu chuyện về trọng tâm và chốt đầu việc cụ thể."},{"key":"B","text":"Lặng lẽ ghi lại ý chính rồi tóm gọn thành một khung chung dễ nhìn."},{"key":"C","text":"Tung thêm một góc nhìn mới để không khí cởi mở và bớt căng."},{"key":"D","text":"Quan sát dòng chuyện chảy tới đâu, chỉ lên tiếng khi thật cần."}]},{"id":"T1_08","kind":"core","act":2,"stem":"Người bạn thân gọi điện khóc nức nở chuyện tình cảm đúng lúc bạn đang chạy việc gấp. Bạn sẽ xử lý ra sao?","options":[{"key":"A","text":"Sắp xếp nhanh việc đang dở rồi dành hẳn một khung giờ gỡ cùng bạn."},{"key":"B","text":"Gác việc sang một bên nghe bạn xả hết lòng trước, tối muộn làm bù."},{"key":"C","text":"Nói rõ mình đang kẹt tay tới mấy giờ rồi hẹn tối gọi thật kỹ."},{"key":"D","text":"Nhắn vài lời ấm áp vỗ về trước, đợi cả hai thảnh thơi rồi gặp."}]},{"id":"T1_09","kind":"core","act":2,"stem":"Trước một ngã rẽ rủ bạn bước sang lĩnh vực hoàn toàn mới mẻ, điều gì khiến bạn gật đầu hoặc dừng lại?","options":[{"key":"A","text":"Thấy rõ dư địa phát triển và lộ trình học hỏi đủ chắc tay."},{"key":"B","text":"Lòng bật lên cảm giác hào hứng rất mạnh nên muốn bước thử ngay."},{"key":"C","text":"Cân đo thật kỹ rủi ro để không đánh mất nền tảng mình đã xây."},{"key":"D","text":"Cảm thấy sự vững vàng ở hiện tại vẫn là thứ đáng gìn giữ hơn."}]},{"id":"T1_10","kind":"core","act":2,"stem":"Khi trong đầu vừa nảy ra một ý tưởng cá nhân khiến bạn rất tâm đắc, bước đầu tiên của bạn là gì?","options":[{"key":"A","text":"Kể đầy hào hứng với vài người hợp gu để lấy thêm lửa."},{"key":"B","text":"Âm thầm tự thử nghiệm một mình tới khi thấy hình hài rõ ràng."},{"key":"C","text":"Ngồi bàn kỹ với một người giàu kinh nghiệm xem đi đường dài ổn không."},{"key":"D","text":"Giữ kín trong lòng và lặng lẽ nuôi dưỡng nó chậm rãi mỗi tuần."}]},{"id":"T1_11","kind":"core","act":2,"stem":"Công sức nhiều tuần liền của bạn bị nhìn nhận sai chỉ vì một hiểu lầm. Bạn thường chọn cách đối diện nào?","options":[{"key":"A","text":"Đưa thẳng dữ kiện và quá trình làm ra để làm sáng tỏ ngay."},{"key":"B","text":"Giữ cái đầu lạnh, rà lại hết đầu mối rồi chốt lại cho chặt chẽ."},{"key":"C","text":"Nói thật cảm giác hụt hẫng của mình để đôi bên hiểu nhau hơn."},{"key":"D","text":"Lùi lại một nhịp giữ im lặng, đợi sóng cảm xúc lắng rồi mới nói."}]},{"id":"T1_12","kind":"core","act":2,"stem":"Khi phải đồng hành dài ngày với một người có phong cách khác hẳn mình, cách phối hợp nào giúp bạn thấy dễ thở nhất?","options":[{"key":"A","text":"Thống nhất rõ nguyên tắc và cách làm việc chung ngay từ ngày đầu."},{"key":"B","text":"Trò chuyện để hiểu tính nhau rồi vừa làm vừa nương theo bù trừ."},{"key":"C","text":"Chia đôi hai mảng độc lập, mỗi người tự cầm nhịp phần của mình."},{"key":"D","text":"Chỉ cần chốt kết quả cuối cùng, còn cách đi cứ để mỗi người tự do."}]},{"id":"T1_13","kind":"core","act":3,"stem":"Đêm khuya ngồi lặng nhìn lại chặng đường hai năm qua, điều gì khiến bạn thấy tự hào về chính mình nhất?","options":[{"key":"A","text":"Đã tự rèn được kỷ luật để mở ra những cánh cửa mới mẻ."},{"key":"B","text":"Vẫn giữ được nếp sống vững vàng giữa rất nhiều biến động."},{"key":"C","text":"Đã dám thả lỏng và thử sống nhiều phiên bản khác lạ của mình."},{"key":"D","text":"Học được cách bình thản đi sâu vào những điều mình thật sự trân quý."}]},{"id":"T1_14","kind":"core","act":3,"stem":"Khi trong lòng có một nỗi băn khoăn âm ỉ nhiều ngày chưa gỡ được, cách nào giúp bạn thấy nhẹ lòng nhất?","options":[{"key":"A","text":"Trút hết những rối ren trong lòng với một người thật sự hiểu mình."},{"key":"B","text":"Nói thành lời cho mạch lạc mọi góc nhìn rồi tự mình quyết định."},{"key":"C","text":"Giữ vẻ bình tĩnh bên ngoài vì không muốn làm người thương nặng lòng."},{"key":"D","text":"Rút vào một khoảng lặng riêng, đợi con sóng trong lòng tự dịu lại."}]},{"id":"T1_15","kind":"core","act":3,"stem":"Nếu được chọn một không gian sống và làm việc cho ba năm tới, nơi nào có sức hút mạnh nhất với bạn?","options":[{"key":"A","text":"Nơi có thử thách liên tục và đề cao tư duy sắc bén."},{"key":"B","text":"Một cộng đồng sáng tạo nơi ai cũng thoải mái thử điều mới lạ."},{"key":"C","text":"Một môi trường minh bạch, có quy chuẩn rõ ràng để gắn bó lâu dài."},{"key":"D","text":"Một không gian riêng đủ tĩnh lặng để nuôi dưỡng chiều sâu nội tâm."}]},{"id":"W01","kind":"wave","act":1,"stem":"Sau khi vừa góp ý khá thẳng thắn trước nhiều người, một tiếng sau tâm trí bạn thường ở trạng thái nào?","options":[{"key":"A","text":"Nói rõ phần cần nói là xong, đầu óc chuyển sang việc tiếp theo."},{"key":"B","text":"Cứ tua đi tua lại từng câu, lo lúc nãy giọng mình có hơi gắt quá không."},{"key":"C","text":"Ghi nhận một điểm nhỏ để lần sau nói mượt hơn rồi gác lại luôn."},{"key":"D","text":"Vẫn lặng lẽ để ý sắc mặt mọi người xem có ai thấy chạnh lòng không."}]},{"id":"W02","kind":"wave","act":2,"stem":"Đang lướt mạng bất chợt thấy một người bằng tuổi khoe cột mốc lớn. Trong năm giây đầu tiên, lòng bạn gợn lên điều gì?","options":[{"key":"A","text":"Mừng cho họ thật lòng, tiện xem mình có học thêm được góc nào hay không."},{"key":"B","text":"Vui giùm bạn nhưng lòng chợt chùng xuống, sợ bản thân đang đi chậm."},{"key":"C","text":"Thả tim nhẹ nhàng rồi lướt qua, vì mỗi người đều có múi giờ riêng."},{"key":"D","text":"Tự động mở lại kế hoạch của mình xem đang bị hụt ở khúc nào."}]},{"id":"W03","kind":"wave","act":3,"stem":"Đêm trước một quyết định quan trọng mà phía trước vẫn còn vài mảng mờ chưa chắc chắn, giấc ngủ của bạn ra sao?","options":[{"key":"A","text":"Đặt lưng xuống là ngủ yên, sáng mai tỉnh táo rồi tính tiếp."},{"key":"B","text":"Trằn trọc mãi, trong đầu tự vẽ ra đủ kịch bản xấu chưa hề xảy ra."},{"key":"C","text":"Ghi nhanh vài gạch đầu dòng ra giấy cho nhẹ đầu là chìm vào giấc ngủ."},{"key":"D","text":"Hơi căng trong lồng ngực, cứ mở điện thoại rà đi rà lại từng chi tiết."}]}],"tier2Maxdiff":[{"id":"M01","items":[{"code":"R","text":"Tự tay lắp ráp, sửa chữa hoặc chỉnh một món đồ cho chạy thật trơn tru"},{"code":"I","text":"Lần theo từng manh mối và con số để tìm ra gốc rễ một vấn đề khó"},{"code":"A","text":"Phối màu, dàn dựng hình ảnh hay tạo dấu ấn thẩm mỹ mang gu riêng"}]},{"id":"M02","items":[{"code":"S","text":"Ngồi lắng nghe, đồng hành và gỡ rối giúp một người đang loay hoay"},{"code":"E","text":"Thương lượng chốt kèo, truyền lửa và kéo cả nhóm cùng đạt mục tiêu"},{"code":"C","text":"Rà soát từng chi tiết, sắp xếp bảng biểu và đưa mọi thứ vào quy củ"}]},{"id":"M03","items":[{"code":"R","text":"Bước ra hiện trường trực tiếp vận hành máy móc hoặc sản phẩm thực tế"},{"code":"S","text":"Kết nối mọi người với nhau và giữ cho không gian chung luôn ấm áp"},{"code":"E","text":"Đứng mũi chịu sào dẫn dắt một kế hoạch mới và thuyết phục người khác tin theo"}]},{"id":"M04","items":[{"code":"I","text":"Đào sâu nghiên cứu tâm lý con người, hành vi khách hàng hoặc quy luật ẩn"},{"code":"A","text":"Viết lách, kể chuyện hoặc dựng video thổi cảm xúc và góc nhìn riêng vào đó"},{"code":"C","text":"Sắp xếp hồ sơ, quản lý lịch trình và kiểm soát thu chi thật chặt chẽ"}]},{"id":"M05","items":[{"code":"R","text":"Bắt tay sửa lỗi và tối ưu một hệ thống kỹ thuật hay công cụ hữu hình"},{"code":"A","text":"Thử nghiệm một ý tưởng nghệ thuật táo bạo, phá bỏ lối mòn cũ kỹ"},{"code":"C","text":"Lập bảng theo dõi tiến độ rõ ràng cho từng đầu mục không bỏ sót bước nào"}]},{"id":"M06","items":[{"code":"I","text":"Ngồi nghiền ngẫm giải một bài toán logic hóc búa bằng suy luận độc lập"},{"code":"S","text":"Hướng dẫn, chia sẻ kinh nghiệm để giúp người khác nhận ra thế mạnh của họ"},{"code":"E","text":"Tự xây một mô hình kinh doanh riêng, tìm cơ hội mới để mở rộng ảnh hưởng"}]},{"id":"M07","items":[{"code":"R","text":"Làm việc trực tiếp với chất liệu thật, thủ công hoặc tạo ra sản phẩm cầm nắm được"},{"code":"I","text":"Đọc tài liệu chuyên sâu để kiểm chứng xem một giả thuyết có thật sự đúng không"},{"code":"S","text":"Chăm lo đời sống tinh thần và giữ sợi dây gắn kết bền chặt cho cả tập thể"}]},{"id":"M08","items":[{"code":"A","text":"Định hình phong cách ngôn từ, hình ảnh và tinh thần nghệ thuật cho một dự án"},{"code":"E","text":"Đưa ra quyết định dứt khoát và đứng ra đại diện đàm phán cho cả đội"},{"code":"C","text":"Giữ giấy tờ, số liệu và báo cáo luôn chuẩn xác, ngăn nắp tới từng dấu phẩy"}]}],"tier2Rel":[{"id":"R01","stem":"Hai hôm nay người thương bỗng nhắn tin ngắn gọn và ít biểu cảm hơn hẳn mọi khi. Trong lòng bạn phản ứng ra sao?","options":[{"key":"A","text":"Nhắn hỏi thăm nhẹ nhàng xem dạo này họ có đang mệt hay bận gì không."},{"key":"B","text":"Trong lòng bứt rứt không yên, muốn hỏi rõ ngay kẻo nghĩ ngợi lung tung."},{"key":"C","text":"Nghĩ đơn giản là họ đang bận việc riêng, mình cứ thoải mái làm việc của mình."},{"key":"D","text":"Hơi chột dạ một chút nhưng lại lùi bước, nhắn gọn y hệt lại cho an toàn."}]},{"id":"R02","stem":"Khi hai người bắt đầu thân thiết sâu sắc và chia sẻ gần như mọi chuyện mỗi ngày, cảm giác thật của bạn là gì?","options":[{"key":"A","text":"Thấy ấm áp tự nhiên, gần gũi nhưng vẫn giữ sự tôn trọng cho nhau."},{"key":"B","text":"Rất thích sự gắn bó này, nên hôm nào họ quên nhắn lại là lòng dễ lo."},{"key":"C","text":"Vẫn rất quý họ nhưng vẫn cần giữ rõ vài khung giờ riêng cho bản thân."},{"key":"D","text":"Lòng muốn thương sâu nhưng đôi lúc lại thấy hơi ngộp, sợ mất tự chủ."}]},{"id":"R03","stem":"Khi giữa hai người xảy ra một bất đồng khá căng thẳng, phản xạ tự nhiên nhất của bạn là gì?","options":[{"key":"A","text":"Cố giữ giọng bình tĩnh rồi nói thẳng điều mình đang thấy cấn."},{"key":"B","text":"Muốn ngồi gỡ ngay trong tối đó, chứ để qua đêm là không tài nào yên lòng."},{"key":"C","text":"Xin tạm dừng vài tiếng cho cả hai nguôi hẳn rồi mới quay lại nói chuyện."},{"key":"D","text":"Sợ nói ra sẽ làm rạn nứt nên chọn im lặng, dù trong lòng rất nặng nề."}]},{"id":"R04","stem":"Vào cuối một tuần làm việc kiệt sức và tụt năng lượng nhất, bạn mong người thương ở bên theo cách nào?","options":[{"key":"A","text":"Nói thẳng rằng mình đang mệt để được họ ôm một cái thật ấm."},{"key":"B","text":"Rất mong họ tinh ý tự nhận ra và chủ động ở sát bên cạnh mình."},{"key":"C","text":"Muốn tự mình xử lý xong cơn mệt trước, khi nào ổn rồi mới gặp nhau."},{"key":"D","text":"Rất muốn được vỗ về nhưng lại ngại mở lời vì sợ trở thành gánh nặng."}]},{"id":"R05","stem":"Người thương muốn dành trọn hai ngày cuối tuần đi chơi xa riêng với hội bạn thân. Bạn cảm thấy thế nào?","options":[{"key":"A","text":"Ủng hộ thoải mái luôn, tiện dịp mình cũng dành thời gian làm điều mình thích."},{"key":"B","text":"Đồng ý cho họ đi nhưng vẫn mong thỉnh thoảng nhắn cập nhật vài câu."},{"key":"C","text":"Thấy rất dễ chịu vì mình luôn tin mỗi người nên có bầu trời riêng."},{"key":"D","text":"Trong lòng hơi hụt hẫng nhẹ nhưng nhất quyết giữ kín chứ không nói ra."}]},{"id":"R06","stem":"Trong một mối quan hệ đi đường dài, điều gì mang lại cho bạn cảm giác an toàn vững chãi nhất?","options":[{"key":"A","text":"Có thể nói thật mọi suy nghĩ của mình mà biết chắc người kia vẫn lắng nghe."},{"key":"B","text":"Sự hiện diện đều đặn và những lời khẳng định rõ ràng dành cho nhau."},{"key":"C","text":"Khoảng không gian độc lập tôn trọng nhau, không ai kiểm soát ai."},{"key":"D","text":"Đi chậm rãi từng bước thật chắc để cả hai không phải chịu tổn thương."}]}],"archetypeNames":{"A01":{"nameVi":"Người Dẫn Lửa","tarotTitle":"The Magician","romanNumeral":"I"},"A02":{"nameVi":"Nữ Tư Tế Tĩnh Mặc","tarotTitle":"The High Priestess","romanNumeral":"II"},"A03":{"nameVi":"Kẻ Lữ Hành Vô Định","tarotTitle":"The Fool","romanNumeral":"0"},"A04":{"nameVi":"Người Dựng Thành","tarotTitle":"The Emperor","romanNumeral":"IV"},"A05":{"nameVi":"Ngọn Đèn Ẩn Sĩ","tarotTitle":"The Hermit","romanNumeral":"IX"},"A06":{"nameVi":"Người Gieo Vườn","tarotTitle":"The Empress","romanNumeral":"III"},"A07":{"nameVi":"Kẻ Phá Xiềng","tarotTitle":"The Chariot","romanNumeral":"VII"},"A08":{"nameVi":"Người Giữ Cán Cân","tarotTitle":"Justice","romanNumeral":"XI"},"A09":{"nameVi":"Người Đọc Sóng Ngầm","tarotTitle":"The Moon","romanNumeral":"XVIII"},"A10":{"nameVi":"Ngọn Nến Đồng Cảm","tarotTitle":"The Star","romanNumeral":"XVII"},"A11":{"nameVi":"Người Đứng Trong Bão","tarotTitle":"Strength","romanNumeral":"VIII"},"A12":{"nameVi":"Người Dệt Giao Lộ","tarotTitle":"Temperance","romanNumeral":"XIV"}},"catDialogues":{"intro":"Meo~ Đêm nay dạo một vòng ngắn cùng mình nha. 32 bước chạm nhẹ trong khoảng 3 phút, cứ chọn theo phản xạ thật nhất của bạn thôi 🐾","stage2":"Đi được một phần tư chặng đường rồi đó! Chặng này mình rẽ qua vài ngã rẽ nội tâm sâu hơn một chút nha 🌙","stage3":"Chặng 3 nè · 8 thẻ Sạc Pin và Rút Pin giúp soi rõ kiểu công việc nuôi năng lượng cho bạn nhất ⚡","stage4":"Chỉ còn 6 câu cuối cùng về nhịp quan hệ nữa là lá bài của riêng bạn sẽ mở ra trọn vẹn ✨","ritual":["32 nét mực đã chạm đủ trên mặt giấy...","Thở nhẹ một nhịp, mình lật trọn Bản Đồ Nội Tâm cho bạn đây ✨"],"speedNote":"Nhịp bấm vừa rồi khá nhanh (chế độ xem thử). Bạn cứ lưu thẻ ảnh thoải mái nhé — khi nào có 3 phút thư thả, làm chậm lại một lượt để tấm gương soi sát từng góc khuất nhất 🐾"}}</script>
 
   <script>
   (() => {
     'use strict';
 
     const NOWNOW_WORKER_API = 'https://nownow-lovewall.tienhung202204.workers.dev/';
-    const STORAGE_KEY = 'nownow_inner_test_v2';
+    const STORAGE_KEY = 'nownow_inner_test_v3';
     const STORAGE_TTL_MS = 7 * 24 * 3600 * 1000;
+    const TOTAL_STEPS = 32;
     const DATA = JSON.parse(document.getElementById('testV2Data').textContent);
     const T1_MAP = Object.fromEntries(DATA.tier1Questions.map(q => [q.id, q]));
     const MD_MAP = Object.fromEntries(DATA.tier2Maxdiff.map(c => [c.id, c]));
     const REL_MAP = Object.fromEntries(DATA.tier2Rel.map(q => [q.id, q]));
     const $ = (id) => document.getElementById(id);
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
     function showToast(msg) {
       const el = $('toast');
@@ -821,7 +956,7 @@
         isNewSession = true;
         try { sessionStorage.setItem('nownow_fp_session_id_v1', sessionId); } catch (e) {}
       }
-      let testSessionId = 'T2-' + Date.now().toString(36).toUpperCase();
+      let testSessionId = 'T3-' + Date.now().toString(36).toUpperCase();
       const startedAt = Date.now();
       let catTouches = 0;
 
@@ -866,22 +1001,25 @@
         }).catch(() => {});
       }
 
-      return { getMeta, sendProgress, incCatTouch: () => { catTouches++; }, resetTestSession: () => { testSessionId = 'T2-' + Date.now().toString(36).toUpperCase(); } };
+      return {
+        getMeta,
+        sendProgress,
+        incCatTouch: () => { catTouches++; },
+        resetTestSession: () => { testSessionId = 'T3-' + Date.now().toString(36).toUpperCase(); }
+      };
     })();
 
     /* =========================================================================
-       2. ARTICULATED BLACK CAT RENDERER (FROM NOWNOW V1)
+       2. ARTICULATED BLACK CAT RENDERER (FIXED SIGNATURE + CLAMP, ZERO ERRORS)
     ========================================================================= */
     const catRig = {
-      state: 'sit', // sit | curious | love | jump
+      state: 'sit',
       facing: 1,
       blinkProgress: 0,
       nextBlinkAt: 2.2,
       earTwitch: 0,
       jumpTime: 0,
-      bellGlow: 0,
-      rx: 0.5, ry: 0.5,
-      hasMouse: false, mouseRx: 0.5, mouseRy: 0.5
+      bellGlow: 0
     };
 
     function drawCatHead(ctx, sec, furDark, rimGold, earPink, happyClosedEyes, wideCurious, rig) {
@@ -906,11 +1044,8 @@
 
       ctx.beginPath();
       ctx.ellipse(0, 0, 13.5, 11.8, 0, 0, Math.PI * 2);
-      ctx.fillStyle = furDark;
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = rimGold;
-      ctx.stroke();
+      ctx.fillStyle = furDark; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = rimGold; ctx.stroke();
 
       ctx.strokeStyle = 'rgba(219, 192, 142, 0.55)';
       ctx.lineWidth = 0.85;
@@ -936,24 +1071,20 @@
           ctx.scale(1, blinkScale);
           ctx.beginPath();
           ctx.ellipse(0, 0, er, er * 1.06, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#f2cc78';
-          ctx.fill();
+          ctx.fillStyle = '#f2cc78'; ctx.fill();
           ctx.beginPath();
           ctx.ellipse(0, 0, wideCurious ? 1.55 : 1.15, er * 0.78, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#0d090e';
-          ctx.fill();
+          ctx.fillStyle = '#0d090e'; ctx.fill();
           ctx.beginPath();
           ctx.arc(-1.0, -1.2, 0.95, 0, Math.PI * 2);
-          ctx.fillStyle = '#fff9ee';
-          ctx.fill();
+          ctx.fillStyle = '#fff9ee'; ctx.fill();
           ctx.restore();
         });
       }
 
       ctx.beginPath();
       ctx.moveTo(-1.1, 3.6); ctx.lineTo(2.1, 3.6); ctx.lineTo(0.5, 5.4); ctx.closePath();
-      ctx.fillStyle = '#e895a8';
-      ctx.fill();
+      ctx.fillStyle = '#e895a8'; ctx.fill();
     }
 
     function drawArticulatedBlackCat(ctx, x, y, scale, sec, rig) {
@@ -989,15 +1120,13 @@
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Ground shadow
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(0, 2, 24, 6.5, 0, 0, Math.PI * 2);
       const shGrad = ctx.createRadialGradient(0, 2, 2, 0, 2, 26);
       shGrad.addColorStop(0, 'rgba(6, 4, 3, 0.72)');
       shGrad.addColorStop(1, 'rgba(6, 4, 3, 0)');
-      ctx.fillStyle = shGrad;
-      ctx.fill();
+      ctx.fillStyle = shGrad; ctx.fill();
       ctx.restore();
 
       ctx.translate(0, jumpY);
@@ -1006,45 +1135,30 @@
       const sway = isLove ? Math.sin(sec * 3.8) * 0.035 : 0;
       ctx.rotate(sway);
 
-      // Gentle tail
       const tailWave = Math.sin(sec * (isLove ? 3.8 : 1.8)) * 6;
       ctx.beginPath();
       ctx.moveTo(-12, -6);
       ctx.bezierCurveTo(-28, -8 + tailWave * 0.3, -34, -28 + tailWave * 0.5, -22, -40 + tailWave * 0.7);
-      ctx.lineWidth = 5.6;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = furDark;
-      ctx.stroke();
-      ctx.lineWidth = 1.1;
-      ctx.strokeStyle = rimGold;
-      ctx.stroke();
+      ctx.lineWidth = 5.6; ctx.lineCap = 'round'; ctx.strokeStyle = furDark; ctx.stroke();
+      ctx.lineWidth = 1.1; ctx.strokeStyle = rimGold; ctx.stroke();
 
-      // Teardrop seated body
       ctx.beginPath();
       ctx.moveTo(-15, -2);
       ctx.bezierCurveTo(-18, -22, -10, -34 + breath * 0.4, 2, -34 + breath * 0.4);
       ctx.bezierCurveTo(14, -34 + breath * 0.4, 16, -16, 13, -2);
       ctx.quadraticCurveTo(0, 2, -15, -2);
       ctx.closePath();
-      ctx.fillStyle = furDark;
-      ctx.fill();
-      ctx.lineWidth = 1.25;
-      ctx.strokeStyle = rimGold;
-      ctx.stroke();
+      ctx.fillStyle = furDark; ctx.fill();
+      ctx.lineWidth = 1.25; ctx.strokeStyle = rimGold; ctx.stroke();
 
-      // Paws
       ctx.fillStyle = furMid;
       ctx.beginPath(); ctx.ellipse(4, -1.5, 4.2, 2.8, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(11, -1.5, 4.2, 2.8, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Crimson collar + antique gold bell (glows on milestone_glow)
       ctx.beginPath();
       ctx.moveTo(-8, -32 + breath * 0.4);
       ctx.quadraticCurveTo(3, -27 + breath * 0.4, 12, -32 + breath * 0.4);
-      ctx.lineWidth = 4.2;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = collarRed;
-      ctx.stroke();
+      ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.strokeStyle = collarRed; ctx.stroke();
       if (r.bellGlow > 0.05) {
         ctx.save();
         ctx.beginPath();
@@ -1055,10 +1169,8 @@
       }
       ctx.beginPath();
       ctx.arc(4, -26.5 + breath * 0.4, 3.4, 0, Math.PI * 2);
-      ctx.fillStyle = '#f2ce85';
-      ctx.fill();
+      ctx.fillStyle = '#f2ce85'; ctx.fill();
 
-      // Head
       ctx.save();
       const headTilt = isCurious ? 0.18 : Math.sin(sec * 0.9) * 0.025;
       ctx.translate(3, -44 + breath * 0.5);
@@ -1088,16 +1200,16 @@
     }
 
     /* =========================================================================
-       3. COMPARE LINK ENCODER / DECODER (?compare= OR #c=, 100% CLIENT-SIDE, 0 PII)
+       3. COMPARE LINK ENCODER / DECODER (?compare= OR #c=, 0 PII)
     ========================================================================= */
     function encodeCompareCode(profile) {
-      const archIdx = Math.max(0, Math.min(11, parseInt(profile.primary.id.slice(1), 10) - 1));
+      const archIdx = clamp(parseInt(profile.primary.id.slice(1), 10) - 1, 0, 11);
       const waveBit = profile.primary.waveCode === 'W' ? 1 : 0;
       const bytes = new Uint8Array(6);
       bytes[0] = (archIdx << 1) | waveBit;
       const t = profile.thetaRounded || [0, 0, 0, 0, 0];
       for (let i = 0; i < 5; i++) {
-        bytes[i + 1] = Math.max(0, Math.min(255, Math.round((t[i] + 2.5) * 50)));
+        bytes[i + 1] = clamp(Math.round((t[i] + 2.5) * 50), 0, 255);
       }
       let bin = '';
       for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -1124,9 +1236,7 @@
     function getIncomingCompare() {
       const sp = new URLSearchParams(location.search);
       let raw = sp.get('compare') || '';
-      if (!raw && location.hash && location.hash.startsWith('#c=')) {
-        raw = location.hash.slice(3);
-      }
+      if (!raw && location.hash && location.hash.startsWith('#c=')) raw = location.hash.slice(3);
       return decodeCompareCode(raw.trim());
     }
 
@@ -1142,7 +1252,7 @@
         if (diff > maxDiff) { maxDiff = diff; clashAxis = i; }
       }
       const dist = Math.sqrt(sq);
-      const pct = Math.max(54, Math.min(97, Math.round(97 - dist * 10.5)));
+      const pct = clamp(Math.round(97 - dist * 10.5), 54, 97);
       let verdict = 'Cặp Bài Trùng Bù Trừ Cực Khớp';
       if (pct >= 86) verdict = 'Đồng Tần Số Hiếm Có · Dễ Hiểu Nhau Không Cần Nói Nhiều';
       else if (pct >= 72) verdict = 'Hài Hòa Bù Trừ · Một Người Giữ Nhịp, Một Người Mở Lối';
@@ -1150,18 +1260,16 @@
 
       const myName = myProfile.primary.nameVi;
       const fInfo = DATA.archetypeNames[friend.archId] || { nameVi: friend.archId };
-      const bestAxisName = DATA.axes[bestAxis].nameVi;
-      const clashAxisName = DATA.axes[clashAxis].nameVi;
       return {
         pct,
         verdict,
         pairNames: `${myName} × ${fInfo.nameVi}`,
-        detail: `Điểm ăn ý nhất nằm ở ${bestAxisName} giúp hai bạn dễ bắt sóng nhau tự nhiên. Điểm dễ cấn nhẹ nhất là ${clashAxisName} — chỉ cần thống nhất trước nhịp này là đi đường dài cực êm.`
+        detail: `Điểm ăn ý nhất nằm ở ${DATA.axes[bestAxis].nameVi} giúp hai bạn bắt sóng nhau tự nhiên. Điểm dễ cấn nhẹ nhất là ${DATA.axes[clashAxis].nameVi} — chỉ cần hiểu nhịp này của nhau là đi đường dài cực êm.`
       };
     }
 
     /* =========================================================================
-       4. SESSION STATE & SHUFFLING
+       4. UNIFIED 32-STEP SESSION STATE
     ========================================================================= */
     let session = null;
     let t1Result = null;
@@ -1171,7 +1279,10 @@
     let pendingRetryFn = null;
     let incomingFriend = getIncomingCompare();
 
-    // Active RT clock with freeze on hidden tab or cat touch
+    let stepLock = false;
+    let mdCurBest = null;
+    let mdCurWorst = null;
+
     let itemShownAt = 0;
     let itemAccumMs = 0;
     let clockFrozen = false;
@@ -1257,10 +1368,10 @@
     }
 
     /* =========================================================================
-       5. VIEW SWITCHING & TIER 1 QUIZ FLOW
+       5. UNIFIED 32-STEP QUIZ RENDERER (0..17 CORE, 18..25 MAXDIFF, 26..31 REL)
     ========================================================================= */
     function switchView(viewId) {
-      ['viewIntro', 'viewQuiz', 'viewRitual', 'viewTier2', 'viewResult'].forEach(id => {
+      ['viewIntro', 'viewQuiz', 'viewRitual', 'viewResult'].forEach(id => {
         $(id).classList.toggle('active', id === viewId);
       });
       if (viewId === 'viewResult' || viewId === 'viewIntro') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1276,180 +1387,74 @@
       showWhisper._t = setTimeout(() => el.classList.remove('open'), 4500);
     }
 
-    function renderTier1Question() {
-      const idx = session.t1Index;
-      const qid = session.order.tier1Order[idx];
-      const q = T1_MAP[qid];
-      const act = idx < 7 ? 1 : idx < 14 ? 2 : 3;
-      document.body.className = (document.body.classList.contains('zen-mode') ? 'zen-mode ' : '') + `act-${act}`;
+    function renderUnifiedStep() {
+      const step = session.stepIndex; // 0..31
+      const stageNum = step < 9 ? 1 : step < 18 ? 2 : step < 26 ? 3 : 4;
+      document.body.className = (document.body.classList.contains('zen-mode') ? 'zen-mode ' : '') + `act-${stageNum}`;
 
-      const pct = Math.min(100, Math.round(4 + (idx / 18) * 96));
+      const pct = clamp(Math.round(3 + (step / TOTAL_STEPS) * 97), 3, 100);
       $('progressBar').style.width = pct + '%';
-      $('quizStepLabel').textContent = `Câu ${idx + 1} / 18`;
-      $('quizActLabel').textContent = act === 1 ? 'Hồi 1 · Đêm Dạo Phố' : act === 2 ? 'Hồi 2 · Công Việc & Ngã Rẽ' : 'Hồi 3 · Lắng Sâu Đêm Khuya';
+      $('quizStepLabel').textContent = `Bước ${step + 1} / ${TOTAL_STEPS}`;
 
-      if (idx === 8) showWhisper(DATA.catDialogues.act2);
-      if (idx === 14) showWhisper(DATA.catDialogues.act3);
+      const actLabels = {
+        1: 'Chặng I · Nhịp Đời Thường',
+        2: 'Chặng II · Ngã Rẽ & Áp Lực',
+        3: 'Chặng III · Nghề Sạc Pin Holland',
+        4: 'Chặng IV · Nhịp Quan Hệ'
+      };
+      const chapterTags = {
+        1: 'CHẶNG I · PHẢN XẠ ĐỜI THƯỜNG',
+        2: 'CHẶNG II · NGÃ RẼ & ÁP LỰC',
+        3: 'CHẶNG III · SẠC PIN HAY RÚT PIN',
+        4: 'CHẶNG IV · NHỊP QUAN HỆ'
+      };
+      $('quizActLabel').textContent = actLabels[stageNum];
+      $('qChapterTag').textContent = chapterTags[stageNum];
 
-      t1Lock = true;
+      if (step === 9) showWhisper(DATA.catDialogues.stage2);
+      if (step === 18) showWhisper(DATA.catDialogues.stage3);
+      if (step === 26) showWhisper(DATA.catDialogues.stage4);
+
+      stepLock = true;
       const stage = $('quizStage');
       stage.classList.add('fading');
+
       setTimeout(() => {
-        $('qStem').textContent = q.stem;
-        const perm = session.t1Perm[qid];
-        const prevResp = session.t1Responses[idx];
         const optsEl = $('qOptions');
         optsEl.innerHTML = '';
-        const labels = ['A', 'B', 'C', 'D'];
-        perm.forEach((origIdx, uiSlot) => {
-          const opt = q.options[origIdx];
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'opt-card' + (prevResp && prevResp.optIdx === origIdx ? ' selected' : '');
-          btn.innerHTML = `<span class="opt-key">${labels[uiSlot]}</span><span>${opt.text}</span>`;
-          btn.addEventListener('click', () => handleTier1Pick(qid, origIdx, uiSlot, btn));
-          optsEl.appendChild(btn);
-        });
-        $('btnBack').disabled = idx === 0 || session.consecutiveBacktracks >= 3;
-        stage.classList.remove('fading');
-        t1Lock = false;
-        startItemClock();
-      }, 110);
-    }
 
-    let t1Lock = false;
-    function handleTier1Pick(qid, optIdx, uiSlot, btnEl) {
-      if (t1Lock || !session) return;
-      const idx = session.t1Index;
-      if (idx < 0 || idx >= 18 || qid !== session.order.tier1Order[idx]) return;
-      t1Lock = true;
-      playSoftChime();
-      Array.from($('qOptions').children).forEach(c => {
-        c.classList.remove('selected');
-        c.disabled = true;
-      });
-      btnEl.classList.add('selected');
-
-      const rtMs = readActiveRtMs();
-      session.t1Responses[idx] = { qid, optIdx, uiSlot, activeRtMs: rtMs };
-      session.consecutiveBacktracks = 0;
-
-      if (idx === 8) nnTrack.sendProgress('V2 Tầng 1 · 9/18');
-
-      setTimeout(() => {
-        if (idx + 1 < 18) {
-          session.t1Index = idx + 1;
-          saveSession();
-          renderTier1Question();
-        } else {
-          session.t1Index = 18;
-          saveSession();
-          submitTier1();
-        }
-      }, 180);
-    }
-
-    async function submitTier1() {
-      switchView('viewRitual');
-      $('progressBar').style.width = '100%';
-      $('ritualText').textContent = DATA.catDialogues.ritual[0];
-      $('ritualCard').classList.remove('flipped');
-      catRig.state = 'jump';
-      catRig.jumpTime = 0;
-
-      const tStart = performance.now();
-      try {
-        const res = await fetch(NOWNOW_WORKER_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'v2_score_tier1',
-            responses: session.t1Responses,
-            ...nnTrack.getMeta()
-          })
-        });
-        const j = await res.json();
-        if (!res.ok || !j || j.status !== 'success' || !j.result) {
-          throw new Error((j && j.message) || 'Không thể kết nối máy chủ chấm điểm.');
-        }
-        t1Result = j.result;
-        saveSession();
-
-        // 1.6s smooth card flip ritual
-        $('ritualRoman').textContent = t1Result.profile.primary.romanNumeral;
-        $('ritualArchName').textContent = t1Result.profile.primary.nameVi;
-        const elapsed = performance.now() - tStart;
-        const wait1 = Math.max(250, 750 - elapsed);
-        setTimeout(() => {
-          $('ritualText').textContent = DATA.catDialogues.ritual[1];
-          $('ritualCard').classList.add('flipped');
-          setTimeout(() => {
-            catRig.state = 'sit';
-            renderResults();
-            switchView('viewResult');
-          }, 850);
-        }, wait1);
-      } catch (err) {
-        catRig.state = 'sit';
-        t1Lock = false;
-        const msg = (err && err.message) ? err.message : '';
-        const isDataErr = /thiếu|trùng lặp|không hợp lệ|18 câu/i.test(msg);
-        if (isDataErr) {
-          pendingRetryFn = startNewJourney;
-          $('btnRetrySubmit').textContent = 'Làm mới lượt 18 câu →';
-          $('retryMsg').textContent = 'Phiên làm bài vừa bị lệch thứ tự câu do bấm chồng nhịp (' + msg + '). Bấm bên dưới để làm mới sạch sẽ nhé!';
-        } else {
-          pendingRetryFn = submitTier1;
-          $('btnRetrySubmit').textContent = 'Thử mở kết quả lại →';
-          $('retryMsg').textContent = 'Mạng hơi chập chờn nên chưa nhận được bản đồ Tầng 1. Toàn bộ 18 câu của bạn vẫn được giữ nguyên, bấm thử lại nhé!';
-        }
-        $('retryModal').classList.add('open');
-      }
-    }
-
-    /* =========================================================================
-       6. TIER 2 INTERACTIVE FLOW (8 MAXDIFF + 6 RELATIONSHIP)
-    ========================================================================= */
-    let mdCurBest = null;
-    let mdCurWorst = null;
-    let t2Lock = false;
-
-    function startTier2() {
-      if (!session.t2MaxdiffResponses) session.t2MaxdiffResponses = [];
-      if (!session.t2RelResponses) session.t2RelResponses = [];
-      if (typeof session.t2Index !== 'number' || session.t2Index >= 14) session.t2Index = 0;
-      nnTrack.sendProgress('V2 Bắt đầu Tầng 2');
-      switchView('viewTier2');
-      renderTier2Step();
-    }
-
-    function renderTier2Step() {
-      const idx = session.t2Index;
-      const pct = Math.round(((idx + 1) / 14) * 100);
-      $('progressBar').style.width = pct + '%';
-      $('t2StepLabel').textContent = `Tầng 2 · Thẻ ${idx + 1} / 14`;
-      $('btnT2Back').disabled = idx === 0;
-
-      t2Lock = true;
-      const stage = $('t2Stage');
-      stage.classList.add('fading');
-      setTimeout(() => {
-        const optsEl = $('t2Options');
-        optsEl.innerHTML = '';
-
-        if (idx < 8) {
-          // Part 2A: MaxDiff RIASEC (2-tap Best + / Worst -)
-          $('t2SubLabel').textContent = 'Bản Đồ Nghề Nghiệp · Sạc Pin vs Rút Pin';
-          const mid = session.order.maxdiffOrder[idx];
+        if (step < 18) {
+          // Steps 0..17: Core + Wave
+          $('mdStepBanner').style.display = 'none';
+          $('quizSaveHint').textContent = 'Tự động lưu từng bước';
+          const qid = session.order.tier1Order[step];
+          const q = T1_MAP[qid];
+          const perm = session.t1Perm[qid];
+          const prev = session.t1Responses[step];
+          $('qStem').textContent = q.stem;
+          const labels = ['A', 'B', 'C', 'D'];
+          perm.forEach((origIdx, uiSlot) => {
+            const opt = q.options[origIdx];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-card' + (prev && prev.optIdx === origIdx ? ' selected' : '');
+            btn.innerHTML = `<span class="opt-key">${labels[uiSlot]}</span><span>${opt.text}</span>`;
+            btn.addEventListener('click', () => handleCorePick(step, qid, origIdx, uiSlot, btn));
+            optsEl.appendChild(btn);
+          });
+        } else if (step < 26) {
+          // Steps 18..25: 8 MaxDiff RIASEC cards (2-tap Best + / Worst -)
+          const mIdx = step - 18;
+          const mid = session.order.maxdiffOrder[mIdx];
           const card = MD_MAP[mid];
           const perm = session.order.maxdiffPerm[mid] || [0, 1, 2];
-          const prev = session.t2MaxdiffResponses[idx];
+          const prev = session.t2MaxdiffResponses[mIdx];
           mdCurBest = prev ? prev.bestCode : null;
           mdCurWorst = prev ? prev.worstCode : null;
 
           $('mdStepBanner').style.display = 'block';
-          $('t2Stem').textContent = 'Trong 3 đầu việc này, việc nào SẠC PIN nhất và việc nào RÚT PIN nhất với bạn?';
-          $('t2Hint').textContent = 'Chạm lần 1: Sạc Pin (+) · Chạm lần 2: Rút Pin (-)';
+          $('qStem').textContent = 'Trong 3 việc dưới đây, việc nào sạc pin và việc nào rút cạn pin của bạn nhất?';
+          $('quizSaveHint').textContent = 'Chạm 1: Sạc Pin · Chạm 2: Rút Pin';
           updateMaxDiffBanner();
 
           perm.forEach((origI) => {
@@ -1459,21 +1464,20 @@
             btn.className = 'opt-card';
             btn.dataset.code = it.code;
             btn.innerHTML = `<span>${it.text}</span><span class="md-badge" style="display:none;"></span>`;
-            btn.addEventListener('click', () => handleMaxDiffTap(mid, it.code));
+            btn.addEventListener('click', () => handleMaxDiffTap(step, mIdx, mid, it.code));
             optsEl.appendChild(btn);
           });
           paintMaxDiffCards();
         } else {
-          // Part 2B: 6 Relationship 2D questions
+          // Steps 26..31: 6 Relationship questions
           $('mdStepBanner').style.display = 'none';
-          $('t2SubLabel').textContent = 'Phong Cách Quan Hệ Phi Lâm Sàng';
-          $('t2Hint').textContent = 'Chọn phản xạ gần với bạn nhất';
-          const rIdx = idx - 8;
+          $('quizSaveHint').textContent = 'Chọn phản xạ gần với bạn nhất';
+          const rIdx = step - 26;
           const rid = session.order.relOrder[rIdx];
           const q = REL_MAP[rid];
           const perm = session.t2RelPerm[rid];
           const prev = session.t2RelResponses[rIdx];
-          $('t2Stem').textContent = q.stem;
+          $('qStem').textContent = q.stem;
           const labels = ['A', 'B', 'C', 'D'];
           perm.forEach((origIdx, uiSlot) => {
             const opt = q.options[origIdx];
@@ -1481,43 +1485,66 @@
             btn.type = 'button';
             btn.className = 'opt-card' + (prev && prev.optIdx === origIdx ? ' selected' : '');
             btn.innerHTML = `<span class="opt-key">${labels[uiSlot]}</span><span>${opt.text}</span>`;
-            btn.addEventListener('click', () => handleRelPick(rid, origIdx, btn));
+            btn.addEventListener('click', () => handleRelPick(step, rIdx, rid, origIdx, btn));
             optsEl.appendChild(btn);
           });
         }
+
+        $('btnBack').disabled = step === 0;
         stage.classList.remove('fading');
-        t2Lock = false;
+        stepLock = false;
+        startItemClock();
       }, 100);
+    }
+
+    function handleCorePick(expectedStep, qid, optIdx, uiSlot, btnEl) {
+      if (stepLock || !session || session.stepIndex !== expectedStep) return;
+      if (qid !== session.order.tier1Order[expectedStep]) return;
+      stepLock = true;
+      playSoftChime();
+      Array.from($('qOptions').children).forEach(c => { c.classList.remove('selected'); c.disabled = true; });
+      btnEl.classList.add('selected');
+
+      const rtMs = readActiveRtMs();
+      session.t1Responses[expectedStep] = { qid, optIdx, uiSlot, activeRtMs: rtMs };
+      if (expectedStep === 8) nnTrack.sendProgress('V3 Chặng I · 9/32');
+      if (expectedStep === 17) nnTrack.sendProgress('V3 Chặng II · 18/32');
+
+      setTimeout(() => {
+        session.stepIndex = expectedStep + 1;
+        saveSession();
+        renderUnifiedStep();
+      }, 170);
     }
 
     function updateMaxDiffBanner() {
       const b = $('mdStepBanner');
       if (!mdCurBest) {
         b.classList.remove('step-worst');
-        b.textContent = 'Bước 1: Chạm 1 việc SẠC PIN bạn nhất ⚡';
+        b.textContent = 'Chạm 1 việc SẠC PIN bạn nhất ⚡';
       } else if (!mdCurWorst) {
         b.classList.add('step-worst');
-        b.textContent = 'Bước 2: Chạm 1 việc RÚT CẠN PIN bạn nhất 🪫';
+        b.textContent = 'Chạm 1 việc RÚT CẠN PIN bạn nhất 🪫';
       } else {
         b.classList.remove('step-worst');
-        b.textContent = 'Đã chọn đủ · Đang chuyển thẻ tiếp theo ✨';
+        b.textContent = 'Đã chọn đủ · Chuyển sang bước kế tiếp ✨';
       }
     }
 
     function paintMaxDiffCards() {
-      Array.from($('t2Options').children).forEach(btn => {
+      Array.from($('qOptions').children).forEach(btn => {
         const c = btn.dataset.code;
         const badge = btn.querySelector('.md-badge');
         btn.classList.remove('md-best', 'md-worst');
         if (c === mdCurBest) {
           btn.classList.add('md-best');
           badge.className = 'md-badge best';
-          badge.textContent = '⚡ SẠC PIN';
+          badge.textContent = 'SẠC PIN';
           badge.style.display = 'inline-block';
         } else if (c === mdCurWorst) {
           btn.classList.add('md-worst');
           badge.className = 'md-badge worst';
-          badge.textContent = '🪫 RÚT PIN';
+          badge.textContent = 'RÚT PIN';
           badge.style.display = 'inline-block';
         } else {
           badge.style.display = 'none';
@@ -1525,63 +1552,82 @@
       });
     }
 
-    function handleMaxDiffTap(mid, code) {
-      if (t2Lock || !session || session.t2Index >= 8 || mid !== session.order.maxdiffOrder[session.t2Index]) return;
+    function handleMaxDiffTap(expectedStep, mIdx, mid, code) {
+      if (stepLock || !session || session.stepIndex !== expectedStep) return;
+      if (mid !== session.order.maxdiffOrder[mIdx]) return;
       playSoftChime();
-      if (mdCurBest === code) {
-        mdCurBest = null;
-      } else if (mdCurWorst === code) {
-        mdCurWorst = null;
-      } else if (!mdCurBest) {
-        mdCurBest = code;
-      } else if (!mdCurWorst) {
-        mdCurWorst = code;
-      }
+      if (mdCurBest === code) mdCurBest = null;
+      else if (mdCurWorst === code) mdCurWorst = null;
+      else if (!mdCurBest) mdCurBest = code;
+      else if (!mdCurWorst) mdCurWorst = code;
+
       updateMaxDiffBanner();
       paintMaxDiffCards();
 
       if (mdCurBest && mdCurWorst) {
-        t2Lock = true;
-        session.t2MaxdiffResponses[session.t2Index] = { mid, bestCode: mdCurBest, worstCode: mdCurWorst };
+        stepLock = true;
+        session.t2MaxdiffResponses[mIdx] = { mid, bestCode: mdCurBest, worstCode: mdCurWorst };
+        if (mIdx === 7) nnTrack.sendProgress('V3 Chặng III · 26/32');
         saveSession();
-        Array.from($('t2Options').children).forEach(c => { c.disabled = true; });
+        Array.from($('qOptions').children).forEach(c => { c.disabled = true; });
         setTimeout(() => {
-          session.t2Index++;
-          renderTier2Step();
-        }, 220);
+          session.stepIndex = expectedStep + 1;
+          renderUnifiedStep();
+        }, 210);
       }
     }
 
-    function handleRelPick(rid, optIdx, btnEl) {
-      if (t2Lock || !session || session.t2Index < 8 || session.t2Index >= 14) return;
-      const rIdx = session.t2Index - 8;
+    function handleRelPick(expectedStep, rIdx, rid, optIdx, btnEl) {
+      if (stepLock || !session || session.stepIndex !== expectedStep) return;
       if (rid !== session.order.relOrder[rIdx]) return;
-      t2Lock = true;
+      stepLock = true;
       playSoftChime();
-      Array.from($('t2Options').children).forEach(c => {
-        c.classList.remove('selected');
-        c.disabled = true;
-      });
+      Array.from($('qOptions').children).forEach(c => { c.classList.remove('selected'); c.disabled = true; });
       btnEl.classList.add('selected');
 
       session.t2RelResponses[rIdx] = { rid, optIdx };
       saveSession();
 
       setTimeout(() => {
-        if (session.t2Index + 1 < 14) {
-          session.t2Index++;
-          renderTier2Step();
+        if (expectedStep + 1 < TOTAL_STEPS) {
+          session.stepIndex = expectedStep + 1;
+          renderUnifiedStep();
         } else {
-          session.t2Index = 14;
-          submitTier2();
+          session.stepIndex = TOTAL_STEPS;
+          saveSession();
+          submitUnifiedJourney();
         }
-      }, 180);
+      }, 170);
     }
 
-    async function submitTier2() {
-      showToast('Đang tổng hợp Bản Đồ Nghề Nghiệp & Quan Hệ...');
+    /* =========================================================================
+       6. UNIFIED SUBMIT (SCORES TIER 1 + TIER 2 SEAMLESSLY DURING 1.6s RITUAL)
+    ========================================================================= */
+    async function submitUnifiedJourney() {
+      switchView('viewRitual');
+      $('progressBar').style.width = '100%';
+      $('ritualText').textContent = DATA.catDialogues.ritual[0];
+      $('ritualCard').classList.remove('flipped');
+      catRig.state = 'jump';
+      catRig.jumpTime = 0;
+
+      const tStart = performance.now();
       try {
-        const res = await fetch(NOWNOW_WORKER_API, {
+        const meta = nnTrack.getMeta();
+        // Step A: Score 18 Core + Wave
+        const res1 = await fetch(NOWNOW_WORKER_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'v2_score_tier1', responses: session.t1Responses, ...meta })
+        });
+        const j1 = await res1.json();
+        if (!res1.ok || !j1 || j1.status !== 'success' || !j1.result) {
+          throw new Error((j1 && j1.message) || 'Không thể kết nối máy chủ chấm điểm.');
+        }
+        t1Result = j1.result;
+
+        // Step B: Score 8 MaxDiff + 6 Relationship immediately using primary archId
+        const res2 = await fetch(NOWNOW_WORKER_API, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
@@ -1589,36 +1635,55 @@
             archId: t1Result.profile.primary.id,
             maxdiff: session.t2MaxdiffResponses,
             rel: session.t2RelResponses,
-            ...nnTrack.getMeta()
+            ...meta
           })
         });
-        const j = await res.json();
-        if (!res.ok || !j || j.status !== 'success' || !j.result) {
-          throw new Error((j && j.message) || 'Không thể kết nối máy chủ Tầng 2.');
+        const j2 = await res2.json();
+        if (!res2.ok || !j2 || j2.status !== 'success' || !j2.result) {
+          throw new Error((j2 && j2.message) || 'Không thể tổng hợp Bản Đồ Nghề Nghiệp.');
         }
-        t2Result = j.result;
+        t2Result = j2.result;
         saveSession();
-        renderResults();
-        switchView('viewResult');
+
+        $('ritualRoman').textContent = t1Result.profile.primary.romanNumeral;
+        $('ritualArchName').textContent = t1Result.profile.primary.nameVi;
+        const elapsed = performance.now() - tStart;
+        const wait1 = Math.max(220, 720 - elapsed);
         setTimeout(() => {
-          $('tier2ResultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
+          $('ritualText').textContent = DATA.catDialogues.ritual[1];
+          $('ritualCard').classList.add('flipped');
+          setTimeout(() => {
+            catRig.state = 'sit';
+            renderResults();
+            switchView('viewResult');
+          }, 820);
+        }, wait1);
       } catch (err) {
-        pendingRetryFn = submitTier2;
-        $('retryMsg').textContent = 'Mạng hơi yếu khi mở Tầng 2. 14 thẻ của bạn vẫn còn nguyên, bấm thử lại nhé!';
+        catRig.state = 'sit';
+        stepLock = false;
+        const msg = (err && err.message) ? err.message : '';
+        const isDataErr = /thiếu|trùng lặp|không hợp lệ|18 câu/i.test(msg);
+        if (isDataErr) {
+          pendingRetryFn = startNewJourney;
+          $('btnRetrySubmit').textContent = 'Làm mới lượt 32 bước →';
+          $('retryMsg').textContent = 'Phiên làm bài vừa bị lệch thứ tự câu (' + msg + '). Bấm bên dưới để làm mới sạch sẽ nhé!';
+        } else {
+          pendingRetryFn = submitUnifiedJourney;
+          $('btnRetrySubmit').textContent = 'Thử mở kết quả lại →';
+          $('retryMsg').textContent = 'Mạng hơi chập chờn nên chưa nhận trọn bản đồ. Toàn bộ 32 bước của bạn vẫn được giữ nguyên, bấm thử lại nhé!';
+        }
         $('retryModal').classList.add('open');
       }
     }
 
     /* =========================================================================
-       7. RESULT RENDERER (0% BLOCKING + TIER 2 + DUO COMPARE + BOOKING HANDOFF)
+       7. GRAND SUMI-E EDITORIAL RESULT RENDERER
     ========================================================================= */
     function renderResults() {
       if (!t1Result) return;
       const p = t1Result.profile;
       const arch = p.primary;
 
-      // Soft speed note ONLY when speed_test (NEVER hides cards!)
       if (t1Result.dataQuality === 'speed_test') {
         $('softSpeedText').textContent = DATA.catDialogues.speedNote;
         $('softSpeedBanner').classList.add('visible');
@@ -1626,7 +1691,6 @@
         $('softSpeedBanner').classList.remove('visible');
       }
 
-      // Duo Compare Block
       if (incomingFriend) {
         duoResult = computeDuoCompatibility(p, incomingFriend);
         $('duoPairNames').textContent = duoResult.pairNames;
@@ -1638,7 +1702,7 @@
         $('duoResultBlock').classList.remove('visible');
       }
 
-      // Hero
+      // Left Rail Plaque
       $('resRoman').textContent = `${arch.romanNumeral} · ${p.intensityLabel}`;
       $('resName').textContent = arch.fullTitleVi;
       $('resTarot').textContent = `${arch.tarotTitle} · Cộng hưởng phụ: ${p.secondary.nameVi}`;
@@ -1646,16 +1710,24 @@
       $('resTagline').textContent = arch.tagline;
       $('resRoast').textContent = `“${arch.selfRoast}”`;
 
-      // 5 Axes + Wave Bar
+      // Chapter I: 2-Row Zero-Overlap Axes Chart
       const axesHtml = DATA.axes.map((ax, i) => {
         const sc = p.scores[i];
         return `<div class="axis-row">
-          <div class="axis-labels"><span>${ax.negLabel}</span><strong>${ax.nameVi} (${sc}%)</strong><span>${ax.posLabel}</span></div>
-          <div class="axis-track"><div class="axis-dot" style="left:${sc}%"></div></div>
+          <div class="axis-top">
+            <span class="axis-name">${ax.nameVi}</span>
+            <span class="axis-val">${sc}%</span>
+          </div>
+          <div class="axis-track"><div class="axis-track-mid"></div><div class="axis-dot" style="left:${sc}%"></div></div>
+          <div class="axis-poles"><span>${ax.negLabel}</span><span>${ax.posLabel}</span></div>
         </div>`;
       }).join('') + `<div class="axis-row">
-        <div class="axis-labels"><span>Vững Tâm (-S)</span><strong>Phản Xạ Áp Lực (${t1Result.wave.labelVi})</strong><span>Nhạy Sóng (-W)</span></div>
-        <div class="axis-track"><div class="axis-dot" style="left:${t1Result.wave.pct}%"></div></div>
+        <div class="axis-top">
+          <span class="axis-name">Phản Xạ Áp Lực</span>
+          <span class="axis-val">${t1Result.wave.labelVi}</span>
+        </div>
+        <div class="axis-track"><div class="axis-track-mid"></div><div class="axis-dot" style="left:${t1Result.wave.pct}%"></div></div>
+        <div class="axis-poles"><span>Vững Tâm (-S)</span><span>Nhạy Sóng (-W)</span></div>
       </div>`;
       $('axesChart').innerHTML = axesHtml;
 
@@ -1664,36 +1736,32 @@
       $('resBestMatch').innerHTML = arch.bestMatch.map(m => `<div><strong>${m.nameVi}</strong> <span style="color:var(--text-muted);font-size:12px;">(${m.tarotTitle})</span></div>`).join('');
       $('resGrowthMatch').innerHTML = `<div><strong>${arch.growthMatch.nameVi}</strong> <span style="color:var(--text-muted);font-size:12px;">(${arch.growthMatch.tarotTitle})</span></div>`;
 
-      // Tier 2 Results
+      // Chapter II & III: Career Holland + Relationship
       if (t2Result) {
-        $('tier2UnlockCard').style.display = 'none';
-        $('tier2ResultWrap').classList.add('visible');
+        $('secCareer').style.display = 'block';
+        $('secRel').style.display = 'block';
         const c = t2Result.career;
         const r = t2Result.relationship;
-        $('resRiasecTitle').textContent = `Mã Holland: ${c.top2Code} · ${c.pairTitle}`;
+        $('resRiasecTitle').textContent = `Mã Holland ${c.top2Code} · ${c.pairTitle}`;
         $('riasecBars').innerHTML = c.ranked.map(item => `
-          <div class="axis-row" style="margin-bottom:8px;">
-            <div class="axis-labels"><strong>${item.code} · ${item.short}</strong><span>${item.score}%</span></div>
-            <div class="axis-track"><div style="height:100%;width:${item.score}%;border-radius:999px;background:linear-gradient(90deg,var(--crimson),var(--gold));"></div></div>
+          <div class="riasec-item">
+            <div class="riasec-item-top"><strong>${item.code} · ${item.short}</strong><span>${item.score}%</span></div>
+            <div class="riasec-bar-bg"><div class="riasec-bar-fill" style="width:${item.score}%;"></div></div>
           </div>`).join('');
-        $('resCareerCharge').innerHTML = `<strong>⚡ Động cơ Sạc Pin (${c.primary.nameVi}):</strong> ${c.primary.charge}`;
-        $('resCareerEnv').innerHTML = `<strong>🌿 Môi trường sống khỏe:</strong> ${c.primary.env}`;
+        $('resCareerCharge').innerHTML = `<strong>Động cơ Sạc Pin (${c.primary.nameVi}):</strong> ${c.primary.charge}`;
+        $('resCareerEnv').innerHTML = `<strong>Môi trường nuôi năng lượng:</strong> ${c.primary.env}`;
         $('resCoreRoles').innerHTML = c.coreRoles.map(role => `<span class="role-pill">${role}</span>`).join('');
-        $('resAltRoles').innerHTML = c.altRoles.map(role => `<span class="role-pill">${role}</span>`).join('');
-        $('resParadoxBridge').innerHTML = `<strong>🧩 Góc giao thoa Nguyên mẫu × Nghề nghiệp:</strong> ${c.bridgeNote}`;
-        $('resBurnout').innerHTML = `<strong>🪫 Vùng Kỵ Burnout (${c.worst.nameVi}):</strong> ${c.worst.burnout}`;
+        $('resAltRoles').innerHTML = c.altRoles.map(role => `<span class="role-pill alt">${role}</span>`).join('');
+        $('resParadoxBridge').innerHTML = `<strong>Giao thoa Nguyên mẫu × Nghề nghiệp:</strong> ${c.bridgeNote}`;
+        $('resBurnout').innerHTML = `<strong>Vùng Kỵ Burnout (${c.worst.nameVi}):</strong> ${c.worst.burnout}`;
 
-        $('resRelName').textContent = `Nhịp quan hệ: ${r.nameVi}`;
+        $('resRelName').textContent = `Nhịp Quan Hệ: ${r.nameVi}`;
         $('resRelLove').textContent = r.lovePattern;
-        $('resRelConflict').innerHTML = `<strong>Khi xung đột:</strong> ${r.conflictReflex}`;
-        $('resRelPartner').innerHTML = `<strong>Độ khớp đối phương:</strong> ${r.partnerFit}`;
+        $('resRelConflict').innerHTML = `<strong>Phản xạ khi xung đột:</strong> ${r.conflictReflex}`;
+        $('resRelPartner').innerHTML = `<strong>Độ khớp với đối phương:</strong> ${r.partnerFit}`;
         $('resActions7').innerHTML = t2Result.action7Days.map(a => `<li>${a}</li>`).join('');
-      } else {
-        $('tier2UnlockCard').style.display = 'block';
-        $('tier2ResultWrap').classList.remove('visible');
       }
 
-      // Booking Handoff URLs (arch + wave + riasec + topic)
       const riasecParam = t2Result ? `&riasec=${encodeURIComponent(t2Result.career.top2Code)}` : '';
       const baseBook = `https://nownowtarot.github.io/?from=test&arch=${arch.id}&wave=${arch.waveCode}${riasecParam}`;
       $('btnBookCareer').href = `${baseBook}&topic=career#sec-booking`;
@@ -1703,7 +1771,7 @@
     }
 
     /* =========================================================================
-       8. VIRAL CANVAS 2D EXPORTER (1x FIXED iOS-SAFE: 9:16, 4:5, DUO 9:16)
+       8. EDITORIAL CANVAS 2D EXPORTER (AUTO-FIT TITLE — ZERO OVERFLOW!)
     ========================================================================= */
     function releaseCanvas(c) {
       try {
@@ -1711,6 +1779,17 @@
         c.width = 1; c.height = 1;
         if (ctx) ctx.clearRect(0, 0, 1, 1);
       } catch (e) {}
+    }
+
+    function fitFontSize(ctx, text, maxW, maxPx, minPx, fontTpl) {
+      let sz = maxPx;
+      while (sz > minPx) {
+        ctx.font = fontTpl(sz);
+        if (ctx.measureText(text).width <= maxW) break;
+        sz -= 2;
+      }
+      ctx.font = fontTpl(sz);
+      return sz;
     }
 
     function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
@@ -1733,6 +1812,166 @@
       return y;
     }
 
+    function drawCrescentOrnament(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#dbc08e';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx + r * 0.42, cy - r * 0.14, r * 0.88, 0, Math.PI * 2);
+      ctx.fillStyle = '#171110';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    async function renderViralCardCanvas(mode) {
+      const is45 = mode === '4:5';
+      const W = 1080;
+      const H = is45 ? 1350 : 1920;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#1d1412');
+      grad.addColorStop(0.5, '#0e0b0a');
+      grad.addColorStop(1, '#191012');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Double Sumi-e gold hairline frame inside safe zone
+      const padX = is45 ? 78 : 66;
+      const topY = is45 ? 78 : 220;
+      const botY = is45 ? H - 110 : H - 270;
+      const frameW = W - padX * 2;
+      const innerMaxW = frameW - 96;
+      ctx.strokeStyle = 'rgba(219, 192, 142, 0.38)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(padX, topY, frameW, botY - topY);
+      ctx.strokeStyle = 'rgba(219, 192, 142, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(padX + 12, topY + 12, frameW - 24, botY - topY - 24);
+
+      const arch = t1Result.profile.primary;
+      const centerX = W / 2;
+      ctx.textAlign = 'center';
+
+      // Crescent ornament + Brand Kicker
+      drawCrescentOrnament(ctx, centerX, topY + 56, 15);
+      ctx.fillStyle = '#dbc08e';
+      ctx.font = '600 20px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(mode === 'duo' ? 'NOWNOW TAROT · THẺ HỢP CẠ ĐÔI' : 'NOWNOW TAROT · BẢN ĐỒ NỘI TÂM', centerX, topY + 104);
+
+      if (mode === 'duo' && duoResult) {
+        ctx.fillStyle = '#f6efe4';
+        ctx.font = '700 132px "Cormorant Garamond", serif';
+        ctx.fillText(duoResult.pct + '%', centerX, topY + 275);
+
+        ctx.fillStyle = '#dbc08e';
+        fitFontSize(ctx, duoResult.pairNames, innerMaxW, 48, 30, sz => `700 ${sz}px "Cormorant Garamond", serif`);
+        ctx.fillText(duoResult.pairNames, centerX, topY + 360);
+
+        ctx.fillStyle = '#e8dfd0';
+        ctx.font = '600 27px "Be Vietnam Pro", sans-serif';
+        let y = wrapText(ctx, duoResult.verdict, centerX, topY + 445, innerMaxW, 42, 2);
+
+        ctx.fillStyle = '#cfc4b4';
+        ctx.font = '400 26px "Be Vietnam Pro", sans-serif';
+        wrapText(ctx, duoResult.detail, centerX, y + 36, innerMaxW - 20, 42, 5);
+      } else {
+        ctx.fillStyle = '#dbc08e';
+        ctx.font = '600 26px "Cormorant Garamond", serif';
+        ctx.fillText(`${arch.romanNumeral} · ${arch.tarotTitle.toUpperCase()}`, centerX, topY + 158);
+
+        // Auto-fit title strictly inside innerMaxW (NEVER overflows frame!)
+        ctx.fillStyle = '#f6efe4';
+        const titleSz = fitFontSize(
+          ctx,
+          arch.fullTitleVi,
+          innerMaxW,
+          is45 ? 58 : 68,
+          34,
+          sz => `700 ${sz}px "Cormorant Garamond", serif`
+        );
+        ctx.fillText(arch.fullTitleVi, centerX, topY + (is45 ? 228 : 244));
+        c.dataset.titleWidth = String(Math.round(ctx.measureText(arch.fullTitleVi).width));
+        c.dataset.innerMaxW = String(innerMaxW);
+        c.dataset.titleFontSize = String(titleSz);
+
+        ctx.fillStyle = '#cfc4b4';
+        ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(arch.keywords.join('  ·  '), centerX, topY + (is45 ? 276 : 300));
+
+        // 5 Spectrum Bars
+        let barY = topY + (is45 ? 342 : 382);
+        const barW = innerMaxW;
+        const barX = centerX - barW / 2;
+        DATA.axes.forEach((ax, i) => {
+          const sc = t1Result.profile.scores[i];
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#a89c8c';
+          ctx.font = '500 20px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(ax.negLabel, barX, barY);
+          ctx.textAlign = 'right';
+          ctx.fillText(ax.posLabel, barX + barW, barY);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fillRect(barX, barY + 14, barW, 8);
+          const dotX = barX + (barW * sc) / 100;
+          ctx.beginPath();
+          ctx.arc(dotX, barY + 18, 10, 0, Math.PI * 2);
+          ctx.fillStyle = '#dbc08e'; ctx.fill();
+          ctx.strokeStyle = '#b62d37'; ctx.lineWidth = 3.5; ctx.stroke();
+          barY += is45 ? 62 : 76;
+        });
+
+        // Career & Relationship Box (always populated in Unified 32-step flow!)
+        ctx.textAlign = 'left';
+        const boxX = barX;
+        let quoteY = barY + (is45 ? 22 : 34);
+        if (t2Result) {
+          const boxH = is45 ? 168 : 206;
+          ctx.fillStyle = 'rgba(219, 192, 142, 0.08)';
+          ctx.fillRect(boxX, quoteY - 22, barW, boxH);
+          ctx.strokeStyle = 'rgba(219, 192, 142, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(boxX, quoteY - 22, barW, boxH);
+
+          const cLine = `Nghề Sạc Pin (${t2Result.career.top2Code}): ${t2Result.career.coreRoles.slice(0, 2).join(', ')}`;
+          ctx.fillStyle = '#dbc08e';
+          fitFontSize(ctx, cLine, barW - 40, 22, 17, sz => `700 ${sz}px "Be Vietnam Pro", sans-serif`);
+          ctx.fillText(cLine, boxX + 20, quoteY + 22);
+
+          const bLine = `Vùng Kỵ Burnout: Nhóm ${t2Result.career.worst.short}`;
+          ctx.fillStyle = '#ffb8be';
+          ctx.font = '600 21px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(bLine, boxX + 20, quoteY + (is45 ? 68 : 82));
+
+          const rLine = `Nhịp Quan Hệ: ${t2Result.relationship.nameVi}`;
+          ctx.fillStyle = '#ede5d8';
+          ctx.font = '500 21px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(rLine, boxX + 20, quoteY + (is45 ? 114 : 142));
+
+          quoteY += boxH + (is45 ? 30 : 48);
+        }
+
+        // Viral Shadow Quote
+        ctx.fillStyle = '#b62d37';
+        ctx.fillRect(boxX, quoteY - 22, 5, is45 ? 112 : 142);
+        ctx.fillStyle = '#f6efe4';
+        ctx.font = is45 ? '500 25px "Be Vietnam Pro", sans-serif' : '500 28px "Be Vietnam Pro", sans-serif';
+        wrapText(ctx, `“${arch.viralQuote}”`, boxX + 24, quoteY + 12, barW - 28, is45 ? 38 : 42, 4);
+      }
+
+      // Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#dbc08e';
+      ctx.font = '600 21px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('nownowtarot.github.io/test-noi-tam.html', centerX, botY - 40);
+      return c;
+    }
+
     async function exportViralCard(mode) {
       if (!t1Result) return;
       nnTrack.sendProgress(`Xuất thẻ ${mode}`, { exportCard: mode, Export_Format: mode });
@@ -1745,127 +1984,9 @@
         await document.fonts.ready;
       } catch (e) {}
 
-      const is45 = mode === '4:5';
-      const W = 1080;
-      const H = is45 ? 1350 : 1920;
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const ctx = c.getContext('2d');
-
-      // Sumi-e Soft-Night background
-      const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, '#1d1412');
-      grad.addColorStop(0.5, '#0f0c0b');
-      grad.addColorStop(1, '#1a1012');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Gold hairline frame inside platform safe zone
-      const padX = is45 ? 88 : 68;
-      const topY = is45 ? 92 : 250;
-      const botY = is45 ? H - 150 : H - 330;
-      ctx.strokeStyle = 'rgba(219, 192, 142, 0.34)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(padX, topY, W - padX * 2, botY - topY);
-
+      const c = await renderViralCardCanvas(mode);
       const arch = t1Result.profile.primary;
-      const centerX = W / 2;
-      ctx.textAlign = 'center';
 
-      // Header
-      ctx.fillStyle = '#dbc08e';
-      ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-      ctx.fillText(mode === 'duo' ? 'NOWNOW TAROT · THẺ HỢP CẠ ĐÔI' : 'NOWNOW TAROT · BẢN ĐỒ NỘI TÂM V2', centerX, topY + 62);
-
-      if (mode === 'duo' && duoResult) {
-        ctx.fillStyle = '#f5eee3';
-        ctx.font = '700 128px "Cormorant Garamond", serif';
-        ctx.fillText(duoResult.pct + '%', centerX, topY + 230);
-
-        ctx.fillStyle = '#dbc08e';
-        ctx.font = '700 44px "Cormorant Garamond", serif';
-        wrapText(ctx, duoResult.pairNames, centerX, topY + 320, W - padX * 2 - 80, 56, 2);
-
-        ctx.fillStyle = '#e8dfd0';
-        ctx.font = '600 28px "Be Vietnam Pro", sans-serif';
-        let y = wrapText(ctx, duoResult.verdict, centerX, topY + 455, W - padX * 2 - 90, 42, 2);
-
-        ctx.fillStyle = '#cfc4b4';
-        ctx.font = '400 27px "Be Vietnam Pro", sans-serif';
-        wrapText(ctx, duoResult.detail, centerX, y + 40, W - padX * 2 - 110, 42, 5);
-      } else {
-        // Archetype Roman + Title
-        ctx.fillStyle = '#dbc08e';
-        ctx.font = '600 28px "Cormorant Garamond", serif';
-        ctx.fillText(`${arch.romanNumeral} · ${arch.tarotTitle.toUpperCase()}`, centerX, topY + 122);
-
-        ctx.fillStyle = '#f5eee3';
-        ctx.font = is45 ? '700 62px "Cormorant Garamond", serif' : '700 74px "Cormorant Garamond", serif';
-        ctx.fillText(arch.fullTitleVi, centerX, topY + (is45 ? 198 : 212));
-
-        ctx.fillStyle = '#cfc4b4';
-        ctx.font = '500 24px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(arch.keywords.join('  ·  '), centerX, topY + (is45 ? 250 : 272));
-
-        // 5 Bipolar Spectrum Bars
-        let barY = topY + (is45 ? 320 : 355);
-        const barW = W - padX * 2 - 120;
-        const barX = centerX - barW / 2;
-        DATA.axes.forEach((ax, i) => {
-          const sc = t1Result.profile.scores[i];
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#9c9080';
-          ctx.font = '500 21px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(ax.negLabel, barX, barY);
-          ctx.textAlign = 'right';
-          ctx.fillText(ax.posLabel, barX + barW, barY);
-          ctx.fillStyle = 'rgba(255,255,255,0.12)';
-          ctx.fillRect(barX, barY + 14, barW, 8);
-          const dotX = barX + (barW * sc) / 100;
-          ctx.beginPath();
-          ctx.arc(dotX, barY + 18, 11, 0, Math.PI * 2);
-          ctx.fillStyle = '#dbc08e';
-          ctx.fill();
-          ctx.strokeStyle = '#b32a34';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-          barY += is45 ? 64 : 74;
-        });
-
-        // Career Pin Box (if Tier 2 unlocked) or Self-Roast
-        ctx.textAlign = 'left';
-        const boxX = barX;
-        let quoteY = barY + 28;
-        if (t2Result) {
-          ctx.fillStyle = 'rgba(219, 192, 142, 0.1)';
-          ctx.fillRect(boxX, quoteY - 26, barW, is45 ? 150 : 175);
-          ctx.fillStyle = '#dbc08e';
-          ctx.font = '700 23px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(`⚡ Nghề Sạc Pin (${t2Result.career.top2Code}): ${t2Result.career.coreRoles.slice(0, 2).join(', ')}`, boxX + 22, quoteY + 12);
-          ctx.fillStyle = '#ffb8be';
-          ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(`🪫 Vùng Kỵ Burnout: Nhóm ${t2Result.career.worst.short}`, boxX + 22, quoteY + 56);
-          ctx.fillStyle = '#e8dfd0';
-          ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(`💞 Nhịp Yêu: ${t2Result.relationship.nameVi}`, boxX + 22, quoteY + 100);
-          quoteY += is45 ? 175 : 210;
-        }
-
-        // Viral Shadow Quote
-        ctx.fillStyle = '#b32a34';
-        ctx.fillRect(boxX, quoteY - 20, 6, is45 ? 120 : 140);
-        ctx.fillStyle = '#f5eee3';
-        ctx.font = is45 ? '500 26px "Be Vietnam Pro", sans-serif' : '500 29px "Be Vietnam Pro", sans-serif';
-        wrapText(ctx, `“${arch.viralQuote}”`, boxX + 26, quoteY + 12, barW - 30, 40, 4);
-      }
-
-      // Footer
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#dbc08e';
-      ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-      ctx.fillText('nownowtarot.github.io/test-noi-tam.html', centerX, botY - 40);
-
-      // 3-Tier Delivery (Web Share API -> IAB Long-Press Modal -> Download)
       c.toBlob(async (blob) => {
         const dataUrl = c.toDataURL('image/png');
         releaseCanvas(c);
@@ -1894,13 +2015,16 @@
       }, 'image/png');
     }
 
+    // Expose safe read-only test hook for automated QA
+    window.__nnTestHooks = { renderViralCardCanvas };
+
     /* =========================================================================
-       9. 24FPS CAT ANIMATION LOOP & EVENT WIRING
+       9. 24FPS CAT ANIMATION LOOP (FIXED 6-ARG CALL, ZERO CONSOLE ERRORS)
     ========================================================================= */
     let lastFrame = 0;
     function animLoop(ts) {
       requestAnimationFrame(animLoop);
-      if (ts - lastFrame < 41) return; // 24fps battery saver
+      if (document.hidden || ts - lastFrame < 41) return;
       lastFrame = ts;
       const sec = ts / 1000;
       if (catRig.earTwitch > 0) catRig.earTwitch = Math.max(0, catRig.earTwitch - 0.08);
@@ -1914,12 +2038,8 @@
       if (!cv || cv.offsetParent === null) return;
       const ctx = cv.getContext('2d');
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.save();
-      const sc = cv.width / 190;
-      ctx.translate(cv.width * 0.5, cv.height * 0.78);
-      ctx.scale(sc, sc);
-      drawArticulatedBlackCat(ctx, sec, catRig);
-      ctx.restore();
+      const sc = cv.width / 100;
+      drawArticulatedBlackCat(ctx, cv.width * 0.5, cv.height * 0.86, sc, sec, catRig);
     }
 
     function petCat() {
@@ -1933,7 +2053,7 @@
 
     async function startNewJourney() {
       nnTrack.resetTestSession();
-      nnTrack.sendProgress('V2 Bắt đầu Tầng 1');
+      nnTrack.sendProgress('V3 Bắt đầu hành trình 32 bước');
       const ord = await fetchV2Order();
       const t1Perm = {};
       ord.tier1Order.forEach(qid => { t1Perm[qid] = fisherYates([0, 1, 2, 3]); });
@@ -1943,10 +2063,8 @@
         order: ord,
         t1Perm,
         t2RelPerm,
-        t1Index: 0,
+        stepIndex: 0,
         t1Responses: [],
-        consecutiveBacktracks: 0,
-        t2Index: 0,
         t2MaxdiffResponses: [],
         t2RelResponses: []
       };
@@ -1954,18 +2072,18 @@
       t2Result = null;
       saveSession();
       switchView('viewQuiz');
-      renderTier1Question();
+      renderUnifiedStep();
     }
 
     function init() {
       $('introCatBubble').textContent = DATA.catDialogues.intro;
       const runWhenActivated = (fn) => document.prerendering ? document.addEventListener('prerenderingchange', fn, { once: true }) : fn();
-      runWhenActivated(() => nnTrack.sendProgress('V2 Mở trang'));
+      runWhenActivated(() => nnTrack.sendProgress('V3 Mở trang'));
 
       if (incomingFriend) {
         const fInfo = DATA.archetypeNames[incomingFriend.archId];
         if (fInfo) {
-          $('duoInviteBanner').innerHTML = `✨ Bạn được rủ <strong>So Độ Hợp Cạ Đôi</strong> với <strong>${fInfo.nameVi}</strong> (${fInfo.tarotTitle}). Làm nhanh 18 câu để xem hai bạn hợp nhau bao nhiêu phần trăm nhé!`;
+          $('duoInviteBanner').innerHTML = `Bạn được rủ <strong>So Độ Hợp Cạ Đôi</strong> với <strong>${fInfo.nameVi}</strong> (${fInfo.tarotTitle}). Hoàn thành 32 bước để xem hai bạn hợp nhau bao nhiêu phần trăm nhé!`;
           $('duoInviteBanner').classList.add('visible');
         }
       }
@@ -1977,12 +2095,13 @@
           session = saved.session;
           t1Result = saved.t1Result || null;
           t2Result = saved.t2Result || null;
-          if (t1Result) {
+          if (t1Result && t2Result) {
             renderResults();
             switchView('viewResult');
           } else {
+            if (typeof session.stepIndex !== 'number') session.stepIndex = 0;
             switchView('viewQuiz');
-            renderTier1Question();
+            renderUnifiedStep();
           }
         });
       }
@@ -2004,11 +2123,10 @@
       });
 
       $('btnBack').addEventListener('click', () => {
-        if (!session || session.t1Index <= 0 || session.consecutiveBacktracks >= 3) return;
-        session.t1Index--;
-        session.consecutiveBacktracks++;
+        if (!session || session.stepIndex <= 0) return;
+        session.stepIndex--;
         saveSession();
-        renderTier1Question();
+        renderUnifiedStep();
       });
 
       $('btnCloseSpeedNote').addEventListener('click', () => $('softSpeedBanner').classList.remove('visible'));
@@ -2029,7 +2147,7 @@
         nnTrack.sendProgress('Tạo Link Hợp Cạ', { Compare_Created: true });
         try {
           await navigator.clipboard.writeText(url);
-          showToast('Đã copy Link Hợp Cạ · Gửi bạn bè test thử ngay 🔗');
+          showToast('Đã copy Link Hợp Cạ · Gửi bạn bè test thử ngay');
         } catch (e) {
           prompt('Copy link so độ hợp cạ của bạn:', url);
         }
@@ -2048,12 +2166,6 @@
         }
       });
 
-      $('btnStartTier2').addEventListener('click', startTier2);
-      $('btnExitTier2').addEventListener('click', () => switchView('viewResult'));
-      $('btnT2Back').addEventListener('click', () => {
-        if (session.t2Index > 0) { session.t2Index--; renderTier2Step(); }
-      });
-
       $('btnBookCareer').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Công việc', { bookedFromTest: true, Booked_From_Test: true }));
       $('btnBookLove').addEventListener('click', () => nnTrack.sendProgress('Bấm đặt lịch Tình cảm', { bookedFromTest: true, Booked_From_Test: true }));
       $('btnRetake').addEventListener('click', startNewJourney);
@@ -2061,8 +2173,8 @@
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         session = null; t1Result = null; t2Result = null;
         $('resumeBox').classList.remove('visible');
-        showToast('Đã xóa dữ liệu lượt làm này trên thiết bị 🐾');
         switchView('viewIntro');
+        showToast('Đã xóa dữ liệu lượt làm này trên thiết bị 🐾');
       });
 
       $('btnCloseImgModal').addEventListener('click', () => $('imgModal').classList.remove('open'));

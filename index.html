@@ -4712,7 +4712,11 @@
 
     const CAT_AUDIO_FILES = [
       'cat-baby.mp3','cat-chirp.mp3','cat-curious.mp3','cat-greet.mp3','cat-pout.mp3',
-      'cat-purr-chirp.mp3','cat-purr-cozy.mp3','cat-soft.mp3','cat-sweet.mp3','cat-tiny.mp3','cat-trill.mp3'
+      'cat-purr-chirp.mp3','cat-purr-cozy.mp3','cat-soft.mp3','cat-sweet.mp3','cat-tiny.mp3','cat-trill.mp3',
+      'cat-attention.mp3','cat-mew-playful.mp3','cat-mew-gentle.mp3',
+      'cat-kitty-sweet.mp3','cat-kitty-beg.mp3','cat-kitty-tiny.mp3','cat-kitty-hungry.mp3','cat-kitty-alert.mp3',
+      'cat-emi-01.mp3','cat-emi-02.mp3','cat-emi-03.mp3','cat-emi-04.mp3','cat-emi-05.mp3','cat-emi-06.mp3','cat-emi-07.mp3',
+      'cat-short-01.mp3','cat-short-02.mp3','cat-short-03.mp3'
     ];
     const CAT_MOVE_AUDIO_START = 'meo-di-chuyen_truoc.mp3';
     const CAT_MOVE_AUDIO_NEAR = 'meo-di-chuyen-sau.mp3';
@@ -5232,6 +5236,65 @@
       }
     }
 
+    // [V15.3] Chống lặp âm thanh mèo 100% bằng Fisher-Yates Shuffle Bag + nhớ qua F5 (sessionStorage)
+    const CAT_AUDIO_BAG_STORAGE_KEY = 'nn_cat_audio_bag_v153';
+    let catAudioShuffleBag = [];
+    let catAudioRecentTail = [];
+    try {
+      const savedAudioState = JSON.parse(sessionStorage.getItem(CAT_AUDIO_BAG_STORAGE_KEY) || 'null');
+      if (savedAudioState && Array.isArray(savedAudioState.bag)) {
+        catAudioShuffleBag = savedAudioState.bag.filter(i => Number.isInteger(i) && i >= 0 && i < CAT_AUDIO_FILES.length);
+      }
+      if (savedAudioState && Array.isArray(savedAudioState.tail)) {
+        catAudioRecentTail = savedAudioState.tail.filter(i => Number.isInteger(i) && i >= 0 && i < CAT_AUDIO_FILES.length).slice(-5);
+      }
+    } catch (e) {}
+
+    function pickNextCatAudioIndex_() {
+      const n = CAT_AUDIO_FILES.length;
+      if (n <= 1) return 0;
+      if (!catAudioShuffleBag.length) {
+        const fresh = Array.from({ length: n }, (_, i) => i);
+        for (let i = fresh.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = fresh[i]; fresh[i] = fresh[j]; fresh[j] = tmp;
+        }
+        // Đảm bảo âm đầu tiên của vòng mới không trùng với 5 âm cuối vòng trước
+        const guardTail = new Set(catAudioRecentTail);
+        if (guardTail.has(fresh[fresh.length - 1])) {
+          const swapIdx = fresh.findIndex(v => !guardTail.has(v));
+          if (swapIdx !== -1) {
+            const tmp = fresh[fresh.length - 1];
+            fresh[fresh.length - 1] = fresh[swapIdx];
+            fresh[swapIdx] = tmp;
+          }
+        }
+        catAudioShuffleBag = fresh;
+      }
+      const nextIdx = catAudioShuffleBag.pop();
+      catAudioRecentTail.push(nextIdx);
+      if (catAudioRecentTail.length > 5) catAudioRecentTail.shift();
+      try {
+        sessionStorage.setItem(CAT_AUDIO_BAG_STORAGE_KEY, JSON.stringify({ bag: catAudioShuffleBag, tail: catAudioRecentTail }));
+      } catch (e) {}
+      return nextIdx;
+    }
+
+    // [V15.3] Event Delegation toàn trang: bấm mọi nút, link, popup, FAQ đều kêu tiếng mèo chống lặp
+    (function initGlobalCatClickAudio_() {
+      const INTERACTIVE_SELECTOR = 'button, a[href], [role="button"], .faq-q, summary, .pill-btn, .pill-ghost, .chip, .topic-chip, .dur-btn, .j-filter-btn, .rv-photo-frame, .modal-close, .close-btn';
+      document.addEventListener('click', (ev) => {
+        if (!soundOn || !ev || !ev.target || typeof ev.target.closest !== 'function') return;
+        const target = ev.target.closest(INTERACTIVE_SELECTOR);
+        if (!target) return;
+        // Bỏ qua nút bật/tắt âm thanh (đã tự xử lý trong toggleSound) và vùng bấm trực tiếp lên con mèo (đã có handler riêng)
+        if (target.id === 'footerSoundBtn' || target.id === 'soundToggle' || target.closest('#roamCatHit, #catArena')) return;
+        const oc = target.getAttribute('onclick') || '';
+        if (oc.includes('toggleSound')) return;
+        playRandomCatAudio({ cooldownMs: INTERACTION_CAT_COOLDOWN_MS });
+      }, true);
+    })();
+
     function playRandomCatAudio(opts = {}) {
       if (!soundOn || document.hidden) return Promise.resolve(false);
       const now = Date.now();
@@ -5241,10 +5304,7 @@
       }
       try {
         stopCatMoveAudio(true);
-        let idx = Math.floor(Math.random() * CAT_AUDIO_FILES.length);
-        if (CAT_AUDIO_FILES.length > 1 && idx === lastPickedCatAudioIdx) {
-          idx = (idx + 1 + Math.floor(Math.random() * (CAT_AUDIO_FILES.length - 1))) % CAT_AUDIO_FILES.length;
-        }
+        const idx = pickNextCatAudioIndex_();
         lastPickedCatAudioIdx = idx;
         const pick = CAT_AUDIO_FILES[idx];
         if (catAudioPlayer) {
@@ -8687,7 +8747,7 @@
                 // P1-3 Anti-clutter cooldown: min 18s between auto bubbles & 45% chance, max 105 chars
                 const nowMs = Date.now();
                 if ((nowMs - lastAutoBubbleAt) >= 18000 && Math.random() < 0.45) {
-                  const line = pickRoamingArrivalDialogue(false, 105);
+                  const line = pickRoamingArrivalDialogue(false);
                   if (line) {
                     lastAutoBubbleAt = nowMs;
                     showRoamingCatBubble(line, 4200);

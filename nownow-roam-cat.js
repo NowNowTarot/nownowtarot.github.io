@@ -4,8 +4,7 @@
 
   /* === 1. FULL AUDIO PACK FROM INDEX.HTML === */
   const CAT_AUDIO_FILES = [
-    'cat-baby.mp3', 'cat-chirp.mp3', 'cat-curious.mp3', 'cat-greet.mp3', 'cat-pout.mp3',
-    'cat-purr-chirp.mp3', 'cat-purr-cozy.mp3', 'cat-soft.mp3', 'cat-sweet.mp3', 'cat-tiny.mp3', 'cat-trill.mp3'
+    'cat-baby.mp3', 'cat-chirp.mp3', 'cat-curious.mp3', 'cat-greet.mp3', 'cat-pout.mp3', 'cat-purr-chirp.mp3', 'cat-purr-cozy.mp3', 'cat-soft.mp3', 'cat-sweet.mp3', 'cat-tiny.mp3', 'cat-trill.mp3', 'cat-attention.mp3', 'cat-mew-playful.mp3', 'cat-mew-gentle.mp3', 'cat-kitty-sweet.mp3', 'cat-kitty-beg.mp3', 'cat-kitty-tiny.mp3', 'cat-kitty-hungry.mp3', 'cat-kitty-alert.mp3', 'cat-emi-01.mp3', 'cat-emi-02.mp3', 'cat-emi-03.mp3', 'cat-emi-04.mp3', 'cat-emi-05.mp3', 'cat-emi-06.mp3', 'cat-emi-07.mp3', 'cat-short-01.mp3', 'cat-short-02.mp3', 'cat-short-03.mp3'
   ];
   const CAT_PURR_AUDIO_FILE = 'meo-gu-gu.mp3';
 

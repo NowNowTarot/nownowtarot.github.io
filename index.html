@@ -6305,9 +6305,11 @@
     function maskCustomerName(name) {
       if (!name) return 'K***h';
       const str = String(name).trim();
-      if (str.length <= 1) return str + '***';
-      if (str.length === 2) return str[0] + '***' + str[1];
-      return str[0] + '***' + str[str.length - 1];
+      if (/\*{3}/.test(str)) return str;
+      const chars = Array.from(str);
+      if (chars.length <= 1) return chars[0] + '***';
+      if (chars.length === 2) return chars[0] + '***' + chars[1];
+      return chars[0] + '***' + chars[chars.length - 1];
     }
 
     function handleDrivePhotoFallback(imgEl) {
@@ -6521,14 +6523,84 @@
          Natural Blinking, Ear Twitches, Swinging Gold Bell, and 8 States:
          idle, curious, walk, run, jump, sleep, groom, love
     ========================================================================= */
+    // [V15.2] Chống lặp thoại mèo 100% tuyệt đối: khử trùng liên kho + Fisher-Yates Shuffle Bag + nhớ qua F5 (sessionStorage)
+    const CAT_SPOKEN_STORAGE_KEY = 'nn_cat_spoken_v152';
+    const catGlobalSpokenSet = (() => {
+      try {
+        const raw = sessionStorage.getItem(CAT_SPOKEN_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.filter(x => typeof x === 'string'));
+        }
+      } catch (e) {}
+      return new Set();
+    })();
+    const catRecentSpokenQueue = [];
+    const catShuffleBags = {};
+
+    function persistCatSpoken_() {
+      try {
+        const arr = Array.from(catGlobalSpokenSet);
+        sessionStorage.setItem(CAT_SPOKEN_STORAGE_KEY, JSON.stringify(arr.slice(-600)));
+      } catch (e) {}
+    }
+
+    function fisherYatesShuffle_(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+      }
+      return out;
+    }
+
     function pickNonRepeat(key, pool) {
       if (!pool || !pool.length) return '';
-      if (!catUsedMap[key] || catUsedMap[key].size >= pool.length) catUsedMap[key] = new Set();
-      let idx = Math.floor(Math.random() * pool.length);
-      let guard = 0;
-      while (catUsedMap[key].has(idx) && guard < 30) { idx = (idx + 1) % pool.length; guard++; }
-      catUsedMap[key].add(idx);
-      return pool[idx];
+      // 1. Khử trùng tuyệt đối toàn bộ câu đầu vào theo nội dung đã chuẩn hóa
+      const uniqueItems = [];
+      const seenNorm = new Set();
+      for (let i = 0; i < pool.length; i++) {
+        const item = pool[i];
+        if (typeof item !== 'string') continue;
+        const norm = item.trim();
+        if (!norm || seenNorm.has(norm)) continue;
+        seenNorm.add(norm);
+        uniqueItems.push(norm);
+      }
+      if (!uniqueItems.length) return '';
+      if (uniqueItems.length === 1) {
+        catGlobalSpokenSet.add(uniqueItems[0]);
+        persistCatSpoken_();
+        return uniqueItems[0];
+      }
+
+      // 2. Lấy từ túi xáo bài của key này nếu còn câu chưa từng được nói ở bất kỳ kho nào
+      let bag = catShuffleBags[key];
+      if (!Array.isArray(bag)) bag = [];
+      while (bag.length > 0 && catGlobalSpokenSet.has(bag[bag.length - 1])) {
+        bag.pop();
+      }
+
+      // 3. Nếu túi rỗng, gom toàn bộ câu chưa từng nói trong pool và xáo Fisher-Yates
+      if (bag.length === 0) {
+        let unspoken = uniqueItems.filter(s => !catGlobalSpokenSet.has(s));
+        // Chỉ khi ĐÃ NÓI HẾT SẠCH 100% câu độc nhất trong pool mới mở chu kỳ mới
+        if (unspoken.length === 0) {
+          uniqueItems.forEach(s => catGlobalSpokenSet.delete(s));
+          const recentGuard = new Set(catRecentSpokenQueue.slice(-Math.min(12, uniqueItems.length - 1)));
+          unspoken = uniqueItems.filter(s => !recentGuard.has(s));
+          if (unspoken.length === 0) unspoken = uniqueItems.slice();
+        }
+        bag = fisherYatesShuffle_(unspoken);
+        catShuffleBags[key] = bag;
+      }
+
+      const chosen = bag.pop();
+      catGlobalSpokenSet.add(chosen);
+      catRecentSpokenQueue.push(chosen);
+      if (catRecentSpokenQueue.length > 30) catRecentSpokenQueue.shift();
+      persistCatSpoken_();
+      return chosen;
     }
 
     let catTapTimestamps = [];
@@ -8127,10 +8199,11 @@
           ctx.clearRect(0, 0, vw, vh);
           return;
         }
-        const x = Math.max(0, Math.floor(prevDirty.minX));
-        const y = Math.max(0, Math.floor(prevDirty.minY));
-        const w = Math.min(vw - x, Math.ceil(prevDirty.maxX - x));
-        const h = Math.min(vh - y, Math.ceil(prevDirty.maxY - y));
+        const bleed = 6;
+        const x = Math.max(0, Math.floor(prevDirty.minX) - bleed);
+        const y = Math.max(0, Math.floor(prevDirty.minY) - bleed);
+        const w = Math.min(vw - x, Math.ceil(prevDirty.maxX - x) + bleed * 2);
+        const h = Math.min(vh - y, Math.ceil(prevDirty.maxY - y) + bleed * 2);
         if (w > 0 && h > 0) ctx.clearRect(x, y, w, h);
         prevDirty = null;
       }
@@ -8628,10 +8701,13 @@
           }
         }
 
-        // Compute dirty rect bounds for this frame (±112px safe margin covers scruff-grab swing)
-        const margin = roamCat.state === 'grabbed' ? 118 : 95;
-        let minX = roamCat.x - margin, maxX = roamCat.x + margin;
-        let minY = roamCat.y - margin, maxY = roamCat.y + margin;
+        // [V15.2 FIX] Asymmetric dirty-rect bounds covering full ear tips during jump (-34px) + scruff-grab swing
+        const scale = vw <= 860 ? 0.72 : 1.0;
+        const marginX = Math.ceil((roamCat.state === 'grabbed' ? 136 : 114) * scale) + 14;
+        const marginTop = Math.ceil((roamCat.state === 'jump' || roamCat.state === 'grabbed' ? 168 : 140) * scale) + 16;
+        const marginBottom = Math.ceil(68 * scale) + 14;
+        let minX = roamCat.x - marginX, maxX = roamCat.x + marginX;
+        let minY = roamCat.y - marginTop, maxY = roamCat.y + marginBottom;
 
         for (let i = roamCat.pawPrints.length - 1; i >= 0; i--) {
           const pp = roamCat.pawPrints[i];
@@ -8660,7 +8736,6 @@
           ctx.beginPath(); ctx.arc(fx, fy, 12, 0, Math.PI * 2); ctx.fill();
         }
 
-        const scale = vw <= 860 ? 0.72 : 1.0;
         const savedBlink = roamCat.blinkProgress;
         roamCat.blinkProgress = effBlink;
         drawArticulatedBlackCat(ctx, roamCat.x, roamCat.y, scale, sec, roamCat);

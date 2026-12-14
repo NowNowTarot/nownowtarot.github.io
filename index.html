@@ -9484,7 +9484,7 @@
       if (!session || ['sec-hero','sec-promises','sec-booking','sec-feedback','sec-companion','sec-journal','sec-faq'].includes(session.trim())) return false;
 
       activeClientSessionId = session.trim().toUpperCase();
-      activeClientName = params.get('name') || (lang === 'en' ? 'friend' : 'bạn');
+      activeClientName = lang === 'en' ? 'friend' : 'bạn';
       fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
       fbPeakDraftInThisOpen = '';
       fbLastSentDraftSig = '';
@@ -9525,17 +9525,18 @@
 
       const sessCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const sessTimeout = setTimeout(() => { if (sessCtrl) sessCtrl.abort(); }, 6000);
+      const neutralFallbackName = lang === 'en' ? 'friend' : 'bạn';
+      const sessFetchOpts = sessCtrl ? { signal: sessCtrl.signal, cache: 'no-store' } : { cache: 'no-store' };
 
-      fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`, sessCtrl ? { signal: sessCtrl.signal } : {})
+      fetch(`${NOWNOW_FEEDBACK_API}?session=${encodeURIComponent(activeClientSessionId)}`, sessFetchOpts)
         .then(r => r.json())
         .then(data => {
           clearTimeout(sessTimeout);
           if (!data) return;
-          if (data.clientName) {
-            activeClientName = data.clientName;
-            if (s1) s1.textContent = activeClientName;
-            if (s2) s2.textContent = activeClientName;
-          }
+          const verifiedName = (typeof data.clientName === 'string') ? data.clientName.trim() : '';
+          activeClientName = verifiedName || neutralFallbackName;
+          if (s1) s1.textContent = activeClientName;
+          if (s2) s2.textContent = activeClientName;
           if (data.status === 'completed' || data.status === 'already_submitted' || data.submitted) {
             markSessionSubmittedLocal(activeClientSessionId);
             hydrateChatFromServerData(data, true);

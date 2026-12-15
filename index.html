@@ -1398,7 +1398,8 @@
       color: var(--gold);
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2832,6 +2833,50 @@
       height: 15px;
       flex-shrink: 0;
       cursor: pointer;
+    }
+    .msg-seal-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+    }
+    .msg-seal-picker.hidden { display: none; }
+    .msg-seal-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .msg-seal-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .msg-seal-opt {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(219, 192, 142, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.94rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .msg-seal-opt:hover {
+      border-color: rgba(219, 192, 142, 0.55);
+      background: rgba(219, 192, 142, 0.1);
+      transform: translateY(-1px);
+    }
+    .msg-seal-opt.active {
+      border-color: var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(168, 35, 45, 0.88), rgba(112, 22, 30, 0.94));
+      box-shadow: 0 0 0 2px rgba(219, 192, 142, 0.24);
+      transform: scale(1.08);
     }
     .msg-sealed-footer {
       flex-shrink: 0;
@@ -4572,6 +4617,17 @@
           <div id="fbPhotoErrorNotice" class="hidden" style="font-size:0.76rem; color:#ff9b9b; padding:0 4px;"></div>
           <div id="fbPendingPhotos" class="msg-pending-photos hidden"></div>
 
+          <div id="fbSealPickerRow" class="msg-seal-picker" role="radiogroup" aria-label="Chọn con dấu phong thư">
+            <span id="fbSealPickerLabel" class="msg-seal-label">Con dấu phong thư:</span>
+            <div class="msg-seal-group">
+              <button type="button" class="msg-seal-opt active" data-seal="🌙" aria-checked="true" role="radio" title="Trăng khuyết" onclick="selectFbSeal(this)">🌙</button>
+              <button type="button" class="msg-seal-opt" data-seal="🕯️" aria-checked="false" role="radio" title="Ánh nến" onclick="selectFbSeal(this)">🕯️</button>
+              <button type="button" class="msg-seal-opt" data-seal="🐾" aria-checked="false" role="radio" title="Mèo đen" onclick="selectFbSeal(this)">🐾</button>
+              <button type="button" class="msg-seal-opt" data-seal="🌊" aria-checked="false" role="radio" title="Sóng đêm" onclick="selectFbSeal(this)">🌊</button>
+              <button type="button" class="msg-seal-opt" data-seal="✨" aria-checked="false" role="radio" title="Ánh sao" onclick="selectFbSeal(this)">✨</button>
+            </div>
+          </div>
+
           <div class="msg-input-row">
             <label id="fbPhotoBtn" class="msg-photo-btn" title="Đính kèm ảnh kỷ niệm (tối đa 2 ảnh)" aria-label="Đính kèm ảnh kỷ niệm">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-4.5-4.5L6 19"/></svg>
@@ -4590,7 +4646,7 @@
 
           <label class="msg-share-row">
             <input type="checkbox" id="fbAllowShare" checked>
-            <span data-i18n="sess_share_label">Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)</span>
+            <span data-i18n="sess_share_label">Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (100% ẩn tên thật)</span>
           </label>
         </div>
 
@@ -4968,7 +5024,7 @@
         sess_loading: 'Đang mở hộp thư riêng của',
         sess_for: 'Dành riêng cho',
         sess_placeholder: 'Nhắn đôi dòng cho Now nha...',
-        sess_share_label: 'Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)',
+        sess_share_label: 'Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (100% ẩn tên thật)',
         sess_bonus_label: 'Thông điệp nhỏ tặng riêng bạn',
         sess_retry: 'Quay lại khung chat',
         sess_invalid_title: 'Mã phiên chưa hợp lệ',
@@ -6483,6 +6539,78 @@
       return DEFAULT_SAMPLE_REVIEWS;
     }
 
+    const LOVEWALL_SEALS = ['🌙', '🕯️', '🐾', '🌊', '✨'];
+    const LOVEWALL_ALIASES = [
+      { vi: 'Người giữ lá The Star', en: 'The Star Keeper' },
+      { vi: 'Vị khách lá The Moon', en: 'The Moon Guest' },
+      { vi: 'Người đồng hành The Sun', en: 'The Sun Companion' },
+      { vi: 'Người đi qua The Hermit', en: 'The Hermit Wanderer' },
+      { vi: 'Vị khách The Empress', en: 'The Empress Guest' },
+      { vi: 'Người mở lá High Priestess', en: 'High Priestess Seeker' },
+      { vi: 'Người tìm nhịp Temperance', en: 'Temperance Seeker' },
+      { vi: 'Vị khách Wheel of Fortune', en: 'Wheel of Fortune Guest' },
+      { vi: 'Người ghé thăm The World', en: 'The World Traveler' },
+      { vi: 'Người giữ nhịp The Magician', en: 'The Magician Keeper' },
+      { vi: 'Vị khách Trăng Khuyết', en: 'Crescent Moon Guest' },
+      { vi: 'Vị khách Đêm Sương', en: 'Misty Night Guest' },
+      { vi: 'Người dừng chân Bến Trăng', en: 'Moonlit Pier Visitor' },
+      { vi: 'Vị khách Gió Đêm', en: 'Night Breeze Guest' },
+      { vi: 'Người giữ Ánh Nến Đêm', en: 'Candlelight Keeper' },
+      { vi: 'Vị khách Mưa Rào Nhẹ', en: 'Gentle Rain Guest' },
+      { vi: 'Người ghé Quán Trà Trăng', en: 'Moon Tea House Guest' },
+      { vi: 'Vị khách Sóng Đêm', en: 'Midnight Tide Guest' },
+      { vi: 'Người đi dưới Rừng Sương', en: 'Foggy Woods Walker' },
+      { vi: 'Vị khách Đêm Tĩnh Lặng', en: 'Still Night Guest' },
+      { vi: 'Người ghé chơi Mèo Đen', en: 'Black Cat Visitor' },
+      { vi: 'Bạn của Mèo Đen', en: 'Friend of the Black Cat' },
+      { vi: 'Vị khách Tiệm Trăng', en: 'Moon Sanctuary Guest' },
+      { vi: 'Người ghé Bàn Trải Bài', en: 'Reading Table Guest' },
+      { vi: 'Vị khách Góc Bình Yên', en: 'Quiet Corner Guest' },
+      { vi: 'Người gửi Thư Mực Đêm', en: 'Midnight Ink Writer' },
+      { vi: 'Vị khách Ánh Trăng Nhẹ', en: 'Soft Moonlight Guest' },
+      { vi: 'Người ghé Thềm Nhà Now', en: 'Moonlit Porch Visitor' }
+    ];
+
+    function extractReviewSeal_(rawMsg) {
+      const text = String(rawMsg || '');
+      const m = text.match(/^(🌙|🕯️|🐾|🌊|✨)​\s*/);
+      if (m) {
+        return { seal: m[1], cleanMessage: text.slice(m[0].length) };
+      }
+      return { seal: '', cleanMessage: text };
+    }
+
+    function buildAnonymousLetterIdentity_(rv, letterNum, recentAliasIdxs, recentSealIdxs) {
+      const parsed = extractReviewSeal_(rv && (rv.message || rv.feedback || ''));
+      const timePart = String((rv && (rv.submittedAt || rv.date || rv.time || rv.timestamp)) || '');
+      const seedStr = timePart + '|' + parsed.cleanMessage.slice(0, 96) + '|#' + String(letterNum);
+      const h = typeof hashStringFNV1a_ === 'function' ? hashStringFNV1a_(seedStr) : (letterNum * 2654435761) >>> 0;
+
+      let aliasIdx = h % LOVEWALL_ALIASES.length;
+      for (let step = 0; step < LOVEWALL_ALIASES.length; step++) {
+        if (!recentAliasIdxs.includes(aliasIdx)) break;
+        aliasIdx = (aliasIdx + 7) % LOVEWALL_ALIASES.length;
+      }
+
+      let seal = parsed.seal;
+      let sealIdx = seal ? LOVEWALL_SEALS.indexOf(seal) : (Math.floor(h / 29) % LOVEWALL_SEALS.length);
+      if (!seal) {
+        for (let step = 0; step < LOVEWALL_SEALS.length; step++) {
+          if (!recentSealIdxs.includes(sealIdx)) break;
+          sealIdx = (sealIdx + 1) % LOVEWALL_SEALS.length;
+        }
+        seal = LOVEWALL_SEALS[sealIdx];
+      }
+
+      const numStr = String(letterNum).padStart(2, '0');
+      const aliasEntry = LOVEWALL_ALIASES[aliasIdx];
+      const author = (typeof lang !== 'undefined' && lang === 'en')
+        ? `${aliasEntry.en} · #${numStr}`
+        : `${aliasEntry.vi} · Thư #${numStr}`;
+
+      return { seal, author, cleanMessage: parsed.cleanMessage, aliasIdx, sealIdx };
+    }
+
     function renderWebReviews() {
       const grid = document.getElementById('webReviewsGrid');
       const moreBtn = document.getElementById('loadMoreWebReviewsBtn');
@@ -6495,13 +6623,24 @@
       const slice = activeList.slice(0, webReviewsShown);
       const verifiedTxt = escapeHtml(t('fb_verified'));
       const repliedTxt = escapeHtml(t('fb_replied'));
+      const totalCount = activeList.length;
+      const recentAliasIdxs = [];
+      const recentSealIdxs = [];
 
-      const cardsHtml = slice.map(rv => {
-        const rawName = rv.clientName || rv.name || 'Khách NowNow';
-        const author = escapeHtml(maskCustomerName(rawName));
-        const initChar = escapeHtml(String(rawName).trim().charAt(0).toUpperCase() || 'K');
+      const cardsHtml = slice.map((rv, idx) => {
+        const letterNum = Math.max(1, totalCount - idx);
+        const identity = buildAnonymousLetterIdentity_(rv, letterNum, recentAliasIdxs, recentSealIdxs);
+        recentAliasIdxs.push(identity.aliasIdx);
+        if (recentAliasIdxs.length > 6) recentAliasIdxs.shift();
+        if (identity.sealIdx >= 0) {
+          recentSealIdxs.push(identity.sealIdx);
+          if (recentSealIdxs.length > 2) recentSealIdxs.shift();
+        }
+
+        const author = escapeHtml(identity.author);
+        const sealIcon = escapeHtml(identity.seal);
         const dateStr = escapeHtml(formatReviewDate(rv.submittedAt || rv.date || rv.time || rv.timestamp || ''));
-        const msg = escapeHtml(rv.message || rv.feedback || '');
+        const msg = escapeHtml(identity.cleanMessage);
         const reply = escapeHtml(rv.shopReply || rv.reply || '');
         const imgs = parseReviewImages(rv.images || rv.photos || rv.photoUrls);
 
@@ -6517,7 +6656,7 @@
         const cardMarkup = `<article class="review-card">
           <div class="rv-header-row">
             <div class="rv-user-left">
-              <span class="rv-avatar-seal">${initChar}</span>
+              <span class="rv-avatar-seal" aria-hidden="true">${sealIcon}</span>
               <div>
                 <div class="review-author">${author}</div>
                 <div class="rv-verified-tag">${verifiedTxt}</div>
@@ -9244,6 +9383,26 @@
     let fbIsSealed = false;
     let fbTotalSentImages = 0;
     let fbHasSentAnyMessage = false;
+    let fbSelectedSeal = '🌙';
+    let fbSealSentInSession = false;
+
+    function syncFbSealPickerUI() {
+      const opts = document.querySelectorAll('#fbSealPickerRow .msg-seal-opt');
+      opts.forEach(btn => {
+        const isSel = btn.dataset.seal === fbSelectedSeal;
+        btn.classList.toggle('active', isSel);
+        btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
+      });
+    }
+
+    function selectFbSeal(btn) {
+      if (!btn || fbIsSealed || fbSealSentInSession) return;
+      const seal = btn.dataset.seal;
+      if (!seal || !LOVEWALL_SEALS.includes(seal)) return;
+      fbSelectedSeal = seal;
+      syncFbSealPickerUI();
+      if (typeof playChime === 'function') playChime(660, 0.08);
+    }
     let fbIsSendingNow = false;
     let fbBonusCardRendered = false;
     let fbMsgIdCounter = 0;
@@ -9335,8 +9494,10 @@
       if (sealedFoot) sealedFoot.textContent = msgTextI18n('Phong thư đã niêm phong ✨ Cảm ơn bạn thật nhiều!', 'Letter sealed ✨ Thank you so much!');
       const ta = document.getElementById('fbMessageText');
       if (ta) ta.placeholder = msgTextI18n('Nhắn đôi dòng cho Now nha...', 'Write a quick message to Now...');
+      const sealPickerLabel = document.getElementById('fbSealPickerLabel');
+      if (sealPickerLabel) sealPickerLabel.textContent = msgTextI18n('Con dấu phong thư:', 'Letter seal:');
       const shareSpan = document.querySelector('.msg-share-row span');
-      if (shareSpan) shareSpan.textContent = msgTextI18n('Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (tự che tên)', 'Allow anonymous sharing on the Love Wall (name auto-masked)');
+      if (shareSpan) shareSpan.textContent = msgTextI18n('Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (100% ẩn tên thật)', 'Allow anonymous sharing on the Love Wall (100% name-hidden)');
       const chatEl = document.getElementById('fbChatState');
       if (chatEl && !chatEl.classList.contains('hidden')) renderFbChatThread();
     }
@@ -9373,6 +9534,10 @@
       }
       if (quickStrip) {
         quickStrip.classList.toggle('hidden', fbHasSentAnyMessage || fbIsSealed);
+      }
+      const sealPickerRow = document.getElementById('fbSealPickerRow');
+      if (sealPickerRow) {
+        sealPickerRow.classList.toggle('hidden', fbHasSentAnyMessage || fbSealSentInSession || fbIsSealed);
       }
       if (sealBar) {
         sealBar.classList.toggle('hidden', !fbHasSentAnyMessage || fbIsSealed);
@@ -9552,15 +9717,22 @@
       fbTotalSentImages = Math.min(2, rawImgs.length);
 
       rawMsgs.forEach((line, i) => {
+        const parsedLine = extractReviewSeal_(line);
+        if (parsedLine.seal) {
+          fbSelectedSeal = parsedLine.seal;
+          fbSealSentInSession = true;
+          syncFbSealPickerUI();
+        }
         const attachImgs = (i === rawMsgs.length - 1 && rawImgs.length > 0) ? rawImgs : [];
         fbChatMessages.push({
           id: 'srv_' + (++fbMsgIdCounter),
           role: 'out',
-          text: String(line),
+          text: parsedLine.cleanMessage,
           images: attachImgs,
           status: 'sent'
         });
       });
+      if (rawMsgs.length > 0) fbSealSentInSession = true;
 
       if (rawMsgs.length === 0 && rawImgs.length > 0) {
         fbChatMessages.push({
@@ -9613,6 +9785,9 @@
       fbIsSealed = false;
       fbTotalSentImages = 0;
       fbHasSentAnyMessage = false;
+      fbSelectedSeal = '🌙';
+      fbSealSentInSession = false;
+      syncFbSealPickerUI();
       fbIsSendingNow = false;
       fbBonusCardRendered = false;
       window.__fbLastBonusHtml = '';
@@ -10076,12 +10251,16 @@
       renderFbChatThread();
       playChime(740, 0.14);
 
+      const shouldAttachSeal = !fbSealSentInSession && !!msgText;
+      const wireMessage = shouldAttachSeal ? `${fbSelectedSeal}\u200B ${msgText}` : msgText;
+      if (shouldAttachSeal) fbSealSentInSession = true;
+
       const payload = {
         session: activeClientSessionId,
         clientName: activeClientName,
         platform: 'Website',
         clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
-        message: msgText,
+        message: wireMessage,
         allowShare: !!document.getElementById('fbAllowShare')?.checked,
         images: safeImages
       };
@@ -10149,11 +10328,15 @@
 
       renderFbChatThread({ showTyping: true });
 
+      const shouldAttachSealOnSeal = !fbSealSentInSession && !!extraText;
+      const wireExtraText = shouldAttachSealOnSeal ? `${fbSelectedSeal}\u200B ${extraText}` : extraText;
+      if (shouldAttachSealOnSeal) fbSealSentInSession = true;
+
       const payload = {
         action: 'seal_feedback_session',
         session: activeClientSessionId,
         clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
-        message: extraText,
+        message: wireExtraText,
         images: extraImgs,
         allowShare: !!document.getElementById('fbAllowShare')?.checked
       };

@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+  [CHANGELOG V18.0 - 16/12/2026 - Privacy-First Layered Tracking & Attribution]
+  1. Removed computeHwSignatureV11 (deviceMemory/hardwareConcurrency) to stay 100% clean under Safari 26+ AFP.
+  2. Replaced with collectCleanContextSignalsV18 (OS major + logical screen@dpr + CSS media queries + Intl locale/tz).
+  3. Fixed IAB source attribution gap: synced full UA token detection (Threads/Barcelona, Instagram, FBAN/FBAV, Messenger, TikTok/BytedanceWebview, Zalo) + LTP-safe short params (?s=th&c=bio) + persistent First-Touch source.
+  4. Added deterministic Booking Handoff code (#NNT-XXXXXX) in buildBookingMessage() + cross-context ?ref_s= / ?sid= reader.
+  5. Fixed topicAndDraft / topicDraft payload compatibility for Worker D1 V14/V18 sync.
+-->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -6463,6 +6471,8 @@
         if (lastPickedCardTitle) lines.push(`• Card drawn with Traveler Cat: ${lastPickedCardTitle}`);
         if (selectedTags.length) lines.push(`• Topics: ${selectedTags.join(', ')}`);
         if (customNote) lines.push(`• Note: ${customNote}`);
+        const webRefEn = (typeof window.__nnGetVisitorId === 'function') ? window.__nnGetVisitorId() : '';
+        if (webRefEn) lines.push(`• Web ref: ${webRefEn}`);
         return lines.join('\n');
       }
       const tfLabel = tzMeta.isVN
@@ -6480,6 +6490,8 @@
       if (lastPickedCardTitle) lines.push(`• Lá bài vừa rút với Mèo Lữ Hành: ${lastPickedCardTitle}`);
       if (selectedTags.length) lines.push(`• Chủ đề: ${selectedTags.join(', ')}`);
       if (customNote) lines.push(`• Ghi chú thêm: ${customNote}`);
+      const webRefVi = (typeof window.__nnGetVisitorId === 'function') ? window.__nnGetVisitorId() : '';
+      if (webRefVi) lines.push(`• Mã phiên web: ${webRefVi}`);
       return lines.join('\n');
     }
 
@@ -10641,24 +10653,54 @@
     }
 
     /* =========================================================================
-       9. MICROSOFT CLARITY (zlt6vho938) & DIGITAL FOOTPRINT TRACKER V11.4
+       9. MICROSOFT CLARITY (zlt6vho938) & DIGITAL FOOTPRINT TRACKER V18.0
+       (Zero Canvas/WebGL/Audio/HW Fingerprinting — Safari 26+ AFP Safe)
     ========================================================================= */
-    function computeHwSignatureV11() {
-      const raw = [
-        window.screen.width + 'x' + window.screen.height,
-        window.devicePixelRatio || 1,
-        navigator.hardwareConcurrency || 0,
-        navigator.deviceMemory || 0,
-        navigator.maxTouchPoints || 0,
-        (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'VN'
-      ].join('|');
+    function fnv1a6V18(str) {
       let h = 2166136261;
-      for (let i = 0; i < raw.length; i++) {
-        h ^= raw.charCodeAt(i);
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
-      const code6 = (h >>> 0).toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').padStart(6, '0').slice(-6);
-      return 'HW-' + code6;
+      return (h >>> 0).toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').padStart(6, '0').slice(-6);
+    }
+
+    function collectCleanContextSignalsV18() {
+      const ua = navigator.userAgent || '';
+      let osMajor = 'Other';
+      const iosM = ua.match(/OS (\d+)_/i);
+      const andM = ua.match(/Android (\d+)/i);
+      if (/iPhone|iPad|iPod/i.test(ua)) osMajor = iosM ? ('iOS' + iosM[1]) : 'iOS';
+      else if (/Android/i.test(ua)) osMajor = andM ? ('And' + andM[1]) : 'Android';
+      else if (/Windows NT/i.test(ua)) osMajor = 'Win';
+      else if (/Mac OS X/i.test(ua)) osMajor = 'Mac';
+
+      const sw = Math.min(window.screen.width || 0, window.screen.height || 0);
+      const sh = Math.max(window.screen.width || 0, window.screen.height || 0);
+      const dpr = Math.round((window.devicePixelRatio || 1) * 10) / 10;
+      const screenLogical = `${sw}x${sh}@${dpr}`;
+      const deviceBucket = `${osMajor}|${screenLogical}`;
+
+      const mm = (q) => {
+        try { return window.matchMedia && window.matchMedia(q).matches ? '1' : '0'; } catch (e) { return '0'; }
+      };
+      const colorScheme = mm('(prefers-color-scheme: dark)') === '1' ? 'dark' : 'light';
+      const dynamicRange = mm('(dynamic-range: high)') === '1' ? 'hdr' : 'sdr';
+      const colorGamut = mm('(color-gamut: p3)') === '1' ? 'p3' : 'srgb';
+      const reducedMotion = mm('(prefers-reduced-motion: reduce)');
+      const langs = (Array.isArray(navigator.languages) ? navigator.languages.slice(0, 2).join(',') : (navigator.language || '')).toLowerCase();
+      let tz = 'Asia/Ho_Chi_Minh';
+      let cal = '';
+      try {
+        const ro = Intl.DateTimeFormat().resolvedOptions();
+        tz = ro.timeZone || tz;
+        cal = ro.calendar || '';
+      } catch (e) {}
+
+      const cssIntlRaw = [colorScheme, dynamicRange, colorGamut, reducedMotion, langs, tz, cal].join('|');
+      const cssIntlHash = 'CI-' + fnv1a6V18(cssIntlRaw);
+      return { osMajor, screenLogical, deviceBucket, cssIntlHash, tz };
     }
 
     function initClarityAndDigitalFootprint() {
@@ -10722,41 +10764,78 @@
         sessionId = 'SES_' + Math.random().toString(36).slice(2, 10).toUpperCase();
       }
 
-      const hwSignature = computeHwSignatureV11();
+      window.__nnGetVisitorId = function() { return visitorId; };
+      window.__nnGetHandoffUrl = function() {
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set('ref_s', sessionId);
+          return u.toString();
+        } catch (e) { return window.location.href; }
+      };
+
+      const ctxSig = collectCleanContextSignalsV18();
       const ua = navigator.userAgent || '';
       const isIOS = /iPhone|iPad|iPod/i.test(ua);
       const isAndroid = /Android/i.test(ua);
       const deviceLabel = isIOS ? `📱 iPhone (${window.screen.width}x${window.screen.height})`
         : (isAndroid ? `📱 Android (${window.screen.width}x${window.screen.height})` : `💻 Desktop (${window.screen.width}x${window.screen.height})`);
-      const hwMem = navigator.deviceMemory ? `${navigator.deviceMemory}GB` : '';
-      const hwCores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency}c` : '';
-      const hwTag = [hwMem, hwCores].filter(Boolean).join('/');
-      const baseDeviceLabel = `${deviceLabel}${hwTag ? ` (${hwTag})` : ''}`;
+      const baseDeviceLabel = deviceLabel;
 
       const qs = new URLSearchParams(window.location.search);
       const rawFbSession = (qs.get('session') || qs.get('id') || '').trim().toUpperCase();
       const fbSessionId = /^NNT-[A-Z0-9]{4,12}$/.test(rawFbSession) ? rawFbSession : '';
-      const utmSrc = (qs.get('utm_source') || qs.get('src') || '').toLowerCase();
-      const utmPost = qs.get('post') || qs.get('p') || qs.get('utm_content') || '';
+      const rawHandoffRef = (qs.get('ref_s') || qs.get('sid') || '').trim().toUpperCase();
+      const handoffRef = /^(SES_[A-Z0-9]{4,16}|#?NNT-[A-Z0-9]{4,10})$/.test(rawHandoffRef) ? rawHandoffRef : '';
+
+      // V18.0: LTP-safe short params (?s=th&c=bio) + full IAB UA tokens
+      const shortSrc = (qs.get('s') || qs.get('utm_source') || qs.get('src') || '').trim().toLowerCase();
+      const utmPost = (qs.get('c') || qs.get('post') || qs.get('p') || qs.get('utm_content') || '').trim().slice(0, 32);
       const ref = (document.referrer || '').toLowerCase();
+
+      let iabEnv = 'Web';
+      if (/Barcelona/i.test(ua)) iabEnv = 'Threads IAB';
+      else if (/Instagram/i.test(ua)) iabEnv = 'Instagram IAB';
+      else if (/Messenger|FBAN\/Messenger/i.test(ua)) iabEnv = 'Messenger IAB';
+      else if (/FBAN|FBAV|FB_IAB/i.test(ua)) iabEnv = 'Facebook IAB';
+      else if (/BytedanceWebview|musical_ly|trill_|TikTok/i.test(ua)) iabEnv = 'TikTok IAB';
+      else if (/Zalo/i.test(ua)) iabEnv = 'Zalo IAB';
+      else if (isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua)) iabEnv = 'Safari';
+      else if (/Chrome|CriOS/i.test(ua)) iabEnv = 'Chrome';
+
       let sourceStr = '🌐 Direct / Trực tiếp';
-      if (utmSrc.includes('thread') || ref.includes('threads.net') || ref.includes('threads.com')) {
-        sourceStr = utmPost ? `🧵 App Threads [Bài #${utmPost}]` : '🧵 App Threads';
-      } else if (utmSrc.includes('ig') || utmSrc.includes('insta') || ref.includes('instagram.com')) {
-        sourceStr = '📸 App Instagram';
-      } else if (utmSrc.includes('fb') || utmSrc.includes('facebook') || ref.includes('facebook.com') || ref.includes('fb.com')) {
-        sourceStr = '📘 App Facebook';
-      } else if (utmSrc.includes('zalo') || /zalo/i.test(ua)) {
-        sourceStr = '💬 App Zalo';
-      } else if (utmSrc.includes('tiktok') || ref.includes('tiktok.com')) {
-        sourceStr = '🎵 App TikTok';
-      } else if (ref.includes('google.')) {
+      const postSuffix = utmPost ? ` [Bài #${utmPost}]` : '';
+      if (shortSrc === 'th' || shortSrc.includes('thread') || ref.includes('threads.net') || ref.includes('threads.com') || iabEnv === 'Threads IAB') {
+        sourceStr = `🧵 App Threads${postSuffix}`;
+      } else if (shortSrc === 'ig' || shortSrc.includes('insta') || ref.includes('instagram.com') || iabEnv === 'Instagram IAB') {
+        sourceStr = `📸 App Instagram${postSuffix}`;
+      } else if (shortSrc === 'ms' || shortSrc.includes('messenger') || iabEnv === 'Messenger IAB') {
+        sourceStr = `💬 App Messenger${postSuffix}`;
+      } else if (shortSrc === 'fb' || shortSrc.includes('facebook') || ref.includes('facebook.com') || ref.includes('fb.com') || iabEnv === 'Facebook IAB') {
+        sourceStr = `📘 App Facebook${postSuffix}`;
+      } else if (shortSrc === 'zl' || shortSrc.includes('zalo') || iabEnv === 'Zalo IAB') {
+        sourceStr = `💙 App Zalo${postSuffix}`;
+      } else if (shortSrc === 'tt' || shortSrc.includes('tiktok') || ref.includes('tiktok.com') || iabEnv === 'TikTok IAB') {
+        sourceStr = `🎵 App TikTok${postSuffix}`;
+      } else if (shortSrc === 'gg' || ref.includes('google.')) {
         sourceStr = '🔍 Google Search';
       } else if (qs.get('session') || qs.get('id')) {
         sourceStr = '💌 Link Feedback';
-      } else if (utmSrc) {
-        sourceStr = '🔗 ' + utmSrc;
+      } else if (qs.get('from') === 'test') {
+        sourceStr = '🧭 Test Nội Tâm';
+      } else if (shortSrc) {
+        sourceStr = '🔗 ' + shortSrc + postSuffix;
       }
+
+      const FP_FIRST_SRC_KEY = 'nownow_fp_first_src_v18';
+      let firstSource = sourceStr;
+      try {
+        const savedFirst = localStorage.getItem(FP_FIRST_SRC_KEY) || '';
+        if (savedFirst && !savedFirst.includes('Direct')) {
+          firstSource = savedFirst;
+        } else if (!sourceStr.includes('Direct')) {
+          localStorage.setItem(FP_FIRST_SRC_KEY, sourceStr);
+        }
+      } catch (e) {}
 
       const fpState = {
         activeSec: 0,
@@ -11024,16 +11103,23 @@
           try { detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Ho_Chi_Minh'; } catch (e) { detectedTz = 'Asia/Ho_Chi_Minh'; }
         }
         const tzBadge = detectedTz ? `🌐 [Tự động: ${detectedTz}]` : '';
-        const deviceLang = `${baseDeviceLabel} • 🌙 Dark • ${(lang || 'vi').toUpperCase()}${tzBadge ? ` • ${tzBadge}` : ''} • [${hwSignature}]`;
+        const envBadge = iabEnv && iabEnv !== 'Web' ? ` • ${iabEnv}` : '';
+        const deviceLang = `${baseDeviceLabel}${envBadge} • 🌙 Dark • ${(lang || 'vi').toUpperCase()}${tzBadge ? ` • ${tzBadge}` : ''}`;
+        const hasBookingLead = /Đặt lịch|Messenger|Instagram/i.test(fpState.finalAction) || fpState.userModifiedBooking;
 
         const payload = {
           type: 'footprint',
           action: 'log_footprint',
           visitorId,
-          hwSignature,
           sessionId,
           isNewSession: isFirstSyncOfSession,
           source: sourceStr,
+          firstSource,
+          iabEnv,
+          handoffRef,
+          leadCode: hasBookingLead ? visitorId : (fbSessionId || ''),
+          deviceBucket: ctxSig.deviceBucket,
+          cssIntlHash: ctxSig.cssIntlHash,
           deviceLang,
           clientTimezone: detectedTz || 'Asia/Ho_Chi_Minh',
           durationSec: fpState.activeSec,
@@ -11042,6 +11128,7 @@
           catStats,
           bookingConfig,
           topicAndDraft,
+          topicDraft: topicAndDraft,
           userModifiedBooking: fpState.userModifiedBooking,
           userModifiedTopics: fpState.userModifiedTopics,
           finalAction: fpState.finalAction

@@ -1390,20 +1390,41 @@
       gap: 10px;
     }
     .rv-avatar-seal {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, var(--crimson-bright), var(--crimson) 78%);
-      border: 1px solid var(--border-strong);
-      color: var(--gold);
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.05rem;
-      line-height: 1;
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: visible;
+    }
+    .rv-seal-svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.44), inset 0 1px 1px rgba(255, 240, 210, 0.16);
+    }
+    .rv-moon-badge {
+      position: absolute;
+      top: -3px;
+      right: -4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #140f0e;
+      border: 1px solid rgba(219, 192, 142, 0.58);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    .rv-moon-badge svg {
+      width: 10px;
+      height: 10px;
+      display: block;
     }
     .review-author { font-weight: 600; font-size: 0.88rem; color: var(--gold); line-height: 1.2; }
     .rv-verified-tag { font-size: 0.7rem; color: var(--text-muted); }
@@ -2853,30 +2874,40 @@
       gap: 6px;
     }
     .msg-seal-opt {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 1px solid rgba(219, 192, 142, 0.22);
-      background: rgba(255, 255, 255, 0.04);
-      font-size: 0.94rem;
-      line-height: 1;
+      border: 1.5px solid rgba(219, 192, 142, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      box-shadow: inset 0 1px 2px rgba(255, 244, 220, 0.22), 0 1px 4px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+    .msg-seal-opt::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(247, 232, 196, 0.72);
+      box-shadow: 0 0 4px rgba(247, 232, 196, 0.55);
+    }
+    .msg-seal-opt[data-wax="fire"]  { background: radial-gradient(circle at 32% 28%, #9b2932, #460e14 82%); }
+    .msg-seal-opt[data-wax="water"] { background: radial-gradient(circle at 32% 28%, #265078, #0e1f33 82%); }
+    .msg-seal-opt[data-wax="moon"]  { background: radial-gradient(circle at 32% 28%, #57337a, #201130 82%); }
+    .msg-seal-opt[data-wax="earth"] { background: radial-gradient(circle at 32% 28%, #2a5d4d, #10261f 82%); }
+    .msg-seal-opt[data-wax="air"]   { background: radial-gradient(circle at 32% 28%, #8a622b, #33220c 82%); }
     .msg-seal-opt:hover {
-      border-color: rgba(219, 192, 142, 0.55);
-      background: rgba(219, 192, 142, 0.1);
-      transform: translateY(-1px);
+      border-color: rgba(219, 192, 142, 0.7);
+      transform: translateY(-1px) scale(1.06);
     }
     .msg-seal-opt.active {
       border-color: var(--gold);
-      background: radial-gradient(circle at 35% 30%, rgba(168, 35, 45, 0.88), rgba(112, 22, 30, 0.94));
-      box-shadow: 0 0 0 2px rgba(219, 192, 142, 0.24);
-      transform: scale(1.08);
+      box-shadow: 0 0 0 2.5px rgba(219, 192, 142, 0.34), 0 2px 8px rgba(0, 0, 0, 0.55);
+      transform: scale(1.14);
     }
     .msg-sealed-footer {
       flex-shrink: 0;
@@ -4617,14 +4648,14 @@
           <div id="fbPhotoErrorNotice" class="hidden" style="font-size:0.76rem; color:#ff9b9b; padding:0 4px;"></div>
           <div id="fbPendingPhotos" class="msg-pending-photos hidden"></div>
 
-          <div id="fbSealPickerRow" class="msg-seal-picker" role="radiogroup" aria-label="Chọn con dấu phong thư">
-            <span id="fbSealPickerLabel" class="msg-seal-label">Con dấu phong thư:</span>
+          <div id="fbSealPickerRow" class="msg-seal-picker" role="radiogroup" aria-label="Chọn màu sáp phong thư">
+            <span id="fbSealPickerLabel" class="msg-seal-label">Màu sáp (tùy chọn):</span>
             <div class="msg-seal-group">
-              <button type="button" class="msg-seal-opt active" data-seal="🌙" aria-checked="true" role="radio" title="Trăng khuyết" onclick="selectFbSeal(this)">🌙</button>
-              <button type="button" class="msg-seal-opt" data-seal="🕯️" aria-checked="false" role="radio" title="Ánh nến" onclick="selectFbSeal(this)">🕯️</button>
-              <button type="button" class="msg-seal-opt" data-seal="🐾" aria-checked="false" role="radio" title="Mèo đen" onclick="selectFbSeal(this)">🐾</button>
-              <button type="button" class="msg-seal-opt" data-seal="🌊" aria-checked="false" role="radio" title="Sóng đêm" onclick="selectFbSeal(this)">🌊</button>
-              <button type="button" class="msg-seal-opt" data-seal="✨" aria-checked="false" role="radio" title="Ánh sao" onclick="selectFbSeal(this)">✨</button>
+              <button type="button" class="msg-seal-opt" data-seal="🔥" data-wax="fire" aria-checked="false" role="radio" title="Sáp Đỏ Son · Lửa" aria-label="Sáp Đỏ Son · Lửa" onclick="selectFbSeal(this)"></button>
+              <button type="button" class="msg-seal-opt" data-seal="🌊" data-wax="water" aria-checked="false" role="radio" title="Sáp Chàm Đêm · Nước" aria-label="Sáp Chàm Đêm · Nước" onclick="selectFbSeal(this)"></button>
+              <button type="button" class="msg-seal-opt" data-seal="🌙" data-wax="moon" aria-checked="false" role="radio" title="Sáp Tím Trăng · Trăng" aria-label="Sáp Tím Trăng · Trăng" onclick="selectFbSeal(this)"></button>
+              <button type="button" class="msg-seal-opt" data-seal="🌿" data-wax="earth" aria-checked="false" role="radio" title="Sáp Rêu Ngọc · Đất" aria-label="Sáp Rêu Ngọc · Đất" onclick="selectFbSeal(this)"></button>
+              <button type="button" class="msg-seal-opt" data-seal="✨" data-wax="air" aria-checked="false" role="radio" title="Sáp Đồng Cổ · Khí" aria-label="Sáp Đồng Cổ · Khí" onclick="selectFbSeal(this)"></button>
             </div>
           </div>
 
@@ -6539,76 +6570,298 @@
       return DEFAULT_SAMPLE_REVIEWS;
     }
 
-    const LOVEWALL_SEALS = ['🌙', '🕯️', '🐾', '🌊', '✨'];
-    const LOVEWALL_ALIASES = [
-      { vi: 'Người giữ lá The Star', en: 'The Star Keeper' },
-      { vi: 'Vị khách lá The Moon', en: 'The Moon Guest' },
-      { vi: 'Người đồng hành The Sun', en: 'The Sun Companion' },
-      { vi: 'Người đi qua The Hermit', en: 'The Hermit Wanderer' },
-      { vi: 'Vị khách The Empress', en: 'The Empress Guest' },
-      { vi: 'Người mở lá High Priestess', en: 'High Priestess Seeker' },
-      { vi: 'Người tìm nhịp Temperance', en: 'Temperance Seeker' },
-      { vi: 'Vị khách Wheel of Fortune', en: 'Wheel of Fortune Guest' },
-      { vi: 'Người ghé thăm The World', en: 'The World Traveler' },
-      { vi: 'Người giữ nhịp The Magician', en: 'The Magician Keeper' },
-      { vi: 'Vị khách Trăng Khuyết', en: 'Crescent Moon Guest' },
-      { vi: 'Vị khách Đêm Sương', en: 'Misty Night Guest' },
-      { vi: 'Người dừng chân Bến Trăng', en: 'Moonlit Pier Visitor' },
-      { vi: 'Vị khách Gió Đêm', en: 'Night Breeze Guest' },
-      { vi: 'Người giữ Ánh Nến Đêm', en: 'Candlelight Keeper' },
-      { vi: 'Vị khách Mưa Rào Nhẹ', en: 'Gentle Rain Guest' },
-      { vi: 'Người ghé Quán Trà Trăng', en: 'Moon Tea House Guest' },
-      { vi: 'Vị khách Sóng Đêm', en: 'Midnight Tide Guest' },
-      { vi: 'Người đi dưới Rừng Sương', en: 'Foggy Woods Walker' },
-      { vi: 'Vị khách Đêm Tĩnh Lặng', en: 'Still Night Guest' },
-      { vi: 'Người ghé chơi Mèo Đen', en: 'Black Cat Visitor' },
-      { vi: 'Bạn của Mèo Đen', en: 'Friend of the Black Cat' },
-      { vi: 'Vị khách Tiệm Trăng', en: 'Moon Sanctuary Guest' },
-      { vi: 'Người ghé Bàn Trải Bài', en: 'Reading Table Guest' },
-      { vi: 'Vị khách Góc Bình Yên', en: 'Quiet Corner Guest' },
-      { vi: 'Người gửi Thư Mực Đêm', en: 'Midnight Ink Writer' },
-      { vi: 'Vị khách Ánh Trăng Nhẹ', en: 'Soft Moonlight Guest' },
-      { vi: 'Người ghé Thềm Nhà Now', en: 'Moonlit Porch Visitor' }
+    const LOVEWALL_WAX_PALETTES = [
+      { key: '🔥', id: 'fire',  vi: 'Sáp Đỏ Son · Lửa',     en: 'Crimson Wax · Fire',  c1: '#952630', c2: '#420d13', ring: '#e8cfa0', star: '#f8e6c2' },
+      { key: '🌊', id: 'water', vi: 'Sáp Chàm Đêm · Nước',  en: 'Indigo Wax · Water',  c1: '#234c72', c2: '#0d1d30', ring: '#d5e6f5', star: '#eff7ff' },
+      { key: '🌙', id: 'moon',  vi: 'Sáp Tím Trăng · Trăng', en: 'Plum Wax · Moon',     c1: '#513073', c2: '#1f102e', ring: '#e5d3f7', star: '#f8efff' },
+      { key: '🌿', id: 'earth', vi: 'Sáp Rêu Ngọc · Đất',   en: 'Moss Wax · Earth',    c1: '#265647', c2: '#0f241d', ring: '#d7eadb', star: '#f0faf2' },
+      { key: '✨', id: 'air',   vi: 'Sáp Đồng Cổ · Khí',    en: 'Bronze Wax · Air',    c1: '#805a27', c2: '#32210b', ring: '#f0dab0', star: '#fff3d6' }
     ];
+    const LOVEWALL_SEALS = LOVEWALL_WAX_PALETTES.map(p => p.key);
+    const LOVEWALL_LEGACY_SEAL_MAP = { '🕯️': '🔥', '🐾': '🌙' };
+
+    const LOVEWALL_MOON_PHASES = [
+      { vi: 'Trăng Non', en: 'New Moon' },
+      { vi: 'Trăng Lưỡi Liềm Đầu Tháng', en: 'Waxing Crescent' },
+      { vi: 'Bán Nguyệt Đầu', en: 'First Quarter' },
+      { vi: 'Trăng Khuyết Đầy', en: 'Waxing Gibbous' },
+      { vi: 'Trăng Tròn', en: 'Full Moon' },
+      { vi: 'Trăng Khuyết Tàn', en: 'Waning Gibbous' },
+      { vi: 'Bán Nguyệt Cuối', en: 'Last Quarter' },
+      { vi: 'Trăng Lưỡi Liềm Cuối Tháng', en: 'Waning Crescent' }
+    ];
+
+    const LOVEWALL_NAME_NOUNS = [
+      { vi: 'Mây', en: 'Cloud', tag: 'sky' },
+      { vi: 'Sương', en: 'Mist', tag: 'mist' },
+      { vi: 'Gió', en: 'Breeze', tag: 'wind' },
+      { vi: 'Trăng', en: 'Moon', tag: 'moon' },
+      { vi: 'Sao', en: 'Star', tag: 'star' },
+      { vi: 'Nến', en: 'Candle', tag: 'light' },
+      { vi: 'Trà', en: 'Tea', tag: 'warm' },
+      { vi: 'Mèo', en: 'Cat', tag: 'cat' },
+      { vi: 'Sóng', en: 'Tide', tag: 'water' },
+      { vi: 'Mưa', en: 'Rain', tag: 'rain' },
+      { vi: 'Lá', en: 'Leaf', tag: 'leaf' },
+      { vi: 'Đèn', en: 'Lantern', tag: 'light' },
+      { vi: 'Suối', en: 'Stream', tag: 'water' },
+      { vi: 'Cỏ', en: 'Clover', tag: 'leaf' },
+      { vi: 'Hạc', en: 'Crane', tag: 'bird' },
+      { vi: 'Mực', en: 'Ink', tag: 'ink' }
+    ];
+
+    const LOVEWALL_NAME_MODS = [
+      { vi: 'Đêm Khuya', en: 'Midnight', avoid: [] },
+      { vi: 'Sau Mưa', en: 'After-Rain', avoid: ['rain'] },
+      { vi: 'Bên Thềm', en: 'Porchside', avoid: [] },
+      { vi: 'Đầu Đông', en: 'Early-Winter', avoid: [] },
+      { vi: 'Cuối Thu', en: 'Late-Autumn', avoid: [] },
+      { vi: 'Ven Sông', en: 'Riverside', avoid: ['water'] },
+      { vi: 'Tĩnh Lặng', en: 'Still', avoid: [] },
+      { vi: 'Dịu Êm', en: 'Gentle', avoid: [] },
+      { vi: 'An Yên', en: 'Serene', avoid: [] },
+      { vi: 'Cuối Phố', en: 'Lane-End', avoid: [] },
+      { vi: 'Chờ Sáng', en: 'Pre-Dawn', avoid: [] },
+      { vi: 'Đêm Rằm', en: 'Full-Moon', avoid: ['moon'] },
+      { vi: 'Mùa Sương', en: 'Misty-Season', avoid: ['mist'] },
+      { vi: 'Hiền Hòa', en: 'Soft', avoid: [] },
+      { vi: 'Trong Veo', en: 'Clear', avoid: ['mist'] },
+      { vi: 'Qua Ngõ', en: 'Alleyway', avoid: [] },
+      { vi: 'Lặng Lẽ', en: 'Quiet', avoid: [] },
+      { vi: 'Chiều Muộn', en: 'Dusk', avoid: [] },
+      { vi: 'Sớm Mai', en: 'Daybreak', avoid: [] },
+      { vi: 'Giữa Rừng', en: 'Woodland', avoid: ['water'] },
+      { vi: 'Nửa Đêm', en: 'Late-Night', avoid: [] },
+      { vi: 'Nhẹ Lòng', en: 'Lighthearted', avoid: [] },
+      { vi: 'Đầu Hạ', en: 'Early-Summer', avoid: [] },
+      { vi: 'Chớm Xuân', en: 'Early-Spring', avoid: [] },
+      { vi: 'Bên Cửa', en: 'Windowside', avoid: [] },
+      { vi: 'Xa Phố', en: 'Distant', avoid: [] },
+      { vi: 'Chân Mây', en: 'Horizon', avoid: ['sky'] },
+      { vi: 'Đêm Thanh', en: 'Clear-Night', avoid: [] }
+    ];
+
+    function pickPoeticPenName_(seedHash, usedPairSet, recentNounIdxs, recentModIdxs) {
+      const nLen = LOVEWALL_NAME_NOUNS.length;
+      const mLen = LOVEWALL_NAME_MODS.length;
+      const baseN = seedHash % nLen;
+      const baseM = Math.floor(seedHash / 17) % mLen;
+
+      let chosenN = baseN;
+      let chosenM = baseM;
+      let found = false;
+
+      // Pass 1: strict (unique pair + no recent noun + no recent mod + no semantic clash)
+      for (let step = 0; step < nLen * mLen; step++) {
+        const nIdx = (baseN + step * 5) % nLen;
+        const mIdx = (baseM + step * 11 + Math.floor(step / nLen)) % mLen;
+        const noun = LOVEWALL_NAME_NOUNS[nIdx];
+        const mod = LOVEWALL_NAME_MODS[mIdx];
+        if (mod.avoid && mod.avoid.includes(noun.tag)) continue;
+        const pairKey = `${nIdx}:${mIdx}`;
+        if (usedPairSet.has(pairKey)) continue;
+        if (recentNounIdxs.includes(nIdx) || recentModIdxs.includes(mIdx)) continue;
+        chosenN = nIdx;
+        chosenM = mIdx;
+        found = true;
+        break;
+      }
+
+      // Pass 2: fallback if list is huge (>400 cards) — still avoid semantic clash & immediate repeat
+      if (!found) {
+        for (let step = 0; step < nLen * mLen; step++) {
+          const nIdx = (baseN + step * 3) % nLen;
+          const mIdx = (baseM + step * 7) % mLen;
+          const noun = LOVEWALL_NAME_NOUNS[nIdx];
+          const mod = LOVEWALL_NAME_MODS[mIdx];
+          if (mod.avoid && mod.avoid.includes(noun.tag)) continue;
+          chosenN = nIdx;
+          chosenM = mIdx;
+          break;
+        }
+      }
+
+      const noun = LOVEWALL_NAME_NOUNS[chosenN];
+      const mod = LOVEWALL_NAME_MODS[chosenM];
+      return {
+        nounIdx: chosenN,
+        modIdx: chosenM,
+        pairKey: `${chosenN}:${chosenM}`,
+        vi: `${noun.vi} ${mod.vi}`,
+        en: `${mod.en} ${noun.en}`
+      };
+    }
 
     function extractReviewSeal_(rawMsg) {
       const text = String(rawMsg || '');
-      const m = text.match(/^(🌙|🕯️|🐾|🌊|✨)​\s*/);
+      const m = text.match(/^(🔥|🌊|🌙|🌿|✨|🕯️|🐾)​\s*/);
       if (m) {
-        return { seal: m[1], cleanMessage: text.slice(m[0].length) };
+        const normalized = LOVEWALL_LEGACY_SEAL_MAP[m[1]] || m[1];
+        return { seal: normalized, cleanMessage: text.slice(m[0].length) };
       }
       return { seal: '', cleanMessage: text };
     }
 
-    function buildAnonymousLetterIdentity_(rv, letterNum, recentAliasIdxs, recentSealIdxs) {
+    function parseReviewDateUtcMs_(rawDate) {
+      const s = String(rawDate || '').trim();
+      if (!s) return NaN;
+      let m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{2}))?/);
+      if (m) {
+        return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 12), Number(m[5] || 0));
+      }
+      m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) {
+        return Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12, 0);
+      }
+      const parsed = Date.parse(s);
+      return Number.isFinite(parsed) ? parsed : NaN;
+    }
+
+    function computeLunarPhase_(rawDate, fallbackSeed) {
+      const SYNODIC_MONTH = 29.53058867;
+      const REF_NEW_MOON_UTC = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const utcMs = parseReviewDateUtcMs_(rawDate);
+      let idx;
+      if (Number.isFinite(utcMs)) {
+        const days = (utcMs - REF_NEW_MOON_UTC) / 86400000;
+        const norm = (((days % SYNODIC_MONTH) + SYNODIC_MONTH) % SYNODIC_MONTH) / SYNODIC_MONTH;
+        idx = Math.floor(norm * 8 + 0.5) % 8;
+      } else {
+        idx = Math.abs(Number(fallbackSeed) || 0) % 8;
+      }
+      return { idx, ...LOVEWALL_MOON_PHASES[idx] };
+    }
+
+    function buildMoonPhaseSvg_(phaseIdx) {
+      const lit = '#ebd2a0';
+      const dark = '#1b1412';
+      let inner = '';
+      switch (phaseIdx) {
+        case 0: // New Moon
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${dark}" stroke="${lit}" stroke-width="0.9" opacity="0.85"/>`;
+          break;
+        case 1: // Waxing Crescent
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${dark}"/><path d="M6 1.8 A4.2 4.2 0 0 1 6 10.2 A2.3 4.2 0 0 0 6 1.8 Z" fill="${lit}"/>`;
+          break;
+        case 2: // First Quarter
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${dark}"/><path d="M6 1.8 A4.2 4.2 0 0 1 6 10.2 Z" fill="${lit}"/>`;
+          break;
+        case 3: // Waxing Gibbous
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${lit}"/><path d="M6 1.8 A4.2 4.2 0 0 0 6 10.2 A2.1 4.2 0 0 1 6 1.8 Z" fill="${dark}"/>`;
+          break;
+        case 4: // Full Moon
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${lit}"/>`;
+          break;
+        case 5: // Waning Gibbous
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${lit}"/><path d="M6 1.8 A4.2 4.2 0 0 1 6 10.2 A2.1 4.2 0 0 0 6 1.8 Z" fill="${dark}"/>`;
+          break;
+        case 6: // Last Quarter
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${dark}"/><path d="M6 1.8 A4.2 4.2 0 0 0 6 10.2 Z" fill="${lit}"/>`;
+          break;
+        default: // 7: Waning Crescent
+          inner = `<circle cx="6" cy="6" r="4.2" fill="${dark}"/><path d="M6 1.8 A4.2 4.2 0 0 0 6 10.2 A2.3 4.2 0 0 1 6 1.8 Z" fill="${lit}"/>`;
+          break;
+      }
+      return `<svg viewBox="0 0 12 12" aria-hidden="true">${inner}</svg>`;
+    }
+
+    function buildConstellationSealSvg_(seedHash, palette, uid) {
+      let s = (seedHash >>> 0) || 2166136261;
+      const nextRand = () => {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+
+      const starCount = 4 + (seedHash % 2); // 4 or 5 stars for clean 40px legibility
+      const step = (Math.PI * 2) / starCount;
+      const baseRot = nextRand() * Math.PI * 2;
+      const pts = [];
+
+      for (let i = 0; i < starCount; i++) {
+        const angle = baseRot + i * step + (nextRand() - 0.5) * (step * 0.42);
+        const radius = 6.8 + nextRand() * 5.8; // safe band [6.8, 12.6] inside r=17 inner ring
+        const x = +(20 + Math.cos(angle) * radius).toFixed(1);
+        const y = +(20 + Math.sin(angle) * radius).toFixed(1);
+        pts.push({ x, y });
+      }
+
+      const polyPoints = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const extraChord = (seedHash % 3 === 0 && pts.length >= 4)
+        ? `<line x1="${pts[0].x}" y1="${pts[0].y}" x2="${pts[2].x}" y2="${pts[2].y}" stroke="${palette.ring}" stroke-width="0.65" opacity="0.34"/>`
+        : '';
+
+      const p0 = pts[0];
+      const starNodes = pts.map((p, idx) => {
+        if (idx === 0) {
+          return `<g><line x1="${(p.x - 2.6).toFixed(1)}" y1="${p.y}" x2="${(p.x + 2.6).toFixed(1)}" y2="${p.y}" stroke="${palette.star}" stroke-width="0.6" opacity="0.85"/><line x1="${p.x}" y1="${(p.y - 2.6).toFixed(1)}" x2="${p.x}" y2="${(p.y + 2.6).toFixed(1)}" stroke="${palette.star}" stroke-width="0.6" opacity="0.85"/><circle cx="${p.x}" cy="${p.y}" r="1.55" fill="${palette.star}"/></g>`;
+        }
+        return `<circle cx="${p.x}" cy="${p.y}" r="1.05" fill="${palette.star}" opacity="0.92"/>`;
+      }).join('');
+
+      const dust1x = +(20 + Math.cos(baseRot + 1.1) * 14.2).toFixed(1);
+      const dust1y = +(20 + Math.sin(baseRot + 1.1) * 14.2).toFixed(1);
+      const dust2x = +(20 + Math.cos(baseRot + 4.0) * 4.2).toFixed(1);
+      const dust2y = +(20 + Math.sin(baseRot + 4.0) * 4.2).toFixed(1);
+
+      return `<svg class="rv-seal-svg" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <radialGradient id="nnw_${uid}" cx="32%" cy="28%" r="74%">
+            <stop offset="0%" stop-color="${palette.c1}"/>
+            <stop offset="100%" stop-color="${palette.c2}"/>
+          </radialGradient>
+        </defs>
+        <circle cx="20" cy="20" r="19.5" fill="url(#nnw_${uid})" stroke="${palette.ring}" stroke-opacity="0.48" stroke-width="0.9"/>
+        <circle cx="20" cy="20" r="16.6" fill="none" stroke="${palette.ring}" stroke-opacity="0.26" stroke-width="0.65" stroke-dasharray="2 2"/>
+        <polyline points="${polyPoints}" fill="none" stroke="${palette.ring}" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>
+        ${extraChord}
+        ${starNodes}
+        <circle cx="${dust1x}" cy="${dust1y}" r="0.55" fill="${palette.star}" opacity="0.42"/>
+        <circle cx="${dust2x}" cy="${dust2y}" r="0.5" fill="${palette.star}" opacity="0.38"/>
+      </svg>`;
+    }
+
+    function buildAnonymousLetterIdentity_(rv, letterNum, usedPairSet, recentNounIdxs, recentModIdxs, recentSealIdxs) {
       const parsed = extractReviewSeal_(rv && (rv.message || rv.feedback || ''));
       const timePart = String((rv && (rv.submittedAt || rv.date || rv.time || rv.timestamp)) || '');
       const seedStr = timePart + '|' + parsed.cleanMessage.slice(0, 96) + '|#' + String(letterNum);
       const h = typeof hashStringFNV1a_ === 'function' ? hashStringFNV1a_(seedStr) : (letterNum * 2654435761) >>> 0;
 
-      let aliasIdx = h % LOVEWALL_ALIASES.length;
-      for (let step = 0; step < LOVEWALL_ALIASES.length; step++) {
-        if (!recentAliasIdxs.includes(aliasIdx)) break;
-        aliasIdx = (aliasIdx + 7) % LOVEWALL_ALIASES.length;
-      }
+      const penName = pickPoeticPenName_(h, usedPairSet, recentNounIdxs, recentModIdxs);
 
-      let seal = parsed.seal;
-      let sealIdx = seal ? LOVEWALL_SEALS.indexOf(seal) : (Math.floor(h / 29) % LOVEWALL_SEALS.length);
-      if (!seal) {
-        for (let step = 0; step < LOVEWALL_SEALS.length; step++) {
+      let sealIdx = parsed.seal ? LOVEWALL_SEALS.indexOf(parsed.seal) : -1;
+      if (sealIdx < 0) {
+        sealIdx = Math.floor(h / 29) % LOVEWALL_WAX_PALETTES.length;
+        for (let step = 0; step < LOVEWALL_WAX_PALETTES.length; step++) {
           if (!recentSealIdxs.includes(sealIdx)) break;
-          sealIdx = (sealIdx + 1) % LOVEWALL_SEALS.length;
+          sealIdx = (sealIdx + 1) % LOVEWALL_WAX_PALETTES.length;
         }
-        seal = LOVEWALL_SEALS[sealIdx];
       }
 
+      const palette = LOVEWALL_WAX_PALETTES[sealIdx];
+      const moon = computeLunarPhase_(timePart, h);
       const numStr = String(letterNum).padStart(2, '0');
-      const aliasEntry = LOVEWALL_ALIASES[aliasIdx];
-      const author = (typeof lang !== 'undefined' && lang === 'en')
-        ? `${aliasEntry.en} · #${numStr}`
-        : `${aliasEntry.vi} · Thư #${numStr}`;
+      const isEn = (typeof lang !== 'undefined' && lang === 'en');
+      const author = isEn
+        ? `${penName.en} · #${numStr}`
+        : `${penName.vi} · Thư #${numStr}`;
+      const sealTitle = isEn
+        ? `${palette.en} · ${moon.en}`
+        : `${palette.vi} · ${moon.vi}`;
 
-      return { seal, author, cleanMessage: parsed.cleanMessage, aliasIdx, sealIdx };
+      const uid = `${letterNum}_${(h >>> 0).toString(36).slice(0, 5)}`;
+      const sealMarkup = `${buildConstellationSealSvg_(h, palette, uid)}<span class="rv-moon-badge" aria-hidden="true">${buildMoonPhaseSvg_(moon.idx)}</span>`;
+
+      return {
+        seal: palette.key,
+        palette,
+        moon,
+        sealTitle,
+        sealMarkup,
+        author,
+        cleanMessage: parsed.cleanMessage,
+        penName,
+        sealIdx
+      };
     }
 
     function renderWebReviews() {
@@ -6624,21 +6877,26 @@
       const verifiedTxt = escapeHtml(t('fb_verified'));
       const repliedTxt = escapeHtml(t('fb_replied'));
       const totalCount = activeList.length;
-      const recentAliasIdxs = [];
+      const usedPairSet = new Set();
+      const recentNounIdxs = [];
+      const recentModIdxs = [];
       const recentSealIdxs = [];
 
       const cardsHtml = slice.map((rv, idx) => {
         const letterNum = Math.max(1, totalCount - idx);
-        const identity = buildAnonymousLetterIdentity_(rv, letterNum, recentAliasIdxs, recentSealIdxs);
-        recentAliasIdxs.push(identity.aliasIdx);
-        if (recentAliasIdxs.length > 6) recentAliasIdxs.shift();
+        const identity = buildAnonymousLetterIdentity_(rv, letterNum, usedPairSet, recentNounIdxs, recentModIdxs, recentSealIdxs);
+        usedPairSet.add(identity.penName.pairKey);
+        recentNounIdxs.push(identity.penName.nounIdx);
+        if (recentNounIdxs.length > 4) recentNounIdxs.shift();
+        recentModIdxs.push(identity.penName.modIdx);
+        if (recentModIdxs.length > 4) recentModIdxs.shift();
         if (identity.sealIdx >= 0) {
           recentSealIdxs.push(identity.sealIdx);
           if (recentSealIdxs.length > 2) recentSealIdxs.shift();
         }
 
         const author = escapeHtml(identity.author);
-        const sealIcon = escapeHtml(identity.seal);
+        const sealTitle = escapeHtml(identity.sealTitle);
         const dateStr = escapeHtml(formatReviewDate(rv.submittedAt || rv.date || rv.time || rv.timestamp || ''));
         const msg = escapeHtml(identity.cleanMessage);
         const reply = escapeHtml(rv.shopReply || rv.reply || '');
@@ -6656,7 +6914,7 @@
         const cardMarkup = `<article class="review-card">
           <div class="rv-header-row">
             <div class="rv-user-left">
-              <span class="rv-avatar-seal" aria-hidden="true">${sealIcon}</span>
+              <span class="rv-avatar-seal" title="${sealTitle}" aria-label="${sealTitle}">${identity.sealMarkup}</span>
               <div>
                 <div class="review-author">${author}</div>
                 <div class="rv-verified-tag">${verifiedTxt}</div>
@@ -9383,13 +9641,13 @@
     let fbIsSealed = false;
     let fbTotalSentImages = 0;
     let fbHasSentAnyMessage = false;
-    let fbSelectedSeal = '🌙';
+    let fbSelectedSeal = '';
     let fbSealSentInSession = false;
 
     function syncFbSealPickerUI() {
       const opts = document.querySelectorAll('#fbSealPickerRow .msg-seal-opt');
       opts.forEach(btn => {
-        const isSel = btn.dataset.seal === fbSelectedSeal;
+        const isSel = !!fbSelectedSeal && btn.dataset.seal === fbSelectedSeal;
         btn.classList.toggle('active', isSel);
         btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
       });
@@ -9399,7 +9657,7 @@
       if (!btn || fbIsSealed || fbSealSentInSession) return;
       const seal = btn.dataset.seal;
       if (!seal || !LOVEWALL_SEALS.includes(seal)) return;
-      fbSelectedSeal = seal;
+      fbSelectedSeal = (fbSelectedSeal === seal) ? '' : seal;
       syncFbSealPickerUI();
       if (typeof playChime === 'function') playChime(660, 0.08);
     }
@@ -9495,7 +9753,7 @@
       const ta = document.getElementById('fbMessageText');
       if (ta) ta.placeholder = msgTextI18n('Nhắn đôi dòng cho Now nha...', 'Write a quick message to Now...');
       const sealPickerLabel = document.getElementById('fbSealPickerLabel');
-      if (sealPickerLabel) sealPickerLabel.textContent = msgTextI18n('Con dấu phong thư:', 'Letter seal:');
+      if (sealPickerLabel) sealPickerLabel.textContent = msgTextI18n('Màu sáp (tùy chọn):', 'Wax color (optional):');
       const shareSpan = document.querySelector('.msg-share-row span');
       if (shareSpan) shareSpan.textContent = msgTextI18n('Cho phép Now chia sẻ ẩn danh lên Tường Yêu Thương (100% ẩn tên thật)', 'Allow anonymous sharing on the Love Wall (100% name-hidden)');
       const chatEl = document.getElementById('fbChatState');
@@ -9785,7 +10043,7 @@
       fbIsSealed = false;
       fbTotalSentImages = 0;
       fbHasSentAnyMessage = false;
-      fbSelectedSeal = '🌙';
+      fbSelectedSeal = '';
       fbSealSentInSession = false;
       syncFbSealPickerUI();
       fbIsSendingNow = false;
@@ -10251,9 +10509,9 @@
       renderFbChatThread();
       playChime(740, 0.14);
 
-      const shouldAttachSeal = !fbSealSentInSession && !!msgText;
+      const shouldAttachSeal = !fbSealSentInSession && !!msgText && !!fbSelectedSeal;
       const wireMessage = shouldAttachSeal ? `${fbSelectedSeal}\u200B ${msgText}` : msgText;
-      if (shouldAttachSeal) fbSealSentInSession = true;
+      if (!fbSealSentInSession && !!msgText) fbSealSentInSession = true;
 
       const payload = {
         session: activeClientSessionId,
@@ -10328,9 +10586,9 @@
 
       renderFbChatThread({ showTyping: true });
 
-      const shouldAttachSealOnSeal = !fbSealSentInSession && !!extraText;
+      const shouldAttachSealOnSeal = !fbSealSentInSession && !!extraText && !!fbSelectedSeal;
       const wireExtraText = shouldAttachSealOnSeal ? `${fbSelectedSeal}\u200B ${extraText}` : extraText;
-      if (shouldAttachSealOnSeal) fbSealSentInSession = true;
+      if (!fbSealSentInSession && !!extraText) fbSealSentInSession = true;
 
       const payload = {
         action: 'seal_feedback_session',

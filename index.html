@@ -51,13 +51,14 @@
   <!-- Fonts & LCP Preload -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://nownow-lovewall.tienhung202204.workers.dev" crossorigin>
   <link rel="preload" as="image" href="assets/cat-room-bg.webp" fetchpriority="high" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
     <link rel="describedby" type="text/markdown" href="/llms.txt">
   <script type="speculationrules">
   {
-    "prerender": [
+    "prefetch": [
       {
         "where": {
           "and": [
@@ -66,12 +67,6 @@
             { "not": { "href_matches": "/api/*" } }
           ]
         },
-        "eagerness": "moderate"
-      }
-    ],
-    "prefetch": [
-      {
-        "where": { "href_matches": "/test-noi-tam(.html)?" },
         "eagerness": "conservative"
       }
     ]
@@ -349,9 +344,10 @@
     .sumie-washi-noise {
       position: absolute;
       inset: 0;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(255,255,255,0.22) 0.6px, transparent 0.6px), radial-gradient(rgba(0,0,0,0.18) 0.6px, transparent 0.6px);
+      background-position: 0 0, 12px 12px;
+      background-size: 24px 24px;
     }
     .sumie-crescent-moon {
       position: absolute;
@@ -375,9 +371,11 @@
     }
     .silk-progress-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
       background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson-bright) 68%, var(--gold) 100%);
-      will-change: width;
+      will-change: transform;
     }
 
     /* Top Navigation Bar (Blur Zone #1) */
@@ -10163,8 +10161,9 @@
       const isCleared = !draftText && fbPeakDraftInThisOpen.length > 0;
       if (!draftText && !isCleared) return;
 
-      const payloadDraftText = isCleared ? fbPeakDraftInThisOpen : draftText;
-      const sig = (isCleared ? 'CLEARED||' : '') + payloadDraftText;
+      // [V19 PRIVACY] Ngừng thu thập nội dung khách đã xóa (không gửi draft nếu khách đã tự xóa trắng)
+      if (isCleared || !draftText) return;
+      const sig = draftText;
       if (sig === fbLastSentDraftSig) return;
       fbLastSentDraftSig = sig;
 
@@ -10173,8 +10172,8 @@
         action: 'save_feedback_draft',
         session: activeClientSessionId,
         openToken: fbCurrentOpenToken,
-        draftText: payloadDraftText,
-        cleared: isCleared
+        draftText: draftText,
+        cleared: false
       });
       if (useBeacon && navigator.sendBeacon) {
         try {
@@ -10525,12 +10524,17 @@
       const wireMessage = shouldAttachSeal ? `${fbSelectedSeal}\u200B ${msgText}` : msgText;
       if (!fbSealSentInSession && !!msgText) fbSealSentInSession = true;
 
+      const clientMsgId = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : (localId + '_' + Math.random().toString(36).slice(2, 8));
       const payload = {
         session: activeClientSessionId,
         clientName: activeClientName,
         platform: 'Website',
         clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
         message: wireMessage,
+        clientMsgId: clientMsgId,
+        idempotency_key: activeClientSessionId + '::submit::' + clientMsgId,
         allowShare: !!document.getElementById('fbAllowShare')?.checked,
         images: safeImages
       };
@@ -10864,7 +10868,6 @@
         userModifiedTopics: false,
         selectedTopics: [],
         draftNote: '',
-        peakDraftNote: '',
         finalAction: fbSessionId ? `💌 Mở link Feedback (${fbSessionId})` : ((qs.get('session') || qs.get('id')) ? '💌 Mở link Feedback' : 'Đang xem trang')
       };
 
@@ -10963,12 +10966,10 @@
           sliderStopDebounce = setTimeout(() => {
             fpState.sliderChanges++;
             commitStop();
-            scheduleHighIntentSync();
           }, 300);
         } else {
           fpState.bookingSwitchedUI = true;
           commitStop();
-          scheduleHighIntentSync();
         }
       };
 
@@ -10985,7 +10986,6 @@
       document.getElementById('bookingTopicInput')?.addEventListener('input', e => {
         const val = (e.target.value || '').trim().slice(0, 220);
         fpState.draftNote = val;
-        if (val.length >= fpState.peakDraftNote.length && val.length > 0) fpState.peakDraftNote = val;
         fpState.userModifiedTopics = true;
       });
 
@@ -11095,7 +11095,6 @@
         const topicLines = [];
         if (fpState.selectedTopics.length) topicLines.push('🏷️ Chủ đề: ' + fpState.selectedTopics.slice(0, 4).join(' • '));
         if (fpState.draftNote) topicLines.push('✍️ Nháp: ' + fpState.draftNote);
-        else if (fpState.peakDraftNote) topicLines.push('👻 Đã gõ rồi xóa: ' + fpState.peakDraftNote);
         const topicAndDraft = topicLines.length ? topicLines.join('\n') : '— (Chưa chọn)';
 
         let detectedTz = window.currentClientTimezone || '';
@@ -11161,12 +11160,16 @@
         }, 1500);
       }
 
-      // V17 Max-Ping: Eliminated 15s polling (8 -> ~1.15 POST/visit) to survive 38k+ viral visits/day on Free Tier
+      // V19 True Max-Ping: 2s cooldown guard chống bắn kép visibilitychange + pagehide (~1.05 POST/visit)
       const fpEntryTs = Date.now();
+      let lastExitSyncTs = 0;
       function syncFootprintOnExit() {
-        try { localStorage.setItem(FP_LAST_TS_KEY, String(Date.now())); } catch (e) {}
+        const nowTs = Date.now();
+        if (nowTs - lastExitSyncTs < 2000) return;
+        lastExitSyncTs = nowTs;
+        try { localStorage.setItem(FP_LAST_TS_KEY, String(nowTs)); } catch (e) {}
         flushVisibleDwell();
-        const dwellMs = Date.now() - fpEntryTs;
+        const dwellMs = nowTs - fpEntryTs;
         const hasIntent = fpState.catPokes > 0 || fpState.catDrags > 0 || fpState.sliderStops.length > 0 ||
           fpState.fbWebTabOpened || fpState.threadsReadNums.size > 0 || fpState.visitedSocials.size > 0 ||
           Boolean(fpState.finalAction && fpState.finalAction !== 'Đang xem trang');
@@ -11186,7 +11189,7 @@
       const updateProgress = () => {
         if (!progressEl) return;
         const maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        progressEl.style.width = (clamp(window.scrollY / maxH, 0, 1) * 100).toFixed(2) + '%';
+        progressEl.style.transform = 'scaleX(' + clamp(window.scrollY / maxH, 0, 1).toFixed(4) + ')';
       };
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();

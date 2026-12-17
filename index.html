@@ -10168,9 +10168,11 @@
       fbLastSentDraftSig = sig;
 
       if (!fbCurrentOpenToken) fbCurrentOpenToken = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const draftIdemKey = activeClientSessionId + '::draft::' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const bodyStr = JSON.stringify({
         action: 'save_feedback_draft',
         session: activeClientSessionId,
+        idempotency_key: draftIdemKey,
         openToken: fbCurrentOpenToken,
         draftText: draftText,
         cleared: false
@@ -10412,7 +10414,7 @@
           let data = null;
           try { data = await r.json(); } catch (e) {}
 
-          const terminalStatuses = ['success', 'sealed', 'updated', 'denied', 'empty'];
+          const terminalStatuses = ['success', 'sealed', 'completed', 'already_submitted', 'updated', 'denied', 'empty'];
           if (r.ok && data && terminalStatuses.includes(data.status)) {
             return { ok: true, data };
           }
@@ -10450,9 +10452,9 @@
             continue;
           }
           const { ok, data } = await postFeedbackWithRetry(entry.payload, 1);
-          if (ok && data && ['success', 'sealed', 'updated', 'denied', 'empty'].includes(data.status)) {
+          if (ok && data && ['success', 'sealed', 'completed', 'already_submitted', 'updated', 'denied', 'empty'].includes(data.status)) {
             removeFeedbackFromOutbox(qKey);
-            if (data.status === 'sealed' || data.status === 'denied') {
+            if (data.status === 'sealed' || data.status === 'completed' || data.status === 'already_submitted' || data.status === 'denied') {
               markSessionSubmittedLocal(entry.payload.session);
             }
             if (data.status === 'success' || data.status === 'sealed') {
@@ -10477,6 +10479,7 @@
         body: JSON.stringify({
           action: 'update_feedback_share',
           session: activeClientSessionId,
+          idempotency_key: activeClientSessionId + '::share::' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           allowShare
         })
       }).catch(() => {});
@@ -10555,7 +10558,7 @@
           sessionStorage.removeItem('nn_reviews_v1');
         } catch (e) {}
         if (typeof window.__nnTrackUmami === 'function') window.__nnTrackUmami('feedback_submit');
-      } else if (data && data.status === 'denied') {
+      } else if (data && (data.status === 'denied' || data.status === 'completed' || data.status === 'already_submitted')) {
         removeFeedbackFromOutbox(queueKey);
         markSessionSubmittedLocal(activeClientSessionId);
         bubbleObj.status = 'sent';
@@ -10606,9 +10609,14 @@
       const wireExtraText = shouldAttachSealOnSeal ? `${fbSelectedSeal}\u200B ${extraText}` : extraText;
       if (!fbSealSentInSession && !!extraText) fbSealSentInSession = true;
 
+      const sealClientMsgId = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : ('seal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
       const payload = {
         action: 'seal_feedback_session',
         session: activeClientSessionId,
+        clientMsgId: sealClientMsgId,
+        idempotency_key: activeClientSessionId + '::seal::' + sealClientMsgId,
         clientTimezone: window.currentClientTimezone || 'Asia/Ho_Chi_Minh',
         message: wireExtraText,
         images: extraImgs,
@@ -10620,7 +10628,7 @@
       const { ok, data } = await postFeedbackWithRetry(payload, 2);
       fbIsSendingNow = false;
 
-      if (ok && data && (data.status === 'sealed' || data.status === 'success')) {
+      if (ok && data && (data.status === 'sealed' || data.status === 'success' || data.status === 'completed' || data.status === 'already_submitted')) {
         removeFeedbackFromOutbox(queueKey);
         markSessionSubmittedLocal(activeClientSessionId);
         fbChatMessages.forEach(m => { if (m.role === 'out' && m.status === 'sending') m.status = 'sent'; });

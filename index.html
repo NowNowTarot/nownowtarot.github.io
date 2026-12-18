@@ -4045,6 +4045,7 @@
       <li><button type="button" data-sec="sec-feedback" onclick="scrollToSection('sec-feedback')" data-i18n="nav_feedback">Kho Hồi Âm</button></li>
       <li><button type="button" data-sec="sec-journal" onclick="scrollToSection('sec-journal')" data-i18n="nav_journal">Tạp Chí</button></li>
       <li class="top-nav-test-item"><a href="test-noi-tam.html" class="top-nav-link" data-i18n="nav_inner_test">Test Nội Tâm</a></li>
+      <li class="top-nav-test-item"><a href="an-nguyet-meo-den.html" class="top-nav-link">Ấn Nguyệt</a></li>
       <li><button type="button" data-sec="sec-faq" onclick="scrollToSection('sec-faq')" data-i18n="nav_faq">Q&amp;A</button></li>
     </ul>
     <div class="top-actions">
@@ -4507,6 +4508,15 @@
       <div class="chapter-soft-cta ink-reveal">
         <div class="chapter-soft-cta-text" data-i18n="soft_cta_text">Thấy đủ an tâm rồi? Chọn khung giờ hợp với bạn — luôn 0đ đặt cọc.</div>
         <button type="button" class="btn-primary" onclick="scrollToSection('sec-booking')" data-i18n="soft_cta_btn">Chọn Khung Giờ Của Bạn ↑</button>
+      </div>
+    </section>
+    <section class="chapter-sec" style="padding-top:12px;padding-bottom:36px;">
+      <div class="chapter-soft-cta inner-test-soft-cta ink-reveal" id="moonSealBanner">
+        <div class="inner-test-soft-copy">
+          <div class="inner-test-kicker">✦ TRÒ CHƠI ĐÊM TRĂNG · 78 LÁ TAROT &amp; BXH ONLINE</div>
+          <div class="chapter-soft-cta-text">Thư giãn vài phút cùng Ấn Nguyệt Mèo Đen: ghép 8 Báu Vật Đêm, sưu tầm trọn bộ 78 lá Tarot và nhận thông điệp mở lời cùng Now.</div>
+        </div>
+        <a href="an-nguyet-meo-den.html" class="pill-ghost inner-test-cta-btn">Chơi Ấn Nguyệt Mèo Đen ↗</a>
       </div>
     </section>
   </main>
@@ -11413,6 +11423,24 @@
       flushPendingFeedbackOutbox();
       window.addEventListener('online', () => { flushPendingFeedbackOutbox(); });
     });
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('from') !== 'game') return;
+        var cardRaw = (qs.get('card') || '').replace(/[^a-zA-Z0-9_ -]/g, '').slice(0, 32);
+        var sec = document.getElementById('sec-booking');
+        if (!sec) return;
+        var bar = document.createElement('div');
+        bar.style.cssText = 'max-width:760px;margin:0 auto 18px;padding:12px 16px;border-radius:14px;background:rgba(143,31,39,0.22);border:1px solid rgba(219,192,142,0.52);color:#f5eee3;font-size:13.5px;line-height:1.55;display:flex;align-items:center;justify-content:space-between;gap:12px;';
+        bar.innerHTML = '<span>✦ Chào người chơi từ <strong>Ấn Nguyệt Mèo Đen</strong>' + (cardRaw ? ' (mã lá thưởng: <strong style="color:#f7e2b2;">' + cardRaw + '</strong>)' : '') + ' · Bàn trà 1:1 cùng Now luôn mở, 0đ đặt cọc, nhẹ lòng mới tính phí.</span><button type="button" aria-label="Đóng" style="background:none;border:0;color:#dbc08e;font-size:16px;cursor:pointer;padding:2px 6px;">✕</button>';
+        bar.querySelector('button').addEventListener('click', function () { bar.remove(); });
+        var panel = sec.querySelector('.silk-panel');
+        if (panel && panel.parentNode) panel.parentNode.insertBefore(bar, panel);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>

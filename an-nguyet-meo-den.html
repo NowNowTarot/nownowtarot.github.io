@@ -2166,6 +2166,20 @@
       }
     }
 
+  
+    /* ===== iOS SAFARI ANTI-DOUBLE-TAP & ANTI-PINCH ZOOM LOCK ===== */
+    *, button, a, div, span, canvas {
+      touch-action: manipulation;
+    }
+    #boardWrap, .board-frame, #gameCanvas, #dropRailCanvas, .cat-header, .cat-whisper-slot, .topbar {
+      touch-action: none !important;
+    }
+    @media (max-width: 899px) {
+      .lb-input, .codex-search {
+        font-size: 16px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2173,7 +2187,7 @@
   <header class="topbar">
     <div class="brand-left">
       <a class="brand-link" href="index.html" target="_blank" rel="noopener noreferrer" id="sealHomeLink" title="Về trang chủ NowNow Tarot">
-        <img src="image_403e9a.png" alt="NowNow Tarot" class="seal-badge-img" id="sealLogo" width="30" height="30" decoding="async" onerror="this.onerror=null;this.src='https://nownowtarot.github.io/image_403e9a.png';" />
+        <img src="image_403e9a.png" onerror="this.onerror=null;this.src='https://nownowtarot.github.io/image_403e9a.png';" alt="NowNow Tarot" class="seal-badge-img" id="sealLogo" width="30" height="30" decoding="async" />
         <span class="brand-title">Ấn Nguyệt Mèo Đen</span>
       </a>
     </div>
@@ -5210,6 +5224,26 @@
       function initInputs() {
         const cvs = document.getElementById('gameCanvas');
         const wrap = document.getElementById('boardWrap');
+
+
+        // Bulletproof iOS Safari anti-double-tap & anti-pinch zoom guard
+        let lastTouchEndAt = 0;
+        document.addEventListener('gesturestart', (ev) => ev.preventDefault(), { passive: false });
+        document.addEventListener('gesturechange', (ev) => ev.preventDefault(), { passive: false });
+        document.addEventListener('gestureend', (ev) => ev.preventDefault(), { passive: false });
+        document.addEventListener('dblclick', (ev) => ev.preventDefault(), { passive: false });
+        document.addEventListener('touchstart', (ev) => {
+          if (ev.touches && ev.touches.length > 1) ev.preventDefault();
+        }, { passive: false });
+        document.addEventListener('touchend', (ev) => {
+          const now = Date.now();
+          const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+          const isField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'A';
+          if (!isField && now - lastTouchEndAt <= 360) {
+            ev.preventDefault();
+          }
+          lastTouchEndAt = now;
+        }, { passive: false });
 
         // Block iOS WKWebView edge-swipe back on board area
         wrap.addEventListener('touchstart', (ev) => {
